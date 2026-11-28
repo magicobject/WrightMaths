@@ -85,7 +85,7 @@ export const TOPICS = [
   t('differential-equations', 'First-order differential equations', 'integration', 2, ['integration-substitution', 'exp-modelling'], 'From a rate of change to a formula, and from a formula back to its rate of change'),
 
   // Numerical methods
-  t('roots-change-of-sign', 'Locating roots', 'numerical', 2, ['functions'], 'A change of sign shows a root is there, and a root is not always a change of sign'),
+  t('roots-change-of-sign', 'Locating roots', 'numerical', 2, ['functions'],'A change of sign shows a root is there, and a root is not always a change of sign', { aka: 'locate roots change of sign continuous continuity discontinuity asymptote jump repeated root touches the axis sign change interval root between table of values f(x) = 0 rearrange decimal places bounds correct to 2 decimal places numerical solution show that a root lies between', status: 'live', words: ['numerical-method', 'continuous-function', 'discontinuity', 'jump-discontinuity', 'change-of-sign', 'root-bounds', 'table-of-values', 'rearrange-to-zero', 'root', 'repeated-root', 'asymptote', 'interval', 'point-of-intersection', 'function'] }),
   t('iteration', 'Iterative methods and Newton-Raphson', 'numerical', 2, ['roots-change-of-sign', 'differentiation-standard', 'sequences'], 'Repeating a rule to home in on a root'),
   t('trapezium-rule', 'The trapezium rule', 'numerical', 2, ['definite-integrals'], 'Estimating an area, and deciding whether the estimate is too big or too small'),
 
