@@ -35,6 +35,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/functions.html', titleContains: 'Functions', heading: /^Functions$/ },
   { path: '/courses/a-level/radians.html', titleContains: 'Radians, arcs and sectors', heading: /^Radians, arcs and sectors$/ },
   { path: '/courses/a-level/proof-contradiction.html', titleContains: 'Proof by contradiction', heading: /^Proof by contradiction$/ },
+  { path: '/courses/a-level/vectors-3d.html', titleContains: 'Vectors in three dimensions', heading: /^Vectors in three dimensions$/ },
 ];
 
 export const ALEVEL_PAGES: BookPage[] = [...ALEVEL_HUB_PAGES, ...ALEVEL_TOPICS];

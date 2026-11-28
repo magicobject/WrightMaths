@@ -91,5 +91,5 @@ export const TOPICS = [
 
   // Vectors
   t('vectors-2d', 'Vectors in two dimensions', 'vectors', 1, [], 'A vector as a journey, and a vector as an arrow', { aka: 'vector column vector i j notation magnitude direction unit vector position vector triangle law parallelogram law collinear parallel ratio proof', status: 'live', words: ['vector', 'scalar', 'vector-notation', 'column-vector', 'component', 'i-j-notation', 'unit-vector', 'magnitude', 'direction-of-a-vector', 'vector-addition', 'parallelogram-law', 'vector-subtraction', 'negative-vector', 'scalar-multiple', 'parallel-vectors', 'position-vector', 'collinear', 'dividing-in-a-ratio', 'vector-proof'] }),
-  t('vectors-3d', 'Vectors in three dimensions', 'vectors', 2, ['vectors-2d'], 'Moving in three directions at once'),
+  t('vectors-3d', 'Vectors in three dimensions', 'vectors', 2, ['vectors-2d'], 'Moving in three directions at once', { aka: 'vector three dimensions 3D i j k magnitude distance space diagonal cuboid collinear position vector midpoint ratio', status: 'live', words: ['three-d-axes', 'ijk-notation', 'magnitude', 'unit-vector', 'direction-angle', 'distance-in-3d', 'space-diagonal', 'position-vector', 'dividing-in-a-ratio', 'parallel-vectors', 'collinear', 'vector-proof'] }),
 ];
