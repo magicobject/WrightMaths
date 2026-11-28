@@ -31,6 +31,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/exponentials-logs.html', titleContains: 'Exponentials and logarithms', heading: /^Exponentials and logarithms$/ },
   { path: '/courses/a-level/definite-integrals.html', titleContains: 'Definite integrals and area', heading: /^Definite integrals and area$/ },
   { path: '/courses/a-level/exp-modelling.html', titleContains: 'Exponential modelling', heading: /^Exponential modelling$/ },
+  { path: '/courses/a-level/functions.html', titleContains: 'Functions', heading: /^Functions$/ },
   { path: '/courses/a-level/radians.html', titleContains: 'Radians, arcs and sectors', heading: /^Radians, arcs and sectors$/ },
   { path: '/courses/a-level/proof-contradiction.html', titleContains: 'Proof by contradiction', heading: /^Proof by contradiction$/ },
 ];
