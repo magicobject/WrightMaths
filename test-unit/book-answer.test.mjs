@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseNumber, matches, rightValueWrongForm, textKey, splitList, diagnose } from '../public/js/book-answer.mjs';
+import { parseNumber, matches, rightValueWrongForm, textKey, splitList, diagnose, sameAlgebra } from '../public/js/book-answer.mjs';
 
 test('parseNumber reads integers, decimals, fractions, mixed numbers and percentages', () => {
   assert.equal(parseNumber('12'), 12);
@@ -407,4 +407,38 @@ test('a labelled pair is read in the order x, y; a bare reversed pair is still w
 test('a full stop after a digit is ignored', () => {
   assert.ok(matches('12.', ['12'], 'value'));
   assert.ok(matches('x=3,y=5.', ['(3,5)'], 'exact'));
+});
+
+test('a function-name prefix is ignored: f^(-1)(x)=, h(t-3)=, g(x)=, y=', () => {
+  assert.ok(matches('f^(-1)(x)=2x+3', ['2x+3'], 'exact'));
+  assert.ok(matches('h(t-3)=x^2', ['x^2'], 'exact'));
+  assert.ok(matches('g(x) = 3x', ['3x'], 'exact'));
+  assert.ok(matches('y=3x', ['3x'], 'exact'));
+  assert.ok(!matches('g(x)=3x', ['4x'], 'exact'));
+});
+
+test('retyping the question as a division is not a simplified answer', () => {
+  assert.ok(matches('x^3', ['x^3'], 'exact'));
+  assert.ok(!matches('x^4/x', ['x^3'], 'exact'));
+  assert.ok(!matches('x^4/x', ['x^3'], 'value'));
+  assert.equal(sameAlgebra('x^4/x', 'x^3'), 'longer');
+  assert.ok(matches('x/2', ['0.5x'], 'exact')); // a numeric denominator is still fine
+});
+
+test('a Greek letter after a fraction, and "root" typed as a word, match the key', () => {
+  assert.ok(matches('5/6π', ['5π/6']));
+  assert.ok(matches('5/6pi', ['5pi/6']));
+  assert.ok(matches('5π/6', ['5π/6']));
+  assert.ok(!matches('6/5π', ['5π/6']));
+  assert.ok(matches('6+2sqrt2', ['6+2sqrt(2)']));
+  assert.ok(matches('6+2root2', ['6+2sqrt(2)']));
+  assert.ok(matches('2 root 3', ['2sqrt(3)']));
+  assert.ok(!matches('6+3root2', ['6+2sqrt(2)']));
+});
+
+test('a list of angles may carry the word "degrees" and use commas or "and"', () => {
+  for (const form of ['30 degrees, 150 degrees', '30 degrees and 150 degrees', '150 degrees, 30 degrees', '30°, 150°', '30, 150']) {
+    assert.ok(matches(form, ['30 or 150']), form);
+  }
+  assert.ok(!matches('30 degrees, 140 degrees', ['30 or 150']));
 });

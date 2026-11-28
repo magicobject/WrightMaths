@@ -14,6 +14,9 @@ const UNITS = /\s*(cm³|cm\^3|cm3|m³|m\^3|m3|mm³|mm\^3|mm3|mm²|mm\^2|mm2|km²
 const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm³|kg\/m\^?3|kg\/m³|m\/s\^?2|m\/s²|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|units?|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
 const PLAIN_NUMBER = /^-?[\d.,\s/]+%?$/;
 
+// A name of one or two letters, an optional inverse "^(-1)", an optional one-level bracket of arguments, then "=".
+const FUNCTION_PREFIX = /^[a-z]{1,2}(?:\^\(-1\))?(?:\([^()]*\))?\s*=\s*/;
+
 /** The cleaned text of a typed answer and the unit that was stripped from its end ('' when none). */
 function cleanParts(raw) {
   // A student cannot need more than 200 characters; longer input is junk and must not freeze the tab.
@@ -24,7 +27,7 @@ function cleanParts(raw) {
     .replace(/×/g, '*')
     .replace(/÷/g, '/')
     .replace(/^£\s*/, '')
-    .replace(/^[a-z]{1,2}\s*=\s*/, '') // "x = 5" and "AB = b - a"
+    .replace(FUNCTION_PREFIX, '') // "x = 5", "AB = b - a", "g(x) = 3x", "h(t-3) = x^2", "f^(-1)(x) = 2x+3"
     .replace(/(?<=[a-z)\d])\.$/, '');
   const spoken = SPOKEN_UNITS.exec(text);
   if (spoken && PLAIN_NUMBER.test(text.slice(0, spoken.index).trim())) {
@@ -109,11 +112,13 @@ export function textKey(raw) {
   let s = clean(raw)
     .replaceAll('²', '^2')
     .replaceAll('³', '^3')
-    .replace(/\b(?:square\s+)?root\s*(?:of\s+)?(\d+)/g, 'sqrt$1') // "2 root 3" means 2sqrt3
+    .replace(/(?<![a-z])(?:square\s+)?root\s*(?:of\s+)?(\d+)/g, 'sqrt$1') // "2 root 3" means 2sqrt3
     .replace(/sqrt\s*(?:\(\s*(\d+)\s*\)|(\d+))/g, (_, a, b) => `√${a ?? b}`)
     .replace(/√\s*\(\s*(\d+)\s*\)/g, '√$1')
     .replace(/\((\d*√\d+)\)/g, '$1') // (3√2) means 3√2
     .replace(/\s*\/\s*/g, '/')
+    // "5/6π" is read as 5π/6, the way a GCSE answer is usually typed.
+    .replace(/(\d)\/(\d+)(π|pi)/g, '$1$3/$2')
     // Standard form needs its multiplication sign: "4.6x10^6" and "4.6*10^6" match, "4.610^6" does not.
     .replace(/\s*[x*·]\s*(?=10\s*\^)/g, 'x')
     // A bracketed whole-number index, "a^(8)" or "7^(-2)", means the same as "a^8".
@@ -203,7 +208,7 @@ export function decimalCommaTip(input, answers) {
 
 /** The numbers in a typed list ("1 5", "1, 5", "5 and 1", "x = 1 or x = 5"), sorted; null when it is not a list of two or more plain numbers. */
 function numberList(text) {
-  const parts = String(text).toLowerCase().replace(/\b[a-z]\s*=\s*/g, ' ').split(/\s*(?:,|;|&|\band\b|\bor\b|\s)\s*/).filter(Boolean);
+  const parts = String(text).toLowerCase().replace(/\b[a-z]\s*=\s*/g, ' ').replace(/\s*(?:degrees?|deg)\b/g, '').split(/\s*(?:,|;|&|\band\b|\bor\b|\s)\s*/).filter(Boolean);
   if (parts.length < 2) return null;
   const numbers = parts.map((p) => parseNumber(p));
   return numbers.every((n) => n !== null) ? numbers.sort((x, y) => x - y) : null;
@@ -442,6 +447,9 @@ export function sameAlgebra(input, key) {
   if (ambiguous(clean(input)) && !ambiguous(b)) return null; // 2/3x could mean 2/(3x): not accepted for 2x/3, but (2/3)x is clear
   const decimalForm = a.includes('.') && !a.includes('/'); // 1.5x and 0.5(y-1) are the same value as 3x/2 and (y-1)/2
   if (!decimalForm && /[a-z)]\/|\/[(a-z]/.test(b) && [...a.replace(/\s+/g, '')].sort().join('') !== [...b.replace(/\s+/g, '')].sort().join('')) return a.includes('/') ? 'longer' : null; // an algebraic fraction must be the same pieces, not just equal in value
+  // Dividing by a letter where the key does not divide at all (x^4/x for x^3) is the question retyped, not simplified.
+  const dividesByLetter = (t) => /\/\s*\(?[0-9.]*[a-z]/.test(t);
+  if (dividesByLetter(a) && !b.includes('/')) return 'longer';
   const bracketsA = (a.match(/\(/g) ?? []).length;
   const bracketsB = (b.match(/\(/g) ?? []).length;
   if (bracketsA > bracketsB) return 'longer'; // more bracketed than the key: for example a fraction that could still be cancelled
