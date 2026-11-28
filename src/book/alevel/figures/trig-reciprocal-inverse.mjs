@@ -8,7 +8,8 @@
 // is a dashed guide with its equation written beside it, and a dashed vertical guide marks an asymptote.
 //
 // The graphs of sec, cosec and cot use degrees on the x-axis, as the lessons do. The graphs of the inverse functions
-// use radians on BOTH axes, so that the reflection in the line y = x is a true reflection (the same scale each way).
+// use radians on both axes. The pictures of arcsin and arccos use the same scale each way, so the reflection in the line
+// y = x is exact. The picture of arctan is stretched upwards so that its two asymptotes can be seen.
 //
 // test/alevel-trig-reciprocal-inverse.spec.ts reads GEOM, CURVES and ITEMS to check each curve, each marked point, each
 // segment and each guide line against the page's own numbers, and checks that every label is nearest its own item.
@@ -355,7 +356,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graph of y = arcsin x, the reflection of the restricted sine curve in the line y = x',
-      desc: `Three lines on a grid with the same scale on both axes, in radians. The dashed curve is y = sin x for x from -${PI}/2 to ${PI}/2. The solid curve is y = arcsin x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The dashed curve has the marked end points (${PI}/2, 1) and (-${PI}/2, -1). The solid curve has the marked end points (1, ${PI}/2) and (-1, -${PI}/2). The solid curve is steepest at its two ends and passes through the origin.`,
+      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = sin x for x from -${PI}/2 to ${PI}/2. The solid curve is y = arcsin x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The dashed curve has the marked end points (${PI}/2, 1) and (-${PI}/2, -1). The solid curve has the marked end points (1, ${PI}/2) and (-1, -${PI}/2). The solid curve is steepest at its two ends and passes through the origin.`,
     });
   },
 
@@ -374,7 +375,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graph of y = arccos x, the reflection of the restricted cosine curve in the line y = x',
-      desc: `Three lines on a grid with the same scale on both axes, in radians. The dashed curve is y = cos x for x from 0 to ${PI}. The solid curve is y = arccos x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The solid curve falls from the marked point (-1, ${PI}) through the marked point (0, ${PI}/2) to the marked point (1, 0). It lies entirely above the x-axis, between heights 0 and ${PI}.`,
+      desc: `Two curves and a straight line, on axes with the same scale each way, in radians. The dashed curve is y = cos x for x from 0 to ${PI}. The solid curve is y = arccos x for x from -1 to 1. The straight line is y = x, and the two curves are mirror images of each other in it. The solid curve falls from the marked point (-1, ${PI}) through the marked point (0, ${PI}/2) to the marked point (1, 0). It lies entirely above the x-axis, between heights 0 and ${PI}.`,
     });
   },
 

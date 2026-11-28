@@ -92,22 +92,22 @@ function bisect(f: Fn, lo: number, hi: number): number {
 }
 
 // ---------- reading the page's questions ----------
-const ENTITIES: Record<string, string> = { lt: '<', gt: '>', amp: '&', quot: '"', minus: '-', ldquo: '"', rdquo: '"', rsquo: "'", nbsp: ' ', times: '*', sup2: '^2', sup1: '1', hellip: '...', middot: '.', deg: DEG, le: '<=', ge: '>=', theta: THETA, radic: ROOTSIGN };
+const ENTITIES: Record<string, string> = { lt: '<', gt: '>', amp: '&', quot: '"', minus: '-', ldquo: '"', rdquo: '"', rsquo: "'", nbsp: ' ', times: '*', sup2: '^2', sup1: '1', hellip: '...', middot: '.', deg: DEG, le: '<=', ge: '>=', theta: THETA, radic: ROOTSIGN, pi: PI };
 const decode = (t: string) => t.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&([a-z0-9]+);/gi, (m, n) => ENTITIES[n] ?? m);
 // a "<" inside {m:...} is maths (a<=x), not a tag: protect it before the tags are removed
 const plain = (h: string) => decode(h.replace(/\{m:([^}]*)\}/g, (_, t: string) => t.replace(/</g, '&lt;')).replace(/<[^>]+>/g, '').replace(/\{m:/g, '').replace(/\}/g, '')).replace(/\s+/g, ' ').trim();
 
 /** A typed number, a root, a fraction or a product of these (2sqrt(5)/5, -sqrt3/2, (1/3)sqrt(3)) as a number. */
 function evalNum(raw: string): number {
-  let s = raw.replace(/\s+/g, '').replace(new RegExp(ROOTSIGN, 'g'), 'sqrt');
+  let s = raw.replace(/\s+/g, '').replace(/deg|\u00b0/g, '').replace(new RegExp(ROOTSIGN, 'g'), 'sqrt').replace(new RegExp(PI, 'g'), 'pi').replace(/pi/g, 'Math.PI');
   s = s.replace(/sqrt\(([^()]*)\)/g, 'Math.sqrt($1)').replace(/sqrt(\d+(?:\.\d+)?)/g, 'Math.sqrt($1)');
   s = s.replace(/(\d|\))(?=Math|\()/g, '$1*');
-  if (!/^[\d.+\-*/()Math.sqrt]*$/.test(s)) throw new Error(`cannot read "${raw}" (${s})`);
+  if (!/^[\d.+\-*/()Math.sqrtPI]*$/.test(s)) throw new Error(`cannot read "${raw}" (${s})`);
   try { return Function(`"use strict"; return (${s})`)() as number; } catch { throw new Error(`cannot read "${raw}" (${s})`); }
 }
 /** The numbers in a typed answer: a list ("30 or 150", "109.5, 250.5", "0.5,30") or one value. */
 function valuesOf(t: string): number[] {
-  const s = t.trim();
+  const s = /,/.test(t) ? t.trim().replace(/^\((.*)\)$/, '$1') : t.trim();
   const parts = /\b(?:or|and)\b/.test(s) ? s.split(/\s*\b(?:or|and)\b\s*/) : /^[^(),]+(?:,[^(),]+)+$/.test(s) ? s.split(/\s*,\s*/) : [s];
   return parts.map(evalNum);
 }
@@ -195,13 +195,13 @@ const CHECKS: Check[] = [
   { find: 'Solve tan^2 x+sec x=1 for', answer: listX((x) => T(x) ** 2 + SEC(x) - 1, 0, 360), slips: [{ value: '120 or 240', says: /only sec x=-2/ }, { value: '0 or 360', says: /only sec x=1/ }] },
   { find: 'Solve cosec^2 x=3 cot x+1', answer: list1((x) => CSC(x) ** 2 - 3 * COT(x) - 1, 0, 360), slips: [{ value: pairs(atanD(1 / 3), atanD(1 / 3) + 180), says: /only cot x=3.*cot x=0.*loses them/ }] },
   // ----- 5. inverse trigonometric functions -----
-  { find: 'Find sin^(-1)(-frac(1, 2))', answer: cleanStr(asinD(-0.5)), slips: [{ value: '330', says: /outside the range of sin\^\(-1\)/ }, { value: '30', says: /size but not the sign/ }] },
-  { find: 'Find cos^(-1)(-frac(sqrt(2), 2))', answer: cleanStr(acosD(-SQ2 / 2)), slips: [{ value: '45', says: /size but not the sign/ }, { value: '-45', says: /never gives a negative angle/ }] },
-  { find: 'Find tan^(-1)(-sqrt(3))', answer: cleanStr(atanD(-Math.sqrt(3))), slips: [{ value: '120', says: /outside the range of tan\^\(-1\)/ }, { value: '60', says: /size but not the sign/ }] },
+  { find: 'Find sin^(-1)(-frac(1, 2))', answer: cleanStr(asinD(-0.5)), slips: [{ value: '-pi/6', says: /angle in radians/ }, { value: '330', says: /outside the range of sin\^\(-1\)/ }, { value: '30', says: /size but not the sign/ }] },
+  { find: 'Find cos^(-1)(-frac(sqrt(2), 2))', answer: cleanStr(acosD(-SQ2 / 2)), slips: [{ value: '3pi/4', says: /angle in radians/ }, { value: '45', says: /size but not the sign/ }, { value: '-45', says: /never gives a negative angle/ }] },
+  { find: 'Find tan^(-1)(-sqrt(3))', answer: cleanStr(atanD(-Math.sqrt(3))), slips: [{ value: '-pi/3', says: /angle in radians/ }, { value: '120', says: /outside the range of tan\^\(-1\)/ }, { value: '60', says: /size but not the sign/ }] },
   { find: 'find sin^(-1)(0.3) in degrees', answer: String(r1(asinD(0.3))), slips: [{ value: String(t3(Math.asin(0.3))), says: /radian mode/ }, { value: String(r1(acosD(0.3))), says: /used the cos\^\(-1\) key/ }] },
   // ----- 6. graphs of the inverse functions -----
   { find: 'passes through the point (30deg, 0.5)', answer: `${S(30) > 0.4999 ? '0.5' : ''},${asinD(S(30)) > 29.9999 ? '30' : ''}`, ordered: true, slips: [{ value: '30,0.5', says: /did not swap/ }] },
-  { find: 'horizontal asymptote above the x-axis', answer: String(Math.round(atanD(1e12))), slips: [{ value: String(t3(Math.PI / 2)), says: /same angle in radians/ }] },
+  { find: 'horizontal asymptote above the x-axis', answer: String(Math.round(atanD(1e12))), slips: [{ value: String(t3(Math.PI / 2)), says: /same angle in radians/ }, { value: 'pi/2', says: /same angle in radians/ }] },
   { find: '^The function f is defined by f(x)=2 sin^(-1) x, for -1<=x<=1. Write down the greatest value of f(x), in degrees', answer: String(Math.round(Math.max(...Array.from({ length: 2001 }, (_, i) => 2 * asinD(-1 + i / 1000))))), slips: [{ value: '90', says: /greatest value of sin\^\(-1\) x/ }] },
   { find: 'How many values of x satisfy cos^(-1) x=200deg', answer: String(Array.from({ length: 2001 }, (_, i) => -1 + i / 1000).filter((x) => Math.abs(acosD(x) - 200) < 1e-6).length), slips: [{ value: '1', says: /cos\(200deg\) is about -0\.94.*160deg/ }] },
   { find: 'passes through (1, 45deg)', answer: cleanStr(atanD(-1)), slips: [{ value: '45', says: /size but not the sign/ }] },
@@ -218,7 +218,7 @@ const CHECKS: Check[] = [
   // ----- mixed review -----
   { find: 'exact value of cosec(60deg)', answer: String(CSC(60)), slips: [{ value: String(S(60)), says: /That is sin\(60deg\)/ }, { value: '1.155', says: /decimal value/ }] },
   { find: 'Solve cot x=-1 for', answer: listX((x) => COT(x) + 1, 0, 360), slips: [{ value: '45 or 225', says: /used tan x=1/ }, { value: '135', says: /one solution/ }] },
-  { find: 'tan^(-1)(1)+sin^(-1)(0.5)', answer: String(Math.round(atanD(1) + asinD(0.5))), slips: [{ value: String(t3((atanD(1) + asinD(0.5)) * RAD)), says: /same angle in radians/ }] },
+  { find: 'tan^(-1)(1)+sin^(-1)(0.5)', answer: String(Math.round(atanD(1) + asinD(0.5))), slips: [{ value: String(t3((atanD(1) + asinD(0.5)) * RAD)), says: /same angle in radians/ }, { value: '5pi/12', says: /same angle in radians/ }] },
   { find: 'tan theta=-2. Find the exact value of sec theta', answer: String(-Math.sqrt(1 + 4)), slips: [{ value: String(Math.sqrt(5)), says: /size but not the sign/ }, { value: '5', says: /That is sec\^2 theta/ }] },
   // ----- exam style -----
   { find: 'tan theta=frac(8, 15)', answer: String(Math.sqrt(1 + (8 / 15) ** 2)), slips: [{ value: String(1 + (8 / 15) ** 2), says: /That is sec\^2 theta/ }, { value: String(1 + 8 / 15), says: /1\+tan theta/ }] },
@@ -398,7 +398,7 @@ test('the blanks in every "Now you finish it" are recomputed', () => {
     // 2. the asymptotes of cosec: sin x = 0 at 0, 180, 360; the lowest point of the first piece is cosec 90
     String(solsExact(S, 1, 359)[0]), cleanStr(CSC(90)),
     // 3. 1 + cot^2 x = cosec^2 x, and cosec^2 x sin^2 x = 1
-    'cosec^2x;cosec^2(x);(cosecx)^2', cleanStr(CSC(33) ** 2 * S(33) ** 2),
+    'cosec^2x;cosec^2(x);(cosecx)^2;csc^2x', cleanStr(CSC(33) ** 2 * S(33) ** 2),
     // 4. sec x = -2: cos x = -1/2, and x = 120 or 240
     '-1/2;-0.5', String(solsExact((x) => SEC(x) + 2, 0, 360)[1]),
     // 5. cos^(-1)(-root 3 / 2): the acute angle is 30, and the angle is 150
@@ -601,7 +601,8 @@ test('lesson 4: turning sec, cosec and cot into sin, cos and tan gives every sol
   expect(text.indexOf('reject any value that cannot happen')).toBeLessThan(text.indexOf('and solve for each value that remains'));
 });
 
-test('lessons 5, 6 and 7: the ranges of the inverse functions and the composites, found by scanning', () => {
+test('lessons 5, 6 and 7: the ranges of the inverse functions and the composites, found by scanning', async () => {
+  const { FIGURES: FIGS } = await import('../src/book/alevel/figures/trig-reciprocal-inverse.mjs');
   const xs = Array.from({ length: 20001 }, (_, i) => -1 + i / 10000);
   // sin^(-1): domain [-1, 1], range [-90, 90]; cos^(-1): range [0, 180]; tan^(-1): range inside (-90, 90), never reaching either end
   expect(Math.min(...xs.map(asinD))).toBeCloseTo(-90, 9);
@@ -685,6 +686,22 @@ test('lessons 5, 6 and 7: the ranges of the inverse functions and the composites
   expect(text).toContain('sin(sin^(-1) x)=x and cos(cos^(-1) x)=x, for -1<=x<=1. tan(tan^(-1) x)=x for every x.');
   expect(text).toContain('sin^(-1)(sin x)=x only for -90deg<=x<=90deg. cos^(-1)(cos x)=x only for 0deg<=x<=180deg. tan^(-1)(tan x)=x only for -90deg<x<90deg.');
   expect(text).toContain('For -1<=x<=1, both of them equal sqrt(1-x^2)');
+  expect(text).toContain('The pictures of sin^(-1) x and cos^(-1) x use radians on both axes, with the same scale each way, so the reflection in y=x is exact. The picture of tan^(-1) x is stretched upwards so that you can see the two asymptotes.');
+  expect(text).not.toContain('how an exam draws');
+  expect(text).toContain('is frac(1, 1+x^2), with the angle measured in radians.');
+  expect(text).toContain('Why sine, cosine and tangent need a restricted domain.');
+  expect(text).toContain('infinitely many other angles have a sine of 0.5 too.');
+  expect(text).toContain('Write the division frac(1, 2/5)');
+  expect(text).toContain('Between 0\u00b0 and 180\u00b0, 0<sin x<=1');
+  expect(text).toContain('Tangent takes every value, so its reciprocal takes every value except 0. The cotangent is also 0 wherever cos x=0. So the cotangent takes every value.');
+  // 0 < sin x <= 1 on (0, 180); tan takes every value (so 1/tan takes every value but 0), and cot is 0 where cos is 0
+  expect(Array.from({ length: 1799 }, (_, i) => S(0.1 * (i + 1))).every((v) => v > 0 && v <= 1)).toBe(true);
+  expect(solsExact(COT, 1, 359)).toEqual([90, 270]);
+  expect(sols((x) => 1 / T(x) - 0, 1, 89).length).toBe(0);
+  const arcDesc = (n: string) => /<desc id="[^"]*">([^<]*)<\/desc>/.exec((FIGS as Record<string, () => string>)[`${ID}-${n}`]())![1];
+  expect(arcDesc('arcsin')).toContain('Two curves and a straight line, on axes with the same scale each way, in radians.');
+  expect(arcDesc('arccos')).toContain('Two curves and a straight line, on axes with the same scale each way, in radians.');
+  expect(arcDesc('arctan')).not.toContain('same scale');
   expect(text).toContain('The graph of y=f^(-1)(x) is the reflection of the restricted graph of y=f(x) in the line y=x. A point (a, b) on one graph matches the point (b, a) on the other.');
 });
 
@@ -907,6 +924,10 @@ test('every curve is read back from its drawn path and is the function the page 
     expect(m.vertical.x1, id).toBeCloseTo(m.px(0), 0);
     expect(m.horizontal.y1, id).toBeCloseTo(m.py(0), 0);
     // a picture with the same scale on both axes: one unit is the same length across and up
+    const sx = (g.width - g.left - g.right) / (g.xmax - g.xmin);
+    const sy = (g.height - g.top - g.bottom) / (g.ymax - g.ymin);
+    if (st.equal) expect(Math.abs(sx - sy), `${id}: equal scale`).toBeLessThan(0.5);
+    else if (id.endsWith('-arctan')) expect(Math.abs(sx - sy), `${id}: the arctan picture is stretched`).toBeGreaterThan(5);
     if (st.equal) expect(((m.horizontal.x2 - m.horizontal.x1) / (g.xmax - g.xmin)) / ((m.vertical.y1 - m.vertical.y2) / (g.ymax - g.ymin)), id).toBeCloseTo(1, 2);
     expect(m.paths.map((p) => p.cls), `${id}: the curves, in order`).toEqual(st.curves.map((c) => c.cls));
     m.paths.forEach((p, i) => {
@@ -1306,7 +1327,7 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   no(['0.894', '1/sqrt(5)', 'sqrt(5)/5', '2'], g.key, g.mode);
   // a pair, in order
   const h = keyOf('passes through the point (30deg, 0.5)');
-  yes(['0.5,30', '0.5, 30', '(0.5, 30)', '1/2, 30', '(1/2,30)'], h.key, h.mode);
+  yes(['0.5,30', '0.5, 30', '(0.5, 30)', '1/2, 30', '(1/2,30)', '(0.5, 30deg)', '(0.5,30deg)'], h.key, h.mode);
   no(['30,0.5', '(30, 0.5)', '0.5', '0.5, 31'], h.key, h.mode);
   // a rounded value: only the right rounding
   const i = keyOf('find sec(40deg)');
@@ -1314,7 +1335,7 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   no(['1.3', '1.305', '1.4', '0.766'], i.key, i.mode);
   // an algebra answer, written in the equivalent ways
   const j = keyOf('f(x)=3x-6. Find f^(-1)(x)');
-  yes(['(x+6)/3', 'x/3+2', '(1/3)x+2', '(x + 6) / 3', '2+x/3'], j.key, j.mode);
+  yes(['(x+6)/3', 'x/3+2', '(1/3)x+2', '(x + 6) / 3', '2+x/3', '1/3(x+6)', '(1/3)(x+6)'], j.key, j.mode);
   no(['(x-6)/3', '3x+6', 'x/3+6'], j.key, j.mode);
   // a power of a function: the written forms
   const k = keyOf('Write cosec^2 x-1 as a single power');

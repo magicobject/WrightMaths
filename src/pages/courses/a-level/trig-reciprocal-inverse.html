@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Reciprocal and inverse trigonometric functions</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>: the idea of a domain and a range, why a many-to-one function has no inverse until its domain is restricted, and the graph of an inverse as a reflection in the line {m:y=x}. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: the identities {m:sin^2 theta+cos^2 theta=1} and {m:tan theta=frac(sin theta, cos theta)}, and solving an equation for every angle in an interval. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees. The graphs of the inverse functions in lesson 6 use radians on their axes, because that is how an exam draws them. You only need to know that {m:90deg} is {m:frac(pi, 2)} radians and {m:180deg} is {m:pi} radians.</p></div>
+    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>: the idea of a domain and a range, why a many-to-one function has no inverse until its domain is restricted, and the graph of an inverse as a reflection in the line {m:y=x}. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: the identities {m:sin^2 theta+cos^2 theta=1} and {m:tan theta=frac(sin theta, cos theta)}, and solving an equation for every angle in an interval. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees. The graphs of the inverse functions in lesson 6 use radians on their axes. You only need to know that {m:90deg} is {m:frac(pi, 2)} radians and {m:180deg} is {m:pi} radians.</p></div>
     <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. The definitions of sec, cosec and cot, the two new identities and the domain and range of each inverse function are all <b>[Learn]</b>. Nothing in this topic is marked <b>[Given]</b>.</p></div>
     <div class="key"><p><b>How to type your answers.</b> Type an angle as a number, like 60. Type a list of angles like 60 or 300. Type a root like sqrt(3), a fraction like 5/4 and a power like tan^2x. To type {m:pi} write pi. Round only at the end, and round the way the question says.</p></div>
   </div>
@@ -39,7 +39,7 @@
       <ul class="wrong"><li data-if="45">That is one solution. Tangent repeats every 180&deg;, so there is a second solution in the interval.</li><li data-if="45 or 135">You used {m:180deg-45deg}, which is the pair for sine. For tangent the second solution is {m:45deg+180deg}.</li></ul>
       <div class="solution"><p>{m:tan^(-1)(1)=45deg}. Add 180&deg;: {m:45+180=225}. So {m:x=45deg} or {m:x=225deg}.</p></div>
     </div>
-    <div class="q" data-answers="(x+6)/3;x/3+2;(1/3)x+2" data-mode="exact">
+    <div class="q" data-answers="(x+6)/3;x/3+2;(1/3)x+2;1/3(x+6);(1/3)(x+6)" data-mode="exact">
       <p class="qtext">The function f is defined by {m:f(x)=3x-6}. Find {m:f^(-1)(x)}. Type it like 2x+1.</p>
       <ol class="ladder"><li>The topic <a href="functions.html">Functions</a> shows the method. Write {m:y=3x-6}, then swap x and y.</li><li>Make y the subject. Undo the {m:-6} first, then the multiplication by 3.</li></ol>
       <ul class="wrong"><li data-if="(x-6)/3;x/3-2">You subtracted 6. The function subtracts 6, so its inverse adds 6.</li><li data-if="3x+6">You multiplied by 3. The function multiplies by 3, so its inverse divides by 3.</li></ul>
@@ -54,7 +54,7 @@
     </div>
     <div class="q" data-answers="5/2;2.5" data-mode="value">
       <p class="qtext">The reciprocal of a number is 1 divided by that number. Find the reciprocal of {m:frac(2, 5)}. Type it like 7/3.</p>
-      <ol class="ladder"><li>Write the sum {m:frac(1, 2/5)}: one divided by two fifths.</li><li>Dividing by a fraction is the same as multiplying by the fraction turned upside down.</li></ol>
+      <ol class="ladder"><li>Write the division {m:frac(1, 2/5)}: one divided by two fifths.</li><li>Dividing by a fraction is the same as multiplying by the fraction turned upside down.</li></ol>
       <ul class="wrong"><li data-if="2/5;0.4">That is the number itself. Turn it upside down: the reciprocal of {m:frac(a, b)} is {m:frac(b, a)}.</li></ul>
       <div class="solution"><p>{m:frac(1, 2/5)=1*frac(5, 2)=frac(5, 2)}. The reciprocal of {m:frac(2, 5)} is {m:frac(5, 2)}.</p></div>
     </div>
@@ -169,7 +169,7 @@
     <figure class="figure-lg">{fig:trig-reciprocal-inverse-sec}<figcaption>Look at the solid curve y = sec x and the dashed wave y = cos x. The curve touches the wave at the three marked points. It has asymptotes at 90&deg; and 270&deg;. No part of it lies between the lines {m:y=-1} and {m:y=1}.</figcaption></figure>
     <p>The cosecant graph is the same idea, using the sine wave. The curve touches the wave at its highest and lowest points, and it has an asymptote wherever {m:sin x=0}.</p>
     <figure class="figure-lg">{fig:trig-reciprocal-inverse-cosec}<figcaption>Look at the solid curve y = cosec x and the dashed wave y = sin x. The lowest point of the first piece is {m:(90deg, 1)}. The highest point of the second piece is {m:(270deg, -1)}. The asymptotes are at 0&deg;, 180&deg; and 360&deg;.</figcaption></figure>
-    <p>The cotangent graph is different. It is the reciprocal of tangent, which takes every value, so the cotangent takes every value too. Each piece falls from left to right.</p>
+    <p>The cotangent graph is different. Tangent takes every value, so its reciprocal takes every value except 0. The cotangent is also 0 wherever {m:cos x=0}. So the cotangent takes every value. Each piece falls from left to right.</p>
     <figure class="figure-lg">{fig:trig-reciprocal-inverse-cot}<figcaption>Look at the curve y = cot x. It crosses the x-axis at {m:(90deg, 0)}, where {m:cos x=0}. It passes through {m:(45deg, 1)} and {m:(135deg, -1)}. Its asymptotes are at 0&deg;, 180&deg; and 360&deg;.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the graphs of sec, cosec and cot.</p>
@@ -234,7 +234,7 @@
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">The graph of {m:y=cosec x} has a lowest point on the piece between {m:x=0deg} and {m:x=180deg}. Write down the y-coordinate of that point. Type only the number.</p>
       <ol class="ladder"><li>The graph of cosec has no points between {m:y=-1} and {m:y=1}.</li><li>Look at the figure in this lesson. The lowest point of the first piece is where the sine wave is at its greatest.</li></ol>
-      <ul class="wrong"><li data-if="0">The curve never gets as low as 0. Between 0&deg; and 180&deg;, {m:sin x<=1}, so {m:cosec x=frac(1, sin x)>=1}.</li><li data-if="-1">That is the highest point of the other piece, between 180&deg; and 360&deg;. The first piece is above the x-axis.</li></ul>
+      <ul class="wrong"><li data-if="0">The curve never gets as low as 0. Between 0&deg; and 180&deg;, {m:0<sin x<=1}, so {m:cosec x=frac(1, sin x)>=1}.</li><li data-if="-1">That is the highest point of the other piece, between 180&deg; and 360&deg;. The first piece is above the x-axis.</li></ul>
       <div class="solution"><p>The sine wave is greatest at {m:x=90deg}, where {m:sin x=1}. So the lowest point is {m:(90deg, 1)}, and the y-coordinate is 1.</p></div>
     </div>
     <div class="q" data-answers="180" data-mode="value">
@@ -325,7 +325,7 @@
       <h3>Now you finish it</h3>
       <p>Simplify {m:(1+cot^2 x) sin^2 x}, where {m:sin x != 0}.</p>
       <ol class="steps">
-        <li>Use the second identity: {m:1+cot^2 x=}<span class="blank" data-answers="cosec^2x;cosec^2(x);(cosecx)^2">___</span>.</li>
+        <li>Use the second identity: {m:1+cot^2 x=}<span class="blank" data-answers="cosec^2x;cosec^2(x);(cosecx)^2;csc^2x">___</span>.</li>
         <li>So the expression is {m:cosec^2 x*sin^2 x=frac(1, sin^2 x)*sin^2 x=}<span class="blank" data-answers="1">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:1+cot^2 x=cosec^2 x}, and {m:cosec^2 x=frac(1, sin^2 x)}. The {m:sin^2 x} cancels because {m:sin x != 0}, leaving 1.</p></details>
@@ -502,7 +502,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Inverse trigonometric functions</h2>
-    <p>A calculator key such as {m:sin^(-1)} takes a ratio and gives back an angle. It undoes sine. In <a href="functions.html">Functions</a> you saw that only a one-to-one function has an inverse. Sine is not one-to-one: {m:sin(30deg)=0.5} and {m:sin(150deg)=0.5}, and so are infinitely many other angles. If it had an inverse, that inverse would have to give more than one answer for the input 0.5. A function gives one output for each input.</p>
+    <p>A calculator key such as {m:sin^(-1)} takes a ratio and gives back an angle. It undoes sine. In <a href="functions.html">Functions</a> you saw that only a one-to-one function has an inverse. Sine is not one-to-one: {m:sin(30deg)=0.5} and {m:sin(150deg)=0.5}, and infinitely many other angles have a sine of 0.5 too. If it had an inverse, that inverse would have to give more than one answer for the input 0.5. A function gives one output for each input.</p>
     <p>The fix is a {term:restricted-domain|restricted domain}. Choose one piece of the graph where each value appears once and every value of the function is reached. The inverse of that piece is the function. Each of the three has its own piece, and the answer a calculator gives is the {term:principal-value|principal value}.</p>
     <div class="key">
       <p><b>Key idea:</b> the inverse trigonometric functions. <b>[Learn]</b></p>
@@ -577,19 +577,19 @@
     <div class="q" data-answers="-30" data-mode="value">
       <p class="qtext">Find {m:sin^(-1)(-frac(1, 2))}, in degrees. Type only the number.</p>
       <ol class="ladder"><li>The answer must be in the range of {m:sin^(-1)}. Write that range down.</li><li>Find the acute angle with sine {m:frac(1, 2)}, then decide whether the answer is above or below 0.</li></ol>
-      <ul class="wrong"><li data-if="330">{m:sin(330deg)=-frac(1, 2)}, but 330&deg; is outside the range of {m:sin^(-1)}, which is {m:-90deg} to {m:90deg}. The same angle in the range is {m:-30deg}.</li><li data-if="30">You have the size but not the sign. The sine is negative, so the angle is below 0 in the range.</li></ul>
+      <ul class="wrong"><li data-if="-pi/6;-&pi;/6">That is the angle in radians. The question asks for degrees.</li><li data-if="330">{m:sin(330deg)=-frac(1, 2)}, but 330&deg; is outside the range of {m:sin^(-1)}, which is {m:-90deg} to {m:90deg}. The same angle in the range is {m:-30deg}.</li><li data-if="30">You have the size but not the sign. The sine is negative, so the angle is below 0 in the range.</li></ul>
       <div class="solution"><p>{m:sin(30deg)=frac(1, 2)}, so {m:sin(-30deg)=-frac(1, 2)}. The angle {m:-30deg} is in the range {m:-90deg<=y<=90deg}. So {m:sin^(-1)(-frac(1, 2))=-30deg}.</p></div>
     </div>
     <div class="q" data-answers="135" data-mode="value">
       <p class="qtext">Find {m:cos^(-1)(-frac(sqrt(2), 2))}, in degrees. Type only the number.</p>
       <ol class="ladder"><li>The range of {m:cos^(-1)} is 0&deg; to 180&deg;. It has no negative angles.</li><li>Find the acute angle with cosine {m:frac(sqrt(2), 2)}, then use the sign.</li></ol>
-      <ul class="wrong"><li data-if="45">You have the size but not the sign. {m:cos(45deg)} is positive. The cosine here is negative, so the angle is above 90&deg;.</li><li data-if="-45">The range of {m:cos^(-1)} is 0&deg; to 180&deg;, so it never gives a negative angle. Also {m:cos(-45deg)} is positive.</li></ul>
+      <ul class="wrong"><li data-if="3pi/4;3&pi;/4">That is the angle in radians. The question asks for degrees.</li><li data-if="45">You have the size but not the sign. {m:cos(45deg)} is positive. The cosine here is negative, so the angle is above 90&deg;.</li><li data-if="-45">The range of {m:cos^(-1)} is 0&deg; to 180&deg;, so it never gives a negative angle. Also {m:cos(-45deg)} is positive.</li></ul>
       <div class="solution"><p>{m:cos(45deg)=frac(sqrt(2), 2)}. The cosine is negative, so the angle is {m:180deg-45deg=135deg}, which is in the range 0&deg; to 180&deg;.</p></div>
     </div>
     <div class="q" data-answers="-60" data-mode="value">
       <p class="qtext">Find {m:tan^(-1)(-sqrt(3))}, in degrees. Type only the number.</p>
       <ol class="ladder"><li>The range of {m:tan^(-1)} is {m:-90deg} to {m:90deg}, not including the ends.</li><li>Find the acute angle with tangent {m:sqrt(3)}, then use the sign.</li></ol>
-      <ul class="wrong"><li data-if="120">{m:tan(120deg)=-sqrt(3)} too, but 120&deg; is outside the range of {m:tan^(-1)}, which is {m:-90deg} to {m:90deg}. The same tangent in the range is at {m:-60deg}.</li><li data-if="60">You have the size but not the sign. The tangent is negative, so the angle is below 0 in the range.</li></ul>
+      <ul class="wrong"><li data-if="-pi/3;-&pi;/3">That is the angle in radians. The question asks for degrees.</li><li data-if="120">{m:tan(120deg)=-sqrt(3)} too, but 120&deg; is outside the range of {m:tan^(-1)}, which is {m:-90deg} to {m:90deg}. The same tangent in the range is at {m:-60deg}.</li><li data-if="60">You have the size but not the sign. The tangent is negative, so the angle is below 0 in the range.</li></ul>
       <div class="solution"><p>{m:tan(60deg)=sqrt(3)}, so {m:tan(-60deg)=-sqrt(3)}. The angle {m:-60deg} is in the range. So {m:tan^(-1)(-sqrt(3))=-60deg}.</p></div>
     </div>
     <div class="q" data-answers="17.5" data-mode="value">
@@ -612,7 +612,7 @@
       <p class="qtext">What is the range of {m:cos^(-1) x}, in degrees?</p>
       <ul class="options">
         <li data-correct>0&deg; to 180&deg;</li>
-        <li data-why="That is the range of sin&minus;&sup1; and of tan&minus;&sup1;. The range of cos&minus;&sup1; is 0 to 180 degrees.">-90&deg; to 90&deg;</li>
+        <li data-why="That is the range of sin&minus;&sup1;. The range of tan&minus;&sup1; is the same but leaves out the two ends. The range of cos&minus;&sup1; is 0 to 180 degrees.">-90&deg; to 90&deg;</li>
         <li data-why="The range is one piece of the cosine graph that is one-to-one. It is 180 degrees long, not a full turn.">0&deg; to 360&deg;</li>
       </ul>
       <ol class="ladder"><li>The cosine falls from 1 to -1 on one piece of its graph. Where does that piece start and end?</li><li>The range of {m:cos^(-1)} is the restricted domain of cosine.</li></ol>
@@ -624,7 +624,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Graphs of the inverse functions</h2>
-    <p>You reflected a function in the line {m:y=x} to draw its inverse in <a href="functions.html">Functions</a>. Do the same here, using the restricted piece of each graph. The pictures below use radians on both axes, with the same scale each way. That is how an exam draws them, and it makes the reflection exact. Here {m:frac(pi, 2)} is about 1.57, and it is the same as 90&deg;.</p>
+    <p>You reflected a function in the line {m:y=x} to draw its inverse in <a href="functions.html">Functions</a>. Do the same here, using the restricted piece of each graph. The pictures of {m:sin^(-1) x} and {m:cos^(-1) x} use radians on both axes, with the same scale each way, so the reflection in {m:y=x} is exact. The picture of {m:tan^(-1) x} is stretched upwards so that you can see the two asymptotes. Here {m:frac(pi, 2)} is about 1.57, and it is the same as 90&deg;.</p>
     <figure class="figure-lg">{fig:trig-reciprocal-inverse-arcsin}<figcaption>Look at the dashed curve, the restricted sine, and the solid curve {m:y=sin^(-1) x}. They are mirror images in the line {m:y=x}. The end points {m:(frac(pi, 2), 1)} and {m:(1, frac(pi, 2))} swap their coordinates.</figcaption></figure>
     <figure class="figure-lg">{fig:trig-reciprocal-inverse-arccos}<figcaption>Look at the solid curve {m:y=cos^(-1) x}. It falls from {m:(-1, pi)} through {m:(0, frac(pi, 2))} to {m:(1, 0)}. It is the reflection of the restricted cosine, the dashed curve, in the line {m:y=x}.</figcaption></figure>
     <figure class="figure-lg">{fig:trig-reciprocal-inverse-arctan}<figcaption>Look at the curve {m:y=tan^(-1) x}. It rises through the origin and levels off at the dashed lines {m:y=frac(pi, 2)} and {m:y=-frac(pi, 2)}. It has a value for every x.</figcaption></figure>
@@ -681,7 +681,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: graphs of the inverse functions</h2>
-    <div class="q" data-answers="0.5,30;0.5, 30;1/2,30;1/2, 30" data-mode="exact">
+    <div class="q" data-answers="0.5,30;0.5, 30;1/2,30;1/2, 30;(0.5,30deg);(0.5, 30deg);(1/2,30deg);(1/2, 30deg)" data-mode="exact">
       <p class="qtext">The graph of {m:y=sin x}, for {m:-90deg<=x<=90deg}, passes through the point {m:(30deg, 0.5)}. Write down the matching point on the graph of {m:y=sin^(-1) x}. Type it like (4, 1), with the angle in degrees as a number.</p>
       <ol class="ladder"><li>The inverse is the reflection in the line {m:y=x}.</li><li>What does a reflection in that line do to the coordinates of a point?</li></ol>
       <ul class="wrong"><li data-if="30,0.5;30, 0.5">You did not swap the coordinates. The inverse takes the sine value as its input, so the x-coordinate is 0.5.</li></ul>
@@ -690,7 +690,7 @@
     <div class="q" data-answers="90" data-mode="value">
       <p class="qtext">The graph of {m:y=tan^(-1) x} has a horizontal asymptote above the x-axis. Write down its y-coordinate, in degrees. Type only the number.</p>
       <ol class="ladder"><li>The asymptote is the greatest height the graph approaches, which is the upper end of the range.</li><li>Look at the figure of {m:tan^(-1)} in this lesson. It is drawn in radians, so change the unit.</li></ol>
-      <ul class="wrong"><li data-if="1.57;1.571;1.5708">That is {m:frac(pi, 2)} as a decimal, which is the same angle in radians. The question asks for degrees.</li></ul>
+      <ul class="wrong"><li data-if="1.57;1.571;1.5708;pi/2;&pi;/2">That is {m:frac(pi, 2)}, which is the same angle in radians. The question asks for degrees.</li></ul>
       <div class="solution"><p>The range of {m:tan^(-1) x} is {m:-90deg<y<90deg}. The graph approaches {m:y=90deg} without reaching it, so the asymptote is {m:y=90deg}.</p></div>
     </div>
     <div class="q" data-answers="180" data-mode="value">
@@ -953,7 +953,7 @@
     <div class="q" data-answers="75" data-mode="value">
       <p class="qtext">Find the value of {m:tan^(-1)(1)+sin^(-1)(0.5)}, in degrees. Type only the number.</p>
       <ol class="ladder"><li>Find each inverse separately, as an angle in its range.</li><li>Then add them.</li></ol>
-      <ul class="wrong"><li data-if="1.31;1.309">That is the same angle in radians. The question asks for degrees, so use degree mode.</li></ul>
+      <ul class="wrong"><li data-if="1.31;1.309;5pi/12;5&pi;/12">That is the same angle in radians. The question asks for degrees, so use degree mode.</li></ul>
       <div class="solution"><p>{m:tan^(-1)(1)=45deg} and {m:sin^(-1)(0.5)=30deg}. Their sum is {m:45deg+30deg=75deg}.</p></div>
     </div>
     <div class="q" data-answers="-sqrt(5);-sqrt5;-&radic;5" data-mode="exact">
@@ -1072,7 +1072,7 @@
     </div>
     <div class="q" data-answers="0.5;1/2" data-mode="value" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] Find {m:f^(-1)(60deg)}. Type it like 3/4.</p>
-      <ol class="ladder"><li>{m:f^(-1)(60)} is the value of x for which {m:f(x)=60deg}.</li><li>Halve the angle before you take its sine.</li></ol>
+      <ol class="ladder"><li>{m:f^(-1)(60deg)} is the value of x for which {m:f(x)=60deg}.</li><li>Halve the angle before you take its sine.</li></ol>
       <ul class="wrong"><li data-if="0.866;0.8660;0.87">You took the sine of 60&deg;. The function first doubles, so its inverse first halves: take the sine of half of 60&deg;.</li></ul>
       <div class="solution">
         <p>{m:f(x)=60deg} gives {m:2 sin^(-1) x=60deg}, so {m:sin^(-1) x=30deg} and {m:x=sin(30deg)=0.5}. So {m:f^(-1)(60deg)=0.5}.</p>
@@ -1116,7 +1116,7 @@
       <li><b>Why the secant never lies between -1 and 1.</b> The cosine is never more than 1 and never less than -1. Dividing 1 by a number whose size is at most 1 gives a number whose size is at least 1. So {m:abs(sec x)>=1} wherever it exists. The same argument works for cosecant.</li>
       <li><b>Why the asymptotes are where they are.</b> A reciprocal does not exist where the number you divide by is 0. Cosine is 0 at 90&deg;, 270&deg; and every 180&deg; after that, so those are the asymptotes of secant. Sine is 0 at every multiple of 180&deg;, which gives the asymptotes of cosecant and cotangent.</li>
       <li><b>Why {m:1+cot^2 theta=cosec^2 theta}.</b> Divide {m:sin^2 theta+cos^2 theta=1} by {m:sin^2 theta}, which is allowed when {m:sin theta != 0}. The first term becomes 1, the second {m:frac(cos^2 theta, sin^2 theta)=cot^2 theta}, and the right side {m:frac(1, sin^2 theta)=cosec^2 theta}.</li>
-      <li><b>Why sine and tangent need a restricted domain.</b> A function has an inverse only if it is one-to-one. Sine takes the value 0.5 at 30&deg;, at 150&deg; and at infinitely many more angles. The piece from {m:-90deg} to {m:90deg} is the part nearest the origin where sine rises from -1 to 1 and takes each value once. Cosine uses the piece from 0&deg; to 180&deg; for the same reason, and tangent the piece between its two nearest asymptotes. The choice is a convention that every board shares.</li>
+      <li><b>Why sine, cosine and tangent need a restricted domain.</b> A function has an inverse only if it is one-to-one. Sine takes the value 0.5 at 30&deg;, at 150&deg; and at infinitely many more angles. The piece from {m:-90deg} to {m:90deg} is the part nearest the origin where sine rises from -1 to 1 and takes each value once. Cosine uses the piece from 0&deg; to 180&deg; for the same reason, and tangent the piece between its two nearest asymptotes. The choice is a convention that every board shares.</li>
       <li><b>Why {m:tan^(-1) x} never reaches 90&deg;.</b> The tangent of 90&deg; does not exist, so no value of x has an inverse tangent of exactly 90&deg;. As x grows, the angle gets closer and closer to 90&deg;.</li>
       <li><b>Why {m:sin^(-1)(sin x)} is not always x.</b> The function {m:sin^(-1)} only gives angles from {m:-90deg} to {m:90deg}. For {m:x=150deg}, it gives 30&deg;, the one angle in its range with the same sine.</li>
       <li><b>Why {m:sin(cos^(-1) x)=sqrt(1-x^2)}.</b> Let {m:alpha=cos^(-1) x}, so {m:cos alpha=x}. Then {m:sin^2 alpha=1-x^2}. The angle {m:alpha} is between 0&deg; and 180&deg;, where sine is not negative, so the square root is the positive one.</li>
@@ -1152,7 +1152,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>In Addition formulae, double angles and the R-form you will prove identities and solve equations that mix sec, cosec and cot with the new formulae. In Further Pure and at university the inverse functions arise as the answers to integrals: the derivative of {m:sin^(-1) x} is {m:frac(1, sqrt(1-x^2))} for {m:-1<x<1}, and the derivative of {m:tan^(-1) x} is {m:frac(1, 1+x^2)}. You prove both with the rule {m:frac(dy, dx)=frac(1, frac(dx, dy))}, which uses the inverse function and the identities you met here.</p>
+    <p>In Addition formulae, double angles and the R-form you will prove identities and solve equations that mix sec, cosec and cot with the new formulae. In Further Pure and at university the inverse functions arise as the answers to integrals: the derivative of {m:sin^(-1) x} is {m:frac(1, sqrt(1-x^2))} for {m:-1<x<1}, and the derivative of {m:tan^(-1) x} is {m:frac(1, 1+x^2)}, with the angle measured in radians. You prove both with the rule {m:frac(dy, dx)=frac(1, frac(dx, dy))}, which uses the inverse function and the identities you met here.</p>
     {unlocks}
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
   </div>
