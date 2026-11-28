@@ -37,7 +37,6 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/proof-contradiction.html', titleContains: 'Proof by contradiction', heading: /^Proof by contradiction$/ },
   { path: '/courses/a-level/trapezium-rule.html', titleContains: 'The trapezium rule', heading: /^The trapezium rule$/ },
   { path: '/courses/a-level/area-between-curves.html', titleContains: 'Area between curves and integration as a limit', heading: /^Area between curves and integration as a limit$/ },
-  { path: '/courses/a-level/area-between-curves.html', titleContains: 'Area between curves and integration as a limit', heading: /^Area between curves and integration as a limit$/ },
   { path: '/courses/a-level/vectors-3d.html', titleContains: 'Vectors in three dimensions', heading: /^Vectors in three dimensions$/ },
   { path: '/courses/a-level/modulus.html', titleContains: 'The modulus function', heading: /^The modulus function$/ },
   { path: '/courses/a-level/trig-reciprocal-inverse.html', titleContains: 'Reciprocal and inverse trigonometric functions', heading: /^Reciprocal and inverse trigonometric functions$/ },
