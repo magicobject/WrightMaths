@@ -198,15 +198,38 @@ export const TERMS = [
   },
   {
     id: 'over-and-under-estimate', term: 'Over- and underestimate', strand: 'al-numerical', level: 'Y2',
-    def: 'The trapezium rule gives an answer that is too big if the curve bends upwards. It gives an answer that is too small if the curve bends downwards. The straight tops of the trapezia lie above the curve in the first case and below it in the second.',
+    def: 'If a curve bends upwards all the way across the interval, the trapezium rule gives an answer that is too big. If it bends downwards all the way across, the answer is too small. The straight tops of the trapezia lie above the curve in the first case and below it in the second.',
     example: [
       'For {m:y=x^2}, the curve bends upwards (the second derivative is positive). Each straight top lies above the curve, so the trapezium rule gives too big an answer: 2.75 instead of 2.667.',
-      'For {m:y=sqrt(x)}, the curve bends downwards. The straight tops lie below the curve, so the rule gives too small an answer.',
+      'For {m:y=sqrt(x)} with {m:x>0}, the curve bends downwards. The straight tops lie below the curve, so the rule gives too small an answer.',
     ],
-    watch: 'Justify your answer by looking at the shape of the curve over the whole interval, with a sketch. If the curve bends one way in part of the interval and the other way in the rest, you cannot say. Using more strips makes the estimate better.',
-    flip: 'A curve that bends upwards has f&Prime;(x) &gt; 0 (second derivative positive): the trapezium rule overestimates. A curve that bends downwards has f&Prime;(x) &lt; 0: it underestimates.',
-    see: ['trapezium-rule', 'numerical-integration'],
+    watch: 'Justify your answer by looking at the shape of the curve over the whole interval, with a sketch. If the curve bends one way in part of the interval and the other way in the rest, you cannot say. These words are about the value of the integral. If the curve is below the x-axis, the area is the negative of the integral, so an over-estimate of the integral is an under-estimate of the area.',
+    flip: 'A curve that has f&Prime;(x) &gt; 0 (second derivative positive) all the way across the interval bends upwards: the trapezium rule overestimates the integral. A curve that has f&Prime;(x) &lt; 0 all the way across bends downwards: it underestimates the integral.',
+    see: ['trapezium-rule', 'numerical-integration', 'convex', 'concave', 'left-and-right-rectangles'],
     aka: ['overestimate', 'underestimate', 'too big or too small'],
+  },
+  {
+    id: 'left-and-right-rectangles', term: 'Left-hand and right-hand rectangles', strand: 'al-numerical', level: 'Y2',
+    def: 'Two sets of rectangles on the same strips: one as high as the curve at the left-hand side of each strip, the other as high as the curve at the right-hand side. If the curve only rises, or only falls, over the interval, one set lies under the curve and the other stands over it, so the area is between their totals.',
+    example: [
+      'For {m:y=x^2} from 0 to 2 with 4 strips, {m:h=0.5}. The left-hand total is {m:0.5(0+0.25+1+2.25)=1.75}. The right-hand total is {m:0.5(0.25+1+2.25+4)=3.75}. The curve only rises, so the area is between 1.75 and 3.75.',
+      'The trapezium rule estimate is the mean of the two totals: {m:frac(1.75+3.75, 2)=2.75}.',
+    ],
+    watch: 'The words inner and outer depend on the direction of the curve. If the curve only falls, the left-hand rectangles are the outer ones and the right-hand rectangles are the inner ones. If the curve rises in one part and falls in another, neither set is always inner or always outer, so the totals are not bounds. This is needed for AQA and Edexcel, and not for the other boards.',
+    flip: 'Take the right-hand total from the left-hand total and you get {m:h(y_0-y_n)}, which tells you how far apart the two limits are.',
+    see: ['trapezium-rule', 'over-and-under-estimate', 'increasing-function', 'decreasing-function'],
+    aka: ['inner and outer rectangles', 'lower and upper bound', 'upper and lower limits for an area'],
+  },
+  {
+    id: 'error-of-an-estimate', term: 'Error of an estimate', strand: 'al-numerical', level: 'Y2',
+    def: 'The estimate minus the exact value. It is positive for an over-estimate and negative for an under-estimate. The percentage error is the size of the error divided by the exact value, times 100.',
+    example: [
+      'The trapezium rule with 2 strips gives 3 for {m:int(0, 2) x^2 dx}. The exact value is {m:frac(8, 3)}. The error is {m:3-frac(8, 3)=frac(1, 3)}, which is positive.',
+      'The percentage error is {m:frac(1/3, 8/3)*100=12.5} percent.',
+    ],
+    watch: 'Divide by the exact value, not by the estimate. A percentage error is written without a sign, as a size. Use the exact value, so the answer needs an integral that you can do.',
+    see: ['trapezium-rule', 'over-and-under-estimate', 'numerical-integration'],
+    aka: ['percentage error', 'absolute error', 'how accurate is the estimate'],
   },
   {
     id: 'numerical-integration', term: 'Numerical integration', strand: 'al-numerical', level: 'Y2',
