@@ -215,7 +215,7 @@ export const TERMS = [
       'For {m:y=x^2} from 0 to 2 with 4 strips, {m:h=0.5}. The left-hand total is {m:0.5(0+0.25+1+2.25)=1.75}. The right-hand total is {m:0.5(0.25+1+2.25+4)=3.75}. The curve only rises, so the area is between 1.75 and 3.75.',
       'The trapezium rule estimate is the mean of the two totals: {m:frac(1.75+3.75, 2)=2.75}.',
     ],
-    watch: 'The words inner and outer depend on the direction of the curve. If the curve only falls, the left-hand rectangles are the outer ones and the right-hand rectangles are the inner ones. If the curve rises in one part and falls in another, neither set is always inner or always outer, so the totals are not bounds. This is needed for AQA and Edexcel, and not for the other boards.',
+    watch: 'The words inner and outer depend on the direction of the curve. If the curve only falls, the left-hand rectangles are the outer ones and the right-hand rectangles are the inner ones. If the curve rises in one part and falls in another, neither set is always inner or always outer, so the totals are not bounds.',
     flip: 'Take the right-hand total from the left-hand total and you get {m:h(y_0-y_n)}, which tells you how far apart the two limits are.',
     see: ['trapezium-rule', 'over-and-under-estimate', 'increasing-function', 'decreasing-function'],
     aka: ['inner and outer rectangles', 'lower and upper bound', 'upper and lower limits for an area'],

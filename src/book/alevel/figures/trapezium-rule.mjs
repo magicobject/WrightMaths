@@ -328,7 +328,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The curve y = x squared from 0 to 2 with four rectangles that fit under the curve, each as high as the curve at its left-hand side',
-      desc: 'The curve y = x squared from x = 0 to x = 2, rising from the origin. Four shaded rectangles stand on the x-axis, each 0.5 wide, between x = 0 and x = 2. The top left corner of each rectangle is on the curve and labelled y_0 to y_3: y_0 at the origin (0, 0), y_1 at (0.5, 0.25), y_2 at (1, 1) and y_3 at (1.5, 2.25). Each rectangle lies under the curve. The numbers 0.5, 1, 1.5 and 2 are marked on the x-axis.',
+      desc: 'The curve y = x squared from x = 0 to x = 2, rising from the origin. Four shaded rectangles stand on the x-axis, each 0.5 wide, between x = 0 and x = 2. The top left corner of each rectangle is on the curve and labelled y_0 to y_3: y_0 at the origin (0, 0), y_1 at (0.5, 0.25), y_2 at (1, 1) and y_3 at (1.5, 2.25). Each rectangle lies under the curve. The first rectangle has height y_0 = 0, so it has no area. The numbers 0.5, 1, 1.5 and 2 are marked on the x-axis.',
     });
   },
 

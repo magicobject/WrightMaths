@@ -148,7 +148,7 @@ Note on points of inflection: the glossary term `point-of-inflection` is Year 1,
 |---|---|---|---|---|
 | `roots-change-of-sign` | Locating roots | Y2 | `functions` | Sign change and continuity; failures (discontinuities, repeated roots) |
 | `iteration` | Iterative methods and Newton–Raphson | Y2 | `roots-change-of-sign`, `differentiation-standard`, `sequences` | xₙ₊₁ = g(xₙ); cobweb and staircase diagrams; convergence; Newton–Raphson and when it fails (near a stationary point). The condition \|g′(a)\| < 1 is stated by OCR A only; WJEC says convergence conditions are not required: **[OCR]** |
-| `trapezium-rule` | The trapezium rule | Y2 | `definite-integrals` | Approximating definite integrals; over- and under-estimates from the shape (concavity); stating limits between which an area lies [AQA, Edx]. Simpson's rule is excluded |
+| `trapezium-rule` | The trapezium rule | Y2 | `definite-integrals` | Approximating definite integrals; over- and under-estimates from the shape (concavity); stating limits between which an area lies, using rectangles (all boards: OCR H240 1.09f, MEI H640 c35). Simpson's rule is excluded |
 
 ### V. Vectors
 

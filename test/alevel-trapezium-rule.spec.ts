@@ -136,7 +136,8 @@ const CHECKS: Check[] = [
   { find: 'The table gives 2^x to 2 decimal places', answer: sf(tableTrap([0, 0.5, 1, 1.5, 2], [1, 1.41, 2, 2.83, 4])), slips: [{ typed: '2.81', calc: 0.25 * sum([1, 1.41, 2, 2.83, 4]), says: /added every y-value once/ }, { typed: '17.48', calc: 1 + 4 + 2 * (1.41 + 2 + 2.83), says: /did not multiply by frac\(1, 2\) h/ }] },
   { find: 'estimate int(0, 3) sqrt(1+x^3) dx', answer: sf(trap(sqrtCube, 0, 3, 3)), slips: [{ typed: '5.35', calc: notDoubled(sqrtCube, 0, 3, 3), says: /added every y-value once/ }] },
   { find: 'Use only the values at x=0, 2, 4 and 6', answer: tableTrap([0, 2, 4, 6], [0, 4, 16, 36]), slips: [{ typed: '38', calc: 0.5 * 1 * (0 + 36 + 2 * (4 + 16)), says: /used h = 1, the gap in the table/ }] },
-  { find: 'with 2 strips to estimate int(1, 2) frac(1, x) dx', answer: sf(trap(recip, 1, 2, 2)), slips: [{ typed: '0.71', calc: 0.25 * (1 + 0.5 + 2 * 0.67), says: /rounded frac\(2, 3\) to 0\.67/ }] },
+  { find: 'with 2 strips to estimate int(1, 2) frac(1, x) dx', answer: sf(trap(recip, 1, 2, 2)), slips: [{ typed: '0.71', calc: 0.25 * (1 + 0.5 + 2 * 0.67), says: /0\.71 has only 2 significant figures, or comes from rounding frac\(2, 3\) to 0\.67 too early/ }] },
+  { find: 'the second derivative at x=3', answer: 18, slips: [{ typed: '27', calc: 3 * 3 ** 2, says: /f'\(3\), the first derivative/ }] },
   // ----- 4. too big or too small -----
   { find: 'with 2 strips to estimate int(1, 3) frac(1, x) dx', answer: sf(trap(recip, 1, 3, 2)), slips: [{ typed: '2.33', calc: noHalf(recip, 1, 3, 2), says: /did not multiply by frac\(1, 2\) h/ }] },
   // ----- 5. limits for the area -----
@@ -149,7 +150,7 @@ const CHECKS: Check[] = [
   { find: 'gives 2.6875 for int(0, 2) x^2 dx', answer: sf(pct(2.6875, 8 / 3), 2), slips: [{ typed: '0.021', calc: Math.abs(2.6875 - 8 / 3), says: /That is the error, not the percentage error/ }, { typed: '0.0078', calc: Math.abs(2.6875 - 8 / 3) / (8 / 3), says: /error as a fraction of the exact value/ }] },
   { find: 'each narrower than 0.05', answer: minStrips(2, 0.05), slips: [{ typed: '40', calc: 2 / 0.05, says: /h is exactly 0\.05/ }] },
   // ----- flip it -----
-  { find: 'y-values 2, p, 6 and 9', answer: solveLinear((p) => tableTrap([0, 1, 2, 3], [2, p, 6, 9]), 14.5), slips: [{ typed: '12', calc: solveLinear((p) => 0.5 * (2 + p + 6 + 9), 14.5), says: /did not double p/ }] },
+  { find: 'y-values 2, p, 6 and 9', answer: solveLinear((p) => tableTrap([0, 1, 2, 3], [2, p, 6, 9]), 14.5), slips: [{ typed: '12', calc: solveLinear((p) => 0.5 * (2 + p + 6 + 9), 14.5), says: /did not double the two middle y-values/ }, { typed: '6', calc: solveLinear((p) => 0.5 * (2 + p + 2 * 6 + 9), 14.5), says: /doubled 6 but not p/ }] },
   { find: 'uses h=0.25. How many strips', answer: (5 - 2) / 0.25, slips: [{ typed: '13', calc: (5 - 2) / 0.25 + 1, says: /13 is the number of y-values/ }, { typed: '0.75', calc: (5 - 2) * 0.25, says: /multiplied the length of the interval by h/ }] },
   { find: 'the left-hand total is L=4.2 and the right-hand total is R=7.4', answer: (4.2 + 7.4) / 2, slips: [{ typed: '11.6', calc: 4.2 + 7.4, says: /L\+R/ }] },
   // ----- mixed review -----
@@ -159,7 +160,7 @@ const CHECKS: Check[] = [
   { find: 'under the line y=2x+1', answer: trap((x) => 2 * x + 1, 0, 4, 2), slips: [{ typed: '15', calc: notDoubled((x) => 2 * x + 1, 0, 4, 2), says: /did not double the middle y-value/ }] },
   // ----- exam style -----
   { find: 'The diagram shows the curve y=ln x. The shaded region', answer: sf(T.ln4), slips: [{ typed: '0.778', calc: notDoubled(lnx, 1, 3, 4), says: /added every y-value once/ }, { typed: '5.13', calc: noHalf(lnx, 1, 3, 4), says: /did not multiply by frac\(1, 2\) h/ }] },
-  { find: '[AQA, Edexcel] The curve y=ln x only rises', answer: up2(rightTotal(lnx, 1, 3, 4)), slips: [{ typed: '1.01', calc: up2(leftTotal(lnx, 1, 3, 4)), says: /left-hand total L/ }, { typed: '1.28', calc: sf(T.ln4), says: /That is T, which is the lower limit/ }] },
+  { find: 'The curve y=ln x only rises', answer: up2(rightTotal(lnx, 1, 3, 4)), slips: [{ typed: '1.01', calc: up2(leftTotal(lnx, 1, 3, 4)), says: /left-hand total L/ }, { typed: '1.28', calc: sf(T.ln4), says: /That is T, which is the lower limit/ }] },
   { find: 'They meet at the origin', answer: 2, slips: [{ typed: '4', calc: 4, says: /That is x\^2/ }, { typed: '8', calc: 4 * 2, says: /y-coordinate/ }] },
   { find: 'estimate the area under the curve y=x^3 between x=0 and x=2', answer: T.cube4, slips: [{ typed: '17', calc: noHalf(cube, 0, 2, 4), says: /did not multiply by frac\(1, 2\) h/ }] },
   { find: 'The region R lies between the line and the curve', answer: 0.5 * 2 * 8 - T.cube4, slips: [{ typed: '8', calc: 8, says: /area under the line only/ }, { typed: '12.25', calc: 8 + T.cube4, says: /added the two areas/ }] },
@@ -949,7 +950,7 @@ test('the page builds on Definite integrals and area, links it in the first Key 
   const { TOPICS } = await import('../src/book/alevel/topics.mjs');
   const { GLOSSARY } = await import('../src/book/alevel/glossary.mjs');
   const topic = (TOPICS as { id: string; title: string; needs: string[]; status: string; year: number; words: string[] }[]).find((t) => t.id === 'trapezium-rule')!;
-  expect(topic.status).toBe('live'); expect(topic.year).toBe(2); expect(topic.needs).toEqual(['definite-integrals']); expect(topic.title).toBe('The trapezium rule');
+  expect(topic.status).toBe('live'); expect(topic.year).toBe(2); expect(topic.needs).toEqual(['definite-integrals', 'differentiation-applications']); expect(topic.title).toBe('The trapezium rule');
   expect(SOURCE).toContain('<h1>The trapezium rule</h1>');
   const firstKey = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
   expect(firstKey).toContain('href="definite-integrals.html"');
@@ -965,15 +966,16 @@ test('the page builds on Definite integrals and area, links it in the first Key 
     expect(g.level, w).toBe('Y2'); expect(g.strand, w).toBe('al-numerical'); expect(g.watch, w).toBeTruthy(); expect(g.def, w).not.toMatch(/\{m:/);
   }
   const lr = (GLOSSARY as { id: string; watch: string }[]).find((x) => x.id === 'left-and-right-rectangles')!;
-  expect(lr.watch).toContain('This is needed for AQA and Edexcel, and not for the other boards.');
+  expect(lr.watch).not.toMatch(/AQA|Edexcel/);
   // the older entry now states the condition on the whole interval
   const oe = (GLOSSARY as { id: string; def: string; watch: string }[]).find((x) => x.id === 'over-and-under-estimate')!;
   expect(oe.def).toContain('all the way across the interval'); expect(oe.watch).toContain('the area is the negative of the integral');
-  // the board flags: lesson 5 is for AQA and Edexcel only, and says so in the heading line, the key idea and the first Key box
+  // no board flags: the rectangle limits are needed by every board (OCR H240 1.09f, MEI H640 c35), and the page says three reminders
   const text = plain(SOURCE);
-  expect(text).toContain('Lesson 5 is needed for AQA and Edexcel only. It is not needed for the other boards.');
-  expect(text).toContain('This lesson is needed for AQA and Edexcel. It is not needed for the other boards.');
-  expect(text).toContain('Key idea: limits for an area. [AQA, Edexcel]');
+  expect(text).not.toMatch(/AQA and Edexcel|\[AQA, Edexcel\]/);
+  expect(text).toContain('Three reminders.');
+  expect(firstKey).toContain('href="differentiation-applications.html"');
+  expect((warm.match(/href="differentiation-applications\.html/g) ?? []).length).toBeGreaterThanOrEqual(1);
   // the trapezium rule is marked Given and the page says to check the board's sheet
   expect(text).toContain('The trapezium rule itself is [Given]: check your own board\'s formula sheet to be sure.');
 });

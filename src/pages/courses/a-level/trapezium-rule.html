@@ -16,15 +16,15 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>The trapezium rule</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="definite-integrals.html">Definite integrals and area</a>: a definite integral is a number, and for a curve above the x-axis it is the area between the curve and the axis. The page also uses the area of a trapezium from GCSE. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Four reminders.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. A formula marked <b>[Given]</b> is on the sheet, so you must know how to use it. The trapezium rule itself is <b>[Given]</b>: check your own board&rsquo;s formula sheet to be sure. Keep every digit your calculator shows until the last step, and round only the final answer. Lesson 5 is needed for AQA and Edexcel only. It is not needed for the other boards.</p></div>
+    <div class="key"><p>This page builds on <a href="definite-integrals.html">Definite integrals and area</a>: a definite integral is a number, and for a curve above the x-axis it is the area between the curve and the axis. It also builds on <a href="differentiation-applications.html">Tangents, normals and stationary points</a>, for the second derivative. The page also uses the area of a trapezium from GCSE. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p><b>Three reminders.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. A formula marked <b>[Given]</b> is on the sheet, so you must know how to use it. The trapezium rule itself is <b>[Given]</b>: check your own board&rsquo;s formula sheet to be sure. Keep every digit your calculator shows until the last step, and round only the final answer.</p></div>
   </div>
 </section>
 
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember from earlier?</h2>
-    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first two questions use <a href="definite-integrals.html">Definite integrals and area</a>.</p>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first two questions use <a href="definite-integrals.html">Definite integrals and area</a>, and the fifth uses the second derivative.</p>
     <p><a href="#s-1-cutting-an-area-into-trapezia">Skip to the lesson</a></p>
     <div class="q" data-answers="8/3" data-mode="value">
       <p class="qtext">Find {m:int(0, 2) x^2 dx}. Give the exact value. Type it like 5/6.</p>
@@ -53,6 +53,12 @@
       <ol class="ladder"><li>Square 1.5, add 1, then take the square root of the whole sum.</li><li>Keep the digits on your calculator until the end, then round.</li></ol>
       <ul class="wrong"><li data-if="3.25">You did not take the square root. The root is the last step.</li><li data-if="2.5">You took the square root of {m:x^2} only. The root covers the whole of {m:x^2+1}.</li></ul>
       <div class="solution"><p>{m:sqrt(1.5^2+1)=sqrt(3.25)=1.80} to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A curve has equation {m:f(x)=x^3}. Find the value of {m:f''(3)}, the second derivative at {m:x=3}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate once to get {m:f'(x)}, then differentiate that again. See <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li><li>Then put {m:x=3} into the result.</li></ol>
+      <ul class="wrong"><li data-if="27">That is {m:f'(3)}, the first derivative. Differentiate once more before you put in {m:x=3}.</li></ul>
+      <div class="solution"><p>{m:f'(x)=3x^2} and {m:f''(x)=6x}. So {m:f''(3)=6*3=18}.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="4.65" data-mode="value">
@@ -290,7 +296,7 @@
   <div class="wrap narrow">
     <h2>3. Tables of values and the calculator</h2>
     <p>A question may give you a table of values rather than a function. Then the x-values come first, and you read h from them. Check that the gaps between neighbouring x-values are all the same. If they are not, the formula in lesson 2 cannot be used as it stands.</p>
-    <p>When a question gives a function, you work out the y-values yourself. Use your calculator and keep every digit. Write down enough digits in your working that the final rounding is safe: at least 2 more significant figures than the answer needs. Round only at the end.</p>
+    <p>When a question gives a function, you work out the y-values yourself. Use your calculator and keep every digit. Write down enough digits in your working that the final rounding is safe: at least 2 more significant figures than the answer needs. For example, use y-values with 5 significant figures for an answer to 3 significant figures. Round only at the end.</p>
     <div class="key">
       <p><b>Key idea:</b> tables, strips and rounding.</p>
       <ul class="tick">
@@ -400,7 +406,7 @@
     <div class="q" data-answers="0.708" data-mode="value">
       <p class="qtext">Use the trapezium rule with 2 strips to estimate {m:int(1, 2) frac(1, x) dx}. Give your answer to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>{m:h=0.5}. The y-values are {m:frac(1, x)} at {m:x=1}, 1.5 and 2.</li><li>Keep {m:frac(2, 3)} as a fraction, or keep every digit on your calculator.</li></ol>
-      <ul class="wrong"><li data-if="0.71">You rounded {m:frac(2, 3)} to 0.67 before adding. Keep every digit until the last step, then round to 3 significant figures.</li></ul>
+      <ul class="wrong"><li data-if="0.71">0.71 has only 2 significant figures, or comes from rounding {m:frac(2, 3)} to 0.67 too early. Keep every digit until the end, then give 3 significant figures.</li></ul>
       <div class="solution"><p>The y-values are {m:1}, {m:frac(2, 3)} and {m:frac(1, 2)}. The estimate is {m:frac(1, 2)*0.5*[1+0.5+2*frac(2, 3)]=0.25*frac(17, 6)=frac(17, 24)=0.708"..."}. To 3 significant figures that is 0.708.</p></div>
     </div>
   </div>
@@ -417,7 +423,7 @@
       <ul class="tick">
         <li>A curve bends upwards ({term:convex|convex}) on an interval if every straight line joining two points of the curve lies above it. It bends downwards ({term:concave|concave}) if every such line lies below it.</li>
         <li>If the curve bends upwards at every point from {m:x=a} to {m:x=b}, the trapezium rule over-estimates {m:int(a, b) y dx}. If it bends downwards at every point from a to b, the rule under-estimates it.</li>
-        <li>A test: if {m:f''(x)>0} for every x between a and b, the curve bends upwards there. If {m:f''(x)<0} for every x between a and b, it bends downwards. The {term:second-derivative|second derivative} is covered in <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li>
+        <li>A test: if {m:f''(x)>0} for every x between a and b, the curve bends upwards there. If {m:f''(x)<0} for every x between a and b, it bends downwards. The {term:second-derivative|second derivative}, written {m:f''(x)} or {m:frac(d^2y, dx^2)}, is covered in <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</li>
         <li>If the curve bends upwards in part of the interval and downwards in the rest, the shape cannot decide. Say so.</li>
         <li>These words are about the integral. If the curve is below the x-axis, the area is the negative of the integral. Then an over-estimate of the integral is an under-estimate of the area.</li>
         <li>Give a reason: &ldquo;the curve bends upwards between a and b, so the straight tops lie above the curve, so the estimate is too big&rdquo;.</li>
@@ -468,11 +474,11 @@
       <h3>Now you finish it</h3>
       <p>Is the trapezium rule estimate of {m:int(0, 1) e^x dx} too big or too small?</p>
       <ol class="steps">
-        <li>{m:f(x)=e^x}, so {m:f'(x)=e^x} and {m:f''(x)=}<span class="blank" data-answers="e^x;e^(x)" data-mode="exact">___</span>.</li>
-        <li>{m:e^x} is positive for every x, so the curve bends <span class="blank" data-answers="upwards;up">___</span> (write upwards or downwards).</li>
-        <li>So the trapezium rule gives an <span class="blank" data-answers="over;over-estimate;overestimate;an over-estimate">___</span>-estimate (write over or under).</li>
+        <li>{m:f(x)=e^x}, so {m:f'(x)=e^x} and {m:f''(x)=}<span class="blank" data-answers="e^x;e^(x);exp(x)" data-mode="exact">___</span>.</li>
+        <li>{m:e^x} is positive for every x, so the curve bends <span class="blank" data-answers="upwards;up;upward">___</span> (write upwards or downwards).</li>
+        <li>So the trapezium rule gives an <span class="blank" data-answers="over;over-estimate;overestimate;an over-estimate;an overestimate;an over">___</span>-estimate (write over or under).</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:f''(x)=e^x>0}, so the curve bends upwards and the estimate is too big. Check with 2 strips: the estimate is 1.754, and the exact value is {m:e-1=1.718}. (You will show in Integrating standard functions that {m:int(0, 1) e^x dx=e-1}.)</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:f''(x)=e^x>0}, so the curve bends upwards and the estimate is too big. Check with 2 strips: the estimate is 1.754, and the exact value is {m:e-1=1.718}. (Integrating standard functions, a later topic, shows that {m:int(0, 1) e^x dx=e-1}.)</p></details>
     </div>
   </div>
 </section>
@@ -508,7 +514,7 @@
         <li data-correct>You cannot tell from the shape, because 6x is negative for x below 0 and positive for x above 0</li>
       </ul>
       <ol class="ladder"><li>Find the second derivative, then its sign across the whole interval.</li><li>Does it have the same sign from {m:-1} to 2?</li></ol>
-      <div class="solution"><p>{m:f''(x)=6x}. This is negative for {m:-1<=x<0} and positive for {m:0<x<=2}. The curve bends downwards, then upwards, so the shape cannot decide.</p></div>
+      <div class="solution"><p>{m:f''(x)=6x}. This is negative for {m:-1<=x<0} and positive for {m:0<x<=2}. The curve bends both ways, so the shape cannot decide whether the estimate is too big or too small.</p></div>
     </div>
     <div class="q" data-answers="1.17" data-mode="value">
       <p class="qtext">Use the trapezium rule with 2 strips to estimate {m:int(1, 3) frac(1, x) dx}. Give your answer to 3 significant figures. Type only the number.</p>
@@ -532,13 +538,12 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Limits for the area</h2>
-    <p class="muted">This lesson is needed for AQA and Edexcel. It is not needed for the other boards.</p>
     <p>Sometimes a question asks you to show that the area lies between two numbers. For a curve that only rises, or only falls, rectangles give a pair of limits. Cut the area into the same strips. On each strip, draw one rectangle as high as the curve at the left-hand side, and another as high as the curve at the right-hand side.</p>
-    <figure class="figure-lg">{fig:trapezium-rule-inner}<figcaption>Look at the 4 shaded rectangles under {m:y=x^2}. Each one is as high as the curve at its left-hand side, at {m:y_0} to {m:y_3}. Every rectangle lies under the curve.</figcaption></figure>
+    <figure class="figure-lg">{fig:trapezium-rule-inner}<figcaption>Look at the 4 shaded rectangles under {m:y=x^2}. Each one is as high as the curve at its left-hand side, at {m:y_0} to {m:y_3}. Every rectangle lies under the curve. The first rectangle has height {m:y_0=0}, so it has no area.</figcaption></figure>
     <figure class="figure-lg">{fig:trapezium-rule-outer}<figcaption>Look at the 4 shaded rectangles over {m:y=x^2}. Each one is as high as the curve at its right-hand side, at {m:y_1} to {m:y_4}. Every rectangle reaches above the curve.</figcaption></figure>
     <p>The total area of the first set of rectangles is the {term:left-and-right-rectangles|left-hand total} L. The total area of the second set is the right-hand total R. Both are quick to find, because every rectangle has width h.</p>
     <div class="key">
-      <p><b>Key idea:</b> limits for an area. <b>[AQA, Edexcel]</b></p>
+      <p><b>Key idea:</b> limits for an area.</p>
       <ul class="tick">
         <li>The left-hand total is{md:L=h(y_0+y_1+"..."+y_(n-1))}The right-hand total is{md:R=h(y_1+y_2+"..."+y_n)}Both use the same h and the same y-values as the trapezium rule.</li>
         <li>The trapezium rule estimate is the mean of the two: {m:T=frac(1, 2)(L+R)}.</li>
@@ -627,14 +632,14 @@
       <p class="qtext">The curve {m:y=e^x} only rises and bends upwards. Use 2 strips on {m:int(0, 1) e^x dx} to find the smallest upper limit that you can get from L, T and R. Round it up to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>{m:h=0.5}. The y-values are {m:1}, {m:e^0.5} and {m:e}.</li><li>For this curve the upper limit is T, which is closer than R. Rounding up means a bigger last digit, not the nearest.</li></ol>
       <ul class="wrong"><li data-if="1.75">That is T rounded to the nearest 3 significant figures, which is lower than T itself. An upper limit must be rounded up.</li><li data-if="2.19">That is R rounded up. R is also an upper limit, but T is smaller and closer.</li></ul>
-      <div class="solution"><p>{m:T=frac(1, 2)*0.5*[1+e+2*e^0.5]=1.7539"..."}, and {m:R=0.5(e^0.5+e)=2.1835"..."}. T is smaller, so it is the better upper limit. Rounded up to 3 significant figures, it is 1.76. The exact value is {m:e-1=1.718}, which is below it. (You will show this in Integrating standard functions.)</p></div>
+      <div class="solution"><p>{m:T=frac(1, 2)*0.5*[1+e+2*e^0.5]=1.7539"..."}, and {m:R=0.5(e^0.5+e)=2.1835"..."}. T is smaller, so it is the better upper limit. Rounded up to 3 significant figures, it is 1.76. The exact value is {m:e-1=1.718}, which is below it. (Integrating standard functions, a later topic, shows why.)</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why can L and R not be used as limits for {m:int(-1, 1) x^2 dx}?</p>
       <ul class="options">
         <li data-correct>The curve falls for x below 0 and rises for x above 0, so neither total is always below the integral</li>
         <li data-why="x&sup2; is never negative. The problem is the direction: the curve falls on one part of the interval and rises on the other.">The curve is below the x-axis</li>
-        <li data-why="A curve can pass through 0 and still only rise. The problem is that x&sup2; falls on one part of the interval and rises on the other.">The interval includes 0</li>
+        <li data-why="An interval can include x = 0 and the curve can still only rise, as y = x&sup3; does. The problem is that x&sup2; falls on one part of the interval and rises on the other.">The interval includes 0</li>
       </ul>
       <ol class="ladder"><li>The limits need a curve that only rises or only falls across the whole interval.</li><li>Does {m:x^2} do that from {m:-1} to 1?</li></ol>
       <div class="solution"><p>{m:x^2} falls from {m:x=-1} to {m:x=0}, then rises from 0 to 1. For the falling part L is the upper total, and for the rising part it is the lower one. So the totals are not limits for the whole interval.</p></div>
@@ -752,7 +757,7 @@
     <h2>Flip it: from the curve to the estimate, and back</h2>
     <p>You have used the y-values to find an estimate. Now work the other way: use an estimate to find a missing number, and use what you know about an estimate to say how the curve bends. Each direction undoes the other.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the y-values and h to the estimate, using the rule.</p><p>A table with y-values 2, 3, 5, 8 at {m:h=1} gives {m:frac(1, 2)(2+8+2*8)=13}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the y-values and h to the estimate, using the rule.</p><p>A table with y-values 2, 3, 5, 8 at {m:h=1} gives {m:frac(1, 2)(2+8+2(3+5))=13}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From the estimate to a missing y-value, or to h or n. Write the rule with the missing number in it, then solve.</p><p>If the estimate is 13 and one middle y-value is missing, put its letter in the bracket, set the rule equal to 13, and solve.</p></div>
     </div>
     <div class="worked">
@@ -774,7 +779,7 @@
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">A table gives y-values 2, p, 6 and 9 at {m:x=0}, 1, 2 and 3. The trapezium rule with 3 strips gives 14.5. Find the value of p. Type only the number.</p>
       <ol class="ladder"><li>Write the rule with p in it: half of h, times first plus last plus twice the middle two.</li><li>Put it equal to 14.5 and solve for p.</li></ol>
-      <ul class="wrong"><li data-if="12">You did not double p. It is one of the two middle y-values, so the working has {m:2(p+6)}.</li></ul>
+      <ul class="wrong"><li data-if="12">You did not double the two middle y-values. Both p and 6 are middle values, so the working has {m:2(p+6)}.</li><li data-if="6">You doubled 6 but not p. Both middle y-values are doubled: {m:2(p+6)}.</li></ul>
       <div class="solution"><p>{m:frac(1, 2)*1*[2+9+2(p+6)]=14.5}, so {m:11+2p+12=29} and {m:2p=6}, so {m:p=3}.</p></div>
     </div>
     <div class="q" data-answers="12" data-mode="value">
@@ -934,14 +939,14 @@
         <li data-why="The curve rising does not decide it. A rising curve that bends upwards gives an over-estimate, and one that bends downwards gives an under-estimate. Here it bends downwards.">It is an over-estimate, because ln x is increasing</li>
         <li data-why="The area being positive does not decide it. The second derivative is negative here, so the straight tops are below the curve.">It is an over-estimate, because the area is positive</li>
       </ul>
-      <ol class="ladder"><li>Differentiate {m:ln x} twice.</li><li>What is the sign of the second derivative between 1 and 3?</li></ol>
+      <ol class="ladder"><li>The derivative of {m:ln x} is {m:frac(1, x)}. Differentiate once more.</li><li>What is the sign of the second derivative between 1 and 3?</li></ol>
       <div class="solution">
         <p>{m:f'(x)=frac(1, x)} and {m:f''(x)=-frac(1, x^2)}, which is negative for {m:1<=x<=3}. The curve bends downwards, so the straight tops lie below it and the estimate is too small.</p>
         <ul class="markscheme"><li><b>M1</b> for the second derivative {m:-frac(1, x^2)}</li><li><b>A1</b> for under-estimate with the reason</li></ul>
       </div>
     </div>
     <div class="q" data-answers="1.56" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] <b>[AQA, Edexcel]</b> The curve {m:y=ln x} only rises, and it bends downwards. Use the same 4 strips to find an upper limit for the area of the shaded region. Round your limit up to 3 significant figures. Type only the number.</p>
+      <p class="qtext"><b>(c)</b> [3 marks] The curve {m:y=ln x} only rises, and it bends downwards. Use the same 4 strips to find an upper limit for the area of the shaded region. Round your limit up to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>For a curve that rises and bends downwards, which total is the upper limit?</li><li>Add the y-values at the right-hand side of each strip, and multiply by h.</li></ol>
       <ul class="wrong"><li data-if="1.01">That is the left-hand total L, which is under the curve for a rising curve. It is the lower end, not the upper.</li><li data-if="1.28">That is T, which is the lower limit for a curve that rises and bends downwards.</li></ul>
       <div class="solution">
@@ -991,7 +996,7 @@
       <ul class="options">
         <li data-correct>The rule over-estimates the area under the curve, and that area is taken away, so the estimate of R is too small</li>
         <li data-why="x&sup3; does bend upwards for x above 0, so the rule over-estimates the area under the curve. But that area is taken away to find R, so R is under-estimated.">The rule over-estimates R, because x&sup3; bends upwards</li>
-        <li data-why="The curve and the line meet only at the two ends of the region, and between them the line is above the curve. The estimate of R is still too small, for the reason above.">The estimate is not trustworthy, because the curve and the line cross</li>
+        <li data-why="Between x = 0 and x = 2, the curve and the line meet only at the two ends, and between them the line is above the curve. The estimate of R is still too small, for the reason above.">The estimate is not trustworthy, because the curve and the line cross</li>
       </ul>
       <ol class="ladder"><li>Does {m:x^3} bend upwards or downwards for {m:x>0}?</li><li>R is the triangle minus the area under the curve. What does a too-big estimate of that area do to R?</li></ol>
       <div class="solution">
@@ -1066,7 +1071,7 @@
       <li><b>Why a positive second derivative means that the curve bends upwards.</b> The second derivative is the rate of change of the gradient. If it is positive, the gradient keeps increasing, so the curve gets steeper as you go to the right. A curve that keeps getting steeper curls upwards, like the side of a bowl.</li>
       <li><b>Why the trapezium estimate is the mean of L and R.</b> Each trapezium has area {m:frac(1, 2) h(y_r+y_(r+1))=frac(1, 2)(h y_r+h y_(r+1))}. That is the mean of the left-hand rectangle {m:h y_r} and the right-hand rectangle {m:h y_(r+1)}. Add over all the strips to get {m:T=frac(1, 2)(L+R)}.</li>
       <li><b>Why L and R are limits for a curve that only rises.</b> On each strip, the curve is at least as high as its left-hand end and at most as high as its right-hand end. So the strip&rsquo;s area is between the left-hand rectangle and the right-hand rectangle. Add over the strips.</li>
-      <li><b>Why the limit that uses T is closer.</b> T is the mean of L and R, and {m:L<=R}, so {m:T<=R} and {m:L<=T}. So {m:L<=int(a, b) y dx<=T} is a narrower pair of limits than {m:L<=int(a, b) y dx<=R}.</li>
+      <li><b>Why the limit that uses T is closer.</b> For a curve that only rises, {m:L<=R}, and T is their mean, so {m:L<=T<=R}. So {m:L<=int(a, b) y dx<=T} is a narrower pair of limits than {m:L<=int(a, b) y dx<=R}. For a falling curve the same argument works with L and R swapped.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
@@ -1095,7 +1100,7 @@
       <li><label><input type="checkbox"> choose h, n and the y-values correctly, and keep full accuracy until the final answer</label></li>
       <li><label><input type="checkbox"> decide whether the trapezium rule gives an over-estimate or an under-estimate, and give a reason</label></li>
       <li><label><input type="checkbox"> say when the shape of the curve does not decide it</label></li>
-      <li><label><input type="checkbox"> find limits between which an area lies, using rectangles and the trapezium rule (AQA and Edexcel)</label></li>
+      <li><label><input type="checkbox"> find limits between which an area lies, using rectangles and the trapezium rule</label></li>
       <li><label><input type="checkbox"> find the error and the percentage error, and use one estimate to find another</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
