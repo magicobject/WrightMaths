@@ -230,13 +230,16 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     if (!matches(c.answer, q.answers, q.mode)) problems.push(`${c.find}: the key does not accept the recomputed answer "${c.answer}" (keys: ${q.answers.join(' | ')})`);
     for (const k of q.answers) if (!sameValue(k, c.answer)) problems.push(`${c.find}: key "${k}" is not the recomputed answer "${c.answer}"`);
     for (const s of c.slips ?? []) {
-      const li = q.wrongs.find((w) => matches(s.value, w.values, q.mode));
-      if (!li) { problems.push(`${c.find}: no wrong-answer entry accepts the slip value "${s.value}" (entries: ${q.wrongs.map((w) => w.values.join(' | ')).join(' / ')})`); continue; }
-      li.claimed = true;
-      if (!s.says.test(plain(li.text))) problems.push(`${c.find}: the message for "${s.value}" does not name the slip ${s.says}: ${plain(li.text).slice(0, 90)}`);
+      // every entry that accepts this slip value is paired with it (the checker may read two spellings, such as 36sqrt(2) and 36root2, as one value)
+      const lis = q.wrongs.filter((w) => matches(s.value, w.values, q.mode));
+      if (lis.length === 0) { problems.push(`${c.find}: no wrong-answer entry accepts the slip value "${s.value}" (entries: ${q.wrongs.map((w) => w.values.join(' | ')).join(' / ')})`); continue; }
       if (matches(s.value, q.answers, q.mode)) problems.push(`${c.find}: the slip value "${s.value}" is also a right answer`);
       if (sameValue(s.value, c.answer) && !/column vector|i, j, k form/.test(s.says.source)) problems.push(`${c.find}: the slip value "${s.value}" is really right`);
-      for (const v of li.values) if (!sameValue(v, s.value, 0.01)) problems.push(`${c.find}: "${v}" is listed with the slip but is not the slip value "${s.value}"`);
+      for (const li of lis) {
+        li.claimed = true;
+        if (!s.says.test(plain(li.text))) problems.push(`${c.find}: the message for "${s.value}" does not name the slip ${s.says}: ${plain(li.text).slice(0, 90)}`);
+        for (const v of li.values) if (!sameValue(v, s.value, 0.01)) problems.push(`${c.find}: "${v}" is listed with the slip but is not the slip value "${s.value}"`);
+      }
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
