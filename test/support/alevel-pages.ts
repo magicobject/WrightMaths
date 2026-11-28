@@ -35,6 +35,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/functions.html', titleContains: 'Functions', heading: /^Functions$/ },
   { path: '/courses/a-level/radians.html', titleContains: 'Radians, arcs and sectors', heading: /^Radians, arcs and sectors$/ },
   { path: '/courses/a-level/proof-contradiction.html', titleContains: 'Proof by contradiction', heading: /^Proof by contradiction$/ },
+  { path: '/courses/a-level/modulus.html', titleContains: 'The modulus function', heading: /^The modulus function$/ },
   { path: '/courses/a-level/trig-reciprocal-inverse.html', titleContains: 'Reciprocal and inverse trigonometric functions', heading: /^Reciprocal and inverse trigonometric functions$/ },
   { path: '/courses/a-level/roots-change-of-sign.html', titleContains: 'Locating roots', heading: /^Locating roots$/ },
   { path: '/courses/a-level/sequences.html', titleContains: 'Sequences and recurrence relations', heading: /^Sequences and recurrence relations$/ },
