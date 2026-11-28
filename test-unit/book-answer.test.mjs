@@ -475,9 +475,25 @@ test('a comma between inequality pieces that cannot both hold means "or"', () =>
   assert.ok(!matches('x<-1, x>8', ['x<-1 or x>7'], 'exact'));
 });
 
+test('"and" between inequality pieces stays "and"; only a comma means "or"', () => {
+  assert.ok(!matches('x<-1 and x>3', ['x<-1 or x>3', 'x>3 or x<-1'], 'exact'));
+  assert.ok(!matches('-2<x<-1 and 3<x<6', ['-2<x<-1 or 3<x<6'], 'exact'));
+  assert.ok(matches('x<-1, x>3', ['x<-1 or x>3'], 'exact'));
+  assert.ok(matches('x>=-1 and x<4', ['-1<=x<4'], 'exact'));
+});
+
+test('a lone letter n or u after a number is algebra, not a unit', () => {
+  assert.ok(matches('4 n', ['4n'], 'exact'));
+  assert.ok(matches('3 n', ['3n'], 'value'));
+  assert.ok(!matches('4', ['4u^2'], 'exact'));
+  assert.ok(!matches('3', ['3u^2'], 'value'));
+  assert.ok(matches('12 N', ['12'], 'value'));
+  assert.ok(matches('4.5 u^2', ['9/2'], 'value'));
+});
+
 test('±7 and +-7 are the two numbers 7 and -7', () => {
   for (const form of ['±7', '+-7', '+/-7', 'x=±7']) {
-    assert.ok(matches(form, ['7,-7']), form);
+    assert.ok(!matches(form, ['(7,-7)', '7,-7'], 'exact'), form); // a coordinate pair or vector is not "plus or minus"
     assert.ok(matches(form, ['7 or -7']), form);
   }
   assert.ok(!matches('±7', ['7']));

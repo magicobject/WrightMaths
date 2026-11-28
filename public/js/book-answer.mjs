@@ -11,7 +11,7 @@ const UNITS = /\s*(cm³|cm\^3|cm3|m³|m\^3|m3|mm³|mm\^3|mm3|mm²|mm\^2|mm2|km²
 
 // Spoken and compound units. They are only stripped from a plain number ("1.98 seconds", "7.5 hours",
 // "8.83 m/s", "84 pounds"), so an algebra answer such as 3h or 2s is never cut short.
-const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm³|kg\/m\^?3|kg\/m³|m\/s\^?2|m\/s²|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:²|\^2)?|u²|u\^2|newtons?|\s+n|m\s?s\^-1|ms⁻¹|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
+const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm³|kg\/m\^?3|kg\/m³|m\/s\^?2|m\/s²|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:²|\^2)?|\s+u²|\s+u\^2|newtons?|m\s?s\^-1|ms⁻¹|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
 const PLAIN_NUMBER = /^-?[\d.,\s/]+%?$/;
 
 // A name of one or two letters, an optional inverse "^(-1)", an optional one-level bracket of arguments, then "=".
@@ -22,6 +22,7 @@ function cleanParts(raw) {
   // A student cannot need more than 200 characters; longer input is junk and must not freeze the tab.
   const text = String(raw).slice(0, 200)
     .trim()
+    .replace(/(\d)\s*N$/, '$1 newtons') // a capital N after a number is the unit; a lower-case n is algebra (4n)
     .toLowerCase()
     .replace(MINUS, '-')
     .replace(/×/g, '*')
@@ -91,24 +92,25 @@ function normaliseInequality(text) {
     if (parts.length === 5 && parts[1][0] === '>' && parts[3][0] === '>') return `${parts[4]}${flip[parts[3]]}${parts[2]}${flip[parts[1]]}${parts[0]}`;
     return seg.trim();
   };
-  const join = (a, b) => {
+  const join = (a, b, comma) => {
     // "x>=-1 and x<4" as one chain: lower bound first
     const ma = /^([a-z])(>=|>)(-?[\d.]+)$/.exec(a);
     const mb = /^([a-z])(<=|<)(-?[\d.]+)$/.exec(b);
-    // A comma between pieces that cannot both hold ("x<-1, x>7") means "or".
+    // A comma (not "and") between pieces that cannot both hold ("x<-1, x>7") means "or".
     const empty = (low, lowOp, high, highOp) => Number(low) > Number(high) || (Number(low) === Number(high) && !(lowOp === '>=' && highOp === '<='));
-    if (ma && mb && ma[1] === mb[1]) return empty(ma[3], ma[2], mb[3], mb[2]) ? `${a} or ${b}` : `${ma[3]}${flip[ma[2]]}${ma[1]}${mb[2]}${mb[3]}`;
+    if (ma && mb && ma[1] === mb[1]) return comma && empty(ma[3], ma[2], mb[3], mb[2]) ? `${a} or ${b}` : `${ma[3]}${flip[ma[2]]}${ma[1]}${mb[2]}${mb[3]}`;
     const na = /^([a-z])(<=|<)(-?[\d.]+)$/.exec(a);
     const nb = /^([a-z])(>=|>)(-?[\d.]+)$/.exec(b);
-    if (na && nb && na[1] === nb[1]) return empty(nb[3], nb[2], na[3], na[2]) ? `${a} or ${b}` : `${nb[3]}${flip[nb[2]]}${nb[1]}${na[2]}${na[3]}`;
+    if (na && nb && na[1] === nb[1]) return comma && empty(nb[3], nb[2], na[3], na[2]) ? `${a} or ${b}` : `${nb[3]}${flip[nb[2]]}${nb[1]}${na[2]}${na[3]}`;
     // Two separate ranges ("-2<x<-1, 3<x<6") are alternatives too.
     const range = /^-?[\d.]+(?:<=|<)[a-z](?:<=|<)-?[\d.]+$/;
-    if (range.test(a) && range.test(b)) return `${a} or ${b}`;
+    if (comma && range.test(a) && range.test(b)) return `${a} or ${b}`;
     return `${a} and ${b}`;
   };
   const ors = t.split(/\s*(?:\bor\b|;)\s*/).map((seg) => {
-    const ands = seg.split(/\s*(?:\band\b|,)\s*/).map((x) => chain(oneWay(x)));
-    return ands.length === 2 ? join(ands[0], ands[1]) : ands.join(' and ');
+    const pieces = seg.split(/\s*(\band\b|,)\s*/); // the pieces, with the separators between them
+    const ands = pieces.filter((_, i) => i % 2 === 0).map((x) => chain(oneWay(x)));
+    return ands.length === 2 ? join(ands[0], ands[1], pieces[1] === ',') : ands.join(' and ');
   });
   return ors.join(' or ');
 }
@@ -122,7 +124,7 @@ export function textKey(raw) {
     .replace(/√\s*\(\s*(\d+)\s*\)/g, '√$1')
     .replace(/\((\d*√\d+)\)/g, '$1') // (3√2) means 3√2
     .replace(/\s*\/\s*/g, '/')
-    // "5/6π" is read as 5π/6, the way a GCSE answer is usually typed.
+    // "5/6π" is read as 5π/6, the way a GCSE answer is usually typed. This assumes keys are written in aπ/b form.
     .replace(/(\d)\/(\d+)(π|pi)/g, '$1$3/$2')
     // Standard form needs its multiplication sign: "4.6x10^6" and "4.6*10^6" match, "4.610^6" does not.
     .replace(/\s*[x*·]\s*(?=10\s*\^)/g, 'x')
@@ -307,7 +309,8 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   const plusMinus = PLUS_MINUS_NUMBER.exec(typed.trim().toLowerCase());
   if (plusMinus) {
     const both = [-Number(plusMinus[1]), Number(plusMinus[1])].sort((x, y) => x - y);
-    if (list.some((a) => sameNumbers(both, numberList(a)))) return true;
+    // Only a key written as a list with "or"/"and": a coordinate pair or vector such as (7,-7) is never "plus or minus".
+    if (list.some((a) => LIST_WORD.test(String(a)) && sameNumbers(both, numberList(a)))) return true;
   }
   // Interval notation, "(-1,5)" or "(1,∞)", is only read as an inequality where a key is one: a coordinate pair is never touched.
   typed = intervalAsInequality(typed, list) ?? typed;
@@ -544,7 +547,7 @@ export function feedbackFor(input, answers, context = '') {
   if (/^\d+(\.\d+)?e[-+]?\d+$/i.test(typed)) return 'Write E6 as x10^6, like 4.6x10^6.';
   if (list.some((k) => sameAlgebra(typed, String(k)) === 'longer')) return 'That is equal to the answer, but it is not in the form asked for. Collect like terms or write it the way the question says.';
   if (numeric && endsPercent(typed) && !list.some((a) => endsPercent(a))) {
-    return typedValue !== null && keyValues.some((k) => close(typedValue, k)) ? 'That is a percentage. Write it as a decimal.' : 'Just the number, without the % sign.';
+    return typedValue !== null && keyValues.some((k) => close(typedValue, k)) ? 'That is a percentage. Write it as a decimal.' : 'Type only the number, without the % sign.';
   }
   if (/^[a-z]\d+$/i.test(typed) && list.some((a) => String(a).includes('^'))) return 'Write a power with ^, like x^2.';
   const sign = diagnose(input, answers);
