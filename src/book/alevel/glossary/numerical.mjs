@@ -35,6 +35,39 @@ export const TERMS = [
     aka: ['break', 'jump', 'vertical asymptote'],
   },
   {
+    id: 'jump-discontinuity', term: 'Jump discontinuity', strand: 'al-numerical', level: 'Y2',
+    def: 'A break in a graph where it stops at one height and carries on at a different height, with a gap between the two pieces.',
+    example: [
+      'A graph is {m:y=x-3} for {m:0<=x<2} and {m:y=x-1} for {m:2<=x<=4}. At {m:x=2} it jumps from {m:-1} up to {m:1}.',
+      'On a graph, an open ring marks the end of a piece that does not include its end point, and a filled dot marks one that does.',
+    ],
+    watch: 'A jump can take a graph from below the x-axis to above it without touching the axis. So a sign change across a jump does not show that there is a root.',
+    see: ['discontinuity', 'continuous-function', 'change-of-sign'],
+    aka: ['step', 'gap in a graph'],
+  },
+  {
+    id: 'table-of-values', term: 'Table of values', strand: 'al-numerical', level: 'Y2',
+    def: 'A list of x-values with the value of the function at each one, used to see where the function changes sign.',
+    example: [
+      'For {m:f(x)=x^3-4x+1}, the values at {m:x=-3, -2, -1, 0, 1, 2, 3} are {m:-14, 1, 4, 1, -2, 1, 16}.',
+      'The sign changes between {m:-3} and {m:-2}, between 0 and 1, and between 1 and 2. So there is a root in each of those three intervals.',
+    ],
+    watch: 'A table only shows the values you chose. Two roots between neighbouring values give no sign change, so a table can miss roots that are close together.',
+    see: ['change-of-sign', 'root'],
+    aka: ['sign table', 'tabulating'],
+  },
+  {
+    id: 'rearrange-to-zero', term: 'Rearranging to f(x) = 0', strand: 'al-numerical', level: 'Y2',
+    def: 'Moving every term to one side of an equation, so that the other side is 0 and the left side is a function f(x) whose roots are the solutions.',
+    example: [
+      '{m:e^x=5-x} becomes {m:e^x+x-5=0}, so {m:f(x)=e^x+x-5}.',
+      'The same step turns "where two graphs meet" into a root: the curves {m:y=e^x} and {m:y=5-x} meet where {m:f(x)=0}.',
+    ],
+    watch: 'Change the sign of every term you move across the equals sign. The roots stay the same whichever side you keep.',
+    see: ['change-of-sign', 'root', 'point-of-intersection'],
+    aka: ['moving everything to one side', 'writing as f(x) = 0'],
+  },
+  {
     id: 'change-of-sign', term: 'Change of sign', strand: 'al-numerical', level: 'Y2',
     def: 'Suppose a continuous function is positive at one end of an interval and negative at the other. Then it equals zero somewhere in between, so there is a root there.',
     example: [

@@ -159,6 +159,16 @@ export const TERMS = [
     see: ['term-to-term-rule', 'limit-of-a-sequence', 'sequence-notation'],
   },
   {
+    id: 'initial-term', term: 'Initial term (starting value of a sequence)', strand: 'al-sequences', level: 'Y2', aka: ['starting value', 'first term', 'initial value'],
+    def: 'The first term of a sequence, given along with a recurrence relation so that the rule produces one sequence.',
+    example: [
+      '{m:u_(n + 1) = 2u_n + 1} with {m:u_1 = 3} gives 3, 7, 15, 31 &hellip;',
+      'The same rule with {m:u_1 = 1} gives 1, 3, 7, 15 &hellip; The initial term changes the whole sequence.',
+    ],
+    watch: 'A recurrence relation with no initial term does not describe one sequence. Count the initial term as {m:u_1}, unless the question says {m:u_0}.',
+    see: ['recurrence-relation', 'term-to-term-rule'],
+  },
+  {
     id: 'increasing-sequence', term: 'Increasing sequence', strand: 'al-sequences', level: 'Y2',
     def: 'A sequence in which every term is bigger than the one before it.',
     example: '2, 5, 8, 11 &hellip; is increasing. {m:u_n = frac(n, n + 1)} gives {m:frac(1, 2), frac(2, 3), frac(3, 4)} &hellip;, which is also increasing.',

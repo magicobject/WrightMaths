@@ -456,6 +456,29 @@ export const TERMS = [
     see: ['pythagorean-identity', 'tan-sec-identity', 'cosecant-function', 'cotangent-function'],
   },
   {
+    id: 'reciprocal-trig-functions', term: 'Reciprocal trigonometric functions', strand: 'al-trigonometry', level: 'Y2',
+    def: 'The three functions secant, cosecant and cotangent. Each one is 1 divided by sine, cosine or tangent, or the equivalent ratio.',
+    example: [
+      '{m:sec x=frac(1, cos x)}, {m:cosec x=frac(1, sin x)} and {m:cot x=frac(cos x, sin x)}, wherever the number you divide by is not 0.',
+      'For {m:x=60deg}: {m:sec(60deg)=2} and {m:cosec(60deg)=frac(2*sqrt(3), 3)}.',
+    ],
+    watch: 'Secant goes with cosine and cosecant goes with sine: the names do not match. A reciprocal is not an inverse. The reciprocal of sine is {m:cosec}, and {m:sin^(-1)} is the inverse function.',
+    flip: 'Take the reciprocal of both sides of an equation such as {m:sec x=2} to turn it into {m:cos x=frac(1, 2)}.',
+    see: ['secant-function', 'cosecant-function', 'cotangent-function', 'inverse-trigonometric-functions'],
+    aka: ['reciprocal trig', 'sec cosec cot'],
+  },
+  {
+    id: 'trig-inverse-composite', term: 'Function and inverse together (trigonometric)', strand: 'al-trigonometry', level: 'Y2',
+    def: 'An expression such as sin(cos&minus;&sup1; x) or sin&minus;&sup1;(sin x), where an inverse trigonometric function is combined with a trigonometric function.',
+    example: [
+      '{m:sin^(-1)(sin(150deg))=30deg}, because 30&deg; is the angle in the range {m:-90deg} to {m:90deg} with the same sine as 150&deg;.',
+      '{m:sin(cos^(-1)(frac(3, 5)))=frac(4, 5)}. Call the angle {m:alpha}, so {m:cos alpha=frac(3, 5)}, and use {m:sin^2 alpha+cos^2 alpha=1}.',
+    ],
+    watch: '{m:sin^(-1)(sin x)=x} only when x is in the range of {m:sin^(-1)}, which is {m:-90deg<=x<=90deg}. {m:sin(sin^(-1) x)=x} for {m:-1<=x<=1}.',
+    see: ['inverse-trigonometric-functions', 'arcsin', 'arccos', 'arctan', 'principal-value'],
+    aka: ['sin(arccos x)', 'arcsin(sin x)'],
+  },
+  {
     id: 'addition-formulae', term: 'Addition formulae (compound angle formulae)', strand: 'al-trigonometry', level: 'Y2',
     def: 'Formulae for the sine, cosine or tangent of two angles added together or subtracted. They use the sine, cosine or tangent of each angle on its own.',
     example: [
