@@ -11,20 +11,24 @@ const UNITS = /\s*(cm³|cm\^3|cm3|m³|m\^3|m3|mm³|mm\^3|mm3|mm²|mm\^2|mm2|km²
 
 // Spoken and compound units. They are only stripped from a plain number ("1.98 seconds", "7.5 hours",
 // "8.83 m/s", "84 pounds"), so an algebra answer such as 3h or 2s is never cut short.
-const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm³|kg\/m\^?3|kg\/m³|m\/s\^?2|m\/s²|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|units?|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
+const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm³|kg\/m\^?3|kg\/m³|m\/s\^?2|m\/s²|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:²|\^2)?|\s+u²|\s+u\^2|newtons?|m\s?s\^-1|ms⁻¹|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
 const PLAIN_NUMBER = /^-?[\d.,\s/]+%?$/;
+
+// A name of one or two letters, an optional inverse "^(-1)", an optional one-level bracket of arguments, then "=".
+const FUNCTION_PREFIX = /^[a-z]{1,2}(?:\^\(-1\))?(?:\([^()]*\))?\s*=(?![<>])\s*/; // not the "=" of "x=>1"
 
 /** The cleaned text of a typed answer and the unit that was stripped from its end ('' when none). */
 function cleanParts(raw) {
   // A student cannot need more than 200 characters; longer input is junk and must not freeze the tab.
   const text = String(raw).slice(0, 200)
     .trim()
+    .replace(/(\d)\s*N$/, '$1 newtons') // a capital N after a number is the unit; a lower-case n is algebra (4n)
     .toLowerCase()
     .replace(MINUS, '-')
     .replace(/×/g, '*')
     .replace(/÷/g, '/')
     .replace(/^£\s*/, '')
-    .replace(/^[a-z]{1,2}\s*=\s*/, '') // "x = 5" and "AB = b - a"
+    .replace(FUNCTION_PREFIX, '') // "x = 5", "AB = b - a", "g(x) = 3x", "h(t-3) = x^2", "f^(-1)(x) = 2x+3"
     .replace(/(?<=[a-z)\d])\.$/, '');
   const spoken = SPOKEN_UNITS.exec(text);
   if (spoken && PLAIN_NUMBER.test(text.slice(0, spoken.index).trim())) {
@@ -88,19 +92,25 @@ function normaliseInequality(text) {
     if (parts.length === 5 && parts[1][0] === '>' && parts[3][0] === '>') return `${parts[4]}${flip[parts[3]]}${parts[2]}${flip[parts[1]]}${parts[0]}`;
     return seg.trim();
   };
-  const join = (a, b) => {
+  const join = (a, b, comma) => {
     // "x>=-1 and x<4" as one chain: lower bound first
     const ma = /^([a-z])(>=|>)(-?[\d.]+)$/.exec(a);
     const mb = /^([a-z])(<=|<)(-?[\d.]+)$/.exec(b);
-    if (ma && mb && ma[1] === mb[1]) return `${ma[3]}${flip[ma[2]]}${ma[1]}${mb[2]}${mb[3]}`;
+    // A comma (not "and") between pieces that cannot both hold ("x<-1, x>7") means "or".
+    const empty = (low, lowOp, high, highOp) => Number(low) > Number(high) || (Number(low) === Number(high) && !(lowOp === '>=' && highOp === '<='));
+    if (ma && mb && ma[1] === mb[1]) return comma && empty(ma[3], ma[2], mb[3], mb[2]) ? `${a} or ${b}` : `${ma[3]}${flip[ma[2]]}${ma[1]}${mb[2]}${mb[3]}`;
     const na = /^([a-z])(<=|<)(-?[\d.]+)$/.exec(a);
     const nb = /^([a-z])(>=|>)(-?[\d.]+)$/.exec(b);
-    if (na && nb && na[1] === nb[1]) return `${nb[3]}${flip[nb[2]]}${nb[1]}${na[2]}${na[3]}`;
+    if (na && nb && na[1] === nb[1]) return comma && empty(nb[3], nb[2], na[3], na[2]) ? `${a} or ${b}` : `${nb[3]}${flip[nb[2]]}${nb[1]}${na[2]}${na[3]}`;
+    // Two separate ranges ("-2<x<-1, 3<x<6") are alternatives too.
+    const range = /^-?[\d.]+(?:<=|<)[a-z](?:<=|<)-?[\d.]+$/;
+    if (comma && range.test(a) && range.test(b)) return `${a} or ${b}`;
     return `${a} and ${b}`;
   };
   const ors = t.split(/\s*(?:\bor\b|;)\s*/).map((seg) => {
-    const ands = seg.split(/\s*(?:\band\b|,)\s*/).map((x) => chain(oneWay(x)));
-    return ands.length === 2 ? join(ands[0], ands[1]) : ands.join(' and ');
+    const pieces = seg.split(/\s*(\band\b|,)\s*/); // the pieces, with the separators between them
+    const ands = pieces.filter((_, i) => i % 2 === 0).map((x) => chain(oneWay(x)));
+    return ands.length === 2 ? join(ands[0], ands[1], pieces[1] === ',') : ands.join(' and ');
   });
   return ors.join(' or ');
 }
@@ -109,17 +119,19 @@ export function textKey(raw) {
   let s = clean(raw)
     .replaceAll('²', '^2')
     .replaceAll('³', '^3')
-    .replace(/\b(?:square\s+)?root\s*(?:of\s+)?(\d+)/g, 'sqrt$1') // "2 root 3" means 2sqrt3
+    .replace(/(?<![a-z])(?:square\s+)?root\s*(?:of\s+)?(\d+)/g, 'sqrt$1') // "2 root 3" means 2sqrt3
     .replace(/sqrt\s*(?:\(\s*(\d+)\s*\)|(\d+))/g, (_, a, b) => `√${a ?? b}`)
     .replace(/√\s*\(\s*(\d+)\s*\)/g, '√$1')
     .replace(/\((\d*√\d+)\)/g, '$1') // (3√2) means 3√2
     .replace(/\s*\/\s*/g, '/')
+    // "5/6π" is read as 5π/6, the way a GCSE answer is usually typed. This assumes keys are written in aπ/b form.
+    .replace(/(\d)\/(\d+)(π|pi)/g, '$1$3/$2')
     // Standard form needs its multiplication sign: "4.6x10^6" and "4.6*10^6" match, "4.610^6" does not.
     .replace(/\s*[x*·]\s*(?=10\s*\^)/g, 'x')
     // A bracketed whole-number index, "a^(8)" or "7^(-2)", means the same as "a^8".
     .replace(/\^\((-?\d+)\)/g, '^$1')
     // Two solutions typed as "x = -4 or x = 3": drop the repeated "x =" so it matches "-4 or 3".
-    .replace(/(\bor\b|\band\b|,)\s*[a-z]\s*=\s*/g, '$1 ')
+    .replace(/(\bor\b|\band\b|,)\s*[a-z]\s*=(?![<>])\s*/g, '$1 ')
     // A pair typed with brackets, "(2,5)", means the same as "2,5".
     .replace(/^\(([^()]*,[^()]*)\)$/, '$1')
     .replace(/^\{(.*)\}$/, '$1')
@@ -143,7 +155,7 @@ const UNIT_TABLE = [
   ['s', 'time', 's,secs?,seconds?'], ['min', 'time', 'min,mins,minutes?'], ['h', 'time', 'h,hrs?,hours?'],
   ['mm2', 'area', 'mm2'], ['cm2', 'area', 'cm2'], ['m2', 'area', 'm2'], ['km2', 'area', 'km2'],
   ['mm3', 'volume', 'mm3'], ['cm3', 'volume', 'cm3'], ['m3', 'volume', 'm3'],
-  ['m/s', 'speed', 'm/s,metres? per second'], ['km/h', 'speed', 'km/h,km/hr,kmh,kph,kilometres? per hour'], ['mph', 'speed', 'mph,miles per hour'],
+  ['m/s', 'speed', 'm/s,ms-1,metres? per second'], ['km/h', 'speed', 'km/h,km/hr,kmh,kph,kilometres? per hour'], ['mph', 'speed', 'mph,miles per hour'],
   ['g/cm3', 'density', 'g/cm3'], ['kg/m3', 'density', 'kg/m3'],
 ].map(([name, kind, spellings]) => {
   const spelt = spellings.split(',');
@@ -203,7 +215,7 @@ export function decimalCommaTip(input, answers) {
 
 /** The numbers in a typed list ("1 5", "1, 5", "5 and 1", "x = 1 or x = 5"), sorted; null when it is not a list of two or more plain numbers. */
 function numberList(text) {
-  const parts = String(text).toLowerCase().replace(/\b[a-z]\s*=\s*/g, ' ').split(/\s*(?:,|;|&|\band\b|\bor\b|\s)\s*/).filter(Boolean);
+  const parts = String(text).toLowerCase().replace(/\b[a-z]\s*=\s*/g, ' ').replace(/\s*(?:degrees?|deg)\b/g, '').split(/\s*(?:,|;|&|\band\b|\bor\b|\s)\s*/).filter(Boolean);
   if (parts.length < 2) return null;
   const numbers = parts.map((p) => parseNumber(p));
   return numbers.every((n) => n !== null) ? numbers.sort((x, y) => x - y) : null;
@@ -252,6 +264,27 @@ export function labelledPair(raw) {
   return [[m[1], m[2]], [m[3], m[4]]].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((item) => item[1]).join(',');
 }
 
+const PLUS_MINUS_NUMBER = /^(?:[a-z]\s*=\s*)?(?:±|\+\s*\/?\s*[-−])\s*(\d+(?:\.\d+)?)$/;
+
+// One end of an interval: a bracket, a number or an infinity. "(" and ")" leave the end out; "[" and "]" keep it.
+const INTERVAL = /^([([])\s*(-?\s*(?:[\d.]+|∞))\s*,\s*(-?\s*(?:[\d.]+|∞))\s*([)\]])$/;
+
+/** "(-1,5)" as "-1<x<5" and "(1,∞)" as "x>1"; null when `text` is not an interval or no key is an inequality. */
+function intervalAsInequality(text, list) {
+  const keyWithSign = list.find((a) => /[<>≤≥]/.test(String(a)));
+  const m = INTERVAL.exec(String(text).trim().replace(MINUS, '-'));
+  if (!keyWithSign || !m) return null;
+  const letter = /[a-z]/.exec(String(keyWithSign).toLowerCase())?.[0] ?? 'x';
+  const low = m[2].replace(/\s/g, '');
+  const high = m[3].replace(/\s/g, '');
+  const lowOp = m[1] === '[' ? '<=' : '<';
+  const highOp = m[4] === ']' ? '<=' : '<';
+  if (low === '-∞' && high === '∞') return null;
+  if (low === '-∞') return `${letter}${highOp}${high}`;
+  if (high === '∞') return `${letter}${lowOp === '<=' ? '>=' : '>'}${low}`;
+  return `${low}${lowOp}${letter}${highOp}${high}`;
+}
+
 /**
  * True when `input` matches any of `answers` under `mode`. `context` (optional) is the question and
  * solution text: with it a typed unit must suit the question, and "10pi" is read as 10 where the question is about pi.
@@ -272,6 +305,15 @@ export function matches(input, answers, mode = 'value', context = '', options = 
     const pi = /^(.*\d)\s*(?:π|pi)$/i.exec(typed.trim());
     if (pi && !list.some((a) => /π|pi/i.test(String(a))) && /π|\bpi\b/i.test(context)) typed = pi[1];
   }
+  // "±7", "+-7" or "x=±7" is the two numbers 7 and -7, right for a key that lists both.
+  const plusMinus = PLUS_MINUS_NUMBER.exec(typed.trim().toLowerCase());
+  if (plusMinus) {
+    const both = [-Number(plusMinus[1]), Number(plusMinus[1])].sort((x, y) => x - y);
+    // Only a key written as a list with "or"/"and": a coordinate pair or vector such as (7,-7) is never "plus or minus".
+    if (list.some((a) => LIST_WORD.test(String(a)) && sameNumbers(both, numberList(a)))) return true;
+  }
+  // Interval notation, "(-1,5)" or "(1,∞)", is only read as an inequality where a key is one: a coordinate pair is never touched.
+  typed = intervalAsInequality(typed, list) ?? typed;
   // A list asked for as "1 or 2" and typed "1,2" is a list, not the decimal 1.2.
   const listKey = list.some((a) => LIST_WORD.test(String(a)));
   if (listKey) {
@@ -442,6 +484,9 @@ export function sameAlgebra(input, key) {
   if (ambiguous(clean(input)) && !ambiguous(b)) return null; // 2/3x could mean 2/(3x): not accepted for 2x/3, but (2/3)x is clear
   const decimalForm = a.includes('.') && !a.includes('/'); // 1.5x and 0.5(y-1) are the same value as 3x/2 and (y-1)/2
   if (!decimalForm && /[a-z)]\/|\/[(a-z]/.test(b) && [...a.replace(/\s+/g, '')].sort().join('') !== [...b.replace(/\s+/g, '')].sort().join('')) return a.includes('/') ? 'longer' : null; // an algebraic fraction must be the same pieces, not just equal in value
+  // Dividing by a letter where the key does not divide at all (x^4/x for x^3) is the question retyped, not simplified.
+  const dividesByLetter = (t) => /\/\s*\(?[0-9.]*[a-z]/.test(t);
+  if (dividesByLetter(a) && !b.includes('/')) return 'longer';
   const bracketsA = (a.match(/\(/g) ?? []).length;
   const bracketsB = (b.match(/\(/g) ?? []).length;
   if (bracketsA > bracketsB) return 'longer'; // more bracketed than the key: for example a fraction that could still be cancelled
@@ -502,7 +547,7 @@ export function feedbackFor(input, answers, context = '') {
   if (/^\d+(\.\d+)?e[-+]?\d+$/i.test(typed)) return 'Write E6 as x10^6, like 4.6x10^6.';
   if (list.some((k) => sameAlgebra(typed, String(k)) === 'longer')) return 'That is equal to the answer, but it is not in the form asked for. Collect like terms or write it the way the question says.';
   if (numeric && endsPercent(typed) && !list.some((a) => endsPercent(a))) {
-    return typedValue !== null && keyValues.some((k) => close(typedValue, k)) ? 'That is a percentage. Write it as a decimal.' : 'Just the number, without the % sign.';
+    return typedValue !== null && keyValues.some((k) => close(typedValue, k)) ? 'That is a percentage. Write it as a decimal.' : 'Type only the number, without the % sign.';
   }
   if (/^[a-z]\d+$/i.test(typed) && list.some((a) => String(a).includes('^'))) return 'Write a power with ^, like x^2.';
   const sign = diagnose(input, answers);
