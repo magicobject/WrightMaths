@@ -351,7 +351,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'Four lower strips and four upper strips under the line y = x from x = 0 to x = 2',
-      desc: 'A graph of the straight line y equals x from the origin to the marked point (2, 2). Four strips of width 0.5 stand under it. The lower strips, shaded, are as tall as the line at their left edges, with heights 0, 0.5, 1 and 1.5. The upper strips are as tall as the line at their right edges, with heights 0.5, 1, 1.5 and 2. The extra in each upper strip, above the line, is hatched. It is a small triangle.',
+      desc: 'A graph of the straight line y equals x from the origin to the marked point (2, 2). Four strips of width 0.5 stand under it. The lower strips, shaded, are as tall as the line at their left edges, with heights 0, 0.5, 1 and 1.5. The upper strips are as tall as the line at their right edges, with heights 0.5, 1, 1.5 and 2. Each upper strip is a lower strip with a hatched square on top, of side 0.5. The four squares add up to an area of 1, so the upper sum is 2.5.',
     });
   },
 

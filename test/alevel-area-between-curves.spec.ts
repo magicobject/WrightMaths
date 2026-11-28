@@ -110,7 +110,7 @@ function fracToDivision(s: string): string {
 }
 /** A typed expression such as "8x-16", "k^3/6" or "sqrt(y)" as a function of the letter v. */
 function fx(text: string, v: string): Fn {
-  let s = fracToDivision(text).replace(/^[a-z]\s*=\s*/, '').replace(/\s+/g, '').replace(/\u00b2/g, '^2').replace(/\u00b3/g, '^3');
+  let s = fracToDivision(text.replace(/(?:sqrt|root)\s*y|\u221ay/g, 'sqrt(y)').replace(/&radic;y/g, 'sqrt(y)')).replace(/^[a-z]\s*=\s*/, '').replace(/\s+/g, '').replace(/\u00b2/g, '^2').replace(/\u00b3/g, '^3');
   s = s.replace(/sqrt/g, 'Math.sqrt').replace(/\^/g, '**').replace(new RegExp(`(\\d|\\)|${v})(?=\\()`, 'g'), '$1*').replace(new RegExp(`(\\d|\\))(?=${v})`, 'g'), '$1*').replace(/\)(?=\d)/g, ')*');
   expect(s, `"${text}" is an expression in ${v}`).toMatch(new RegExp(`^[-+*/().\\dMathsqrt${v}]+$`));
   return new Function(v, `return ${s};`) as Fn;
@@ -170,7 +170,7 @@ const CASES: Case[] = [
   N('Find the total area of the two regions', A((x) => 9 * x, (x) => x ** 3, ...(() => { const r = rootsOf((x) => x ** 3 - 9 * x); return [r[0], r[r.length - 1]] as [number, number]; })()), { accept: ['81/2', '40.5', '40 1/2'], reject: ['0', '81/4'], slips: [{ value: '0', is: I((x) => 9 * x - x ** 3, -3, 3), says: /one integral across the origin/ }, { value: '81/4', is: A((x) => 9 * x, (x) => x ** 3, 0, 3), says: /area of one region only/ }] }),
   N('Find the area between the line y=2x and the curve y=x^2, from x=1 to x=3', A((x) => 2 * x, sq, 1, 3), { accept: ['2', '2.0', '4/2'], reject: ['-2/3', '2/3'], slips: [{ value: '-2/3', is: I((x) => 2 * x - x * x, 1, 3), says: /one integral across the crossing/ }, { value: '2/3', is: I((x) => 2 * x - x * x, 1, 2), says: /only the part before the crossing/ }] }),
   // ----- lesson 4: regions with more than one boundary -----
-  N('The picture shows the region bounded by the curve y=x^2, the line y=12-4x and the x-axis', I((x) => Math.min(x * x, 12 - 4 * x), 0, 3), { accept: ['14/3', '4 2/3'], reject: ['8/3', '9'], slips: [{ value: '8/3', is: I(sq, 0, rootsOf((x) => x * x - 12 + 4 * x).filter((r) => r > 0)[0]), says: /part under the curve only/ }, { value: '9', is: I(sq, 0, 3), says: /integrated the curve all the way to the x-axis/ }] }),
+  N('The picture shows the region bounded by the curve y=x^2, the line y=12-4x and the x-axis', I((x) => Math.min(x * x, 12 - 4 * x), 0, 3), { accept: ['14/3', '4 2/3'], reject: ['8/3', '9'], slips: [{ value: '8/3', is: I(sq, 0, rootsOf((x) => x * x - 12 + 4 * x).filter((r) => r > 0)[0]), says: /part under the curve only/ }, { value: '9', is: I(sq, 0, 3), says: /integrated the curve all the way to/ }] }),
   N('The line y=6x-9 touches the curve y=x^2 at (3, 9)', I((x) => sq(x) - Math.max(0, 6 * x - 9), 0, 3), { accept: ['9/4', '2.25', '2 1/4'], reject: ['9', '27/4'], slips: [{ value: '9', is: I(sq, 0, 3), says: /whole area under the curve from 0 to 3/ }, { value: '27/4', is: I(floorAt0(line(6, -9)), 0, 3), says: /area of the triangle under the line/ }] }),
   N('The region R is bounded by the curve y=x^2, the line y=4 and the y-axis', I((x) => 4 - x * x, 0, rootsOf((x) => x * x - 4).filter((r) => r > 0)[0]), { accept: ['16/3', '5 1/3'], reject: ['8', '8/3'], slips: [{ value: '8', is: I(() => 4, 0, 2), says: /area under the line y = 4 only/ }, { value: '8/3', is: I(sq, 0, 2), says: /area under the curve only/ }] }),
   N('The region S is bounded by the curve y=x^2, the line y=2-x and the y-axis', I((x) => 2 - x - x * x, 0, 1), { accept: ['7/6', '1 1/6'], reject: ['5/6', '1'], slips: [{ value: '5/6', is: I((x) => Math.min(x * x, 2 - x), 0, 2), says: /worked example.*Region S has the y-axis on its left/ }] }),
@@ -190,7 +190,7 @@ const CASES: Case[] = [
   N('The line y=2x-1 touches the curve y=x^2 at (1, 1)', I((x) => x * x - (2 * x - 1), 0, 1), { accept: ['1/3', '0.3333333333333'], reject: ['-1/3', '2/3'], slips: [{ value: '-1/3', is: -I((x) => x * x - (2 * x - 1), 0, 1), says: /took the curve away from the line/ }] }),
   N('The curves y=x^2 and y=x^3 meet at (0, 0) and (1, 1)', A(sq, (x) => x ** 3, 0, 1), { accept: ['1/12', '0.0833333333333'], reject: ['-1/12', '1/3'], slips: [{ value: '-1/12', is: -A(sq, (x) => x ** 3, 0, 1), says: /took the upper function away from the lower one/ }] }),
   // ----- exam style -----
-  E('Find an equation of the tangent to C at A', 'x', (x) => ((4 + 1e-5) ** 2 - (4 - 1e-5) ** 2) / 2e-5 * (x - 4) + 16, { accept: ['y=8x-16', '8x-16', '-16+8x', 'y = 8x - 16', 'y=-16+8x'], reject: ['y=8x', '8x+16', '8x-32', 'y=2x+8'], slips: [{ value: '8x-32', is: (x) => 8 * (x - 4), says: /did not add the 16/ }, { value: '8x+16', is: (x) => 8 * x + 16, says: /Check the sign when you add 16/ }] }),
+  E('Find an equation of the tangent to C at A', 'x', (x) => ((4 + 1e-5) ** 2 - (4 - 1e-5) ** 2) / 2e-5 * (x - 4) + 16, { accept: ['y=8x-16', '8x-16', '-16+8x', 'y = 8x - 16', 'y=-16+8x'], reject: ['y=8x', '8x+16', '8x-32', 'y=2x+8'], slips: [{ value: '8x-32', is: (x) => 8 * (x - 4), says: /did not add the 16/ }, { value: '8x+16', is: (x) => 8 * x + 16, says: /Check the signs.*minus sign in both places/ }] }),
   N('The tangent meets the x-axis at the point B', I((x) => sq(x) - Math.max(0, 8 * x - 16), 0, 4), { accept: ['16/3', '5 1/3'], reject: ['64/3', '16'], slips: [{ value: '64/3', is: I(sq, 0, 4), says: /whole area under the curve from 0 to 4/ }, { value: '16', is: I(floorAt0(line(8, -16)), 0, 4), says: /triangle under the tangent only/ }] }),
   ((): Case => {
     // x^2 - 6x + 10 = (x - a)^2 + b: a and b from the quadratic's values at 0 and 1
@@ -403,7 +403,7 @@ const has = (s: string) => expect(SOURCE, s).toContain(s);
 test('lesson 1: the lower and upper sums, their gap, the table, and the limit, are as the page states them', () => {
   has('Take a function f that is continuous, with {m:f(x)>=0} for every x from a to b.');
   has('{md:A=lim(delta x -> 0) sum(x=a, b) f(x) delta x=int(a, b) f(x) dx}');
-  has('If f is rising on the whole interval, the left edges give the lower sum and the right edges give the upper sum. If f is falling on the whole interval, it is the other way round. With equal strips, the two sums differ by {m:abs(f(b)-f(a)) delta x}.');
+  has('If f is rising on the whole interval, the left edges give the lower sum and the right edges give the upper sum. If f is falling on the whole interval, it is the other way round. In either case, with equal strips, the two sums differ by {m:abs(f(b)-f(a)) delta x}.');
   // rising and falling functions, many strip counts: the gap is |f(b) - f(a)| times the width, and the area is between the sums
   const funcs: [Fn, number, number, 'rising' | 'falling'][] = [[(x) => x ** 3 + 2 * x, 0, 3, 'rising'], [sq, 1, 5, 'rising'], [Math.sqrt, 0, 9, 'rising'], [(x) => 4 - x * x, 0, 2, 'falling'], [(x) => 10 / (x + 1), 0, 5, 'falling']];
   for (const [fn, a, b, dir] of funcs) {
@@ -589,7 +589,7 @@ test('lesson 4: the regions with more than one boundary, the tangents, and the c
 
 test('lesson 5 (the Extra) and the flip section: horizontal strips agree with vertical strips, and k cubed over 6', () => {
   has('<span class="chip chip-year2">Extra</span>');
-  has('In the plan for this book, only the MEI specification lists it.');
+  has('Of AQA, Edexcel, OCR A and MEI, only MEI lists it.');
   has('The limits are y-values, so they are heights. They are not x-values.');
   has('Suppose p and q are continuous, and {m:q(y)>=p(y)} for every y from c to d.');
   // the syllabus row says the same: integrating with respect to y is MEI, and the parametric area is Edexcel and OCR A
@@ -1112,4 +1112,82 @@ test('no figure text leaves its picture, at desktop width and at 320px', async (
     });
     expect(outside).toEqual([]);
   }
+});
+
+// ---------- changes from the independent review, pinned ----------
+test('the figure of four strips under y = x: the visible hatched part of each upper strip is a 0.5 by 0.5 square, and nothing calls it a triangle', async () => {
+  const { FIGURES, GEOM } = await import('../src/book/alevel/figures/area-between-curves.mjs');
+  const id = 'area-between-curves-strips-line';
+  const svg = (FIGURES as Record<string, () => string>)[id]();
+  const g = (GEOM as Record<string, Geom>)[id];
+  const m = measure(svg, g);
+  const sx = (m.horizontal.x2 - m.horizontal.x1) / (g.xmax - g.xmin);
+  const sy = (m.vertical.y1 - m.vertical.y2) / (g.ymax - g.ymin);
+  const rects = m.polygons.map((p) => ({ hatch: p.hatch, x0: m.toX(Math.min(...p.pts.map(([x]) => x))), x1: m.toX(Math.max(...p.pts.map(([x]) => x))), top: m.toY(Math.min(...p.pts.map(([, y]) => y))), area: polyArea(p.pts) / (sx * sy) }));
+  const hatched = rects.filter((r) => r.hatch).sort((a, b) => a.x0 - b.x0);
+  const solid = rects.filter((r) => !r.hatch).sort((a, b) => a.x0 - b.x0);
+  expect(hatched.length).toBe(4);
+  hatched.forEach((h, i) => {
+    // the solid strip is drawn on top, so what shows of the hatched strip is the part above the solid strip's top
+    const visible = (h.x1 - h.x0) * (h.top - solid[i].top);
+    expect(close(visible, 0.25, 1e-2), `strip ${i}: visible hatched area ${visible}`).toBe(true);
+    expect(close(h.x1 - h.x0, 0.5, 1e-2) && close(h.top - solid[i].top, 0.5, 1e-2)).toBe(true);
+  });
+  expect(close(hatched.reduce((s, h, i) => s + (h.x1 - h.x0) * (h.top - solid[i].top), 0), 1, 1e-2)).toBe(true);
+  expect(close(lowerOf(idn, 0, 2, 4) + 1, upperOf(idn, 0, 2, 4), 1e-12)).toBe(true);
+  const desc = /<desc id="[^"]*">([^<]*)<\/desc>/.exec(svg)![1];
+  expect(desc).not.toMatch(/triangle/i);
+  expect(desc).toContain('square');
+  expect(SOURCE).toContain('Each upper strip is a lower strip with a hatched 0.5 by 0.5 square on top. The four squares add 1, so the upper sum is 2.5.');
+  expect(SOURCE).not.toMatch(/hatched triangles/);
+});
+
+test('every integral of a bracket on the page is done by multiplying out, as the page says', () => {
+  has('Every integral on this page is done by multiplying out any brackets and using the power rule');
+  expect(SOURCE).not.toMatch(/frac\(\(x-\d\)\^3/);
+  expect(SOURCE).not.toMatch(/int\(3\/2, 3\) \(x-3\)\^2/);
+  // the three multiplied-out integrals, recomputed
+  expect(close(I((x) => x * x - 4 * x + 4, 1, 2), 1 / 3)).toBe(true);
+  const F1 = (x: number) => x ** 3 / 3 - 2 * x * x + 4 * x;
+  expect([close(F1(2), 8 / 3), close(F1(1), 7 / 3), close(F1(2) - F1(1), 1 / 3)]).toEqual([true, true, true]);
+  const F2 = (x: number) => x ** 3 / 3 - 3 * x * x + 9 * x;
+  expect([close(F2(3), 9), close(F2(1.5), 63 / 8), close(F2(3) - F2(1.5), 9 / 8), close(I((x) => x * x - 6 * x + 9, 1.5, 3), 9 / 8)]).toEqual([true, true, true, true]);
+  expect(close(I((x) => x * x - 2 * x + 1, 0, 1), 1 / 3)).toBe(true);
+  // a rule stated with its condition
+  has('(this works when the curves do not cross between the limits: see lesson 3)');
+  has('On one side of the crossing, {m:g(x)-f(x)} is negative.');
+  has('The curve reaches 5 only at {m:x=-2} and {m:x=2}, outside the limits');
+  expect(rootsOf((x) => x * x + 1 - 5)).toEqual([-2, 2]);
+  expect(SOURCE).toContain('which is only in the lower list');
+  const edges = Array.from({ length: 5 }, (_, i) => i * 0.5);
+  const lowerH = edges.slice(0, 4);
+  const upperH = edges.slice(1);
+  expect(lowerH.filter((h) => !upperH.includes(h))).toEqual([0]);
+  expect(upperH.filter((h) => !lowerH.includes(h))).toEqual([2]);
+});
+
+test('a rounded decimal for an exact fraction gets its own message, and the exact fraction is the only key', async () => {
+  const { matches } = await import('../public/js/book-answer.mjs');
+  let checked = 0;
+  for (const q of typedQs()) {
+    const key = q.answers[0];
+    const m = /^(-?\d+)\/(\d+)$/.exec(key ?? '');
+    if (!m || q.mode !== 'value') continue;
+    let d = Number(m[2]);
+    while (d % 2 === 0) d /= 2;
+    while (d % 5 === 0) d /= 5;
+    if (d === 1) continue;
+    const value = Number(m[1]) / Number(m[2]);
+    const entry = [...q.block.matchAll(/<li class="rounded" data-if="([^"]*)">([\s\S]*?)<\/li>/g)][0];
+    expect(entry, `a rounded-decimal message for ${q.plain.slice(0, 50)}`).toBeTruthy();
+    expect(plain(entry[2])).toContain('exact fraction');
+    for (const typed of [Math.round(value * 100) / 100, Math.round(value * 1000) / 1000].map(String)) {
+      if (Number(typed) === value) continue;
+      expect(matches(typed, q.answers, q.mode), `${typed} is not the key of ${q.plain.slice(0, 40)}`).toBe(false);
+      expect(matches(typed, decode(entry[1]).split(';'), q.mode), `${typed} gets the rounding message`).toBe(true);
+    }
+    for (const v of decode(entry[1]).split(';')) expect(Math.abs(Number(v) - value) <= 0.051, `${v} is a rounding of ${key}`).toBe(true);
+    checked += 1;
+  }
+  expect(checked).toBeGreaterThanOrEqual(12);
 });
