@@ -17,7 +17,7 @@
     {prereqs}
     {words}
     <div class="key"><p>This page builds on <a href="functions.html">Functions</a>. A sequence is a function whose inputs are the positive whole numbers 1, 2, 3 and so on. A rule that gives each term from the one before applies a function again and again, as in {m:ff(x)}. Lesson 1 uses solving equations and quadratics from <a href="quadratics.html">Quadratics</a>. Lesson 5 uses a percentage as a multiplier, and powers from <a href="indices-surds.html">Indices and surds</a>. One exam question uses logarithms from <a href="exponentials-logs.html">Exponentials and logarithms</a>. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees, and radians are not needed.</p></div>
-    <div class="key"><p><b>Formula sheet.</b> Nothing in this topic is on the formula sheet. Learn the three definitions. A sequence is increasing when {m:u_(n+1) > u_n} for every {m:n >= 1}. It is decreasing when {m:u_(n+1) < u_n} for every {m:n >= 1}. It is periodic with order k when {m:u_(n+k)=u_n} for every {m:n >= 1}.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> Nothing in this topic is on the formula sheet. Learn the three definitions. A sequence is increasing when {m:u_(n+1) > u_n} for every {m:n >= 1}. It is decreasing when {m:u_(n+1) < u_n} for every {m:n >= 1}. It is periodic with order k when {m:u_(n+k)=u_n} for every {m:n >= 1}, where k is the smallest positive whole number for which this is true.</p></div>
     <div class="key"><p><b>How to type your answers.</b> A list of terms is typed like 3,7,15. A pair of numbers is typed like 2,5. An expression in n is typed like 5n-1, and a power is typed with ^, as in n^2. A fraction is typed like 2/3. Money is typed in pounds, like 12.50.</p></div>
   </div>
 </section>
@@ -183,7 +183,7 @@
       <ul class="options">
         <li data-correct>No, because 7n &minus; 4 = 100 gives n = 104/7, which is not a whole number</li>
         <li data-why="Close is not enough. A term needs a whole-number position, and u_14 = 94 while u_15 = 101, so 100 is not in the list.">Yes, because n is close to 15</li>
-        <li data-why="Take care with the first step. The equation is 7n &minus; 4 = 100, so you add 4 to both sides to get 7n = 104, not 96.">Yes, because 7n = 96 gives a whole number</li>
+        <li data-why="Check it: u_15 = 7 &times; 15 &minus; 4 = 101, not 100. Solving 7n &minus; 4 = 100 gives n = 104/7, which is not a whole number.">Yes, because it is the 15th term</li>
       </ul>
       <ol class="ladder"><li>Solve {m:7n-4=100} for n.</li><li>A term sits in a position that is a positive whole number.</li></ol>
       <div class="solution"><p>{m:7n-4=100} gives {m:7n=104}, so {m:n=frac(104, 7)}, which is about 14.86. This is not a whole number, so 100 is not a term. The neighbours are {m:u_14=94} and {m:u_15=101}.</p></div>
@@ -298,7 +298,7 @@
       <ol class="ladder"><li>Find {m:u_2} first. Put 4 into the rule.</li><li>Then put {m:u_2} into the rule.</li></ol>
       <ul class="wrong">
         <li data-if="10">That is {m:u_2}. The question asks for {m:u_3}, which needs one more use of the rule.</li>
-        <li data-if="24">You subtracted 2 before multiplying. The rule multiplies by 3 first and then subtracts 2.</li>
+        <li data-if="12">You subtracted 2 before multiplying: {m:3(4-2)=6} and {m:3(6-2)=12}. The rule multiplies by 3 first and then subtracts 2.</li>
       </ul>
       <div class="solution"><p>{m:u_2=3*4-2=10}. {m:u_3=3*10-2=28}.</p></div>
     </div>
@@ -314,7 +314,8 @@
     <div class="q" data-answers="11" data-mode="value">
       <p class="qtext">A sequence is given by {m:u_(n+1)=u_n+n} with {m:u_1=5}. Find {m:u_4}.</p>
       <ol class="ladder"><li>To find {m:u_2}, put {m:n=1}. To find {m:u_3}, put {m:n=2}.</li><li>Which value of n do you use to find {m:u_4}?</li></ol>
-      <ul class="wrong"><li data-if="12">You added 4 to {m:u_3}. In {m:u_(n+1)=u_n+n}, n is the position of the term you start from. To reach {m:u_4} you start from {m:u_3}, so you add 3.</li></ul>
+      <ul class="wrong"><li data-if="12">You added 4 to {m:u_3}. In {m:u_(n+1)=u_n+n}, n is the position of the term you start from. To reach {m:u_4} you start from {m:u_3}, so you add 3.</li>
+        <li data-if="14">You added the position of the new term each time. To find {m:u_2} you start from {m:u_1}, so n = 1 and you add 1, not 2.</li></ul>
       <div class="solution"><p>{m:u_2=5+1=6}. {m:u_3=6+2=8}. {m:u_4=8+3=11}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
@@ -327,7 +328,7 @@
       <p class="qtext">A sequence is given by {m:u_(n+1)=u_n+3}. What does {m:u_(n+1)} mean?</p>
       <ul class="options">
         <li data-correct>The term that comes straight after u_n</li>
-        <li data-why="The term u_n + 1 is one more than u_n, which is a different number. The small n + 1 is a position, not an amount.">The number u_n plus 1</li>
+        <li data-why="The number u_n + 1 is one more than u_n, which is a different thing. The small n + 1 is a position, not an amount.">The number u_n plus 1</li>
         <li data-why="The small n + 1 below the letter is the position of the term. It does not multiply anything.">u_n multiplied by n + 1</li>
       </ul>
       <ol class="ladder"><li>The small part below the letter says which position the term is in.</li><li>Which position comes straight after position n?</li></ol>
@@ -364,7 +365,7 @@
         <li>Increasing means {m:u_(n+1) > u_n} for every {m:n >= 1}. Decreasing means {m:u_(n+1) < u_n} for every {m:n >= 1}. A sequence can be neither.</li>
         <li>To prove a sequence is increasing, simplify {m:u_(n+1)-u_n} and show that it is positive for every {m:n >= 1}. For decreasing, show it is negative for every {m:n >= 1}.</li>
         <li>To show a sequence is not increasing, one pair is enough: find one n with {m:u_(n+1) <= u_n}.</li>
-        <li>A periodic sequence has order k when {m:u_(n+k)=u_n} for every {m:n >= 1}, and k is the smallest such number.</li>
+        <li>A periodic sequence has order k when {m:u_(n+k)=u_n} for every {m:n >= 1}, where k is the smallest positive whole number for which this is true.</li>
         <li>To find {m:u_N} when the order is k, divide N by k. If the remainder r is not 0, {m:u_N=u_r}. If the remainder is 0, {m:u_N=u_k}.</li>
         <li>A sum of many terms of a periodic sequence is a number of whole blocks, plus the terms left over.</li>
       </ul>
@@ -467,7 +468,10 @@
     <div class="q" data-answers="2/3" data-mode="value">
       <p class="qtext">A sequence has {m:u_1=3} and {m:u_(n+1)=frac(1, 1-u_n)}. Find {m:u_99}. Type it as a fraction, like 5/8.</p>
       <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4} until the terms repeat. How many terms are in a block?</li><li>Divide 99 by that number. What does a remainder of 0 mean?</li></ol>
-      <ul class="wrong"><li data-if="3">That is {m:u_1}. {m:99=3*33}, so the remainder is 0, and a remainder of 0 means the last term of the block, which is {m:u_3}.</li></ul>
+      <ul class="wrong">
+        <li data-if="3">That is {m:u_1}. {m:99=3*33}, so the remainder is 0, and a remainder of 0 means the last term of the block, which is {m:u_3}.</li>
+        <li data-if="-1/2">That is {m:u_2}, not the term asked for.</li>
+      </ul>
       <div class="solution"><p>{m:u_2=frac(1, 1-3)=-frac(1, 2)}. {m:u_3=frac(1, 1+frac(1, 2))=frac(2, 3)}. {m:u_4=frac(1, 1-frac(2, 3))=3}. The order is 3. {m:99=3*33}, so the remainder is 0 and {m:u_99=u_3=frac(2, 3)}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -568,7 +572,7 @@
       <ol class="steps">
         <li>Put {m:L=sqrt(L+6)}. Square both sides: {m:L^2=L+6}, so {m:L^2-L-6=0}.</li>
         <li>Factorise: {m:(L-3)(L+2)=0}, so {m:L=3} or {m:L=-2}.</li>
-        <li>Every term is a square root, so it is not negative. The limit cannot be {m:-2}, so {m:L=3}.</li>
+        <li>Every term after {m:u_1} is a square root, and {m:u_1=1} is positive, so no term is negative. The limit cannot be {m:-2}, so {m:L=3}.</li>
         <li>Check with the terms: 1, 2.65, 2.94, 2.99, ... They get closer to 3.</li>
       </ol>
       <!-- No figure: this example is about solving a quadratic and rejecting a root. -->
@@ -583,7 +587,7 @@
       <details class="check-line"><summary>Check my answer</summary><p>The limit is 20. Check: {m:0.6*20+8=20}.</p></details>
     </div>
     <h3>Extra: when does a rule of the form {m:u_(n+1)=au_n+b} settle?</h3>
-    <p><b>[Extra]</b> No board's text asks for this. You never need it for the lessons above. Take {m:u_(n+1)=au_n+b} with {m:a != 1}. The equation {m:L=aL+b} gives {m:L=frac(b, 1-a)}. Subtract L from both sides of the rule, and use {m:L=aL+b}. You get {m:u_(n+1)-L=a(u_n-L)}. So each step multiplies the distance from L by a. If {m:-1 < a < 1}, the distance shrinks, and the sequence converges to L from any starting value. If a is bigger than 1, equal to {m:-1}, or less than {m:-1}, the distance does not shrink, so the sequence diverges unless {m:u_1=L}.</p>
+    <p><b>[Extra]</b> No board asks for this in the sequences topic. OCR A states a similar condition in iterative methods. You never need it for the lessons above. Take {m:u_(n+1)=au_n+b} with {m:a != 1}. The equation {m:L=aL+b} gives {m:L=frac(b, 1-a)}. Subtract L from both sides of the rule, and use {m:L=aL+b}. You get {m:u_(n+1)-L=a(u_n-L)}. So each step multiplies the gap {m:u_n-L} by a. If a is negative, the gap changes sign each step, so the terms jump from one side of L to the other. The distance from L is multiplied by the size of a, ignoring its sign. If {m:-1 < a < 1}, the distance shrinks, and the sequence converges to L from any starting value. If a is bigger than 1, equal to {m:-1}, or less than {m:-1}, the distance does not shrink, so the sequence diverges unless {m:u_1=L}.</p>
     <div class="worked">
       <h3>Worked example: [Extra] a rule with a negative multiplier</h3>
       <p>A sequence has {m:u_1=0} and {m:u_(n+1)=-0.5u_n+6}. Find the limit and say why the sequence converges.</p>
@@ -640,20 +644,23 @@
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">A sequence has {m:u_1=1} and {m:u_(n+1)=sqrt(2u_n+3)}. Given that it is convergent, find its limit.</p>
-      <ol class="ladder"><li>Put L in place of both terms and square both sides to get a quadratic.</li><li>Every term is a square root. Which solution can the limit be?</li></ol>
-      <ul class="wrong"><li data-if="-1">That solves the equation, but every term is a square root, so it is at least 0. A limit of {m:-1} is impossible.</li></ul>
+      <ol class="ladder"><li>Put L in place of both terms and square both sides to get a quadratic.</li><li>Every term after {m:u_1} is a square root. Which solution can the limit be?</li></ol>
+      <ul class="wrong"><li data-if="-1">That solves the equation, but every term after {m:u_1} is a square root and {m:u_1=1} is positive, so no term is negative. A limit of {m:-1} is impossible.</li></ul>
       <div class="solution"><p>{m:L=sqrt(2L+3)} gives {m:L^2=2L+3}, so {m:L^2-2L-3=0} and {m:(L-3)(L+1)=0}. So {m:L=3} or {m:L=-1}. The terms are at least 0, so {m:L=3}.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">A sequence has {m:u_1=4} and {m:u_(n+1)=2u_n-3}. Find the smallest value of n for which {m:u_n > 100}.</p>
       <ol class="ladder"><li>Write out the terms one at a time. Stop at the first term that is bigger than 100.</li><li>The answer is a position, not a term.</li></ol>
-      <ul class="wrong"><li data-if="7">The seventh term is 67, which is not bigger than 100. Go one term further.</li></ul>
+      <ul class="wrong">
+        <li data-if="7">The seventh term is 67, which is not bigger than 100. Go one term further.</li>
+        <li data-if="131">131 is the term. The question asks for its position n.</li>
+      </ul>
       <div class="solution"><p>The terms are 4, 5, 7, 11, 19, 35, 67, 131. The first term above 100 is {m:u_8=131}. So {m:n=8}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">[Extra] A sequence has {m:u_(n+1)=-0.5u_n+6}. Given that it is convergent, find its limit.</p>
       <ol class="ladder"><li>Put L in place of both terms. Collect the L terms on one side.</li><li>Take care with the sign of {m:-0.5L}.</li></ol>
-      <ul class="wrong"><li data-if="12">You took 0.5L from both sides instead of adding it. {m:L=-0.5L+6} gives {m:1.5L=6}.</li></ul>
+      <ul class="wrong"><li data-if="12">You moved {m:-0.5L} to the other side without changing its sign. Add {m:0.5L} to both sides: {m:L+0.5L=6}, so {m:1.5L=6}.</li></ul>
       <div class="solution"><p>{m:L=-0.5L+6}. Add {m:0.5L} to both sides: {m:1.5L=6}. So {m:L=4}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
@@ -661,7 +668,7 @@
       <figure class="qfig-lg">{fig:sequences-q-limit}</figure>
       <ol class="ladder"><li>Read two terms from the graph and use them to find c.</li><li>Then put L in place of both terms in the rule.</li></ol>
       <ul class="wrong"><li data-if="2">That is the value of c. The limit comes from solving {m:L=0.5L+c}.</li></ul>
-      <div class="solution"><p>{m:u_2=0.5*u_1+c} gives {m:7=0.5*10+c}, so {m:c=2}. Then {m:L=0.5L+2}, so {m:0.5L=2} and {m:L=4}. The graph agrees: the dots get close to 4.</p></div>
+      <div class="solution"><p>{m:u_2=0.5*u_1+c} gives {m:7=0.5*10+c}, so {m:c=2}. Then {m:L=0.5L+2}, so {m:0.5L=2} and {m:L=4}. The graph agrees: the dots fall towards 4.</p></div>
     </div>
   </div>
 </section>
@@ -838,7 +845,8 @@
     <div class="q" data-answers="5n-1" data-mode="exact">
       <p class="qtext">A sequence begins 4, 9, 14, 19, and each term is 5 more than the one before. Find {m:u_n} in terms of n. Type only the expression, like 3n+8.</p>
       <ol class="ladder"><li>The terms go up by 5, so the rule starts {m:5n}.</li><li>Use {m:u_1=4} to find the constant.</li></ol>
-      <ul class="wrong"><li data-if="5n">You found the step but left out the constant. With {m:u_n=5n}, the first term would be 5, not 4.</li></ul>
+      <ul class="wrong"><li data-if="5n+4">You put the first term in as the constant. With {m:u_n=5n+4}, the first term would be 9, not 4.</li>
+        <li data-if="5n">You found the step but left out the constant. With {m:u_n=5n}, the first term would be 5, not 4.</li></ul>
       <div class="solution"><p>{m:u_n=5n+b} and {m:u_1=4}, so {m:5+b=4} and {m:b=-1}. The rule is {m:u_n=5n-1}. Check: {m:u_4=19}.</p></div>
     </div>
     <div class="q" data-answers="2,1" data-mode="exact">
@@ -854,10 +862,10 @@
       <div class="solution"><p>{m:u_n=6n+b} and {m:u_1=2}, so {m:6+b=2} and {m:b=-4}. The rule is {m:u_n=6n-4}. Check: {m:u_2=8}.</p></div>
     </div>
     <div class="q" data-answers="7,4" data-mode="exact">
-      <p class="qtext">A sequence is given by {m:u_n=4n+3}. It can also be written as {m:u_(n+1)=u_n+d} with first term {m:u_1}. Find {m:u_1} and d. Type them like 2,9, with {m:u_1} first.</p>
-      <ol class="ladder"><li>Find {m:u_1} by putting {m:n=1} in the rule.</li><li>Find {m:u_2-u_1} to see what is added each time.</li></ol>
-      <ul class="wrong"><li data-if="4,7">You swapped the two numbers. The first term is {m:u_1=4*1+3}, and d is the amount added each time, which is the 4 in {m:4n}.</li></ul>
-      <div class="solution"><p>{m:u_1=4*1+3=7}. {m:u_2=4*2+3=11}, so {m:d=11-7=4}. The sequence is {m:u_(n+1)=u_n+4} with {m:u_1=7}.</p></div>
+      <p class="qtext">A sequence is given by {m:u_n=4n+3}. It can also be written as {m:u_(n+1)=u_n+d} with first term {m:u_1=a}. Find a and d. Type them like 2,9, with a first.</p>
+      <ol class="ladder"><li>Find a by putting {m:n=1} in the rule.</li><li>Find {m:u_2-u_1} to see what is added each time.</li></ol>
+      <ul class="wrong"><li data-if="4,7">You swapped the two numbers. The first term is {m:a=u_1=4*1+3}, and d is the amount added each time, which is the 4 in {m:4n}.</li></ul>
+      <div class="solution"><p>{m:u_1=4*1+3=7}. {m:u_2=4*2+3=11}, so {m:d=11-7=4}. The sequence is {m:u_(n+1)=u_n+4} with {m:u_1=a=7}.</p></div>
     </div>
   </div>
 </section>
@@ -871,7 +879,7 @@
       <ul class="options">
         <li data-correct>3n &minus; 1 = 100 gives n = 101/3, which is not a whole number, so 100 is not a term</li>
         <li data-why="The equation is 3n &minus; 1 = 100, not 3n = 100. Rounding 33.7 to a whole number does not make 100 a term: u_33 = 98 and u_34 = 101.">Nothing, because n is close to a whole number</li>
-        <li data-why="The check is on the value of n, not on the value of the term. 100 can be an allowed term only if the position n is a positive whole number.">The term 100 is too big to be in the sequence</li>
+        <li data-why="The check is on the value of n, not on the value of the term. 100 is a term only if the position n is a positive whole number.">The term 100 is too big to be in the sequence</li>
       </ul>
       <ol class="ladder"><li>Solve {m:3n-1=100} properly, and look at the answer for n.</li><li>A term sits in a position that is a whole number.</li></ol>
       <div class="solution"><p>{m:3n-1=100} gives {m:3n=101}, so {m:n=frac(101, 3)}, about 33.67. This is not a whole number, so 100 is not a term. The terms near it are {m:u_33=98} and {m:u_34=101}.</p></div>
@@ -909,14 +917,14 @@
       <div class="solution"><p>{m:2^5=32}, and {m:3*32=96}. So {m:u_5=96}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">A sequence is given by {m:u_n=n^2-10n+30}. Find the smallest value of {m:u_n}. The value of n does not have to be a whole number.</p>
+      <p class="qtext">A sequence is given by {m:u_n=n^2-10n+30}. Find the smallest term of the sequence.</p>
       <ol class="ladder"><li>Complete the square on {m:n^2-10n+30}. See <a href="quadratics.html">Quadratics</a>.</li><li>The smallest value of a squared bracket is 0.</li></ol>
       <ul class="wrong"><li data-if="55">You added 25 instead of subtracting it. Half of 10 is 5, and {m:(n-5)^2=n^2-10n+25}, so you take 25 away from 30.</li></ul>
-      <div class="solution"><p>{m:n^2-10n+30=(n-5)^2-25+30=(n-5)^2+5}. The smallest value is 5, when {m:n=5}.</p></div>
+      <div class="solution"><p>{m:n^2-10n+30=(n-5)^2-25+30=(n-5)^2+5}. The smallest value is 5, when {m:n=5}. 5 is a whole number, so {m:u_5=5} is a term.</p></div>
     </div>
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">The function f is given by {m:f(x)=x^2-3}. A sequence has {m:u_1=2} and {m:u_(n+1)=f(u_n)}. Find {m:u_3}.</p>
-      <ol class="ladder"><li>Find {m:u_2=f(2)} first.</li><li>A negative number squared is positive. Square it before you subtract.</li></ol>
+      <ol class="ladder"><li>Find {m:u_2=f(2)} first.</li><li>Then put {m:u_2} into f. Square it first, then subtract 3.</li></ol>
       <ul class="wrong"><li data-if="1">That is {m:u_2}. The question asks for {m:u_3}, which needs one more use of f.</li></ul>
       <div class="solution"><p>{m:u_2=2^2-3=1}. {m:u_3=1^2-3=-2}.</p></div>
     </div>
@@ -1013,9 +1021,9 @@
     <div class="q" data-answers="4" data-mode="value" data-marks="4">
       <p class="qtext">[4 marks] A sequence has {m:u_1=1} and {m:u_(n+1)=sqrt(2u_n+8)}. Given that the sequence is convergent, find its limit.</p>
       <ol class="ladder"><li>Call the limit L and put it in place of both terms. Square both sides.</li><li>Solve the quadratic, and then decide which solution fits the terms.</li></ol>
-      <ul class="wrong"><li data-if="-2">That solves the quadratic, but every term is a square root, so it is at least 0. A limit of {m:-2} is impossible.</li></ul>
+      <ul class="wrong"><li data-if="-2">That solves the quadratic, but every term after {m:u_1} is a square root and {m:u_1=1} is positive, so no term is negative. A limit of {m:-2} is impossible.</li></ul>
       <div class="solution">
-        <p>{m:L=sqrt(2L+8)}, so {m:L^2=2L+8} and {m:L^2-2L-8=0}. Factorise: {m:(L-4)(L+2)=0}. So {m:L=4} or {m:L=-2}. Every term is a square root, so it is not negative. The limit is 4.</p>
+        <p>{m:L=sqrt(2L+8)}, so {m:L^2=2L+8} and {m:L^2-2L-8=0}. Factorise: {m:(L-4)(L+2)=0}. So {m:L=4} or {m:L=-2}. Every term after {m:u_1} is a square root, and {m:u_1=1} is positive, so no term is negative. The limit is 4.</p>
         <ul class="markscheme">
           <li><b>M1</b> for {m:L=sqrt(2L+8)}</li>
           <li><b>M1</b> for the quadratic {m:L^2-2L-8=0}</li>
@@ -1048,9 +1056,9 @@
       <li><b>A sequence is a function on the positive whole numbers.</b> The position n is the input and {m:u_n} is the output. That is why you test whether a number is a term by solving {m:u_n=k}, and then ask whether n is a positive whole number.</li>
       <li><b>A recurrence relation applies one function again and again.</b> {m:u_(n+1)=f(u_n)} gives {m:u_2=f(u_1)}, {m:u_3=f(f(u_1))}, and so on. The starting value matters because the rule only says how to get the next term.</li>
       <li><b>Increasing and decreasing are about the difference.</b> {m:u_(n+1) > u_n} is the same as {m:u_(n+1)-u_n > 0}. If the difference is positive for every n, every step goes up, so the whole sequence goes up.</li>
-      <li><b>A periodic sequence repeats because the rule does.</b> If a rule gives each term from the one before, then once a term appears again, everything after it repeats. That is why the remainder on dividing by the order tells you the place in the block.</li>
+      <li><b>A periodic recurrence sequence repeats because the rule does.</b> If a rule gives each term from the one before, then once a term appears again, everything after it repeats. That is why the remainder on dividing by the order tells you the place in the block.</li>
       <li><b>The limit equation comes from letting n get large.</b> If {m:u_n} gets close to L, then {m:u_(n+1)} also gets close to L, because it is the next term of the same list. So {m:L=f(L)}. But the equation cannot tell you that the sequence converges. That has to be checked.</li>
-      <li><b>A rule {m:u_(n+1)=au_n+b} shrinks the distance from L when {m:-1 < a < 1}.</b> Subtract {m:L=aL+b} from {m:u_(n+1)=au_n+b} to get {m:u_(n+1)-L=a(u_n-L)}. The distance from L is multiplied by a at every step.</li>
+      <li><b>A rule {m:u_(n+1)=au_n+b} shrinks the distance from L when {m:-1 < a < 1}.</b> Subtract {m:L=aL+b} from {m:u_(n+1)=au_n+b} to get {m:u_(n+1)-L=a(u_n-L)}. The gap {m:u_n-L} is multiplied by a at every step, so the distance from L is multiplied by the size of a.</li>
       <li><b>A model is a sequence chosen for a purpose.</b> What the terms stand for, how the step is built, and where the numbers stop making sense are part of the answer, as well as the numbers themselves.</li>
     </ul>
     <h2>Common traps</h2>

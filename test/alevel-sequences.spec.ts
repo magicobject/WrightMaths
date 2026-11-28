@@ -154,25 +154,25 @@ const CHECKS: Check[] = [
   alg('Given that u_3=10 and u_6=19', '3n+1', (n) => aRule * n + bRule, [{ value: '3n', fn: (n) => aRule * n, says: /left out b/ }, { value: '3n-1', fn: (n) => aRule * n + (aRule * 3 - 10), says: /subtracted the wrong way round/ }]),
   val('u_n=(-1)^n(2n-1). Find u_5', s(alt(5)), [{ value: s(-alt(5)), says: /took \(-1\)\^5 as 1/ }]),
   // ----- 2. term-to-term rules -----
-  val('u_(n+1)=3u_n-2 with u_1=4. Find u_3', s(termOf(4, (u) => 3 * u - 2, 3)), [{ value: s(termOf(4, (u) => 3 * u - 2, 2)), says: /That is u_2/ }, { value: s(3 * (termOf(4, (u) => 3 * u - 2, 2) - 2)), says: /subtracted 2 before multiplying/ }]),
+  val('u_(n+1)=3u_n-2 with u_1=4. Find u_3', s(termOf(4, (u) => 3 * u - 2, 3)), [{ value: s(termOf(4, (u) => 3 * u - 2, 2)), says: /That is u_2/ }, { value: s(termOf(4, (u) => 3 * (u - 2), 3)), says: /subtracted 2 before multiplying/ }]),
   val('u_(n+1)=u_n^2-1 with u_1=2. Find u_3', s(termOf(2, (u) => u * u - 1, 3)), [{ value: s(termOf(2, (u) => u * u - 1, 2)), says: /That is u_2/ }, { value: s(2 * termOf(2, (u) => u * u - 1, 2) - 1), says: /doubled 3/ }]),
-  val('u_(n+1)=u_n+n with u_1=5. Find u_4', s(termOf(5, (u, n) => u + n, 4)), [{ value: s(termOf(5, (u, n) => u + n, 3) + 4), says: /added 4 to u_3/ }]),
+  val('u_(n+1)=u_n+n with u_1=5. Find u_4', s(termOf(5, (u, n) => u + n, 4)), [{ value: s(termOf(5, (u, n) => u + n, 3) + 4), says: /added 4 to u_3/ }, { value: s(termOf(5, (u, n) => u + n + 1, 4)), says: /added the position of the new term/ }]),
   val('u_(n+1)=ku_n+1 with u_1=3', s(solve((k) => 3 * k + 1 - 13)[0]), [{ value: s(3 * solve((k) => 3 * k + 1 - 13)[0]), says: /value of 3k/ }]),
   val('Given that u_3=26', s((((26 - 2) / 3) - 2) / 3), [{ value: s((26 - 2) / 3), says: /That is u_2/ }, { value: s(3 * 26 + 2), says: /rule forwards/ }]),
   val('A sequence has u_1=5 and u_(n+1)=f(u_n)', s(termOf(5, (u) => 2 * u - 3, 4)), [{ value: s(termOf(5, (u) => 2 * u - 3, 3)), says: /That is u_3/ }]),
   // ----- 3. increasing, decreasing, periodic -----
   alg('Simplify u_(n+1)-u_n', '2n+3', (n) => (n + 1) ** 2 + 2 * (n + 1) - n * n - 2 * n, [{ value: '3', fn: (n) => (n * n + 1) + 2 * (n + 1) - n * n - 2 * n, says: /\(n\+1\)\^2 as n\^2\+1/ }, { value: '2n+1', fn: (n) => (n + 1) ** 2 + 2 * n - n * n - 2 * n, says: /did not change the 2n/ }]),
   val('Find u_40', s(byBlock(cycle3, 40)), [{ value: s(cycle3[1]), says: /That is u_2/ }, { value: s(cycle3[2]), says: /That is u_3/ }]),
-  val('Find u_99', asFraction(recip3[(99 - 1) % 3]), [{ value: s(recip3[0][0]), says: /remainder is 0/ }]),
+  val('Find u_99', asFraction(recip3[(99 - 1) % 3]), [{ value: s(recip3[0][0]), says: /remainder is 0/ }, { value: '-1/2', says: /That is u_2, not the term asked for/ }]),
   val('Find the sum of the first 30 terms', s(positions((n) => byBlock(cyc352, n), 30).reduce((a, b) => a + b, 0)), [{ value: s(cyc352.reduce((a, b) => a + b, 0)), says: /sum of one block/ }]),
   val('Find the smallest value of n for which u_(n+1) > u_n', s(firstN((n) => (n + 1) ** 2 - 8 * (n + 1) > n * n - 8 * n)), [{ value: s(3), says: /rounded 3\.5 down/ }]),
   // ----- 4. convergent and divergent -----
   val('u_n=5+frac(2, n). Find the limit', s(Math.round((5 + 2 / 1e8) * 1e4) / 1e4), [{ value: s(5 + 2 / 1), says: /That is u_1/ }]),
   val('u_(n+1)=0.5u_n+4. Given that it is convergent', s(limitOf(0, (u) => 0.5 * u + 4)), [{ value: s(4), says: /value of 0\.5L/ }]),
   val('u_n=frac(6n-1, 2n+3). Find the limit', s(Math.round(((6 * 1e8 - 1) / (2 * 1e8 + 3)) * 1e4) / 1e4), [{ value: s(6), says: /only the top, 6n/ }]),
-  val('u_(n+1)=sqrt(2u_n+3)', s(limitOf(1, (u) => Math.sqrt(2 * u + 3))), [{ value: s(-1), says: /every term is a square root/ }]),
-  val('u_1=4 and u_(n+1)=2u_n-3', s(firstAbove(4, (u) => 2 * u - 3, 100)), [{ value: s(7), says: /seventh term is 67/ }]),
-  val('[Extra] A sequence has u_(n+1)=-0.5u_n+6', s(limitOf(0, (u) => -0.5 * u + 6)), [{ value: s(12), says: /took 0\.5L from both sides/ }]),
+  val('u_(n+1)=sqrt(2u_n+3)', s(limitOf(1, (u) => Math.sqrt(2 * u + 3))), [{ value: s(-1), says: /every term after u_1 is a square root/ }]),
+  val('u_1=4 and u_(n+1)=2u_n-3', s(firstAbove(4, (u) => 2 * u - 3, 100)), [{ value: s(7), says: /seventh term is 67/ }, { value: s(termOf(4, (u) => 2 * u - 3, firstAbove(4, (u) => 2 * u - 3, 100))), says: /131 is the term/ }]),
+  val('[Extra] A sequence has u_(n+1)=-0.5u_n+6', s(limitOf(0, (u) => -0.5 * u + 6)), [{ value: s(12), says: /without changing its sign/ }]),
   val('The graph shows the first four terms of a sequence with', s(limitOf(LIMIT_Q[0], (u) => 0.5 * u + cLimit)), [{ value: s(cLimit), says: /value of c/ }]),
   // ----- 5. modelling -----
   val('Find u_3 in pounds', s(Math.round(termOf(500, (u) => 1.04 * u, 3) * 100) / 100), [{ value: s(500 + 2 * 0.04 * 500), says: /twice/ }]),
@@ -181,13 +181,13 @@ const CHECKS: Check[] = [
   val('Find the first week in which the pay is more than', s(firstN((n) => 45 + 5 * n > 120)), [{ value: s(firstN((n) => 45 + 5 * n >= 120)), says: /exactly \u00a3120/ }]),
   val('The second fish farm', s(firstNegative(150, (u) => 1.2 * u - 40)), [{ value: s(firstNegative(150, (u) => 1.2 * u - 40) - 1), says: /8th term is about 20\.8/ }]),
   // ----- flip it -----
-  alg('begins 4, 9, 14, 19', '5n-1', (n) => 4 + 5 * (n - 1), [{ value: '5n', fn: (n) => 5 * n, says: /left out the constant/ }]),
+  alg('begins 4, 9, 14, 19', '5n-1', (n) => 4 + 5 * (n - 1), [{ value: '5n+4', fn: (n) => 5 * n + 4, says: /first term in as the constant/ }, { value: '5n', fn: (n) => 5 * n, says: /left out the constant/ }]),
   val('begins 3, 7, 15, 31', `${abPair[0]},${abPair[1]}`, [{ value: `${abPair[1]},${abPair[0]}`, says: /swapped a and b/ }]),
   alg('u_(n+1)=u_n+6 with u_1=2. Find u_n', '6n-4', (n) => 2 + 6 * (n - 1), [{ value: '6n+2', fn: (n) => 6 * n + 2, says: /first term in as the constant/ }]),
   val('u_n=4n+3. It can also be written', `${4 * 1 + 3},${(4 * 2 + 3) - (4 * 1 + 3)}`, [{ value: `${(4 * 2 + 3) - (4 * 1 + 3)},${4 * 1 + 3}`, says: /swapped the two numbers/ }]),
   // ----- mixed review -----
   val('u_n=3*2^n', s(3 * 2 ** 5), [{ value: s((3 * 2) ** 5), says: /raised 6 to the power 5/ }]),
-  val('u_n=n^2-10n+30. Find the smallest value', s(Math.min(...Array.from({ length: 4001 }, (_, i) => { const n = -20 + i * 0.01; return n * n - 10 * n + 30; }).map((v) => Math.round(v * 1e6) / 1e6))), [{ value: s(25 + 30), says: /added 25 instead of subtracting it/ }]),
+  val('u_n=n^2-10n+30. Find the smallest term', s(Math.min(...Array.from({ length: 4001 }, (_, i) => { const n = -20 + i * 0.01; return n * n - 10 * n + 30; }).map((v) => Math.round(v * 1e6) / 1e6))), [{ value: s(25 + 30), says: /added 25 instead of subtracting it/ }]),
   val('A sequence has u_1=2 and u_(n+1)=f(u_n)', s(termOf(2, (u) => u * u - 3, 3)), [{ value: s(termOf(2, (u) => u * u - 3, 2)), says: /That is u_2/ }]),
   val('u_n=3n^2-100. Find the smallest value of n', s(firstN((n) => 3 * n * n - 100 > 0)), [{ value: s(5), says: /5\.77/ }]),
   val('u_n=(-1)^n*n. Find the sum of the first 10 terms', s(positions((n) => (-1) ** n * n, 10).reduce((a, b) => a + b, 0)), [{ value: s(positions((n) => n, 10).reduce((a, b) => a + b, 0)), says: /ignored the signs/ }]),
@@ -196,7 +196,7 @@ const CHECKS: Check[] = [
   val('Find the sum of the first 100 terms', s(positions((n) => recip2[(n - 1) % 3][0] / recip2[(n - 1) % 3][1], 100).reduce((a, b) => a + b, 0)), [{ value: s(33 * 1.5), says: /left out the extra term/ }, { value: s(100 * 1.5), says: /multiplied the sum of one block by 100/ }]),
   val('u_n=5*3^n. Find the smallest value of n', s(firstN((n) => 5 * 3 ** n > 10000)), [{ value: s(6), says: /rounded 6\.92 down/ }]),
   val('u_n=2sin(90n deg)+1. Find u_101', s(Math.round(2 * Math.sin((90 * 101 * Math.PI) / 180) + 1)), [{ value: s(Math.round(2 * Math.sin((90 * 102 * Math.PI) / 180) + 1)), says: /That is u_2 and u_4/ }]),
-  val('u_(n+1)=sqrt(2u_n+8)', s(limitOf(1, (u) => Math.sqrt(2 * u + 8))), [{ value: s(-2), says: /every term is a square root/ }]),
+  val('u_(n+1)=sqrt(2u_n+8)', s(limitOf(1, (u) => Math.sqrt(2 * u + 8))), [{ value: s(-2), says: /every term after u_1 is a square root/ }]),
   val('Given that u_2=95, find the limit', s(limitOf(100, (u) => 0.9 * u + (95 - 0.9 * 100))), [{ value: s(95 - 0.9 * 100), says: /value of k/ }]),
 ];
 
@@ -260,7 +260,7 @@ test('students\' usual typings go through the real answer checker', async () => 
   accept('The graph shows the first four terms of a sequence with', ['4', '4.0']);
   accept('begins 3, 7, 15, 31', ['2,1', '(2,1)', '2, 1', '2 1', '2 and 1', 'a=2, b=1']);
   reject('begins 3, 7, 15, 31', ['1,2', '2', '1', '2,2']);
-  accept('u_n=4n+3. It can also be written', ['7,4', '(7,4)', '7, 4', '7 and 4']);
+  accept('u_n=4n+3. It can also be written', ['7,4', '(7,4)', '7, 4', '7 and 4', 'a=7, d=4', 'd=4, a=7']);
   reject('u_n=4n+3. It can also be written', ['4,7', '7', '4']);
   accept('begins 4, 9, 14, 19', ['5n-1', '-1+5n', '5*n-1', '5n - 1']);
   reject('begins 4, 9, 14, 19', ['5n', '5n+1', '4n+5']);
@@ -287,7 +287,9 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(correctText('Is 100 a term of the sequence')).toContain('104/7');
   const t74 = options('Is 100 a term of the sequence');
   expect(t74[1].why).toContain('u_14 = 94 while u_15 = 101');
-  expect(t74[2].why).toContain('7n = 104, not 96');
+  expect(t74[2].why).toContain('u_15 = 7 * 15 - 4 = 101, not 100');
+  expect(t74[2].text).toBe('Yes, because it is the 15th term');
+  expect(t74[2].correct).toBe(false);
   expect(100 + 4).toBe(104);
   // u_(n+1) is the next term: tested on u_1 = 2 and u_(n+1) = u_n + 3
   const seq = run(2, (u) => u + 3, 5);
@@ -568,7 +570,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
       expect(t[N - 1], `k=${k} N=${N}`).toBe(r !== 0 ? t[r - 1] : t[k - 1]);
     }
   }
-  expect(text).toContain('A periodic sequence has order k when u_(n+k)=u_n for every n >= 1, and k is the smallest such number.');
+  expect(text).toContain('A periodic sequence has order k when u_(n+k)=u_n for every n >= 1, where k is the smallest positive whole number for which this is true.');
   // a periodic sequence is divergent unless every term is the same number: no non-constant block settles
   for (const block of [[1, -1], [2, -1, 0.5], [4, 1, -2], [1, 1, 2]]) {
     const t = positions((n) => block[(n - 1) % block.length], 300);
@@ -619,7 +621,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   // the formula-sheet note, scope note and "where this goes next" paragraph
   expect(text).toContain('Formula sheet. Nothing in this topic is on the formula sheet.');
   expect(text).toMatch(/Where this goes next Everything on this page prepares for Further Pure and for university/);
-  expect(text).toContain('[Extra] No board\'s text asks for this.');
+  expect(text).toContain('[Extra] No board asks for this in the sequences topic. OCR A states a similar condition in iterative methods.');
 });
 
 // ---------- the pictures ----------
@@ -757,6 +759,15 @@ test('every label says the coordinates of its own dot, is nearest its own dot, a
       boxes.push(box);
       for (const c of m.circles) if (c.name !== l.for && c.px > box.x0 - 11 && c.px < box.x1 + 11 && c.py > box.y0 - 11 && c.py < box.y1 + 11) problems.push(`${id}: label "${l.text}" covers the dot "${c.name}"`);
       if (l.for !== 'limit' && st.hline !== undefined) { const ly = m.py(st.hline); if (ly > box.y0 - 4 && ly < box.y1 + 4) problems.push(`${id}: label "${l.text}" touches the guide line`); }
+      if (l.for !== 'limit') {
+        // a label is on its own dot's side of the n-axis and of the guide line, and its box is within 30px of the dot's edge
+        const dot = m.circles.find((c) => c.name === l.for)!;
+        for (const [name, y] of [['the n-axis', m.py(0)], ...(st.hline !== undefined ? [['the guide line', m.py(st.hline)] as [string, number]] : [])] as [string, number][]) {
+          if (Math.abs(dot.py - y) > 1 && Math.sign(l.y - 8 - y) !== Math.sign(dot.py - y)) problems.push(`${id}: label "${l.text}" is across ${name} from its dot`);
+        }
+        const gap = Math.hypot(Math.max(box.x0 - dot.px, 0, dot.px - box.x1), Math.max(box.y0 - dot.py, 0, dot.py - box.y1)) - 7;
+        if (gap > 30.5) problems.push(`${id}: label "${l.text}" is ${Math.round(gap)}px from its dot`);
+      }
       if (box.x0 < 0 || box.x1 > g.width || box.y0 < 0 || box.y1 > g.height) problems.push(`${id}: label "${l.text}" leaves the picture`);
     }
     for (let i = 0; i < boxes.length; i += 1) {
@@ -970,4 +981,26 @@ test('a hint never claims "always" or "every" for a rule that has a condition th
   const loose = keys.flatMap((k) => k.split(/(?<=\.)\s/)).filter((sent) => /\balways\b/i.test(sent));
   expect(loose).toEqual([]);
   for (const k of keys) for (const sent of k.split(/(?<=\.)\s/).filter((x) => /for every|every n/.test(x))) expect(sent, sent).toMatch(/n >= 1|every n\b|every position/);
+});
+
+test('a question that asks for two named values accepts them typed with their letters, in either order, and never reads them as the swapped slip', async () => {
+  const { matches } = await import('../public/js/book-answer.mjs');
+  let pairs = 0;
+  for (const q of questions()) {
+    const key = q.answers[0];
+    if (q.mode !== 'exact' || !/^-?[\d.]+,-?[\d.]+$/.test(key ?? '')) continue;
+    const letters = /Find (\w) and (\w)\./.exec(q.plain)?.slice(1, 3);
+    expect(letters, q.plain.slice(0, 60)).toBeTruthy();
+    pairs += 1;
+    const [v1, v2] = key.split(',');
+    const [l1, l2] = letters as string[];
+    for (const typed of [`${l1}=${v1}, ${l2}=${v2}`, `${l2}=${v2}, ${l1}=${v1}`, `${l1}=${v1} and ${l2}=${v2}`]) expect(matches(typed, q.answers, q.mode), `"${typed}" for ${q.plain.slice(0, 50)}`).toBe(true);
+    for (const w of q.wrongs) {
+      for (const slip of w.values) {
+        const [s1, s2] = slip.split(',');
+        for (const typed of [`${l1}=${s1}, ${l2}=${s2}`, `${l2}=${s2}, ${l1}=${s1}`]) expect(matches(typed, q.answers, q.mode), `slip "${typed}" for ${q.plain.slice(0, 50)}`).toBe(false);
+      }
+    }
+  }
+  expect(pairs).toBe(2);
 });

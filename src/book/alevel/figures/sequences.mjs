@@ -109,6 +109,10 @@ function place(p, id) {
     for (const other of items) if (other !== own && (!isPoint || other.point) && other.at(b.cx, b.cy) < mine + 2) return false;
     return true;
   };
+  // a label stays on its own dot's side of the n-axis and of every guide line, and within 30px of the dot's edge
+  const barriers = [py(0), ...lines.map((l) => py(l.y))];
+  const sameSide = (b, q) => barriers.every((y) => Math.sign(b.cy - y) === Math.sign(py(q.y) - y) || Math.abs(py(q.y) - y) < 1);
+  const gapToDot = (b, q) => Math.hypot(Math.max(b.x0 - px(q.x), 0, px(q.x) - b.x1), Math.max(b.y0 - py(q.y), 0, py(q.y) - b.y1)) - 7;
   const out = [];
   for (const q of all.filter((d) => d.text)) {
     const own = items.find((i) => i.name === q.name);
@@ -122,6 +126,7 @@ function place(p, id) {
     let best = null;
     for (const c of cands) {
       const b = boxOf(q.text, c.x, c.y, c.anchor);
+      if (!sameSide(b, q) || gapToDot(b, q) > 30) continue;
       if (clear(b, own, true)) { best = { ...c, b }; break; }
     }
     if (!best) throw new Error(`${id}: no place for the label of "${q.name}"`);
@@ -181,7 +186,7 @@ export const FIGURES = {
   // ---- 2. a term-to-term rule: each dot comes from the one before ----
   'sequences-doubling': () => {
     const id = 'sequences-doubling';
-    const p = sketch(id, { xmin: 0, xmax: 6, ymin: -5, ymax: 36 });
+    const p = sketch(id, { xmin: 0, xmax: 6, ymin: -3, ymax: 34, height: 720 });
     keyRow(p, id, 0, 'u_(n+1) = 2u_n + 1, u_1 = 1');
     dots(id, run(1, doubling, 5), { label: [1, 2, 3, 4, 5] });
     return finish(p, {
@@ -194,7 +199,7 @@ export const FIGURES = {
   // ---- 3. a sequence that is neither increasing nor decreasing ----
   'sequences-neither': () => {
     const id = 'sequences-neither';
-    const p = sketch(id, { xmin: 0, xmax: 7, ymin: -7, ymax: 15 });
+    const p = sketch(id, { xmin: 0, xmax: 7, ymin: -7, ymax: 15, height: 600 });
     keyRow(p, id, 0, 'u_n = n^2 - 4n');
     dots(id, range(6, quadratic), { label: [1, 2, 3, 6] });
     return finish(p, {
@@ -220,7 +225,7 @@ export const FIGURES = {
   // ---- 4. a convergent sequence: the dots close in on a dashed line ----
   'sequences-converge': () => {
     const id = 'sequences-converge';
-    const p = sketch(id, { xmin: 0, xmax: 9, ymin: -1, ymax: 8 });
+    const p = sketch(id, { xmin: 0, xmax: 9, ymin: -1, ymax: 8, height: 620 });
     keyRow(p, id, 0, 'u_1 = 1, u_(n+1) = 0.5u_n + 3');
     dots(id, run(1, halfPlus3, 8), { label: [1, 2, 3] });
     guide(p, id, { name: 'limit', y: 6, text: 'y = 6', at: [7.5, 6] });
@@ -247,7 +252,7 @@ export const FIGURES = {
   // ---- 5. a model: the amount of a medicine settles at a limit ----
   'sequences-medicine': () => {
     const id = 'sequences-medicine';
-    const p = sketch(id, { xmin: 0, xmax: 9, ymin: -30, ymax: 290 });
+    const p = sketch(id, { xmin: 0, xmax: 9, ymin: -30, ymax: 290, height: 700 });
     keyRow(p, id, 0, 'u_1 = 50, u_(n+1) = 0.8u_n + 50');
     dots(id, run(50, medicine, 8), { label: [1, 2, 3] });
     guide(p, id, { name: 'limit', y: 250, text: 'y = 250', at: [7.5, 250] });
