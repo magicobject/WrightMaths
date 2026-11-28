@@ -257,4 +257,23 @@ export const TERMS = [
     flip: 'In a box with sides a, b and c, the longest diagonal is {m:sqrt(a^2 + b^2 + c^2)}.',
     see: ['magnitude', 'three-d-axes', 'displacement'],
   },
+  {
+    id: 'space-diagonal', term: 'Space diagonal', strand: 'al-vectors', level: 'Y2', aka: ['diagonal of a cuboid', 'longest diagonal'],
+    def: 'The line that joins two opposite corners of a cuboid and passes through the inside of the box. A face has diagonals of its own, which are shorter.',
+    example: [
+      'A cuboid is 4 by 3 by 12. Its space diagonal is {m:sqrt(4^2 + 3^2 + 12^2) = sqrt(169) = 13}.',
+      'In a cuboid OABCDEFG, the space diagonal from O is {m:vec(OF)}, which is the sum of the three edge vectors from O.',
+    ],
+    watch: 'Use all three lengths. The diagonal of the bottom face uses only two of them, so it is shorter.',
+    see: ['distance-in-3d', 'magnitude'],
+  },
+  {
+    id: 'direction-angle', term: 'Angle between a vector and an axis', strand: 'al-vectors', level: 'Y2', aka: ['direction of a 3D vector', 'direction angle', 'angle with the x-axis'],
+    def: 'The angle a non-zero vector makes with the positive x-axis, y-axis or z-axis. It is between 0 and 180 degrees. Not needed for the OCR A specification.',
+    example: [
+      'For {m:a = 2i + 2j + k}: {m:abs(a) = 3}, so the angle with the x-axis has {m:cos alpha = frac(2, 3)}, and {m:alpha = 48.2deg} to 1 decimal place.',
+    ],
+    watch: 'A negative component gives an angle bigger than {m:90deg}, because its cosine is negative. A calculator gives the right angle straight away for cosine.',
+    see: ['magnitude', 'ijk-notation', 'direction-of-a-vector'],
+  },
 ];
