@@ -1833,3 +1833,39 @@ test.describe('calculator where a calculator is needed', () => {
     await expect(box.locator('.blank-status')).toContainText('All 5 right');
   });
 });
+
+test.describe('"I want to know more" panels (pilot: pythagoras, fractions, sequences)', () => {
+  const PILOT = ['pythagoras', 'fractions', 'sequences'];
+
+  test('each pilot topic has one closed panel inside Going further, with its parts and a puzzle', async ({ page }) => {
+    for (const id of PILOT) {
+      await page.goto(`/courses/gcse/${id}.html`);
+      const panel = page.locator('details.know-more');
+      await expect(panel, id).toHaveCount(1);
+      expect(await panel.evaluate((d) => (d as HTMLDetailsElement).open), `${id}: closed until asked for`).toBe(false);
+      await expect(panel.locator('summary').first()).toContainText('I want to know more');
+      await expect(panel.locator('summary').first()).toContainText('Not on the exam');
+      // Inside the Going further section, so its h3s sit under that h2 in the outline.
+      expect(await panel.evaluate((d) => d.closest('section')?.querySelector('h2')?.textContent), id).toBe('Going further');
+      await panel.locator('summary').first().click();
+      await expect(panel.locator('h3'), id).toHaveText(['Going deeper', 'Where this leads', 'Where else you will meet it', 'Something to try']);
+      expect(await panel.locator('.know-more-answer').evaluate((d) => (d as HTMLDetailsElement).open), `${id}: the puzzle answer waits`).toBe(false);
+    }
+  });
+
+  test('"Where this leads" links every topic this one unlocks, and only names A-level topics while that book is hidden', async ({ page }) => {
+    await page.goto('/courses/gcse/fractions.html');
+    const leads = page.locator('.know-more-leads');
+    for (const id of ['percentages', 'ratio', 'rearranging-formulae', 'probability-basics', 'algebraic-fractions']) {
+      await expect(leads.locator(`a[href="${id}.html"]`), id).toHaveCount(1);
+    }
+    await expect(page.locator('.know-more a[href*="a-level"]')).toHaveCount(0);
+    await expect(page.locator('.know-more-alevel li')).toHaveCount(2);
+  });
+
+  test('the panel is left out of printed worksheets', async ({ page }) => {
+    await page.goto('/courses/gcse/pythagoras.html');
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('details.know-more')).toBeHidden();
+  });
+});

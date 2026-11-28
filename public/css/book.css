@@ -641,3 +641,18 @@ section[hidden]{display:none !important;}
 
 /* Reflection figure grid lines (decorative; the labelled points carry the meaning). */
 .geo-svg .grid{stroke:#c3ccd8;stroke-width:1;fill:none;}
+
+/* "I want to know more" (src/book/extensions.mjs). Reuses existing pairings only:
+   ink on paper-dim (the search badge) and the strand colour on white (topic titles), both already checked for AA. */
+.know-more{margin:28px 0 8px;border:2px solid var(--strand,var(--navy));border-radius:12px;background:var(--white);}
+.know-more > summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--strand,var(--navy));font-size:1.05rem;}
+.know-more > summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px;}
+.know-more[open] > summary{border-bottom:1px solid var(--paper-dim);}
+.know-more > :not(summary){margin-left:16px;margin-right:16px;}
+.know-more > :last-child{margin-bottom:16px;}
+.know-more-sub{display:block;font-weight:400;font-size:.92rem;color:var(--ink-soft);margin-top:2px;}
+.know-more > :nth-child(2){margin-top:14px;}
+.know-more h3{margin-top:22px;margin-bottom:8px;}
+.know-more-answer{background:var(--paper-dim);color:var(--ink);border-radius:8px;padding:8px 12px;}
+.know-more-answer > summary{cursor:pointer;font-weight:700;}
+@media print{.know-more{display:none !important;}}
