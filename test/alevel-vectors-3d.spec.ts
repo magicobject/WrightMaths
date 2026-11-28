@@ -32,9 +32,10 @@ const tri = (v: V) => v.map((x) => String(x + 0)).join(',');
 /** The i, j, k parts of text such as "2i-j+4k" (a missing letter is a part of 0). */
 function parseIjk(text: string): V {
   const out = [0, 0, 0];
-  for (const t of text.replace(/\s+/g, '').match(/[+-]?\d*\.?\d*[ijk]/g) ?? []) {
+  for (const t of text.replace(/\s+/g, '').match(/[+-]?[\d./]*[ijk]/g) ?? []) {
     const c = t.slice(0, -1);
-    out['ijk'.indexOf(t.slice(-1))] = c === '' || c === '+' ? 1 : c === '-' ? -1 : Number(c);
+    const m = /^([+-]?)([\d.]+)(?:\/([\d.]+))?$/.exec(c);
+    out['ijk'.indexOf(t.slice(-1))] = m ? (m[1] === '-' ? -1 : 1) * Number(m[2]) / Number(m[3] ?? 1) : c === '-' ? -1 : 1;
   }
   return out;
 }
@@ -70,6 +71,9 @@ const plain = (h: string) => decode(h.replace(/<[^>]+>/g, '').replace(/\{term:[^
 function canon(t: string): number[] {
   let s = decode(t).trim().toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(/√/g, 'sqrt');
   s = s.replace(/^[a-z]{1,2}=/, '').replace(/^\((.*,.*)\)$/, '$1');
+  s = s.replace(/(?<=[\d)])(?:n|ms\^-1|ms-1)$/, '').replace(/(\d)root(\d+)/g, '$1sqrt($2)'); // a unit written after the number, and "6root2"
+  const pm = /^(?:\u00b1|\+-)(\d+)$/.exec(s);
+  if (pm) return [-Number(pm[1]), Number(pm[1])];
   const num = (e: string): number => {
     const f = e.replace(/[a-z]=/g, '').replace(/sqrt(\d+)/g, 'sqrt($1)').replace(/(\d)(?=sqrt|\()/g, '$1*').replace(/\)(?=[\d(])/g, ')*');
     return new Function('sqrt', `return (${f});`)(Math.sqrt) as number;
@@ -78,7 +82,7 @@ function canon(t: string): number[] {
   const ratio = /^(\d+):(\d+)$/.exec(s);
   if (ratio) { const g = gcd(Number(ratio[1]), Number(ratio[2])); return [Number(ratio[1]) / g, Number(ratio[2]) / g]; }
   if (/^[0-9.+\-*/^(),]*(?:sqrt[0-9.+\-*/^(),]*)*$/.test(s)) return s.split(/,(?![^(]*\))/).map(num);
-  if (/^[0-9.+\-ijk]+$/.test(s) && /[ijk]/.test(s)) return parseIjk(s);
+  if (/^[0-9.+\-ijk/]+$/.test(s) && /[ijk]/.test(s)) return parseIjk(s);
   const VALUES = [{ a: 2.3, b: -3.1, c: 1.7, d: 0.9 }, { a: -1.1, b: 4.7, c: 3.3, d: -2.6 }];
   const body = s.replace(/(\d|\))(?=[a-d(])/g, '$1*').replace(/([a-d])(?=[a-d(\d])/g, '$1*');
   return VALUES.map((v) => new Function('a', 'b', 'c', 'd', `return (${body});`)(v.a, v.b, v.c, v.d) as number);
@@ -161,7 +165,7 @@ const CHECKS: Check[] = [
   { find: 'A is the point (3, 7, -1) and B is the point (8, 2, 4)', answer: tri(sub([8, 2, 4], [3, 7, -1])), slips: [{ value: tri(sub([3, 7, -1], [8, 2, 4])), says: /vec\(BA\)/ }, { value: tri(add([3, 7, -1], [8, 2, 4])), says: /added the coordinates/ }] },
   { find: 'vec(OA)=2i+j-3k and vec(OB)=4i-2j+k', answer: ijk(sub([4, -2, 1], [2, 1, -3])), slips: [{ value: ijk(sub([2, 1, -3], [4, -2, 1])), says: /vec\(BA\)/ }, { value: ijk(add([2, 1, -3], [4, -2, 1])), says: /added the position vectors/ }] },
   { find: 'distance between P (-1, 2, 5) and Q (3, -2, 7)', answer: String(mag(sub([3, -2, 7], [-1, 2, 5]))), slips: [{ value: String(4 + 4 + 2), says: /added the differences/ }, { value: String(mag(sub([3, -2, 7], [-1, 2, 5])) ** 2), says: /distance squared/ }] },
-  { find: 'exact length of AB, where A is (1, 1, 1)', answer: isqrt(mag(sub([4, 3, -1], [1, 1, 1])) ** 2), slips: [{ value: String(3 + 2 + 2), says: /added the differences/ }, { value: String(Math.sqrt(9 + 4 - 4)), says: /\(-2\)\^2 as -4/ }] },
+  { find: 'exact length of AB, where A is (1, 1, 1)', answer: isqrt(mag(sub([4, 3, -1], [1, 1, 1])) ** 2), slips: [{ value: String(3 + 2 + 2), says: /added the sizes of the differences, 3 \+ 2 \+ 2/ }, { value: String(Math.sqrt(9 + 4 - 4)), says: /\(-2\)\^2 as -4/ }] },
   { find: 'Find the position vector of the midpoint of AB', answer: tri(mul(0.5, add([2, -4, 6], [8, 0, -2]))), slips: [{ value: tri(add([2, -4, 6], [8, 0, -2])), says: /a \+ b\. Halve it/ }, { value: tri(mul(0.5, sub([8, 0, -2], [2, -4, 6]))), says: /half of vec\(AB\)/ }] },
   { find: 'A is (1, -2, 3) and B is (10, 7, -3). The point P is on AB', answer: tri(add([1, -2, 3], mul(1 / 3, sub([10, 7, -3], [1, -2, 3])))), slips: [{ value: tri(add([1, -2, 3], mul(2 / 3, sub([10, 7, -3], [1, -2, 3])))), says: /2 parts out of 3/ }, { value: tri(mul(1 / 3, sub([10, 7, -3], [1, -2, 3]))), says: /vec\(AP\)/ }] },
   { find: 'vec(AB) is col(-2, 5, 1) and A is the point (3, 0, -4)', answer: tri(add([3, 0, -4], [-2, 5, 1])), slips: [{ value: tri(sub([3, 0, -4], [-2, 5, 1])), says: /subtracted the vector/ }, { value: tri([-2, 5, 1]), says: /the vector, not the point/ }] },
@@ -177,7 +181,7 @@ const CHECKS: Check[] = [
   { find: 'Find vec(VA) in i, j, k notation', answer: ijk(sub(PYR.A, PYR.V)), slips: [{ value: ijk(sub(PYR.V, PYR.A)), says: /vec\(AV\)/ }, { value: ijk(add(PYR.A, PYR.V)), says: /added the position vectors/ }] },
   { find: 'exact length of the edge VA', answer: isqrt(mag(sub(PYR.A, PYR.V)) ** 2), slips: [{ value: String(2 + 2 + 5), says: /ignoring the signs/ }, { value: isqrt(4 + 4 + 5), says: /did not square the 5/ }] },
   { find: 'magnitude of the resultant force, in newtons', answer: String(mag(add([3, -1, 2], [-1, 5, 2]))), slips: [{ value: sig3(mag([3, -1, 2]) + mag([-1, 5, 2])), says: /added the magnitudes/ }] },
-  { find: 'Find its speed in m/s', answer: String(mag([6, -2, 3])), slips: [{ value: String(6 + 2 + 3), says: /added the parts/ }] },
+  { find: 'Find its speed in m/s', answer: String(mag([6, 2, -3])), slips: [{ value: String(6 + 2 + 3), says: /added the sizes of the parts/ }, { value: String(6 + 2 - 3), says: /You added the parts/ }] },
   // flip
   { find: 'The distance AB is 13. Find the two possible values of k', answer: list(roots((k) => mag(sub([4, k, 15], [1, -2, 3])) - 13)), slips: [{ value: '2', says: /one of two values/ }, { value: '-6', says: /one of two values/ }] },
   { find: 'magnitude 21 in the same direction as col(2, -3, 6)', answer: tri(mul(21 / mag([2, -3, 6]), [2, -3, 6])), slips: [{ value: tri(mul(21, [2, -3, 6])), says: /multiplied by 21/ }, { value: unit([2, -3, 6]), says: /unit vector/ }] },
@@ -195,6 +199,23 @@ const CHECKS: Check[] = [
   { find: 'Find vec(OQ) in terms of a and b', answer: (() => { const a = [1, 0]; const b = [0, 1]; const P = add(a, mul(2 / 3, sub(b, a))); const Q = mul(0.5, P); return combo(Q, ['a', 'b']); })(), slips: [{ value: combo(add([1, 0], mul(2 / 3, [-1, 1])), ['a', 'b']), says: /That is vec\(OP\)/ }, { value: combo(mul(0.5, add([1, 0], mul(1 / 3, [-1, 1]))), ['a', 'b']), says: /swapped the ratio/ }] },
   { find: 'Find the exact magnitude of F_3', answer: (() => { const F3 = mul(-1, add([2, -1, 3], [-1, 4, -5])); return isqrt(mag(F3) ** 2); })(), slips: [{ value: '0', says: /resultant of all three forces is zero/ }] },
 ];
+
+// the conversion questions say what the other form is; every exact key has its decimal slip; every 3 s.f. key has its exact slip
+const more = (find: string, ...slips: Slip[]) => CHECKS.find((c) => c.find === find)!.slips!.push(...slips);
+more('Write col(2, -3, 5) in i, j, k notation', { value: tri([2, -3, 5]), says: /That is the column vector/ });
+more('Write 3i-2k as a column vector', { value: '3i-2k', says: /That is the i, j, k form/ });
+const DECIMAL = /That is the decimal value\. The question asks for the exact value/;
+const EXACT = /That is the exact value\. Give it to 3 significant figures/;
+more('Write sqrt(72) in the form', { value: dp(Math.sqrt(72), 2), says: DECIMAL }, { value: '36root2', says: /square root of 36 is 6/ });
+more('exact magnitude of 3i-j+5k', { value: dp(Math.sqrt(35), 2), says: DECIMAL });
+more('exact length of AB, where A is (1, 1, 1)', { value: dp(Math.sqrt(17), 2), says: DECIMAL });
+more('exact length of the edge VA', { value: dp(Math.sqrt(33), 2), says: DECIMAL });
+more('Find the exact value of |p + 2q|', { value: sig3(Math.sqrt(41)), says: DECIMAL });
+more('Find the exact magnitude of F_3', { value: sig3(Math.sqrt(14)), says: DECIMAL });
+more('Find |a| when a = 2i - 7j + 4k', { value: 'sqrt(69)', says: EXACT });
+more('find |a + b| to 3 significant figures', { value: 'sqrt(51)', says: EXACT });
+more('Find |vec(OM)| to 3 significant figures', { value: 'sqrt(18)', says: EXACT });
+more('angle between the diagonal OF and the base OABC', { value: dp(deg(Math.atan(2 / 4)), 1), says: /used OA, 4/ });
 
 test('every typed key is recomputed, and every wrong-answer value is tied to the slip its message names', async () => {
   const { matches } = await import('../public/js/book-answer.mjs');
@@ -214,7 +235,7 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
       li.claimed = true;
       if (!s.says.test(plain(li.text))) problems.push(`${c.find}: the message for "${s.value}" does not name the slip ${s.says}: ${plain(li.text).slice(0, 90)}`);
       if (matches(s.value, q.answers, q.mode)) problems.push(`${c.find}: the slip value "${s.value}" is also a right answer`);
-      if (sameValue(s.value, c.answer)) problems.push(`${c.find}: the slip value "${s.value}" is really right`);
+      if (sameValue(s.value, c.answer) && !/column vector|i, j, k form/.test(s.says.source)) problems.push(`${c.find}: the slip value "${s.value}" is really right`);
       for (const v of li.values) if (!sameValue(v, s.value, 0.01)) problems.push(`${c.find}: "${v}" is listed with the slip but is not the slip value "${s.value}"`);
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
@@ -520,7 +541,10 @@ test('the general rules on the page are true, and each rule sentence is on the p
     'If a part of a is 0, the matching part of b must be 0 as well, because k*0=0.',
     'three distinct points A, B and C are collinear when vec(AC)=k vec(AB) for some number k.',
     'If k is between 0 and 1, then C is between A and B. If k is more than 1, then C is beyond B. If k is negative, then C is on the other side of A.',
-    'A four-sided shape ABCD, with the corners in that order, is a parallelogram when vec(AB)=vec(DC). Then d=a+c-b.',
+    'A four-sided shape ABCD, with the corners in that order, is a parallelogram when A, B and C are not on one line and vec(AB)=vec(DC). Then d=a+c-b.',
+    'A positive number keeps the direction and multiplies the length by that number. A negative number also reverses the direction.',
+    'This layout is called right-handed.',
+    'four facts for any two points A and B',
     'If P is on the line AB, between A and B, with AP : PB = m : n, then P is frac(m, m+n) of the way from A to B',
     'It works in space because every triangle lies in one flat plane. You do not need the scalar product.',
     'Take both roots: a missing part can be positive or negative.',
@@ -552,7 +576,7 @@ test('no hint gives the answer, and a "Type it like" example is never the key', 
 
 // ---------- the pictures ----------
 type Pt = [number, number];
-type Seg = { name: string; kind: 'vec' | 'guide' | 'edge'; from: V; vec: V; tail: Pt; tip: Pt };
+type Seg = { name: string; kind: 'vec' | 'guide' | 'edge'; cls: string; from: V; vec: V; tail: Pt; tip: Pt };
 type Circle = { name: string; c: Pt };
 type Lbl = { for: string; x: number; y: number; anchor: string; text: string };
 const S = 0.6 * Math.SQRT1_2;
@@ -561,9 +585,9 @@ const S = 0.6 * Math.SQRT1_2;
 function measure(svg: string) {
   const num = (s: string) => s.split(',').map(Number);
   const segs: Seg[] = [];
-  for (const m of svg.matchAll(/<g class="vec" data-name="([^"]*)" data-from="([^"]*)" data-vec="([^"]*)"><line class="[^"]*" x1="([\d.-]+)" y1="([\d.-]+)" x2="[\d.-]+" y2="[\d.-]+"\/><polygon points="([\d.-]+),([\d.-]+) /g)) segs.push({ name: m[1], kind: 'vec', from: num(m[2]), vec: num(m[3]), tail: [+m[4], +m[5]], tip: [+m[6], +m[7]] });
-  for (const m of svg.matchAll(/<line class="guide" data-name="([^"]*)" data-from="([^"]*)" data-vec="([^"]*)" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)) segs.push({ name: m[1], kind: 'guide', from: num(m[2]), vec: num(m[3]), tail: [+m[4], +m[5]], tip: [+m[6], +m[7]] });
-  for (const m of svg.matchAll(/<line class="(?:line|guide)" data-edge="([^"]*)" data-from="([^"]*)" data-to="([^"]*)" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)) segs.push({ name: m[1], kind: 'edge', from: num(m[2]), vec: sub(num(m[3]), num(m[2])), tail: [+m[4], +m[5]], tip: [+m[6], +m[7]] });
+  for (const m of svg.matchAll(/<g class="vec" data-name="([^"]*)" data-from="([^"]*)" data-vec="([^"]*)"><line class="([^"]*)" x1="([\d.-]+)" y1="([\d.-]+)" x2="[\d.-]+" y2="[\d.-]+"\/><polygon points="([\d.-]+),([\d.-]+) /g)) segs.push({ name: m[1], kind: 'vec', cls: m[4], from: num(m[2]), vec: num(m[3]), tail: [+m[5], +m[6]], tip: [+m[7], +m[8]] });
+  for (const m of svg.matchAll(/<line class="guide" data-name="([^"]*)" data-from="([^"]*)" data-vec="([^"]*)" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)) segs.push({ name: m[1], kind: 'guide', cls: 'guide', from: num(m[2]), vec: num(m[3]), tail: [+m[4], +m[5]], tip: [+m[6], +m[7]] });
+  for (const m of svg.matchAll(/<line class="(line|guide)" data-edge="([^"]*)" data-from="([^"]*)" data-to="([^"]*)" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)) segs.push({ name: m[2], kind: 'edge', cls: m[1], from: num(m[3]), vec: sub(num(m[4]), num(m[3])), tail: [+m[5], +m[6]], tip: [+m[7], +m[8]] });
   const circles: Circle[] = [...svg.matchAll(/<circle class="pt" data-name="([^"]*)" cx="([\d.-]+)" cy="([\d.-]+)" r="7"\/>/g)].map((m) => ({ name: m[1], c: [+m[2], +m[3]] as Pt }));
   const axes = [...svg.matchAll(/<line class="axis" data-axis="(\w)" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)].map((m) => ({ axis: m[1], a: [+m[2], +m[3]] as Pt, b: [+m[4], +m[5]] as Pt }));
   const ticks = [...svg.matchAll(/<line class="tick" data-axis="(\w)" data-n="(\d+)" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)].map((m) => ({ axis: m[1], n: Number(m[2]), c: [(+m[3] + +m[5]) / 2, (+m[4] + +m[6]) / 2] as Pt }));
@@ -977,11 +1001,13 @@ test('every word in the "Words you need" strip and every {term:} on the page is 
 
 test('the formula is marked Learn, the board note names OCR A, and the direction questions carry the flag', () => {
   const text = plain(SOURCE);
+  expect(text).not.toContain('all the boards');
+  expect(text).toContain('Five reminders.');
   expect(text).toContain('A formula marked [Learn] is not on the exam formula sheet, so you must remember it.');
   expect(text).toContain('the magnitude of a vector in three dimensions. [Learn]');
   expect(text).toContain('[Not needed for OCR A]');
   expect((SOURCE.match(/<b>\[Not needed for OCR A\]<\/b> Find the angle/g) ?? []).length).toBe(2);
-  expect(SOURCE).toContain('<b>[OCR]</b> OCR A does not ask for the direction of a three-dimensional vector, so you can skip this part if that is your board.');
+  expect(SOURCE).toContain('<b>[Not needed for OCR A]</b> OCR A does not ask for the direction of a three-dimensional vector, so you can skip this part if that is your board.');
   // the Extra is labelled and says it is not needed for any exam
   expect(text).toContain('Extra (not needed for any exam).');
 });
@@ -1000,4 +1026,117 @@ test('no slip leaves a hint or message that gives the answer to another question
     const text = plain(w.text);
     expect(text.length, `${q.plain.slice(0, 40)} -> ${text.slice(0, 40)}`).toBeLessThan(260);
   }
+});
+
+// ---------- review additions ----------
+test('a vector key accepts both the column form and the i, j, k form, except the two conversion questions', async () => {
+  const { matches } = await import('../public/js/book-answer.mjs');
+  const conversions = ['Write col(2, -3, 5) in i, j, k notation', 'Write 3i-2k as a column vector', 'Write down the coordinates of the point P shown'];
+  let checked = 0;
+  for (const q of questions()) {
+    if (q.answers.length === 0 || conversions.some((c) => q.plain.includes(c))) continue;
+    const key = q.answers[0].replace(/\s+/g, '');
+    if (/^\(?-?[\d./]+(?:,-?[\d./]+){2}\)?$/.test(key)) {
+      checked += 1;
+      expect(matches(combo(canon(key), ['i', 'j', 'k']), q.answers, q.mode), `${q.plain.slice(0, 50)}: the i, j, k form of ${key}`).toBe(true);
+    } else if (/[ijk]/.test(key) && /^[-+\d./ijk]+$/.test(key) && /k/.test(key)) {
+      checked += 1;
+      expect(matches(tri(canon(key)), q.answers, q.mode), `${q.plain.slice(0, 50)}: the column form of ${key}`).toBe(true);
+    }
+  }
+  expect(checked).toBeGreaterThanOrEqual(19);
+});
+
+test('units, "6root2" and a plus or minus sign are accepted where they are meant to be', async () => {
+  const { matches } = await import('../public/js/book-answer.mjs');
+  const qs = questions();
+  const q = (find: string) => qs.find((x) => x.plain.includes(find))!;
+  const accept = (find: string, typings: string[]) => { for (const t of typings) expect(matches(t, q(find).answers, q(find).mode), `"${t}" for ${find}`).toBe(true); };
+  accept('magnitude of the resultant force, in newtons', ['6', '6 N', '6N']);
+  accept('Find its speed in m/s', ['7', '7 m/s', '7ms^-1', '7 ms^-1', '7ms-1']);
+  accept('Find the exact magnitude of F_3', ['sqrt(14)', 'sqrt(14) N', 'sqrt(14)N', '√14 N']);
+  accept('Write sqrt(72) in the form', ['6root2', '6 root 2']);
+  accept('Solve x^2=49', ['±7', '+-7']);
+});
+
+test('in every "Now you finish it" step, no blank\'s answer is printed in the maths of the same step', () => {
+  const faded = SOURCE.split('<div class="worked faded">').slice(1).map((b) => b.split('</details>')[0]);
+  expect(faded.length).toBe(7);
+  let steps = 0;
+  for (const box of faded) {
+    for (const li of box.split(/<li>/).slice(1).map((x) => x.split('</li>')[0])) {
+      const keys = [...li.matchAll(/class="blank" data-answers="([^"]*)"/g)].map((m) => m[1]);
+      if (keys.length === 0) continue;
+      steps += 1;
+      const maths = [...li.matchAll(/\{m:([^}]*)\}/g)].map((m) => m[1].replace(/frac\((-?\d+), (\d+)\)/g, '$1/$2')).join(' ');
+      for (const key of keys) {
+        const re = new RegExp(`(^|[^\\d./])${key.replace(/[./^]/g, '\\$&')}($|[^\\d./])`);
+        expect(re.test(maths), `the key ${key} is printed in: ${maths}`).toBe(false);
+      }
+    }
+  }
+  expect(steps).toBeGreaterThanOrEqual(12);
+});
+
+test('in every magnitude question neither the signed sum of the parts nor the sum of their sizes is the key', () => {
+  const cases: [string, V][] = [['Find the magnitude of col(-6, 8)', [-6, 8]], ['Find the magnitude of col(2, 3, 6)', [2, 3, 6]], ['exact magnitude of 3i-j+5k', [3, -1, 5]], ['Find |a| when a = 2i - 7j + 4k', [2, -7, 4]], ['distance between P (-1, 2, 5)', [4, -4, 2]], ['exact length of AB, where A is (1, 1, 1)', [3, 2, -2]], ['exact length of the edge VA', [2, -2, -5]], ['magnitude of the resultant force', [2, 4, 4]], ['Find its speed in m/s', [6, 2, -3]], ['find |a + b|', [1, 7, 1]], ['Find |vec(OM)|', [4, 1, 1]], ['Find the exact value of |p + 2q|', [4, 5, 0]], ['Find the exact magnitude of F_3', [-1, -3, 2]]];
+  for (const [find, v] of cases) {
+    const q = questions().find((x) => x.plain.includes(find))!;
+    const key = canon(q.answers[0])[0];
+    expect(close(key, mag(v), 1e-2), find).toBe(true);
+    expect(close(key, v.reduce((a, b) => a + b, 0), 1e-2), `${find}: the signed sum is the key`).toBe(false);
+    expect(close(key, v.reduce((a, b) => a + Math.abs(b), 0), 1e-2), `${find}: the sum of sizes is the key`).toBe(false);
+  }
+});
+
+test('every exact square-root key has its 3 significant figure decimal among the slips', async () => {
+  const { matches } = await import('../public/js/book-answer.mjs');
+  let n = 0;
+  for (const q of questions()) {
+    if (!/sqrt/.test(q.answers[0] ?? '') || q.type === 'mc') continue;
+    n += 1;
+    const dec = sig3(canon(q.answers[0])[0]);
+    expect(q.wrongs.some((w) => matches(dec, w.values, q.mode)), `${q.plain.slice(0, 50)}: ${dec}`).toBe(true);
+    expect(matches(dec, q.answers, q.mode), `${dec} must not be accepted`).toBe(false);
+  }
+  expect(n).toBe(6);
+});
+
+test('every edge and arrow that is hidden behind its solid is dashed, and every other one is solid (the viewing direction follows from the drawing rule)', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/vectors-3d.mjs');
+  // the picture is an orthogonal view along the direction that the drawing rule sends to a point: (x, y, z) with y = S x and z = S x
+  const view: V = [1, S, S];
+  const solids: Record<string, string[][]> = {
+    'vectors-3d-cuboid': [['O', 'A', 'B', 'C'], ['D', 'E', 'F', 'G'], ['O', 'A', 'E', 'D'], ['C', 'B', 'F', 'G'], ['O', 'C', 'G', 'D'], ['A', 'B', 'F', 'E']],
+    'vectors-3d-q-cuboid': [['O', 'A', 'B', 'C'], ['D', 'E', 'F', 'G'], ['O', 'A', 'E', 'D'], ['C', 'B', 'F', 'G'], ['O', 'C', 'G', 'D'], ['A', 'B', 'F', 'E']],
+    'vectors-3d-pyramid': [['O', 'A', 'B', 'C'], ['O', 'A', 'V'], ['A', 'B', 'V'], ['B', 'C', 'V'], ['C', 'O', 'V']],
+  };
+  const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  let checked = 0;
+  let dashed = 0;
+  for (const [id, faces] of Object.entries(solids)) {
+    const pts = STATED[id].points!;
+    const names = Object.keys(pts);
+    const centre = mul(1 / names.length, names.reduce((acc, n) => add(acc, pts[n]), [0, 0, 0]));
+    const visible = faces.map((f) => {
+      const [p0, p1, p2] = f.map((n) => pts[n]);
+      let normal = cross(sub(p1, p0), sub(p2, p0));
+      if (dot(normal, sub(p0, centre)) < 0) normal = mul(-1, normal); // point it away from the inside
+      expect(Math.abs(dot(normal, view)), `${id}: a face edge-on`).toBeGreaterThan(1e-6);
+      return dot(normal, view) > 0;
+    });
+    const hiddenEdge = (a: string, b: string) => faces.every((f, i) => !(f.includes(a) && f.includes(b)) || !visible[i]);
+    const nameAt = (v: V) => names.find((n) => pts[n].join() === v.join())!;
+    const svg = (FIGURES as Record<string, () => string>)[id]();
+    for (const sg of measure(svg).segs.filter((x) => x.kind === 'edge' || x.kind === 'vec')) {
+      const a = nameAt(sg.from);
+      const b = nameAt(add(sg.from, sg.vec));
+      checked += 1;
+      const isDashed = sg.cls === 'guide' || sg.cls === 'curve-b';
+      if (isDashed) dashed += 1;
+      expect(isDashed, `${id}: ${a}${b} is ${hiddenEdge(a, b) ? 'hidden, so it must be dashed' : 'visible, so it must be solid'}`).toBe(hiddenEdge(a, b));
+    }
+  }
+  expect(checked).toBeGreaterThan(25);
+  expect(dashed).toBe(3 + 3 + 3); // the cuboids: CB, CG and the arrow c. the pyramid: VO and the arrows a and c
 });

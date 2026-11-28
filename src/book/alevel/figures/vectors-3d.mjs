@@ -99,7 +99,8 @@ function drawAxes(st, axes, tickLabels, letters) {
 
 /** An arrow from `from` by the 3D vector `vec`. `text` is its label, placed beside the point `t` of the way along it. */
 function arrow(st, o) { st.defs.push({ pts: [o.from, o.from.map((c, i) => c + o.vec[i])], run: () => drawArrow(st, o) }); }
-function drawArrow(st, { name, from, vec, cls = 'curve', text = '', t = 0.5, head = 24 }) {
+function drawArrow(st, { name, from, vec, cls: wanted = 'curve', hidden = false, text = '', t = 0.5, head = 24 }) {
+  const cls = hidden ? 'curve-b' : wanted; // an arrow along an edge that is hidden behind the solid is dashed, like the hidden edges
   const { p, px } = st;
   const tail = px(from);
   const tip = px(from.map((c, i) => c + vec[i]));
@@ -308,8 +309,8 @@ export const FIGURES = {
     const C = r(0, 4, 0);
     const V = r(2, 2, 5);
     const st = scene(id, {});
-    arrow(st, { name: 'a', from: O, vec: A, text: 'a' });
-    arrow(st, { name: 'c', from: O, vec: C, text: 'c' });
+    arrow(st, { name: 'a', from: O, vec: A, text: 'a', hidden: true });
+    arrow(st, { name: 'c', from: O, vec: C, text: 'c', hidden: true });
     edge(st, { name: 'AB', from: A, to: B });
     edge(st, { name: 'CB', from: C, to: B });
     edge(st, { name: 'VA', from: V, to: A });
@@ -322,7 +323,7 @@ export const FIGURES = {
     mark(st, { name: 'B', at: B, text: 'B' });
     mark(st, { name: 'C', at: C, text: 'C' });
     mark(st, { name: 'V', at: V, text: 'V' });
-    return finish(st, { title: 'A square-based pyramid OABCV', desc: 'A pyramid with a square base OABC lying flat, and the point V above the middle of the base. The corners are O at (0, 0, 0), A at (4, 0, 0), B at (4, 4, 0), C at (0, 4, 0) and V at (2, 2, 5). The arrows a and c go from O to A and from O to C. Solid lines join V to A, B and C, and a dashed line joins V to O. A dashed upright line shows the height of V above the middle of the base.' });
+    return finish(st, { title: 'A square-based pyramid OABCV', desc: 'A pyramid with a square base OABC lying flat, and the point V above the middle of the base. The corners are O at (0, 0, 0), A at (4, 0, 0), B at (4, 4, 0), C at (0, 4, 0) and V at (2, 2, 5). The arrows a and c go from O to A and from O to C. Solid lines join V to A, B and C, and a dashed line joins V to O. The arrows a and c lie along edges at the back of the base, so they are dashed. A dashed upright line shows the height of V above the middle of the base.' });
   },
 
   // ---- the flip: from a length back to a missing component ----
@@ -368,11 +369,11 @@ function cuboid(id, { labelled }) {
   const st = scene(id, {});
   for (const [name, from, to, hidden] of [['AB', A, B], ['AE', A, E], ['BF', B, F], ['DE', D, E], ['EF', E, F], ['FG', F, G], ['GD', G, D], ['CB', C, B, true], ['CG', C, G, true]]) edge(st, { name, from, to, hidden });
   arrow(st, { name: 'a', from: O, vec: sub3(A, O), text: 'a' });
-  arrow(st, { name: 'c', from: O, vec: sub3(C, O), text: 'c' });
+  arrow(st, { name: 'c', from: O, vec: sub3(C, O), text: 'c', hidden: true });
   arrow(st, { name: 'd', from: O, vec: sub3(D, O), text: 'd' });
   for (const [name, at] of Object.entries({ O, A, B, C, D, E, F, G })) mark(st, { name, at, text: name });
   const dims = labelled ? 'OA is 4 long, OC is 3 long and OD is 2 long. ' : '';
-  return finish(st, { title: labelled ? 'A cuboid OABCDEFG, 4 by 3 by 2' : 'A cuboid OABCDEFG with the arrows a, c and d', desc: `A cuboid drawn with the corner O at the front, bottom, left. The corners O, A, B and C go round the bottom face, and D, E, F and G are straight above them. ${dims}The arrow a goes from O to A, along the bottom front edge. The arrow c goes from O to C, along the bottom left edge, away from you. The arrow d goes from O to D, straight up. The corner C is hidden at the back, so its edges are dashed.` });
+  return finish(st, { title: labelled ? 'A cuboid OABCDEFG, 4 by 3 by 2' : 'A cuboid OABCDEFG with the arrows a, c and d', desc: `A cuboid drawn with the corner O at the front, bottom, left. The corners O, A, B and C go round the bottom face, and D, E, F and G are straight above them. ${dims}The arrow a goes from O to A, along the bottom front edge. The arrow c goes from O to C, along the bottom left edge, away from you. The arrow d goes from O to D, straight up. The corner C is hidden at the back, so the three edges that meet at C, including the arrow c, are dashed.` });
 }
 
 /** A flat right-angled triangle: the plane through the x-axis and a vector. It is drawn as it really is, with no foreshortening. */
