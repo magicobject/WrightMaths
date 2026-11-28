@@ -207,6 +207,9 @@ const intCount = (pred: (n: number) => boolean) => Array.from({ length: 61 }, (_
 /** Words such as none and no solution are listed together for one slip: treat them as the same. */
 const words = (c: Check): Check => ({ ...c, same: (a, b) => (/^(none|no solutions?)$/.test(a) && /^(none|no solutions?)$/.test(b)) || c.same(a, b) });
 
+/** Several values listed together for one slip (each root alone) are treated as the same slip. */
+const oneOf = (group: string[], c: Check): Check => ({ ...c, same: (a, b) => (group.includes(a) && group.includes(b)) || c.same(a, b) });
+
 const CHECKS: Check[] = [
   // ----- warm-up and recap -----
   val('Work out f(-2)', String(fWarm(-2)), [{ value: String(3 * -2 + 7), says: /added 7/ }, { value: String(-2 - 7), says: /left out the multiplication by 3/ }]),
@@ -261,7 +264,7 @@ const CHECKS: Check[] = [
   set('Find the range of gf', rangeSet(gfF, BIG), rangeString('gf(x)', gfF, BIG, 'open'), [{ value: rangeString('gf(x)', (x) => A(x - 3), BIG, 'open'), says: /range of f/ }, { value: 'gf(x)>1', says: /output 1 is reached/ }]),
   // ----- 8. a modulus on both sides -----
   val('Solve abs(x-1)=abs(x+5)', typedList(solve((x) => A(x - 1) - A(x + 5))), [{ value: String(-solve((x) => A(x - 1) - A(x + 5))[0]), says: /Check the sign/ }]),
-  val('Solve abs(2x+1)=abs(x-4)', typedList(solve((x) => A(2 * x + 1) - A(x - 4))), [{ value: String(solve((x) => A(2 * x + 1) - A(x - 4))[1]), says: /one of the two solutions/ }, { value: typedList(solve((x) => A(2 * x + 1) - A(x - 4)).map((r) => -r)), says: /signs the wrong way round/ }]),
+  oneOf(['1', '-5'], val('Solve abs(2x+1)=abs(x-4)', typedList(solve((x) => A(2 * x + 1) - A(x - 4))), [{ value: String(solve((x) => A(2 * x + 1) - A(x - 4))[1]), says: /one of the two solutions/ }, { value: String(solve((x) => A(2 * x + 1) - A(x - 4))[0]), says: /one of the two solutions/ }, { value: typedList(solve((x) => A(2 * x + 1) - A(x - 4)).map((r) => -r)), says: /signs the wrong way round/ }])),
   set('Solve abs(x-2) < abs(x+4)', (x) => A(x - 2) < A(x + 4), setString((x) => A(x - 2) < A(x + 4)), [{ value: setString((x) => A(x - 2) > A(x + 4)), says: /sign the wrong way round/ }, { value: setString((x) => A(x - 2) <= A(x + 4)), says: /sign is strict/ }]),
   set('Solve abs(2x-3) >= abs(x)', (x) => A(2 * x - 3) >= A(x), setString((x) => A(2 * x - 3) >= A(x)), [{ value: setString((x) => A(2 * x - 3) <= A(x)), says: /abs\(2x-3\) <= abs\(x\)/ }, { value: setString((x) => A(2 * x - 3) > A(x)), says: /end points are included/ }]),
   val('Solve abs(x+3)=abs(x-3)', typedList(solve((x) => A(x + 3) - A(x - 3))), [{ value: typedList(solve((x) => A(x) - 3)), says: /solved abs\(x\)=3/ }]),
@@ -716,7 +719,13 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect(samePred(setPred('x>-1'), (x) => A(x - 1) < A(x + 3))).toBe(true);
   expect(text).toContain('for any real numbers a and b, abs(a)=abs(b) means the same as a^2=b^2.');
   expect(text).toContain('Squaring is allowed here because both sides are 0 or positive.');
-  expect(text).toContain('Equations and inequalities with a modulus on both sides are in lesson 8.');
+  expect(text).toContain('Lesson 8 covers equations and inequalities with a modulus on both sides.');
+  expect(text).not.toContain('closer to a than b is');
+  expect(text).toContain('In words, x is less than b away from a.');
+  expect(text).toContain('to say that x is less than b away from a.');
+  expect(text).toContain('Last, you solve equations and inequalities with a modulus on both sides, by squaring.');
+  expect(text).toContain('A measurement can be written in the same way, with <=.');
+  expect(text).toContain('[Extra for AQA and Edexcel] If you take OCR, you need this lesson');
   expect(text).toContain('At most 0.4 from 50 means abs(L-50) <= 0.4.');
   expect(text).toContain('y=abs(x-p)+q is the V y=abs(x) moved p to the right and q up');
   // |u| < k is -k < u < k and |u| > k is u < -k or u > k, for k > 0; for k < 0 the first has no solution and the second is always true

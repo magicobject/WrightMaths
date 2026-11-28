@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Algebra &middot; Year 2</span>
       <h1>The modulus function</h1>
-      <p class="lead">The modulus of a number is its size, with its sign ignored. It is how far the number is from 0 on a number line. This page starts with that idea and widens it to the distance between any two numbers. You sketch the V-shaped graph of {m:y=abs(ax+b)}. You solve equations and inequalities that have one modulus in them. You use {m:abs(x-a) < b} to say that x is closer to a than b is. At the end you treat the modulus as a function, with a range, composites and an inverse.</p>
-      <p class="where-use"><b>Where you will use this:</b> in Locating roots and in Iterative methods, where you say that an answer is within a small distance of the true value. Any question with bars round an expression in it, whether it says &ldquo;solve&rdquo;, &ldquo;sketch&rdquo; or &ldquo;find the range&rdquo;, uses the rules on this page, as long as it has one modulus in it. Equations and inequalities with a modulus on both sides are in lesson 8.</p>
+      <p class="lead">The modulus of a number is its size, with its sign ignored. It is how far the number is from 0 on a number line. This page starts with that idea and widens it to the distance between any two numbers. You sketch the V-shaped graph of {m:y=abs(ax+b)}. You solve equations and inequalities that have one modulus in them. You use {m:abs(x-a) < b} to say that x is less than b away from a. Then you treat the modulus as a function, with a range, composites and an inverse. Last, you solve equations and inequalities with a modulus on both sides, by squaring.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Locating roots and in Iterative methods, where you say that an answer is within a small distance of the true value. Any question with bars round an expression in it, whether it says &ldquo;solve&rdquo;, &ldquo;sketch&rdquo; or &ldquo;find the range&rdquo;, uses the rules on this page. Lesson 8 covers equations and inequalities with a modulus on both sides.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -430,7 +430,7 @@
       <ol class="ladder"><li>The inside {m:x-3} is 5 or {m:-5}.</li><li>Solve both equations.</li></ol>
       <ul class="wrong">
         <li data-if="8">You found only the case {m:x-3=5}. The case {m:x-3=-5} gives a second solution.</li>
-        <li data-if="-5 or 5">You wrote {m:x=plusminus 5} and left out the 3. That loses the 3. The inside, {m:x-3}, is 5 or {m:-5}, so {m:x=8} or {m:x=-2}.</li>
+        <li data-if="-5 or 5">You wrote {m:x=plusminus 5} and left out the 3. The inside, {m:x-3}, is 5 or {m:-5}, so {m:x=8} or {m:x=-2}.</li>
       </ul>
       <div class="solution"><p>{m:x-3=5} gives {m:x=8}. {m:x-3=-5} gives {m:x=-2}. Check: {m:abs(-2-3)=5}.</p></div>
     </div>
@@ -735,7 +735,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Within a distance: a bound on x</h2>
-    <p>{m:abs(x-a) < b} says that the distance from x to a is less than b. In words, x is closer to a than b is. When b is positive, x lies between {m:a-b} and {m:a+b}. A measurement can be written this way. A part is made to be 50 cm long, and it passes the check if its length differs from 50 cm by at most 0.4 cm. That 0.4 is the {term:tolerance}.</p>
+    <p>{m:abs(x-a) < b} says that the distance from x to a is less than b. In words, x is less than b away from a. When b is positive, x lies between {m:a-b} and {m:a+b}. A measurement can be written in the same way, with {m:<=}. A part is made to be 50 cm long, and it passes the check if its length differs from 50 cm by at most 0.4 cm. That 0.4 is the {term:tolerance}.</p>
     <figure class="figure-lg">{fig:modulus-bound-nl}<figcaption>Look at the three marked points. The centre is 7, and each half of the shaded stretch is 2 long, so the stretch runs from 5 to 9. The open circles show that 5 and 9 are not included. So {m:abs(x-7) < 2} means {m:5 < x < 9}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> when {m:b > 0}, {m:abs(x-a) < b} means {m:a-b < x < a+b}. The number a is the centre and b is the half-width.</p>
@@ -997,6 +997,7 @@
 <section>
   <div class="wrap narrow">
     <h2>8. A modulus on both sides</h2>
+    <p><b>[Extra for AQA and Edexcel]</b> If you take OCR, you need this lesson: OCR asks you to use {m:abs(a)=abs(b)} exactly when {m:a^2=b^2}. AQA and Edexcel do not name it.</p>
     <p>Sometimes there is a modulus on each side, as in {m:abs(x+2)=abs(2x-1)}. Both sides are 0 or positive, so you can square both sides. Squaring removes the bars, because {m:abs(a)^2=a^2}. The result is an ordinary equation, with no cases.</p>
     <div class="key">
       <p><b>Key idea:</b> for any real numbers a and b, {m:abs(a)=abs(b)} means the same as {m:a^2=b^2}. The same holds for {m:abs(a) < abs(b)} and {m:a^2 < b^2}, and for {m:<=}, {m:>} and {m:>=}.</p>
@@ -1067,15 +1068,15 @@
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">Solve {m:abs(x-1)=abs(x+5)}.</p>
       <ol class="ladder"><li>Both sides are 0 or positive, so square both sides.</li><li>The {m:x^2} terms cancel. Solve the equation that is left.</li></ol>
-      <ul class="wrong"><li data-if="2">Check the sign. {m:-2x+1=10x+25} gives {m:-24=12x}, so x is negative.</li></ul>
+      <ul class="wrong"><li data-if="2">Check the sign. {m:-2x+1=10x+25} gives {m:-24=12x}.</li></ul>
       <div class="solution"><p>{m:(x-1)^2=(x+5)^2} gives {m:-2x+1=10x+25}, so {m:-24=12x} and {m:x=-2}. Check: {m:abs(-3)=3=abs(3)}.</p></div>
     </div>
     <div class="q" data-answers="-5 or 1" data-mode="value">
       <p class="qtext">Solve {m:abs(2x+1)=abs(x-4)}. Type both answers like 1 or 4.</p>
       <ol class="ladder"><li>Square both sides and collect everything on one side.</li><li>You get a quadratic. Divide by a common factor if you can, then factorise.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That is one of the two solutions. The quadratic has two roots, and both work.</li>
-        <li data-if="5 or -1">You have the signs the wrong way round. Check {m:x=1}: {m:abs(3)=3=abs(-3)}.</li>
+        <li data-if="1;-5">That is one of the two solutions. The quadratic has two roots, and both work.</li>
+        <li data-if="5 or -1">You have the signs the wrong way round. Put your answers into both sides of the original equation to see.</li>
       </ul>
       <div class="solution"><p>{m:(2x+1)^2=(x-4)^2} gives {m:4x^2+4x+1=x^2-8x+16}, so {m:3x^2+12x-15=0} and {m:x^2+4x-5=0}. That factorises as {m:(x+5)(x-1)=0}, so {m:x=-5} or {m:x=1}.</p></div>
     </div>
@@ -1086,7 +1087,7 @@
         <li data-why="This is false. For a = 2 and b = &minus;2, |a| = |b| = 2, but a is not equal to b.">|a| = |b| exactly when a = b</li>
         <li data-why="This is false. For a = 1 and b = &minus;3, |a| is less than |b|, but a is not less than b.">|a| &lt; |b| exactly when a &lt; b</li>
       </ul>
-      <ol class="ladder"><li>Try a = 2 and b = {m:-2} in each statement.</li></ol>
+      <ol class="ladder"><li>Try a = 2 and b = &minus;2 in each statement. Then try a = 1 and b = &minus;3.</li></ol>
       <div class="solution"><p>{m:abs(a)^2=a^2}, so squaring the two moduli gives {m:a^2} and {m:b^2}. Both moduli are 0 or positive, so {m:abs(a)=abs(b)} exactly when {m:a^2=b^2}.</p></div>
     </div>
     <div class="q" data-answers="x&gt;-1" data-mode="exact">
