@@ -4,12 +4,12 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket } from './book-answer.mjs?m=42';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket } from './book-answer.mjs?m=43';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=44';
 import { unitText, playClip, stopClip } from './book-audio.mjs?m=46';
-import { enhanceFaded } from './book-blanks.mjs?m=45';
+import { enhanceFaded } from './book-blanks.mjs?m=46';
 import { calcAllowed, layoutFor, createCalculator } from './book-calc.mjs?m=39';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
 import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=39';

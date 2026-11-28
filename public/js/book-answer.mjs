@@ -11,11 +11,11 @@ const UNITS = /\s*(cm³|cm\^3|cm3|m³|m\^3|m3|mm³|mm\^3|mm3|mm²|mm\^2|mm2|km²
 
 // Spoken and compound units. They are only stripped from a plain number ("1.98 seconds", "7.5 hours",
 // "8.83 m/s", "84 pounds"), so an algebra answer such as 3h or 2s is never cut short.
-const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm³|kg\/m\^?3|kg\/m³|m\/s\^?2|m\/s²|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|units?|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
+const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm³|kg\/m\^?3|kg\/m³|m\/s\^?2|m\/s²|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:²|\^2)?|u²|u\^2|newtons?|\s+n|m\s?s\^-1|ms⁻¹|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
 const PLAIN_NUMBER = /^-?[\d.,\s/]+%?$/;
 
 // A name of one or two letters, an optional inverse "^(-1)", an optional one-level bracket of arguments, then "=".
-const FUNCTION_PREFIX = /^[a-z]{1,2}(?:\^\(-1\))?(?:\([^()]*\))?\s*=\s*/;
+const FUNCTION_PREFIX = /^[a-z]{1,2}(?:\^\(-1\))?(?:\([^()]*\))?\s*=(?![<>])\s*/; // not the "=" of "x=>1"
 
 /** The cleaned text of a typed answer and the unit that was stripped from its end ('' when none). */
 function cleanParts(raw) {
@@ -95,10 +95,15 @@ function normaliseInequality(text) {
     // "x>=-1 and x<4" as one chain: lower bound first
     const ma = /^([a-z])(>=|>)(-?[\d.]+)$/.exec(a);
     const mb = /^([a-z])(<=|<)(-?[\d.]+)$/.exec(b);
-    if (ma && mb && ma[1] === mb[1]) return `${ma[3]}${flip[ma[2]]}${ma[1]}${mb[2]}${mb[3]}`;
+    // A comma between pieces that cannot both hold ("x<-1, x>7") means "or".
+    const empty = (low, lowOp, high, highOp) => Number(low) > Number(high) || (Number(low) === Number(high) && !(lowOp === '>=' && highOp === '<='));
+    if (ma && mb && ma[1] === mb[1]) return empty(ma[3], ma[2], mb[3], mb[2]) ? `${a} or ${b}` : `${ma[3]}${flip[ma[2]]}${ma[1]}${mb[2]}${mb[3]}`;
     const na = /^([a-z])(<=|<)(-?[\d.]+)$/.exec(a);
     const nb = /^([a-z])(>=|>)(-?[\d.]+)$/.exec(b);
-    if (na && nb && na[1] === nb[1]) return `${nb[3]}${flip[nb[2]]}${nb[1]}${na[2]}${na[3]}`;
+    if (na && nb && na[1] === nb[1]) return empty(nb[3], nb[2], na[3], na[2]) ? `${a} or ${b}` : `${nb[3]}${flip[nb[2]]}${nb[1]}${na[2]}${na[3]}`;
+    // Two separate ranges ("-2<x<-1, 3<x<6") are alternatives too.
+    const range = /^-?[\d.]+(?:<=|<)[a-z](?:<=|<)-?[\d.]+$/;
+    if (range.test(a) && range.test(b)) return `${a} or ${b}`;
     return `${a} and ${b}`;
   };
   const ors = t.split(/\s*(?:\bor\b|;)\s*/).map((seg) => {
@@ -124,7 +129,7 @@ export function textKey(raw) {
     // A bracketed whole-number index, "a^(8)" or "7^(-2)", means the same as "a^8".
     .replace(/\^\((-?\d+)\)/g, '^$1')
     // Two solutions typed as "x = -4 or x = 3": drop the repeated "x =" so it matches "-4 or 3".
-    .replace(/(\bor\b|\band\b|,)\s*[a-z]\s*=\s*/g, '$1 ')
+    .replace(/(\bor\b|\band\b|,)\s*[a-z]\s*=(?![<>])\s*/g, '$1 ')
     // A pair typed with brackets, "(2,5)", means the same as "2,5".
     .replace(/^\(([^()]*,[^()]*)\)$/, '$1')
     .replace(/^\{(.*)\}$/, '$1')
@@ -148,7 +153,7 @@ const UNIT_TABLE = [
   ['s', 'time', 's,secs?,seconds?'], ['min', 'time', 'min,mins,minutes?'], ['h', 'time', 'h,hrs?,hours?'],
   ['mm2', 'area', 'mm2'], ['cm2', 'area', 'cm2'], ['m2', 'area', 'm2'], ['km2', 'area', 'km2'],
   ['mm3', 'volume', 'mm3'], ['cm3', 'volume', 'cm3'], ['m3', 'volume', 'm3'],
-  ['m/s', 'speed', 'm/s,metres? per second'], ['km/h', 'speed', 'km/h,km/hr,kmh,kph,kilometres? per hour'], ['mph', 'speed', 'mph,miles per hour'],
+  ['m/s', 'speed', 'm/s,ms-1,metres? per second'], ['km/h', 'speed', 'km/h,km/hr,kmh,kph,kilometres? per hour'], ['mph', 'speed', 'mph,miles per hour'],
   ['g/cm3', 'density', 'g/cm3'], ['kg/m3', 'density', 'kg/m3'],
 ].map(([name, kind, spellings]) => {
   const spelt = spellings.split(',');
@@ -257,6 +262,27 @@ export function labelledPair(raw) {
   return [[m[1], m[2]], [m[3], m[4]]].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((item) => item[1]).join(',');
 }
 
+const PLUS_MINUS_NUMBER = /^(?:[a-z]\s*=\s*)?(?:±|\+\s*\/?\s*[-−])\s*(\d+(?:\.\d+)?)$/;
+
+// One end of an interval: a bracket, a number or an infinity. "(" and ")" leave the end out; "[" and "]" keep it.
+const INTERVAL = /^([([])\s*(-?\s*(?:[\d.]+|∞))\s*,\s*(-?\s*(?:[\d.]+|∞))\s*([)\]])$/;
+
+/** "(-1,5)" as "-1<x<5" and "(1,∞)" as "x>1"; null when `text` is not an interval or no key is an inequality. */
+function intervalAsInequality(text, list) {
+  const keyWithSign = list.find((a) => /[<>≤≥]/.test(String(a)));
+  const m = INTERVAL.exec(String(text).trim().replace(MINUS, '-'));
+  if (!keyWithSign || !m) return null;
+  const letter = /[a-z]/.exec(String(keyWithSign).toLowerCase())?.[0] ?? 'x';
+  const low = m[2].replace(/\s/g, '');
+  const high = m[3].replace(/\s/g, '');
+  const lowOp = m[1] === '[' ? '<=' : '<';
+  const highOp = m[4] === ']' ? '<=' : '<';
+  if (low === '-∞' && high === '∞') return null;
+  if (low === '-∞') return `${letter}${highOp}${high}`;
+  if (high === '∞') return `${letter}${lowOp === '<=' ? '>=' : '>'}${low}`;
+  return `${low}${lowOp}${letter}${highOp}${high}`;
+}
+
 /**
  * True when `input` matches any of `answers` under `mode`. `context` (optional) is the question and
  * solution text: with it a typed unit must suit the question, and "10pi" is read as 10 where the question is about pi.
@@ -277,6 +303,14 @@ export function matches(input, answers, mode = 'value', context = '', options = 
     const pi = /^(.*\d)\s*(?:π|pi)$/i.exec(typed.trim());
     if (pi && !list.some((a) => /π|pi/i.test(String(a))) && /π|\bpi\b/i.test(context)) typed = pi[1];
   }
+  // "±7", "+-7" or "x=±7" is the two numbers 7 and -7, right for a key that lists both.
+  const plusMinus = PLUS_MINUS_NUMBER.exec(typed.trim().toLowerCase());
+  if (plusMinus) {
+    const both = [-Number(plusMinus[1]), Number(plusMinus[1])].sort((x, y) => x - y);
+    if (list.some((a) => sameNumbers(both, numberList(a)))) return true;
+  }
+  // Interval notation, "(-1,5)" or "(1,∞)", is only read as an inequality where a key is one: a coordinate pair is never touched.
+  typed = intervalAsInequality(typed, list) ?? typed;
   // A list asked for as "1 or 2" and typed "1,2" is a list, not the decimal 1.2.
   const listKey = list.some((a) => LIST_WORD.test(String(a)));
   if (listKey) {

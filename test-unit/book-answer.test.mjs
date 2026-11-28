@@ -436,6 +436,64 @@ test('a Greek letter after a fraction, and "root" typed as a word, match the key
   assert.ok(!matches('6+3root2', ['6+2sqrt(2)']));
 });
 
+test('spoken units: square units, sq units, units squared, newtons and m s^-1', () => {
+  assert.ok(matches('9/2 square units', ['9/2'], 'value'));
+  assert.ok(matches('4.5 units²', ['9/2'], 'value'));
+  assert.ok(matches('4.5 units^2', ['9/2'], 'value'));
+  assert.ok(matches('4.5 sq units', ['9/2'], 'value'));
+  assert.ok(matches('4.5 u²', ['9/2'], 'value'));
+  assert.ok(matches('1 square unit', ['1'], 'value'));
+  assert.ok(matches('12 N', ['12'], 'value'));
+  assert.ok(matches('12 newtons', ['12'], 'value'));
+  assert.ok(matches('5 ms^-1', ['5'], 'value'));
+  assert.ok(matches('5 m s^-1', ['5'], 'value'));
+  assert.ok(!matches('4.6 square units', ['9/2'], 'value'));
+  assert.ok(!matches('3', ['3n'], 'exact')); // algebra is never cut short
+  assert.ok(matches('3n', ['3n'], 'exact'));
+});
+
+test('a sign written =< or => keeps its sign, and "x =" before a number is still dropped', () => {
+  assert.ok(matches('x=>1', ['x>=1'], 'exact'));
+  assert.ok(matches('x=<6', ['x<=6'], 'exact'));
+  assert.ok(matches('x =< -5 or x => 1', ['x<=-5 or x>=1'], 'exact'));
+  assert.ok(!matches('x=>2', ['x>=1'], 'exact'));
+  assert.ok(matches('x=3', ['3'], 'value'));
+  assert.ok(matches('x = -4 or x = 3', ['-4 or 3'], 'exact'));
+});
+
+test('a digit before the word root: 6root2, 3root5, -2root2', () => {
+  assert.ok(matches('6root2', ['6sqrt(2)']));
+  assert.ok(matches('3root5', ['3sqrt(5)']));
+  assert.ok(matches('-2root2', ['-2sqrt(2)']));
+  assert.ok(!matches('6root3', ['6sqrt(2)']));
+});
+
+test('a comma between inequality pieces that cannot both hold means "or"', () => {
+  assert.ok(matches('x<-1, x>7', ['x<-1 or x>7'], 'exact'));
+  assert.ok(matches('-2<x<-1, 3<x<6', ['-2<x<-1 or 3<x<6'], 'exact'));
+  assert.ok(matches('x>=-1, x<4', ['-1<=x<4'], 'exact')); // pieces that overlap are still one chain
+  assert.ok(!matches('x<-1, x>8', ['x<-1 or x>7'], 'exact'));
+});
+
+test('±7 and +-7 are the two numbers 7 and -7', () => {
+  for (const form of ['±7', '+-7', '+/-7', 'x=±7']) {
+    assert.ok(matches(form, ['7,-7']), form);
+    assert.ok(matches(form, ['7 or -7']), form);
+  }
+  assert.ok(!matches('±7', ['7']));
+  assert.ok(!matches('±6', ['7 or -7']));
+});
+
+test('interval notation is read as an inequality only where the key is one', () => {
+  assert.ok(matches('(-1,5)', ['-1<x<5'], 'exact'));
+  assert.ok(matches('[-1,5)', ['-1<=x<5'], 'exact'));
+  assert.ok(matches('(1,∞)', ['x>1'], 'exact'));
+  assert.ok(matches('(-∞,3]', ['x<=3'], 'exact'));
+  assert.ok(!matches('(-1,6)', ['-1<x<5'], 'exact'));
+  assert.ok(matches('(-1,5)', ['(-1,5)'], 'exact')); // a coordinate pair stays a coordinate pair
+  assert.ok(!matches('(-1,5)', ['(5,-1)'], 'exact'));
+});
+
 test('a list of angles may carry the word "degrees" and use commas or "and"', () => {
   for (const form of ['30 degrees, 150 degrees', '30 degrees and 150 degrees', '150 degrees, 30 degrees', '30°, 150°', '30, 150']) {
     assert.ok(matches(form, ['30 or 150']), form);
