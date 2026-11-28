@@ -146,7 +146,7 @@ const CHECKS: Check[] = [
   val('Round 1.3247 to 2 decimal places', String(rd(1.3247, 2)), [{ value: String(Math.ceil(1.3247 * 100) / 100), says: /rounded up/ }, { value: String(Math.round(1.3247 * 10) / 10), says: /1 decimal place/ }]),
   val('Work out e^(0.5)-2. Give', String(sf(Math.exp(0.5) - 2, 3)), [{ value: String(sf(Math.exp(0.5) + 2, 3)), says: /added 2/ }]),
   // ----- 1. roots and sign changes -----
-  val('In how many of the three intervals', String(signChanges([0, 1, 2, 3].map(f1c))), [{ value: '3', says: /counted every interval/ }, { value: String([0, 1, 2].filter((i) => f1c(i) < 0 && f1c(i + 1) > 0).length), says: /found only one change/ }]),
+  val('In how many of the three intervals', String(signChanges([0, 1, 2, 3].map(f1c))), [{ value: '3', says: /counted every interval/ }, { value: String([0, 1, 2].filter((i) => f1c(i) < 0 && f1c(i + 1) > 0).length), says: /There are two changes/ }]),
   val('has a positive root between n and', String(Math.floor(solve((x) => x * x - 7, 0, 10)[0])), [{ value: String(Math.ceil(solve((x) => x * x - 7, 0, 10)[0])), says: /upper end/ }]),
   val('f(x)=e^x-4x. Work out f(1)', String(rd(expMinus4x(1), 2)), [{ value: String(rd(4 - Math.E, 2)), says: /wrong way round/ }, { value: String(rd(Math.E + 4, 2)), says: /added the 4/ }]),
   val('f(x)=x^3+x-3. Work out f(1.5)', String(cubAdd(1.5)), [{ value: String(1.5 ** 3 + 1.5 + 3), says: /added the 3/ }, { value: String(1.5 ** 3 - 3), says: /left out the middle term/ }]),
@@ -174,7 +174,7 @@ const CHECKS: Check[] = [
   val('f(t)=100e^(0.1t)-500. Work out f(16)', String(rd(bact(16), 1)), [{ value: String(rd(100 * Math.exp(1.6), 1)), says: /left out the last term/ }, { value: String(rd(500 - 100 * Math.exp(1.6), 1)), says: /wrong way round/ }]),
   val('f(x)=x^3-6x+2. It has three roots', String(Math.floor(Math.max(...solve(cub6)))), [{ value: String(Math.ceil(Math.max(...solve(cub6)))), says: /upper end/ }]),
   // ----- flip it -----
-  alg('touches the x-axis at x=3 and crosses', '(x-3)^2(x+1)', (x) => (x - 3) ** 2 * (x + 1), [{ value: '(x+3)^2(x-1)', fn: (x) => (x + 3) ** 2 * (x - 1), says: /wrong sign in each bracket/ }, { value: '(x-3)(x+1)', fn: (x) => (x - 3) * (x + 1), says: /That is a quadratic/ }]),
+  alg('touches the x-axis at x=3 and crosses', '(x-3)^2(x+1)', (x) => (x - 3) ** 2 * (x + 1), [{ value: '(x-3)(x+1)^2', fn: (x) => (x - 3) * (x + 1) ** 2, says: /squared the wrong factor/ }, { value: '(x+3)^2(x-1)', fn: (x) => (x + 3) ** 2 * (x - 1), says: /wrong sign in each bracket/ }, { value: '(x-3)(x+1)', fn: (x) => (x - 3) * (x + 1), says: /That is a quadratic/ }]),
   val('roots at x=1, x=2 and x=5', String((3 - 1) * (3 - 2) * (3 - 5)), [{ value: String((3 - 1) * (3 - 2) * (5 - 3)), says: /made one bracket positive/ }]),
   val('A root is 2.47 to 2 decimal places', String(Math.min(...[2.455, 2.46, 2.465, 2.47, 2.475, 2.48].filter((v) => half(v, 2) === 2.47))), [{ value: String(2.47 - 0.01), says: /one hundredth below/ }, { value: '2.47', says: /answer itself/ }]),
   val('f(1.45) is negative and', String(rounds(1.45, 1.55, 1).length === 1 ? rounds(1.45, 1.55, 1)[0] : NaN), [{ value: String(Math.floor(1.45 * 10) / 10), says: /1\.45 rounds to 1\.5/ }, { value: String(half(1.55, 1)), says: /below 1\.55/ }]),
@@ -205,7 +205,7 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     const q = found[0];
     checked.add(q);
     if (!matches(c.ref, q.answers, q.mode)) problems.push(`${c.find}: the key does not accept the recomputed answer "${c.ref}" (keys: ${q.answers.join(' | ')})`);
-    for (const k of q.answers) if (!c.truth(k)) problems.push(`${c.find}: key "${k}" is not the recomputed answer "${c.ref}"`);
+    for (const k of q.answers) if (!c.truth(k.replace(/ days$/, ''))) problems.push(`${c.find}: key "${k}" is not the recomputed answer "${c.ref}"`);
     if (!c.truth(c.ref)) problems.push(`${c.find}: the recomputed answer "${c.ref}" fails its own check`);
     for (const s of c.slips ?? []) {
       const li = q.wrongs.find((w) => matches(s.value, w.values, q.mode));
@@ -270,8 +270,11 @@ test('students\' usual typings go through the real answer checker', async () => 
   reject('f(x)=x^2-7x+10. f(1)=4', ['-2 or -5', '2', '10']);
   accept('(x-1)^2(x+2). At one root', ['1', 'x=1', '1.0']);
   reject('(x-1)^2(x+2). At one root', ['-2', '2']);
-  accept('touches the x-axis at x=3 and crosses', ['(x-3)^2(x+1)', '(x+1)(x-3)^2', 'x^3-5x^2+3x+9', '(x - 3)^2 (x + 1)', '(x-3)^2*(x+1)', 'x^3 - 5x^2 + 3x + 9']);
-  reject('touches the x-axis at x=3 and crosses', ['(x-3)(x+1)', '(x+3)^2(x-1)', '(x-3)^2(x-1)', 'x^3+5x^2+3x-9']);
+  accept('touches the x-axis at x=3 and crosses', ['(x-3)^2(x+1)', '(x+1)(x-3)^2', '(x - 3)^2 (x + 1)', '(x-3)^2*(x+1)']);
+  // the checker treats (x+1)(x^2-6x+9) as the same algebra as the key, so it is accepted (it is a correct half-factorised form)
+  accept('touches the x-axis at x=3 and crosses', ['(x+1)(x^2-6x+9)']);
+  // the fully expanded form is not the factorised form the question asks for, so they are not accepted
+  reject('touches the x-axis at x=3 and crosses', ['x^3-5x^2+3x+9', '(x-3)(x+1)^2', '(x+1)^2(x-3)', '(x-3)(x+1)', '(x+3)^2(x-1)', '(x-3)^2(x-1)', 'x^3+5x^2+3x-9']);
   accept('roots at x=1, x=2 and x=5', ['-4', '\u22124', '-4.0']);
   reject('roots at x=1, x=2 and x=5', ['4', '-2']);
   accept('A root is 2.47 to 2 decimal places', ['2.465', '2.4650']);
@@ -282,7 +285,7 @@ test('students\' usual typings go through the real answer checker', async () => 
   reject('Work out f(7). Give your answer to 1 decimal place', ['80.6', '-80.57', '-81']);
   accept('Give f(1.85) to 2 decimal places', ['-0.52', '\u22120.52', '-.52']);
   reject('Give f(1.85) to 2 decimal places', ['0.52', '-0.5', '-0.517']);
-  accept('Solve 50e^(0.2t)=400', ['10.4', '10.40', 't=10.4']);
+  accept('Solve 50e^(0.2t)=400', ['10.4', '10.40', 't=10.4', '10.4 days']);
   reject('Solve 50e^(0.2t)=400', ['10', '10.397', '2.08', '40']);
   accept('f(x)=frac(x+1, x-3). f(2)=-3', ['-1', 'x=-1', '\u22121']);
   reject('f(x)=frac(x+1, x-3). f(2)=-3', ['1', '3']);
@@ -310,8 +313,13 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(cubTable(0)).toBe(1);
   expect(cubTable(1)).toBe(-2);
   expect(solve(cubTable, 0, 1).length).toBe(1);
-  expect(correctText('Which extra fact do you need')).toBe('f is continuous between 1 and 3');
-  expect(options('Which extra fact do you need')[1].why).toContain('falls from f(0) = 1 to f(1) = -2');
+  expect(correctText('Which extra fact lets you use')).toBe('f is continuous between 1 and 3');
+  // the third option is not defensible: a positive f(2) gives a sign change only if f is continuous, and a break can supply the other sign
+  expect(options('Which extra fact lets you use')[2].text).toBe('f(2) is positive');
+  expect(options('Which extra fact lets you use')[2].why).toContain('only if f is continuous');
+  const brokenAt2 = (x: number) => (x < 2 ? -2 : 4);
+  expect([brokenAt2(1), brokenAt2(2), brokenAt2(3)]).toEqual([-2, 4, 4]); // f(1) < 0, f(2) > 0, f(3) > 0 and no root
+  expect(options('Which extra fact lets you use')[1].why).toContain('falls from f(0) = 1 to f(1) = -2');
   // C6: continuity is checked by scanning for places where the formula gives no number
   expect(undefinedAt((x) => x ** 3 - 2 * x + 1)).toEqual([]);
   expect(undefinedAt((x) => 1 / (x - 2))).toEqual([2]);
@@ -348,7 +356,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect([rec(0), rec(2)]).toEqual([-1, 1]);
   expect(undefinedAt(rec)).toEqual([1]);
   expect(solve(rec).length).toBe(0);
-  expect(correctText('Why does this not show a root between 0 and 2')).toBe('f is not continuous at x = 1, which is between 0 and 2');
+  expect(correctText('Why does this not show a root between 0 and 2')).toBe('f is not defined at x = 1, which is between 0 and 2, so f is not continuous on the interval');
   // F4: the two pieces of the question figure, read from the functions the figure is drawn from
   const left = (x: number) => x / 2 - 2;
   const right = (x: number) => 1 + (x - 3) / 2;
@@ -393,7 +401,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect([1 / -1, 1 / 1]).toEqual([-1, 1]);
   expect(undefinedAt((x) => 1 / x)).toEqual([0]);
   expect(solve((x) => 1 / x).length).toBe(0);
-  expect(correctText('Aisha says')).toContain('f is not continuous at x = 0');
+  expect(correctText('Aisha says')).toContain('f is not defined at x = 0');
   // S2 Ben: x^2 - 6x + 5 is 5 at both ends and has roots 1 and 5 between them
   expect([0, 6].map((x) => x * x - 6 * x + 5)).toEqual([5, 5]);
   expect(solve((x) => x * x - 6 * x + 5, 0, 6)).toEqual([1, 5]);
@@ -588,7 +596,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   const polys: [number, (x: number) => number][] = [[1, (x) => 3 * x - 5], [2, q43], [3, cubTable], [4, (x) => (x - 1) * (x - 2) * (x - 3) * (x - 4)], [4, quartic]];
   for (const [n, p] of polys) expect(signChanges(Array.from({ length: 6001 }, (_, i) => p(-30 + i * 0.01))) <= n).toBe(true);
   // an even power of a factor gives no sign change at its root; an odd power does
-  expect(text).toContain('from any factor with an even power');
+  expect(text).toContain('from any factor with an even power. A factor with an odd power, such as (x-2)^3, still changes sign.');
   for (const [pow, change] of [[2, false], [4, false], [1, true], [3, true]] as [number, boolean][]) {
     const f = (x: number) => (x - 2) ** pow * (x + 5);
     expect(Math.sign(f(1.9)) !== Math.sign(f(2.1)), `(x-2)^${pow}`).toBe(change);
@@ -609,7 +617,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect(solve(pole3).length).toBe(1);
   expect(pole3(-3) + 0).toBe(0);
   // a sign change across a break is not a root: 1/(x - 1) and the jump have opposite signs at the ends and no root
-  expect(text).toContain('A break inside the interval can hide a sign change that has no root. A break outside the interval does not matter.');
+  expect(text).toContain('A break inside the interval can cause a sign change where there is no root. A break outside the interval does not matter.');
   expect(text).toContain('Never write "no sign change, so no root". Write "the test does not show whether there is a root".');
   // the test does not say where the root is: cub(1.5) is not 0 although cub changes sign on [1, 2]
   expect(cub(1.5)).not.toBe(0);
