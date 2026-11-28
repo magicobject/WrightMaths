@@ -204,6 +204,9 @@ const fInvDom = (x: number) => A(x - 2) + 1;
 const fExam = (x: number) => A(x - 3) - 2;
 const intCount = (pred: (n: number) => boolean) => Array.from({ length: 61 }, (_, i) => i - 30).filter(pred).length;
 
+/** Words such as none and no solution are listed together for one slip: treat them as the same. */
+const words = (c: Check): Check => ({ ...c, same: (a, b) => (/^(none|no solutions?)$/.test(a) && /^(none|no solutions?)$/.test(b)) || c.same(a, b) });
+
 const CHECKS: Check[] = [
   // ----- warm-up and recap -----
   val('Work out f(-2)', String(fWarm(-2)), [{ value: String(3 * -2 + 7), says: /added 7/ }, { value: String(-2 - 7), says: /left out the multiplication by 3/ }]),
@@ -236,7 +239,7 @@ const CHECKS: Check[] = [
   val('Solve abs(x-1)=2x-5.', typedList(solve((x) => A(x - 1) - (2 * x - 5))), [{ value: String(case1((x) => -(x - 1), (x) => 2 * x - 5)[0]), says: /case 2, which needs x < 1/ }, { value: typedList([...case1((x) => x - 1, (x) => 2 * x - 5), ...case1((x) => -(x - 1), (x) => 2 * x - 5)]), says: /kept both answers/ }]),
   val('Solve abs(x+3)=x+5', typedList(solve((x) => A(x + 3) - (x + 5))), [{ value: String(-solve((x) => A(x + 3) - (x + 5))[0]), says: /sign slip/ }]),
   val('Solve abs(3x-1)=x+5', typedList(solve((x) => A(3 * x - 1) - (x + 5))), [{ value: String(case1((x) => 3 * x - 1, (x) => x + 5)[0]), says: /case 1 only/ }, { value: String(case1((x) => -(3 * x - 1), (x) => x + 5)[0]), says: /case 2 only/ }]),
-  val('How many solutions does abs(x-4)=x-6 have', String(solve((x) => A(x - 4) - (x - 6)).length), [{ value: String(case1((x) => -(x - 4), (x) => x - 6).length), says: /Case 2 gives x=5, but case 2 needs x < 4/ }]),
+  words(val('How many solutions does abs(x-4)=x-6 have', String(solve((x) => A(x - 4) - (x - 6)).length), [{ value: 'none', says: /Type it as the number 0/ }, { value: String(case1((x) => -(x - 4), (x) => x - 6).length), says: /Case 2 gives x=5, but case 2 needs x < 4/ }])),
   val('They meet at the points P and Q', typedList(solve((x) => A(x - 2) - (x + 1) / 2)), [{ value: String(solve((x) => A(x - 2) - (x + 1) / 2)[1]), says: /That is Q, on the right arm/ }, { value: String(solve((x) => A(x - 2) - (x + 1) / 2)[0]), says: /That is P, on the left arm/ }]),
   // ----- 5. inequalities -----
   set('Solve abs(x-2) < 3', (x) => A(x - 2) < 3, setString((x) => A(x - 2) < 3), [{ value: setString((x) => x < 5), says: /only the upper bound/ }, { value: setString((x) => A(x - 2) > 3), says: /abs\(x-2\) > 3/ }]),
@@ -256,6 +259,12 @@ const CHECKS: Check[] = [
   inverse('for x >= 2. Find f^(-1)(x)', 'x+1', fInvDom, [2, 2.5, 3.7, 6], [1, 1.5, 2.7, 5], [{ value: 'x-1', fn: (x) => x - 1, says: /f\(x\) without the bars/ }, { value: '3-x', fn: (x) => 3 - x, says: /formula for x < 2/ }]),
   val('Find fg(-2)', String(A(2 * -2 + 1 - 3)), [{ value: String(2 * A(-2 - 3) + 1), says: /applied f first/ }]),
   set('Find the range of gf', rangeSet(gfF, BIG), rangeString('gf(x)', gfF, BIG, 'open'), [{ value: rangeString('gf(x)', (x) => A(x - 3), BIG, 'open'), says: /range of f/ }, { value: 'gf(x)>1', says: /output 1 is reached/ }]),
+  // ----- 8. a modulus on both sides -----
+  val('Solve abs(x-1)=abs(x+5)', typedList(solve((x) => A(x - 1) - A(x + 5))), [{ value: String(-solve((x) => A(x - 1) - A(x + 5))[0]), says: /Check the sign/ }]),
+  val('Solve abs(2x+1)=abs(x-4)', typedList(solve((x) => A(2 * x + 1) - A(x - 4))), [{ value: String(solve((x) => A(2 * x + 1) - A(x - 4))[1]), says: /one of the two solutions/ }, { value: typedList(solve((x) => A(2 * x + 1) - A(x - 4)).map((r) => -r)), says: /signs the wrong way round/ }]),
+  set('Solve abs(x-2) < abs(x+4)', (x) => A(x - 2) < A(x + 4), setString((x) => A(x - 2) < A(x + 4)), [{ value: setString((x) => A(x - 2) > A(x + 4)), says: /sign the wrong way round/ }, { value: setString((x) => A(x - 2) <= A(x + 4)), says: /sign is strict/ }]),
+  set('Solve abs(2x-3) >= abs(x)', (x) => A(2 * x - 3) >= A(x), setString((x) => A(2 * x - 3) >= A(x)), [{ value: setString((x) => A(2 * x - 3) <= A(x)), says: /abs\(2x-3\) <= abs\(x\)/ }, { value: setString((x) => A(2 * x - 3) > A(x)), says: /end points are included/ }]),
+  val('Solve abs(x+3)=abs(x-3)', typedList(solve((x) => A(x + 3) - A(x - 3))), [{ value: typedList(solve((x) => A(x) - 3)), says: /solved abs\(x\)=3/ }]),
   // ----- flip it -----
   val('has the solutions x=-3 and x=7. Find a.', String(Array.from({ length: 81 }, (_, i) => -20 + i * 0.5).filter((a) => typedList(solve((x) => A(x - a) - 5)) === '-3 or 7')[0]), [{ value: String(-3 + 7), says: /added the two solutions and did not halve/ }, { value: '5', says: /5 is the distance/ }]),
   val('has the solutions x=3 and x=11. Find k.', String(((): number => { for (let a = -20; a <= 20; a += 0.5) for (let k = 0.5; k <= 20; k += 0.5) if (typedList(solve((x) => A(x - a) - k)) === '3 or 11') return k; return NaN; })()), [{ value: String(11 - 3), says: /distance between the two solutions/ }, { value: String((3 + 11) / 2), says: /7 is the centre a/ }]),
@@ -303,7 +312,7 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
   expect(problems).toEqual([]);
   expect(CHECKS.length).toBe(qs.filter((q) => q.type !== 'mc').length);
   expect(qs.length).toBe(CHECKS.length + qs.filter((q) => q.type === 'mc').length);
-  expect(qs.filter((q) => q.type === 'mc').length).toBe(12);
+  expect(qs.filter((q) => q.type === 'mc').length).toBe(13);
 });
 
 test('students\' usual typings go through the real answer checker', async () => {
@@ -361,6 +370,12 @@ test('students\' usual typings go through the real answer checker', async () => 
   reject('Solve abs(3x-4)=x+6', ['5', '-0.5', '0.5 or 5']);
   accept('Solve abs(2x-3)=x^2-3x+1', ['-1 or 4', '4 or -1', '4, -1']);
   reject('Solve abs(2x-3)=x^2-3x+1', ['4', '-1 or 1 or 2 or 4']);
+  accept('Solve abs(x-1)=abs(x+5)', ['-2', 'x=-2', '-2.0']);
+  reject('Solve abs(x-1)=abs(x+5)', ['2', '-1']);
+  accept('Solve abs(x-2) < abs(x+4)', ['x>-1', '-1<x', 'x > -1']);
+  reject('Solve abs(x-2) < abs(x+4)', ['x<-1', 'x>=-1']);
+  accept('Solve abs(2x-3) >= abs(x)', ['x<=1 or x>=3', 'x>=3 or x<=1']);
+  reject('Solve abs(2x-3) >= abs(x)', ['1<=x<=3', 'x<1 or x>3']);
   accept('Find the area of triangle ABC', ['16', '16.0', '16 units']);
   reject('Find the area of triangle ABC', ['32', '8']);
   accept('Find f^(-1)(5)', ['10', '10.0']);
@@ -425,10 +440,10 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(options('Which is the solution of abs(x-4) > 2')[2].why).toContain('x = 0');
   // "within 3 of 8" is |x - 8| < 3: only the first option has the set of numbers whose distance from 8 is below 3
   const within = (x: number) => A(x - 8) < 3;
-  const opt6 = options('Which statement says that x is within 3 of 8');
+  const opt6 = options('Which statement says that x is less than 3 away from 8');
   for (const o of opt6) { const b = parseBars(o.text); expect(samePred((x) => b.f(x) < b.k, within), o.text).toBe(o.correct); }
   // the greatest x with |x + 2| <= 5 is 3 (checked above in the keys); the reasons for the distractors are about the centre
-  expect(correctText('Which statement says that x is within 3 of 8')).toBe('|x - 8| < 3');
+  expect(correctText('Which statement says that x is less than 3 away from 8')).toBe('|x - 8| < 3');
   // f(x) = |x - 2|: f(0) = f(4) = 2, so it is many-to-one, and a many-to-one function has no inverse on all the real numbers
   const f2 = (x: number) => A(x - 2);
   expect([f2(0), f2(4)]).toEqual([2, 2]);
@@ -477,6 +492,7 @@ test('the blanks in every "Now you finish it" are recomputed', () => {
     -9 - 1, 9 - 1, (-9 - 1) / 2, (9 - 1) / 2, // lesson 5: |2x + 1| < 9
     (-1 + 9) / 2, (9 - -1) / 2, // lesson 6: -1 <= x <= 9 is |x - 4| <= 5
     6, 2, A(2 * 3 - 6), A(2 * 3 - 6), // lesson 7: |2x - 6| for x >= 3: 2x = y + 6, divide by 2, f(3) = 0
+    2 - -6, solve((x) => A(x + 1) - A(x - 3))[0], // lesson 8: (x+1)^2 = (x-3)^2 gives 8x = 8, so x = 1
   ].map((v) => String(v + 0));
   const blanks = [...SOURCE.matchAll(/class="blank" data-answers="([^"]*)"/g)].map((m) => m[1]);
   expect(blanks).toEqual(expected);
@@ -651,7 +667,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
       expect(A(a + b) === A(a) + A(b)).toBe(a * b >= 0);
     }
   }
-  expect(text).toContain('abs(a+b) is not usually the same as abs(a)+abs(b)');
+  expect(text).toContain('abs(a+b) is not always the same as abs(a)+abs(b)');
   expect(text).toContain('abs(a+b) <= abs(a)+abs(b)');
   expect(text).toContain('The two are equal when a and b have the same sign, or one of them is 0.');
   // |x - a| is the distance between x and a, the same both ways
@@ -687,7 +703,22 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect(text).toContain('For k < 0: there is no solution, because a modulus is never negative.');
   // |x - a| = k means x = a + k or x = a - k
   for (const [a, k] of [[2, 3], [-1, 4], [5, 0.5]]) expect(solve((x) => A(x - a) - k)).toEqual([a - k, a + k]);
-  expect(text).toContain('abs(x-a)=k says that x is k units from a, so x=a+k or x=a-k.');
+  expect(text).toContain('For k > 0, abs(x-a)=k says that x is k units from a, so x=a+k or x=a-k.');
+  // squaring: |a| = |b| exactly when a^2 = b^2, and |a| < |b| exactly when a^2 < b^2 (both sides are 0 or positive)
+  for (const a of ints) for (const b of ints) { expect(A(a) === A(b)).toBe(a * a === b * b); expect(A(a) < A(b)).toBe(a * a < b * b); expect(A(a) <= A(b)).toBe(a * a <= b * b); }
+  // the page's three worked results: x + 2 and 2x - 1, and the quadratic that squaring gives
+  const both = solve((x) => A(x + 2) - A(2 * x - 1));
+  expect(both.length).toBe(2);
+  expect(both[0]).toBeCloseTo(-1 / 3, 5);
+  expect(both[1]).toBeCloseTo(3, 5);
+  expect(solve((x) => (x + 2) ** 2 - (2 * x - 1) ** 2)).toEqual(solve((x) => 3 * x * x - 8 * x - 3));
+  for (const x of GRID) expect(A(x + 2) <= A(2 * x - 1)).toBe(x <= -1 / 3 || x >= 3);
+  expect(samePred(setPred('x>-1'), (x) => A(x - 1) < A(x + 3))).toBe(true);
+  expect(text).toContain('for any real numbers a and b, abs(a)=abs(b) means the same as a^2=b^2.');
+  expect(text).toContain('Squaring is allowed here because both sides are 0 or positive.');
+  expect(text).toContain('Equations and inequalities with a modulus on both sides are in lesson 8.');
+  expect(text).toContain('At most 0.4 from 50 means abs(L-50) <= 0.4.');
+  expect(text).toContain('y=abs(x-p)+q is the V y=abs(x) moved p to the right and q up');
   // |u| < k is -k < u < k and |u| > k is u < -k or u > k, for k > 0; for k < 0 the first has no solution and the second is always true
   for (const k of [0.5, 2, 5]) for (const u of xsFrom(-9, 9, 0.05)) { expect(A(u) < k).toBe(u > -k && u < k); expect(A(u) > k).toBe(u < -k || u > k); expect(A(u) <= k).toBe(u >= -k && u <= k); expect(A(u) >= k).toBe(u <= -k || u >= k); }
   for (const k of [-0.5, -2]) for (const u of xsFrom(-9, 9, 0.05)) { expect(A(u) < k).toBe(false); expect(A(u) > k).toBe(true); }
@@ -1088,22 +1119,23 @@ test('the page keeps to its scope: no radians, trigonometry, differentiation or 
   const extraEnd = SOURCE.indexOf('</section>', extraStart);
   expect(extraStart).toBeGreaterThan(0);
   const extra = SOURCE.slice(extraStart, extraEnd);
-  expect(extra).toContain('<b>[Extra]</b>');
+  expect(extra).toContain('<b>[Extra for AQA and OCR]</b>');
+  expect(extra).toContain('Edexcel asks you to sketch');
   expect(extra).toContain('abs(x^2-1)');
   expect(SOURCE.slice(0, extraStart)).not.toMatch(/abs\([^)]*\^|f\(abs/);
   const qs = questions();
-  const extraQs = qs.filter((q) => q.plain.startsWith('[Extra]'));
+  const extraQs = qs.filter((q) => q.plain.startsWith('[Extra for AQA and OCR]'));
   expect(extraQs.length).toBe(2);
-  for (const q of qs) if (/abs\([^)]*\^|f\(abs/.test(q.plain)) expect(q.plain.startsWith('[Extra]'), q.plain.slice(0, 50)).toBe(true);
+  for (const q of qs) if (/abs\([^)]*\^|f\(abs/.test(q.plain)) expect(q.plain.startsWith('[Extra for AQA and OCR]'), q.plain.slice(0, 50)).toBe(true);
   // nothing outside the Extra uses abs of a non-linear expression
   let outsideExtra = SOURCE.slice(0, extraStart) + SOURCE.slice(extraEnd);
   for (const q of extraQs) outsideExtra = outsideExtra.replace(q.block, '');
   expect(outsideExtra).not.toMatch(/abs\([^)]*(?:\^|sqrt|ln)/);
 });
 
-test('the page has seven numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
+test('the page has eight numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
   const lessons = SOURCE.split('<section').filter((sec) => /<h2>\d+\./.test(sec));
-  expect(lessons.map((s) => /<h2>([^<]*)<\/h2>/.exec(s)![1])).toEqual(['1. The modulus as a distance from zero', '2. Graphs of modulus functions', '3. Equations with a number on the right', '4. Equations with x on both sides', '5. Inequalities with a modulus', '6. Within a distance: a bound on x', '7. The modulus as a function']);
+  expect(lessons.map((s) => /<h2>([^<]*)<\/h2>/.exec(s)![1])).toEqual(['1. The modulus as a distance from zero', '2. Graphs of modulus functions', '3. Equations with a number on the right', '4. Equations with x on both sides', '5. Inequalities with a modulus', '6. Within a distance: a bound on x', '7. The modulus as a function', '8. A modulus on both sides']);
   for (const sec of lessons) {
     const name = /<h2>([^<]*)<\/h2>/.exec(sec)?.[1];
     expect(sec, `${name}: a Key idea box`).toContain('class="key"');
@@ -1111,7 +1143,7 @@ test('the page has seven numbered lessons in order, each with a Key idea, worked
     expect((sec.match(/class="worked"/g) ?? []).length, `${name}: worked examples`).toBeGreaterThanOrEqual(3);
   }
   // every lesson has a Check-your-knowledge set after it, and there is one for flip-it and one for the mixed review
-  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(9);
+  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(10);
 });
 
 test('the skip link goes to the first lesson heading (heading ids are cut at 40 characters)', () => {
@@ -1150,7 +1182,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/x\^2-3x\+1/, /area of triangle ABC/, /f\^\(-1\)\(5\)/, /x\^2-2x-3 > 0/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // the warm-up and nine check sets
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(11); // the warm-up and ten check sets
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2', async () => {
@@ -1200,7 +1232,7 @@ test('every axis letter drawn is the one the figure names, and no blank repeats 
   }
   const problems: string[] = [];
   const faded = SOURCE.split('<div class="worked faded">').slice(1).map((b) => b.split('</details>')[0]);
-  expect(faded.length).toBe(7);
+  expect(faded.length).toBe(8);
   for (const box of faded) {
     for (const li of box.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
       const parts = li[1].split(/<span class="blank" data-answers="([^"]*)">___<\/span>/);
