@@ -44,7 +44,7 @@ export const EXTENSIONS = {
 - Colours: reuse existing book tokens; any new pairing is computed for WCAG AA and recorded next to the tokens.
 
 ## Rules
-- No third-party requests: no embedded videos, no external images, no CDN. External reading (e.g. NRICH, Underground Mathematics) only as plain links with `rel="noopener"`, marked as leaving the site, and only to sites checked for being free and ad-free for children. List them in the extensions file so they can be audited in one place.
+- No third-party requests: no embedded videos, no external images, no CDN. No links to other websites either: panels stay inside wrightmaths.uk (Greg, 29 Nov 2026).
 - No facts invented: every "elsewhere" claim must be checkable; historical names and dates checked against a source noted in a comment.
 - **Maths accuracy gate** applies: someone other than the author checks every panel before the topic's panel is released.
 - Children's data rule unchanged: opening the panel stores nothing (or at most a `localStorage` "seen" flag inside `wm-gcse-v1`).
@@ -65,5 +65,4 @@ Effort guide: about 30 to 45 minutes per topic including checking, so roughly 25
 
 ## Open questions for Greg
 - Name on the button: "I want to know more" (proposed) or "Curious?" / "Beyond the exam".
-- Whether external links (NRICH etc.) are allowed at all, or the panel stays entirely inside wrightmaths.uk.
 - Whether the A-level book is linked while it is still a hidden preview (proposal: link only once it is public; until then the panel names the A-level topic without a link).
