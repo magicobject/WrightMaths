@@ -11,16 +11,47 @@ const UNITS = /\s*(cm³|cm\^3|cm3|m³|m\^3|m3|mm³|mm\^3|mm3|mm²|mm\^2|mm2|km²
 
 // Spoken and compound units. They are only stripped from a plain number ("1.98 seconds", "7.5 hours",
 // "8.83 m/s", "84 pounds"), so an algebra answer such as 3h or 2s is never cut short.
-const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm³|kg\/m\^?3|kg\/m³|m\/s\^?2|m\/s²|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:²|\^2)?|\s+u²|\s+u\^2|newtons?|m\s?s\^-1|ms⁻¹|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
+const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm\u00b3|kg\/m\^?3|kg\/m\u00b3|m\/s\^?2|m\/s\u00b2|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:\u00b2|\^2)?|\s+u\u00b2|\s+u\^2|newtons?|m\s?s\^-1|ms\u207b\u00b9|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|years?|yrs?|months?|weeks?|wks?|days?|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
 const PLAIN_NUMBER = /^-?[\d.,\s/]+%?$/;
 
-// A name of one or two letters, an optional inverse "^(-1)", an optional one-level bracket of arguments, then "=".
-const FUNCTION_PREFIX = /^[a-z]{1,2}(?:\^\(-1\))?(?:\([^()]*\))?\s*=(?![<>])\s*/; // not the "=" of "x=>1"
+// "9th", "13th year", "year 13", "week 16": the number of a term, a year or a week.
+const ORDINAL = /^(?:(year|week|day|month|term)\s+(\d+)|(\d+)\s*(?:st|nd|rd|th)(?:\s+(year|week|day|month|term))?)$/;
+
+// Function names. In algebra each is one symbol with its argument: "ln" is never the letters l times n.
+const FUNCTION_NAMES = 'arcsin|arccos|arctan|cosec|sin|cos|tan|sec|cot|ln|log|exp';
+const GREEK = '[\\u03b1-\\u03c9]';
+
+// The name of the thing asked for, then "=": dropped, so "S_10 = 1060" is read as 1060. One of
+//   a derivative: dy/dx, d2y/dx2, d^2y/dx^2
+//   a function of one letter: sin t, cos(2x), tan \u03b8, sin theta
+//   a name of letters or one Greek letter, then optional ' or '' (f'(x)), "^(-1)" (f^(-1)(x)), a subscript
+//   (S10, S_10, u_n, S\u221e, S_inf) and a one-level bracket of arguments (g(x), h(t-3)).
+const PREFIX = new RegExp('^(?:'
+  + 'd(?:\\^?2)?[a-z]/d[a-z](?:\\^?2)?'
+  + `|(?:${FUNCTION_NAMES})\\s*(?:\\(\\s*\\d*(?:[a-z]+|${GREEK})\\s*\\)|\\d*(?:[a-z]+|${GREEK}))`
+  + `|(?<name>[a-z]+|${GREEK})['\\u2019\\u2032]{0,2}(?:\\^\\s*\\(?\\s*-\\s*1\\s*\\)?)?(?:_?(?:\\d+|\\u221e)|_[a-z]+)?(?<args>\\([^()]*\\))?`
+  + ')\\s*=(?![<>=])\\s*'); // not the "=" of "x=>1"
+
+/** `text` without the name before its "=" (see PREFIX). "x(x-5)=0" keeps its x: a letter used in its own bracket is a product, not a name. */
+function dropPrefix(text) {
+  const m = PREFIX.exec(text);
+  if (!m) return text;
+  const { name, args } = m.groups;
+  if (name && args && [...name].some((ch) => args.includes(ch))) return text;
+  return text.slice(m[0].length);
+}
+
+// The end of a typed series, "1+4x+...", "5, 8, 11, ..." or "1+4x\u2026": not part of the answer.
+const SERIES_END = /\s*(?:[+,]\s*)?(?:\.{2,}|\u2026)$/;
+
+// \u00bd and the other fraction characters, as typed fractions.
+const VULGAR = { '\u00bd': '1/2', '\u2153': '1/3', '\u2154': '2/3', '\u00bc': '1/4', '\u00be': '3/4', '\u2155': '1/5', '\u2156': '2/5', '\u2157': '3/5', '\u2158': '4/5', '\u2159': '1/6', '\u215a': '5/6', '\u215b': '1/8', '\u215c': '3/8', '\u215d': '5/8', '\u215e': '7/8' };
+const VULGAR_CHAR = new RegExp(`[${Object.keys(VULGAR).join('')}]`, 'g');
 
 /** The cleaned text of a typed answer and the unit that was stripped from its end ('' when none). */
 function cleanParts(raw) {
   // A student cannot need more than 200 characters; longer input is junk and must not freeze the tab.
-  const text = String(raw).slice(0, 200)
+  const lowered = String(raw).slice(0, 200)
     .trim()
     .replace(/(\d)\s*N$/, '$1 newtons') // a capital N after a number is the unit; a lower-case n is algebra (4n)
     .toLowerCase()
@@ -28,14 +59,22 @@ function cleanParts(raw) {
     .replace(/×/g, '*')
     .replace(/÷/g, '/')
     .replace(/^£\s*/, '')
-    .replace(FUNCTION_PREFIX, '') // "x = 5", "AB = b - a", "g(x) = 3x", "h(t-3) = x^2", "f^(-1)(x) = 2x+3"
+    .replace(/(\d)\s*(?=[\u00bc-\u00be\u2153-\u215e])/g, '$1 ') // "1\u00bd" is the mixed number 1 1/2
+    // In front of a letter or a root it keeps its brackets: "\u00bdsqrt(3)" is (1/2)sqrt(3), not the ambiguous 1/2sqrt(3).
+    .replace(VULGAR_CHAR, (ch, at, all) => (/[a-z(\u221a]/.test(all[at + 1] ?? '') ? `(${VULGAR[ch]})` : VULGAR[ch]));
+  // "x = 5", "AB = b - a", "g(x) = 3x", "h(t-3) = x^2", "f^(-1)(x) = 2x+3", "S_10 = 1060", "dy/dx = 6x", "sin t = 0.8"
+  const text = dropPrefix(dropPrefix(lowered)) // twice: "y = f^-1(x) = 2x+3"
+    .replace(SERIES_END, '')
+    .replace(/^\+\s*(?=[\d.])/, '') // "+0.2"; "+-7" keeps its sign
     .replace(/(?<=[a-z)\d])\.$/, '');
+  const ordinal = ORDINAL.exec(text);
+  if (ordinal) return { text: ordinal[2] ?? ordinal[3], unit: ordinal[1] ?? ordinal[4] ?? 'th' };
   const spoken = SPOKEN_UNITS.exec(text);
   if (spoken && PLAIN_NUMBER.test(text.slice(0, spoken.index).trim())) {
-    return { text: text.slice(0, spoken.index).trim(), unit: spoken[1] };
+    return { text: text.slice(0, spoken.index).trim().replace(SERIES_END, ''), unit: spoken[1] };
   }
   const written = UNITS.exec(text);
-  if (written) return { text: text.slice(0, written.index).trim(), unit: written[1] };
+  if (written) return { text: text.slice(0, written.index).trim().replace(SERIES_END, ''), unit: written[1] };
   return { text: text.trim(), unit: '' };
 }
 
@@ -120,6 +159,7 @@ export function textKey(raw) {
     .replaceAll('²', '^2')
     .replaceAll('³', '^3')
     .replace(/(?<![a-z])(?:square\s+)?root\s*(?:of\s+)?(\d+)/g, 'sqrt$1') // "2 root 3" means 2sqrt3
+    .replace(/(?<![\d.^a-z])(\d+)\s*\^\s*(?:\(\s*1\s*\/\s*2\s*\)|\(\s*0?\.5\s*\)|0?\.5)(?![\d.])/g, 'sqrt$1') // "3^(1/2)" and "3^0.5" are sqrt3
     .replace(/sqrt\s*(?:\(\s*(\d+)\s*\)|(\d+))/g, (_, a, b) => `√${a ?? b}`)
     .replace(/√\s*\(\s*(\d+)\s*\)/g, '√$1')
     .replace(/\((\d*√\d+)\)/g, '$1') // (3√2) means 3√2
@@ -131,15 +171,18 @@ export function textKey(raw) {
     // A bracketed whole-number index, "a^(8)" or "7^(-2)", means the same as "a^8".
     .replace(/\^\((-?\d+)\)/g, '^$1')
     // Two solutions typed as "x = -4 or x = 3": drop the repeated "x =" so it matches "-4 or 3".
-    .replace(/(\bor\b|\band\b|,)\s*[a-z]\s*=(?![<>])\s*/g, '$1 ')
+    .replace(new RegExp(`(\\bor\\b|\\band\\b|,)\\s*(?:[a-z]|${GREEK})\\s*=(?![<>])\\s*`, 'g'), '$1 ')
     // A pair typed with brackets, "(2,5)", means the same as "2,5".
     .replace(/^\(([^()]*,[^()]*)\)$/, '$1')
     .replace(/^\{(.*)\}$/, '$1')
+    .replace(SERIES_END, '').replace(/^\+\s*(?=[\d.])/, '') // again, once the brackets are off: "{+12}", "{1+4x+...}"
     .replace(/^(-?\d+(?:\.\d+)?(?:[\s;]+-?\d+(?:\.\d+)?)+)$/, (m) => m.trim().split(/[\s;]+/).join(','));
   if (/[<>≤≥]/.test(s)) s = normaliseInequality(s);
   // Keep one space only in a mixed number such as "1 1/2"; drop all others.
   if (/^-?\d+\s+\d+\/\d+$/.test(s)) return s.replace(/\s+/g, ' ');
-  return s.replace(/[\s*·]/g, '');
+  // A multiplication sign or a space between two numbers is a multiplication: "2*3" and "2^3 3^2" are not 23 and 2^33^2.
+  // A space before exactly three digits is a thousands space: "w<=1 200".
+  return s.replace(/(?<=\d)\s+(?=\d{3}(?![\d.]))/g, '').replace(/(?<=\d)(?:\s*[*\u00b7]\s*|\s+)(?=\d)/g, '#').replace(/[\s*\u00b7]/g, '').replaceAll('#', '*');
 }
 
 // ---------- units ----------
@@ -213,9 +256,12 @@ export function decimalCommaTip(input, answers) {
   return `Use a decimal point: ${typed.replace(',', '.')}`;
 }
 
+// A unit after each number of a list: "30 degrees, 150 degrees", "8 mins or 16 mins". Words only: a lone letter may be algebra.
+const LIST_UNITS = /(?<=\d)\s*(?:degrees?|deg|years?|yrs?|months?|weeks?|days?|hours?|hrs?|minutes?|mins?|seconds?|secs?|cm|mm|km|kg|ml|litres?|metres?)(?![a-z])/g;
+
 /** The numbers in a typed list ("1 5", "1, 5", "5 and 1", "x = 1 or x = 5"), sorted; null when it is not a list of two or more plain numbers. */
 function numberList(text) {
-  const parts = String(text).toLowerCase().replace(/\b[a-z]\s*=\s*/g, ' ').replace(/\s*(?:degrees?|deg)\b/g, '').split(/\s*(?:,|;|&|\band\b|\bor\b|\s)\s*/).filter(Boolean);
+  const parts = String(text).toLowerCase().replace(new RegExp(`(?:\\b[a-z]|${GREEK})\\s*=\\s*`, 'g'), ' ').replace(LIST_UNITS, '').split(/\s*(?:,|;|&|\band\b|\bor\b|\s)\s*/).filter(Boolean);
   if (parts.length < 2) return null;
   const numbers = parts.map((p) => parseNumber(p));
   return numbers.every((n) => n !== null) ? numbers.sort((x, y) => x - y) : null;
@@ -320,6 +366,9 @@ export function matches(input, answers, mode = 'value', context = '', options = 
     const asList = numberList(typed);
     if (asList && list.some((a) => LIST_WORD.test(String(a)) && sameNumbers(asList, numberList(a)))) return true;
   }
+  // A whole number with its thousands spaced or comma'd ("1 060", "13 467", "1,060") is the number, where no key is a pair or a list.
+  const thousands = /^(-?\d{1,3}(?:[,\s]\d{3})+)(\.\d+)?$/.exec(clean(typed));
+  if (thousands && noCommaKeys(list) && !listKey) typed = thousands[0].replace(/[,\s]/g, '');
   if (mode === 'value') {
     const n = parseNumber(typed, { decimalComma: noCommaKeys(list) });
     if (n !== null) {
@@ -347,7 +396,36 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   // x = +-sqrt(a) is a fuller answer than sqrt(a), and right where the key is a root of letters.
   const sign = PLUS_OR_MINUS.exec(key);
   if (sign && SYMBOLIC_ROOT.test(key.slice(sign[0].length)) && list.some((a) => textKey(a) === key.slice(sign[0].length))) return true;
+  if (list.some((a) => sameEquation(typed, a))) return true;
   return mode === 'exact' && list.some((a) => sameAlgebra(typed, a) === 'same');
+}
+
+/** The two sides of a typed equation such as "x^2+y^2=25" (after any name such as "y =" is dropped), or null. */
+function equationSides(raw) {
+  const t = clean(raw);
+  if (/[<>!\u2264\u2265\u2260]/.test(t)) return null;
+  const sides = t.split('=').map((x) => x.trim());
+  return sides.length === 2 && sides.every((x) => x !== '') ? sides : null;
+}
+
+/** Two sides that are the same: the same text, the same algebra in an acceptable form, or the same number ("7^2" and "49"). */
+function sameSide(a, b) {
+  if (cleanParts(a).unit !== '' || cleanParts(b).unit !== '') return false; // "=9 years" is not a side of an equation
+  if (textKey(a) === textKey(b) || sameAlgebra(a, b) === 'same') return true;
+  const arithmetic = /^[\d.+\-*/^()\s]+$/;
+  if (!arithmetic.test(a) || !arithmetic.test(b)) return false;
+  try { return close(algEval(a, {}), algEval(b, {})); } catch { return false; }
+}
+
+/**
+ * An equation with its terms in another order or its sides swapped: "y^2+x^2=25" and "25=x^2+y^2" for "x^2+y^2=25".
+ * Each side is compared on its own, so moving a term across ("x^2+y^2-25=0") is a different form and is not accepted.
+ */
+function sameEquation(input, key) {
+  const t = equationSides(input);
+  const k = equationSides(key);
+  if (!t || !k) return false;
+  return (sameSide(t[0], k[0]) && sameSide(t[1], k[1])) || (sameSide(t[0], k[1]) && sameSide(t[1], k[0]));
 }
 
 // ---------- algebra written a different way ----------
@@ -355,7 +433,66 @@ export function matches(input, answers, mode = 'value', context = '', options = 
 // The typed answer must also be no longer and no more bracketed than the key, so "2(x+1)" is not
 // accepted where "2x+2" (expanded) was asked for, and "x^2+7x-2x-14" is not accepted where a simplified answer was asked for.
 
-const ALG_OK = /^[0-9a-z.+\-*/^()\s]+$/;
+const ALG_OK = /^[0-9a-zA-Z.+\-*/^()\s]+$/;
+
+const FUNCTION_AT = new RegExp(`^(?:${FUNCTION_NAMES})`);
+const SAMPLE_LETTERS = (ch) => [1.37, 2.11, 0.73].map((k) => k * (ch.charCodeAt(0) - 94)); // fixed values, to tell two arguments apart
+
+/**
+ * Each function with its argument ("ln4", "ln(4)", "sin2x", "cos^2(x)") becomes one capital letter, the same
+ * letter for the same function of the same argument. So "ln" is never l times n, and "ln3-ln2" is not "ln(4/3)".
+ * Arguments made only of numbers are compared as written ("ln(2^2)" is not "ln4"); arguments with letters
+ * by value ("ln(x-4)" is "ln(-4+x)"). `table` is shared by the typed answer and the key. Throws when unreadable.
+ */
+function atomise(src, table) {
+  const s = src.replace(/\s+/g, '').replace(/csc/g, 'cosec').replace(/(?<!arc)(sin|cos|tan)\^\(?-1\)?/g, 'arc$1');
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    const name = FUNCTION_AT.exec(s.slice(i))?.[0];
+    if (!name) { out += s[i]; i += 1; continue; }
+    i += name.length;
+    const pow = /^\^\(?(\d+)\)?/.exec(s.slice(i)); // sin^2x is (sin x)^2
+    if (pow) i += pow[0].length;
+    let arg;
+    if (s[i] === '(') {
+      let depth = 0;
+      let k = i;
+      for (; k < s.length; k += 1) {
+        if (s[k] === '(') depth += 1;
+        else if (s[k] === ')') { depth -= 1; if (depth === 0) break; }
+      }
+      if (k >= s.length) throw new Error('bracket');
+      arg = s.slice(i + 1, k);
+      i = k + 1;
+    } else {
+      // Unbracketed: a number, a letter or both, with an optional power: ln4, sin2x, ln x^2. Not the start of another function.
+      const m = /^(?:\d+(?:\.\d+)?|\.\d+)?(?:[a-z](?:\^\d+)?)?/.exec(s.slice(i))[0];
+      const letterAt = m.search(/[a-z]/);
+      const taken = letterAt >= 0 && FUNCTION_AT.test(s.slice(i + letterAt)) ? m.slice(0, letterAt) : m;
+      if (taken === '' && /^(?:[)+\-]|$)/.test(s.slice(i)) && !pow) { out += name; continue; } // a bare word such as "cos" is letters
+      if (taken === '') throw new Error('argument');
+      if (!/[a-z]/.test(taken) && /^[*/]/.test(s.slice(i + taken.length))) throw new Error('ambiguous'); // ln2*3, ln4/3
+      arg = taken;
+      i += taken.length;
+    }
+    const inner = atomise(arg, table);
+    let id;
+    if (/[a-z]/.test(inner) && /^[0-9a-z.+\-*/^()]+$/.test(inner)) {
+      const letters = [...new Set(inner.replace(/[^a-z]/g, ''))];
+      id = [0, 1, 2].map((k) => algEval(inner, Object.fromEntries(letters.map((ch) => [ch, SAMPLE_LETTERS(ch)[k]]))).toPrecision(12)).join(',');
+    } else {
+      id = `"${inner.replace(/^\((.*)\)$/, '$1')}"`;
+    }
+    const key = `${name}|${id}`;
+    if (!table.has(key)) {
+      if (table.size >= 20) throw new Error('too many');
+      table.set(key, String.fromCharCode(65 + table.size));
+    }
+    out += pow ? `${table.get(key)}^${pow[1]}` : table.get(key);
+  }
+  return out;
+}
 
 function algEval(src, vars) {
   const s = src.replace(/\s+/g, '');
@@ -380,7 +517,7 @@ function algEval(src, vars) {
       if (v === null) throw new Error('number');
       return v;
     }
-    if (/[a-z]/.test(peek() ?? '')) {
+    if (/[a-zA-Z]/.test(peek() ?? '')) { // a letter, or a function written as a capital letter by atomise
       const ch = peek();
       i += 1;
       return vars[ch];
@@ -405,7 +542,7 @@ function algEval(src, vars) {
       const c = peek();
       if (c === '*') { i += 1; v *= power(); }
       else if (c === '/') { i += 1; v /= power(); }
-      else if (c !== undefined && (c === '(' || /[a-z0-9.]/.test(c))) v *= power(); // implicit multiplication: 3n, 2(n+1), n(n+1)
+      else if (c !== undefined && (c === '(' || /[a-zA-Z0-9.]/.test(c))) v *= power(); // implicit multiplication: 3n, 2(n+1), n(n+1)
       else return v;
     }
   }
@@ -445,9 +582,10 @@ const WORDS_NOT_ALGEBRA = /(?<![a-z])(?:or|and|yes|no|none|true|false|not)(?![a-
 
 /** 'same' when typed and key are the same algebra in an acceptable form; 'longer' when equal but not simplified; otherwise null. */
 export function sameAlgebra(input, key) {
-  const tidy = (t) => t.replace(/²/g, '^2').replace(/³/g, '^3').replace(/×/g, '*').replace(/\((\d+(?:\.\d+)?|[a-z])\)/g, '$1').replace(/(?<!\^)\((\d+\/\d+)\)/g, '$1'); // (2) means 2, (1/2) means 1/2: but never after ^, where x^(1/2) is not x/2
+  const signs = (t) => t.replace(/\u00b2/g, '^2').replace(/\u00b3/g, '^3').replace(/\u00d7/g, '*');
+  const tidy = (t) => t.replace(/\((\d+(?:\.\d+)?|[a-zA-Z])\)/g, '$1').replace(/(?<!\^)\((\d+\/\d+)\)/g, '$1'); // (2) means 2, (1/2) means 1/2: but never after ^, where x^(1/2) is not x/2
   const unwrap = (t) => {
-    let u = t.replace(/\+\(-([a-z0-9.]+)\)/g, '-$1');
+    let u = t.replace(/\+\(-([a-zA-Z0-9.]+)\)/g, '-$1');
     while (u.startsWith('(') && u.endsWith(')')) {
       let depth = 0;
       let whole = true;
@@ -463,17 +601,27 @@ export function sameAlgebra(input, key) {
   };
   // Words are not algebra: "or" and "and" must never be read as the letters o, r, n, d (so that "-2 or 5" does not equal "-5 or 2").
   if (WORDS_NOT_ALGEBRA.test(String(input)) || WORDS_NOT_ALGEBRA.test(String(key))) return null;
-  const a = unwrap(tidy(clean(input)));
-  const b = unwrap(tidy(clean(key)));
-  if (!ALG_OK.test(a) || !ALG_OK.test(b)) return null;
-  if (/10\s*\^/.test(a) || /10\s*\^/.test(b)) return null; // standard form is matched by its written form, not as algebra
-  const letters = [...new Set([...(a + b).replace(/[^a-z]/g, '')])].sort();
-  if (letters.length < 1 || letters.length > 3) return null; // one to three letters, the same in both
-  if (!/[a-z]/.test(a) || !/[a-z]/.test(b)) return null;
+  const rawA = signs(clean(input));
+  const rawB = signs(clean(key));
+  if (!ALG_OK.test(rawA) || !ALG_OK.test(rawB)) return null;
+  if (/10\s*\^/.test(rawA) || /10\s*\^/.test(rawB)) return null; // standard form is matched by its written form, not as algebra
+  const table = new Map(); // functions such as ln4 or sin(2x), each one capital letter (see atomise)
+  let a;
+  let b;
   try {
-    const samples = [[2, 3, 5], [3, 5, 7], [5, 7, 2], [7, 2, 3], [-1, 4, 6], [0.5, 1.5, -3], [11, 13, 17]];
+    a = unwrap(tidy(atomise(rawA, table)));
+    b = unwrap(tidy(atomise(rawB, table)));
+  } catch { return null; }
+  const letters = [...new Set([...(a + b).replace(/[^a-z]/g, '')])].sort();
+  const functions = [...new Set([...(a + b).replace(/[^A-Z]/g, '')])].sort();
+  if (letters.length > 3 || functions.length > 3) return null; // up to three letters and three functions
+  if (letters.length + functions.length < 1) return null;
+  if (!/[a-zA-Z]/.test(a) || !/[a-zA-Z]/.test(b)) return null;
+  try {
+    // Columns 1-3 are the letters, 4-6 the functions: each function is any value, so only algebra that holds for every function is equal.
+    const samples = [[2, 3, 5, 1.3, 2.7, 4.1], [3, 5, 7, 2.2, 0.9, 3.6], [5, 7, 2, 3.1, 1.7, 0.6], [7, 2, 3, 0.8, 3.3, 2.4], [-1, 4, 6, 1.9, -2.1, 2.9], [0.5, 1.5, -3, -1.4, 2.6, 1.1], [11, 13, 17, 4.7, 0.4, -2.3]];
     for (const sample of samples) {
-      const vars = Object.fromEntries(letters.map((ch, k) => [ch, sample[k]]));
+      const vars = Object.fromEntries([...letters.map((ch, k) => [ch, sample[k]]), ...functions.map((ch, k) => [ch, sample[3 + k]])]);
       const u = algEval(a, vars);
       const v = algEval(b, vars);
       if (!Number.isFinite(u) || !Number.isFinite(v)) continue;
@@ -483,9 +631,9 @@ export function sameAlgebra(input, key) {
   const ambiguous = (t) => /\/\s*[0-9.]+[a-z]/.test(t);
   if (ambiguous(clean(input)) && !ambiguous(b)) return null; // 2/3x could mean 2/(3x): not accepted for 2x/3, but (2/3)x is clear
   const decimalForm = a.includes('.') && !a.includes('/'); // 1.5x and 0.5(y-1) are the same value as 3x/2 and (y-1)/2
-  if (!decimalForm && /[a-z)]\/|\/[(a-z]/.test(b) && [...a.replace(/\s+/g, '')].sort().join('') !== [...b.replace(/\s+/g, '')].sort().join('')) return a.includes('/') ? 'longer' : null; // an algebraic fraction must be the same pieces, not just equal in value
+  if (!decimalForm && /[a-zA-Z)]\/|\/[(a-zA-Z]/.test(b) && [...a.replace(/\s+/g, '')].sort().join('') !== [...b.replace(/\s+/g, '')].sort().join('')) return a.includes('/') ? 'longer' : null; // an algebraic fraction must be the same pieces, not just equal in value
   // Dividing by a letter where the key does not divide at all (x^4/x for x^3) is the question retyped, not simplified.
-  const dividesByLetter = (t) => /\/\s*\(?[0-9.]*[a-z]/.test(t);
+  const dividesByLetter = (t) => /\/\s*\(?[0-9.]*[a-zA-Z]/.test(t);
   if (dividesByLetter(a) && !b.includes('/')) return 'longer';
   const bracketsA = (a.match(/\(/g) ?? []).length;
   const bracketsB = (b.match(/\(/g) ?? []).length;
@@ -541,6 +689,9 @@ export function feedbackFor(input, answers, context = '') {
   const typedValue = parseNumber(typed);
   const keyValues = list.map((a) => parseNumber(a)).filter((x) => x !== null);
   if (context && unitMismatch(typed, context) && typedValue !== null && keyValues.some((k) => close(typedValue, k))) return 'Check the unit. The number is right, but that unit does not fit the question.';
+  // "|x|<1/2" or "n>=9" where the answer is the number 1/2 or 9: the right boundary, typed as an inequality.
+  const bound = /^(?:\|\s*[a-z]\s*\||abs\s*\(\s*[a-z]\s*\)|[a-z])\s*(?:<=|>=|=<|=>|<|>|\u2264|\u2265)\s*(.+)$/i.exec(typed.replace(MINUS, '-'));
+  if (numeric && bound && keyValues.some((k) => parseNumber(bound[1]) !== null && close(parseNumber(bound[1]), k))) return 'Type only the number, not the inequality.';
   const spoken = /^(?:minus|negative)\s+(\d+(?:\.\d+)?)$/i.exec(typed);
   if (numeric && spoken) return `Type a minus sign: -${spoken[1]}`;
   if (numeric && parseNumber(typed) === null && !/[0-9]/.test(typed)) return 'This answer is a number. Type digits, like 12.';

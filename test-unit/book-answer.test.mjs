@@ -516,3 +516,172 @@ test('a list of angles may carry the word "degrees" and use commas or "and"', ()
   }
   assert.ok(!matches('30 degrees, 140 degrees', ['30 or 150']));
 });
+
+// ---------- round 7: function names, prefixes, series, equations ----------
+
+test('a function name such as ln or sin is one symbol, never a product of letters', () => {
+  const no = (typed, keys) => assert.ok(!matches(typed, keys, 'exact'), `${typed} should not match ${keys}`);
+  const ok = (typed, keys) => assert.ok(matches(typed, keys, 'exact'), `${typed} should match ${keys}`);
+  for (const typed of ['ln3-ln2', 'ln1', '(1/3)ln4', 'ln5-ln4', 'ln3-ln4']) no(typed, ['ln(4/3)', 'ln4-ln3']);
+  for (const typed of ['ln6', '2ln3', 'ln23', 'ln2*3', 'ln8']) no(typed, ['3ln2']);
+  no('5ln1', ['ln5']);
+  no('ln7-ln2', ['ln5']);
+  no('2sinx', ['2cosx']);
+  no('sinxcosx', ['2sinxcosx']);
+  no('cos^2x', ['sin^2x']);
+  no('ln(x)-4', ['ln(x-4)']);
+  ok('ln(4/3)', ['ln(4/3)', 'ln4-ln3']);
+  ok('ln4-ln3', ['ln(4/3)', 'ln4-ln3']);
+  ok('ln 5', ['ln5']); ok('ln(5)', ['ln5']); ok('3 ln 2', ['3ln2']); ok('3ln(2)', ['3ln2']);
+  ok('ln(-4+x)', ['ln(x-4)']);
+  ok('2cosxsinx', ['2sinxcosx']); ok('2sin(x)cos(x)', ['2sinxcosx']);
+  ok('cos(x)+sin(x)', ['sinx+cosx']);
+  ok('2(cosx)^2', ['2cos^2x']); ok('2cos(x)^2', ['2cos^2x']);
+  ok('csc^2x', ['cosec^2x']);
+  ok('sin^-1(x)', ['arcsin(x)']);
+  ok('3sin2x', ['3sin(2x)']);
+});
+
+test('function names give honest feedback: a different log is not "equal to the answer"', async () => {
+  const { feedbackFor } = await import('../public/js/book-answer.mjs');
+  assert.doesNotMatch(feedbackFor('ln7-ln2', ['ln5']) ?? '', /equal to the answer/);
+  assert.doesNotMatch(feedbackFor('5ln1', ['ln5']) ?? '', /equal to the answer/);
+  assert.equal(sameAlgebra('ln7-ln2', 'ln5'), null);
+  assert.equal(sameAlgebra('ln2+ln2', '2ln2'), 'longer', 'genuinely equal, but not simplified');
+  assert.equal(sameAlgebra('ln(2)', 'ln2'), 'same');
+});
+
+test('a name before "=" is ignored: sequences, series, derivatives, Greek letters and functions', () => {
+  for (const typed of ['S_10=1060', 'S10=1060', 'S_10 = 1060', 's10=1060']) assert.ok(matches(typed, ['1060']), typed);
+  for (const typed of ['u_n=3n+1', 'un=3n+1', 'u_n = 3n + 1']) assert.ok(matches(typed, ['3n+1'], 'exact'), typed);
+  assert.ok(matches('u_13=40', ['40']));
+  for (const typed of ['S\u221e=8', 'S_\u221e=8', 'S_inf=8', 'S_infinity=8']) assert.ok(matches(typed, ['8']), typed);
+  for (const typed of ['dy/dx=6x', 'dy/dx = 6x', "f'(x)=6x", "y'=6x", 'd2y/dx2=6x', 'd^2y/dx^2=6x']) assert.ok(matches(typed, ['6x'], 'exact'), typed);
+  for (const typed of ['\u03b1=30', '\u03b8 = 30', 'alpha=30', 'theta = 30']) assert.ok(matches(typed, ['30']), typed);
+  for (const typed of ['sin t = 0.8', 'sin(t)=0.8', 'cos x = 0.8', 'tan \u03b8 = 0.8', 'sin theta = 0.8']) assert.ok(matches(typed, ['0.8']), typed);
+  assert.ok(!matches('S_10=1061', ['1060']));
+  assert.ok(!matches('dy/dx=6x', ['6x^2'], 'exact'));
+});
+
+test('an equation is never cut down to its right-hand side', () => {
+  assert.ok(!matches('x(x-5)=0', ['x(x+3)=0'], 'exact'));
+  assert.ok(!matches('x(x-5)=0', ['x(x+3)=0'], 'value'));
+  assert.ok(matches('x(x+3)=0', ['x(x+3)=0'], 'exact'));
+  assert.ok(matches('y=2x', ['2x'], 'exact'), 'y= before an expression is still a prefix');
+  assert.ok(matches('h(t-3)=x^2', ['x^2'], 'exact'), 'a function of another letter is still a prefix');
+  assert.ok(!matches('xy=12', ['x+y=12'], 'exact'));
+});
+
+test('a typed series may end in +... or an ellipsis; a leading plus sign is fine', () => {
+  for (const typed of ['1+4x+12x^2+...', '1+4x+12x^2...', '1+4x+12x^2+\u2026', '1+4x+12x^2 + ...', '1+4x+12x^2\u2026']) assert.ok(matches(typed, ['1+4x+12x^2'], 'exact'), typed);
+  assert.ok(!matches('1+4x+13x^2+...', ['1+4x+12x^2'], 'exact'));
+  for (const typed of ['5, 8, 11, ...', '5,8,11...']) assert.ok(matches(typed, ['5,8,11'], 'exact'), typed);
+  assert.ok(matches('+0.2', ['0.2']));
+  assert.ok(matches('+0.2', ['0.2'], 'exact'));
+  assert.ok(!matches('+0.2', ['-0.2']));
+  assert.ok(matches('+-7', ['7 or -7']), 'plus-minus is not a leading plus');
+});
+
+test('vulgar fraction characters and spaced thousands are read as numbers', () => {
+  assert.ok(matches('\u00bd', ['1/2']));
+  assert.ok(matches('\u00bd', ['1/2'], 'exact'));
+  assert.ok(matches('\u2212\u00bd', ['-1/2']));
+  assert.ok(matches('1\u00bd', ['3/2']));
+  assert.ok(matches('\u00bc', ['0.25']));
+  assert.ok(!matches('\u00bd', ['1/3']));
+  assert.ok(matches('\u00bdsqrt(3)', ['(1/2)sqrt(3)'], 'exact'));
+  assert.ok(!matches('1/2sqrt(3)', ['\u00bdsqrt(3)', '(1/2)sqrt(3)'], 'exact'), '1/2sqrt(3) could mean 1/(2sqrt3): a key written with the half sign does not let it through');
+  for (const typed of ['1 060', '1\u2009060', '1,060', '1\u202f060']) assert.ok(matches(typed, ['1060']), typed);
+  assert.ok(matches('13 467', ['13467']));
+  assert.ok(matches('1 060', ['1060'], 'exact'));
+  assert.ok(matches('1,060', ['1060'], 'exact'));
+  assert.ok(!matches('1 06', ['106']));
+  assert.ok(!matches('1 060', ['1061']));
+  assert.ok(matches('4 100', ['(4,100)']), 'a pair key still reads two numbers');
+  assert.ok(matches('1 5', ['1 or 5']), 'a list key still reads a list');
+});
+
+test('ordinals, years, weeks and days are units on a whole number', () => {
+  for (const typed of ['9th', '9 th', '9th term']) assert.ok(matches(typed, ['9']), typed);
+  for (const typed of ['year 13', 'Year 13', '13th year', '13 years']) assert.ok(matches(typed, ['13']), typed);
+  for (const typed of ['week 16', '16 weeks', '16th week', '16 days', '16 months']) assert.ok(matches(typed, ['16']), typed);
+  assert.ok(matches('8 mins', ['8']));
+  assert.ok(matches('8 minutes', ['8']));
+  assert.ok(!matches('10th', ['9']));
+  assert.ok(!matches('year 12', ['13']));
+  assert.ok(matches('3h', ['3h'], 'exact'));
+  assert.ok(!matches('3', ['3h'], 'exact'));
+});
+
+test('a list of numbers may carry a unit on each number', () => {
+  for (const typed of ['8 mins or 16 mins', '8 minutes and 16 minutes', '16 mins, 8 mins', '8 or 16 mins']) assert.ok(matches(typed, ['8 or 16']), typed);
+  assert.ok(!matches('8 mins or 15 mins', ['8 or 16']));
+  assert.ok(!matches('8 mins', ['8 or 16']));
+});
+
+test('a whole-number root typed as a power is the root', () => {
+  assert.ok(matches('3^(1/2)', ['sqrt3'], 'exact'));
+  assert.ok(matches('13^(1/2)', ['sqrt(13)'], 'exact'));
+  assert.ok(matches('2*3^(1/2)', ['2sqrt3'], 'exact'));
+  assert.ok(matches('3^0.5', ['sqrt3'], 'exact'));
+  assert.ok(!matches('3^(1/2)', ['sqrt2'], 'exact'));
+  assert.ok(!matches('3^(1/3)', ['sqrt3'], 'exact'));
+  assert.ok(matches('x^(1/2)', ['x^(1/2)'], 'exact'));
+  assert.ok(!matches('x/2', ['x^(1/2)'], 'exact'));
+});
+
+test('a product of two numbers is not the digits run together', () => {
+  assert.ok(!matches('2*3', ['23'], 'exact'));
+  assert.ok(!matches('2 * 3', ['23'], 'exact'));
+  assert.ok(matches('4*3^(n-1)', ['4*3^(n-1)'], 'exact'));
+  assert.ok(matches('4.6*10^6', ['4.6x10^6'], 'exact'));
+  assert.ok(!matches('53^(n-1)', ['5*3^(n-1)'], 'exact'));
+  assert.ok(matches('5 3^(n-1)', ['5*3^(n-1)'], 'exact'), 'a space between numbers is a multiplication');
+  assert.ok(matches('2^3 3^2', ['2^3*3^2'], 'exact'));
+  assert.ok(!matches('0.53x^(1/2)', ['0.5*3x^(1/2)'], 'exact'));
+});
+
+test('a name, a plus sign or a series end inside brackets or after another name is still dropped', () => {
+  assert.ok(matches('y=f^-1(x)=(x-4)/3', ['(x-4)/3', 'f^-1(x)=(x-4)/3'], 'exact'));
+  assert.ok(matches('f^ - 1(x) = (x - 4) / 3', ['(x-4)/3', 'f^-1(x)=(x-4)/3'], 'exact'));
+  assert.ok(matches('{+12}', ['+12', '12']));
+  assert.ok(matches('{1+4x+12x^2+...}', ['1+4x+12x^2'], 'exact'));
+  assert.ok(matches('(cos)', ['cosine', 'cos'], 'exact'), 'a bare function name is a word');
+});
+
+test('an equation is right with its terms in another order or its sides swapped, never as another equation', () => {
+  const ok = (typed, keys) => assert.ok(matches(typed, keys, 'exact'), `${typed} should match ${keys}`);
+  const no = (typed, keys) => assert.ok(!matches(typed, keys, 'exact'), `${typed} should not match ${keys}`);
+  ok('y^2+x^2=25', ['x^2+y^2=25']);
+  ok('x^2+y^2=7^2', ['x^2+y^2=49']);
+  ok('25=x^2+y^2', ['x^2+y^2=25']);
+  ok('(1-x)^2+(y-4)^2=20', ['(x-1)^2+(y-4)^2=20']);
+  ok('(y-4)^2+(1-x)^2=20', ['(x-1)^2+(y-4)^2=20']);
+  no('x^2+y^2=24', ['x^2+y^2=25']);
+  no('x^2+y^2=5', ['x^2+y^2=25']);
+  no('x^2-y^2=25', ['x^2+y^2=25']);
+  no('x^2+y^2-25=0', ['x^2+y^2=25']); // moving terms changes the form asked for
+  no('2x+3y=5', ['2x+3y-5=0']);
+  no('-2x-3y+5=0', ['2x+3y-5=0']);
+  no('(x+1)^2+(y-4)^2=20', ['(x-1)^2+(y-4)^2=20']);
+  no('x^2+2x+1+(y-4)^2=20', ['(x-1)^2+(y-4)^2=20']);
+  assert.ok(matches('(1-x)^2', ['(x-1)^2'], 'exact'));
+  assert.ok(matches('y^2+x^2=25', ['x^2+y^2=25'], 'value'));
+  no('(y-5)^2+(x-2)^2=9 years', ['(x-2)^2+(y-5)^2=9']);
+  no('(y-5)^2+(x-2)^2=9th', ['(x-2)^2+(y-5)^2=9']);
+  ok('w<=1 200', ['w<=1200']); // a thousands space inside an inequality
+});
+
+test('an inequality typed for a number gets a clear message, not a pass', async () => {
+  const { feedbackFor } = await import('../public/js/book-answer.mjs');
+  for (const typed of ['|x|<1/2', 'abs(x)<1/2', '|x| < 0.5']) {
+    assert.ok(!matches(typed, ['1/2']), typed);
+    assert.match(feedbackFor(typed, ['1/2']) ?? '', /only the number/, typed);
+  }
+  for (const typed of ['n>=9', 'n\u22659', 'n \u2265 9', 'n=>9']) {
+    assert.ok(!matches(typed, ['9']), typed);
+    assert.match(feedbackFor(typed, ['9']) ?? '', /only the number/, typed);
+  }
+  assert.doesNotMatch(feedbackFor('n>=8', ['9']) ?? '', /only the number/);
+  assert.ok(matches('x>=9', ['x>=9'], 'exact'));
+});
