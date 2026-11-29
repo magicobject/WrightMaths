@@ -3,7 +3,7 @@
 import type { BookPage } from './book-pages';
 
 export const ALEVEL_HUB_PAGES: BookPage[] = [
-  { path: '/courses/a-level/', titleContains: 'A-level Pure Maths, Year 1', heading: /^A-level Pure Maths, built from the ground up$/ },
+  { path: '/courses/a-level/', titleContains: 'A-level Pure Maths, Years 1 and 2', heading: /^A-level Pure Maths, built from the ground up$/ },
   { path: '/courses/a-level/glossary.html', titleContains: 'Maths Glossary, Years 1 and 2', heading: /^The language of A-level pure maths$/ },
   { path: '/courses/a-level/how-to-use.html', titleContains: 'How to use this book', heading: /^How to use this book$/ },
 ];
