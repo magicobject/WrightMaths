@@ -17,7 +17,7 @@
     {prereqs}
     {words}
     <div class="key"><p>This page builds on <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>: sec, cosec and cot, the identities {m:1+tan^2 theta=sec^2 theta} and {m:1+cot^2 theta=cosec^2 theta}, and the inverse functions {m:sin^(-1)}, {m:cos^(-1)} and {m:tan^(-1)}. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: {m:sin^2 theta+cos^2 theta=1}, {m:tan theta=frac(sin theta, cos theta)} and solving an equation for every angle in an interval. It uses <a href="trig-graphs.html">Trigonometric graphs and exact values</a> for the exact values at {m:30deg}, {m:45deg} and {m:60deg}, and the height of a wave. It uses <a href="quadratics.html">Quadratics</a> to factorise. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees on this page. The formulae are the same in radians, with only the unit changed.</p></div>
-    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. A formula marked <b>[Given]</b> is printed in the formula booklet. The addition formulae are <b>[Given]</b>: the OCR and MEI formula booklets print them, and AQA and Edexcel leave them out of the lists of formulae you must learn. Check the booklet for your own board, and learn them if yours does not print them. The double-angle formulae and the method for the R-form are <b>[Learn]</b>.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. A formula marked <b>[Given]</b> is printed in the formula booklet. The OCR and MEI formula booklets print the addition formulae, so they are <b>[Given]</b> there. The AQA and Edexcel lists of formulae you must learn leave them out, so check your own board&rsquo;s booklet and learn them if it does not print them. The double-angle formulae and the method for the R-form are <b>[Learn]</b>.</p></div>
     <div class="key"><p><b>How to type your answers.</b> Type an angle as a number, like 60. Type a list of angles like 60 or 300. Type a root like sqrt(3), a fraction like 5/4 and a power like cos^2x. Write a sum of roots like (sqrt(6)+sqrt(2))/4. Round only at the end, and round the way the question says.</p></div>
   </div>
 </section>
@@ -583,11 +583,11 @@
       <ol class="ladder"><li>Which first step can lose solutions?</li><li>Look at the graph in the worked example for the solutions on the x-axis.</li></ol>
       <div class="solution"><p>Factorising keeps every solution. Dividing by {m:sin x} drops {m:x=0deg}, {m:180deg} and {m:360deg}. Taking the inverse sine of both sides is not a valid way to compare two sines.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">How many solutions does {m:sin 2x=cos x} have for {m:0deg<=x<=360deg}? Type only the number.</p>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many solutions does {m:sin 2x=2 cos x} have for {m:0deg<=x<=360deg}? Type only the number.</p>
       <ol class="ladder"><li>Move everything to one side and factorise.</li><li>Count the solutions of each factor in the interval, and check that none is counted twice.</li></ol>
-      <ul class="wrong"><li data-if="2">That is the number you get after dividing by {m:cos x}. Dividing loses the solutions where {m:cos x=0}.</li></ul>
-      <div class="solution"><p>{m:cos x(2 sin x-1)=0}. {m:cos x=0} gives 2 solutions, {m:90deg} and {m:270deg}. {m:sin x=frac(1, 2)} gives 2 more, {m:30deg} and {m:150deg}. The total is 4.</p></div>
+      <ul class="wrong"><li data-if="3">You counted {m:90deg} twice. It is a solution of both factors, so it counts once.</li><li data-if="1">That is the number you get after dividing by {m:cos x}. Dividing loses the solutions where {m:cos x=0}.</li></ul>
+      <div class="solution"><p>{m:2 cos x(sin x-1)=0}. {m:cos x=0} gives {m:90deg} and {m:270deg}. {m:sin x=1} gives {m:90deg}, which is already counted. The total is 2.</p></div>
     </div>
   </div>
 </section>
@@ -969,31 +969,31 @@
         <ul class="markscheme"><li><b>M1</b> for {m:cos 3x=cos 2x cos x-sin 2x sin x}</li><li><b>B1</b> for {m:cos 2x=-frac(7, 9)}</li><li><b>M1</b> for {m:sin 2x sin x=2 sin^2 x cos x}</li><li><b>A1</b> for {m:-frac(23, 27)}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="41,77.3" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Write {m:9 sin theta+40 cos theta} in the form {m:R sin(theta+alpha)}, with {m:R>0} and {m:0deg<alpha<90deg}. Give R and then {m:alpha} to 1 decimal place. Type them like 7, 12.3.</p>
+    <div class="q" data-answers="41,12.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Write {m:40 sin theta+9 cos theta} in the form {m:R sin(theta+alpha)}, with {m:R>0} and {m:0deg<alpha<90deg}. Give R and then {m:alpha} to 1 decimal place. Type them like 7, 12.3.</p>
       <ol class="ladder"><li>Expand {m:R sin(theta+alpha)} and compare the numbers in front of {m:sin theta} and {m:cos theta}.</li><li>{m:R sin alpha} is the number in front of {m:cos theta}.</li></ol>
-      <ul class="wrong"><li data-if="41,12.7">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:cos theta}, which is 40, so it goes on the top.</li><li data-if="49,77.3">You added the two numbers for R. {m:R=sqrt(a^2+b^2)}, so square each number first.</li></ul>
+      <ul class="wrong"><li data-if="41,77.3">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:cos theta}, which is 9, so it goes on the top.</li><li data-if="49,12.7">You added the two numbers for R. {m:R=sqrt(a^2+b^2)}, so square each number first.</li></ul>
       <div class="solution">
-        <p>{m:R cos alpha=9} and {m:R sin alpha=40}. {m:R=sqrt(81+1600)=41} and {m:tan alpha=frac(40, 9)}, so {m:alpha=77.3deg}. So {m:9 sin theta+40 cos theta=41 sin(theta+77.3deg)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:R cos alpha=9} and {m:R sin alpha=40}</li><li><b>A1</b> for {m:R=41}</li><li><b>A1</b> for {m:alpha=77.3deg}</li></ul>
+        <p>{m:R cos alpha=40} and {m:R sin alpha=9}. {m:R=sqrt(1600+81)=41} and {m:tan alpha=frac(9, 40)}, so {m:alpha=12.7deg}. So {m:40 sin theta+9 cos theta=41 sin(theta+12.7deg)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:R cos alpha=40} and {m:R sin alpha=9}</li><li><b>A1</b> for {m:R=41}</li><li><b>A1</b> for {m:alpha=12.7deg}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0 or 25.4 or 360" data-mode="value" data-marks="4">
-      <p class="qtext"><b>(b)</b> [4 marks] Hence solve {m:9 sin theta+40 cos theta=40} for {m:0deg<=theta<=360deg}. Give your answers to 1 decimal place where they are not exact. The graph shows the curve and the line. Type your answers like 11 or 22.2 or 33.</p>
+    <div class="q" data-answers="0 or 154.6 or 360" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Hence solve {m:40 sin theta+9 cos theta=9} for {m:0deg<=theta<=360deg}. Give your answers to 1 decimal place where they are not exact. The graph shows the curve and the line. Type your answers like 11 or 22.2 or 33.</p>
       <figure class="qfig-lg">{fig:trig-compound-q-wave}</figure>
       <ol class="ladder"><li>Use the form from part (a), then divide by R.</li><li>Write down the interval for {m:theta+alpha}. Then list every angle in it that has the right sine.</li></ol>
-      <ul class="wrong"><li data-if="25.4">You found one solution. The interval for {m:theta+alpha} has three angles with the same sine, so there are two more solutions to find.</li><li data-if="0 or 25.4">You missed a solution at the other end of the interval. Check {m:theta=360deg}.</li></ul>
+      <ul class="wrong"><li data-if="154.6">You found one solution. The interval for {m:theta+alpha} has three angles with the same sine, so there are two more solutions to find.</li><li data-if="0 or 154.6">You missed a solution at the other end of the interval. Check {m:theta=360deg}.</li></ul>
       <div class="solution">
-        <p>{m:41 sin(theta+77.32deg)=40}, so {m:sin(theta+77.32deg)=frac(40, 41)}. The interval for {m:theta+77.32deg} is {m:77.32deg<=theta+77.32deg<=437.32deg}. {m:sin^(-1)(frac(40, 41))=77.32deg}, so the angles are {m:77.32deg}, {m:180deg-77.32deg=102.68deg} and {m:360deg+77.32deg=437.32deg}. So {m:theta=0deg}, {m:25.4deg} or {m:360deg}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:sin(theta+alpha)=frac(3, 5)}</li><li><b>A1</b> for {m:25.4deg}</li><li><b>M1</b> for a second angle in the extended interval</li><li><b>A1</b> for {m:0deg} and {m:360deg}</li></ul>
+        <p>{m:41 sin(theta+12.68deg)=9}, so {m:sin(theta+12.68deg)=frac(9, 41)}. The interval for {m:theta+12.68deg} is {m:12.68deg<=theta+12.68deg<=372.68deg}. {m:sin^(-1)(frac(9, 41))=12.68deg}, so the angles are {m:12.68deg}, {m:180deg-12.68deg=167.32deg} and {m:360deg+12.68deg=372.68deg}. So {m:theta=0deg}, {m:154.64deg} or {m:360deg}, which is {m:0deg}, {m:154.6deg} or {m:360deg}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sin(theta+alpha)=frac(9, 41)}</li><li><b>A1</b> for {m:154.6deg}</li><li><b>M1</b> for a second angle in the extended interval</li><li><b>A1</b> for {m:0deg} and {m:360deg}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="1/19" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Find the exact greatest value of {m:frac(1, 60+9 sin theta+40 cos theta)}. Type it like 3/8.</p>
-      <ol class="ladder"><li>The fraction is greatest when its bottom is least. Use the least value of {m:9 sin theta+40 cos theta}.</li><li>Check that the bottom is positive for every {m:theta}.</li></ol>
+      <p class="qtext"><b>(c)</b> [2 marks] Find the exact greatest value of {m:frac(1, 60+40 sin theta+9 cos theta)}. Type it like 3/8.</p>
+      <ol class="ladder"><li>The fraction is greatest when its bottom is least. Use the least value of {m:40 sin theta+9 cos theta}.</li><li>Check that the bottom is positive for every {m:theta}.</li></ol>
       <ul class="wrong"><li data-if="1/101">You used the greatest value of the bottom. The fraction is greatest when the bottom is least.</li><li data-if="0.0526;0.053;0.05">That is the decimal value. The question asks for an exact answer, so give the fraction.</li></ul>
       <div class="solution">
-        <p>The least value of {m:9 sin theta+40 cos theta} is {m:-41}, from part (a). The least value of the bottom is {m:60-41=19}, which is positive. So the greatest value of the fraction is {m:frac(1, 19)}.</p>
+        <p>The least value of {m:40 sin theta+9 cos theta} is {m:-41}, from part (a). The least value of the bottom is {m:60-41=19}, which is positive. So the greatest value of the fraction is {m:frac(1, 19)}.</p>
         <ul class="markscheme"><li><b>M1</b> for the least value {m:60-41}</li><li><b>A1</b> for {m:frac(1, 19)}</li></ul>
       </div>
     </div>
