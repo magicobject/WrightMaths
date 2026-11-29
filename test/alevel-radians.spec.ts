@@ -1195,7 +1195,7 @@ test('the corrected rule sentences are pinned, and each is true', () => {
   // an angle written with no degree sign is read as radians: sin 30 is -0.988, not 0.5
   expect(text).toContain('In radian mode, sin 30 means the sine of 30 radians, which is -0.988.');
   // the calculator on this page: it starts in degrees, has a DEG/RAD button, and the page also shows the degrees route for radians
-  expect(text).toContain('The calculator on this page starts in degrees. Press the DEG button on its screen so that it shows RAD, and it works in radians.');
+  expect(text).toContain('The calculator on this page starts in degrees. Press RAD in the DEG | RAD switch at the top of its keypad, and it works in radians.');
   expect(text).toContain('type sin(x * 180 / \u03c0) for sin x.');
   // the half-turn and full-turn traps
   expect(text).toContain('A half turn is pi, and a full turn is 2*pi.');

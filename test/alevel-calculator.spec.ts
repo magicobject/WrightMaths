@@ -10,9 +10,16 @@ const fab = (page: Page) => page.getByRole('button', { name: 'Calculator', exact
 const panel = (page: Page) => page.getByRole('dialog', { name: 'Calculator' });
 const key = (page: Page, name: string) => panel(page).getByRole('button', { name, exact: true });
 
+/** Open the page and scroll to the first question, where the icon appears (it stays hidden over the title and intro). */
+async function visit(page: Page) {
+  await page.goto(PAGE);
+  await page.locator('.q').first().scrollIntoViewIfNeeded();
+}
+
 /** Scroll far enough down for the Top button to show, as it only appears after a screenful or two. */
 async function scrollDown(page: Page) {
-  await page.evaluate(() => window.scrollTo(0, 2500));
+  await page.locator('.q').first().scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy(0, 1300));
   await expect(page.locator('.to-top')).toBeVisible();
 }
 
@@ -22,6 +29,7 @@ test.describe('the scientific calculator on every A-level topic page', () => {
       await page.goto(topic.path);
       await expect(page.locator('.calc-fab')).toHaveCount(1);
       await expect(page.locator('.calc-toggle, .q-calc')).toHaveCount(0);
+      await page.locator('.q, .worked').first().scrollIntoViewIfNeeded();
       await fab(page).click();
       await expect(key(page, 'sin, sine')).toBeVisible();
     });
@@ -55,8 +63,9 @@ test.describe('where the icon sits', () => {
   for (const width of [320, 375, 1280]) {
     test(`at ${width}px it is a 44px target stacked above Top, overlapping nothing, with no sideways scroll`, async ({ page }) => {
       await page.setViewportSize({ width, height: width > 700 ? 800 : 667 });
-      await page.goto(PAGE);
+      await visit(page);
       await scrollDown(page);
+      await expect(fab(page)).toBeVisible();
       const f = (await fab(page).boundingBox())!;
       const t = (await page.locator('.to-top').boundingBox())!;
       expect(f.width).toBeGreaterThanOrEqual(44);
@@ -68,15 +77,19 @@ test.describe('where the icon sits', () => {
     });
   }
 
-  test('it is there from the top of the page, before Top has appeared', async ({ page }) => {
+  test('on a phone it stays hidden over the title and intro and appears with the first question, and stays', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(PAGE);
+    await expect(fab(page)).toBeHidden();
+    await page.locator('.q').first().scrollIntoViewIfNeeded();
     await expect(fab(page)).toBeVisible();
-    await expect(page.locator('.to-top')).toBeHidden();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(fab(page)).toBeVisible();
   });
 
-  test('on a phone it fades while a clue is under it, so it never hides a hint', async ({ page }) => {
+  test('on a phone Top fades over a clue but the calculator icon never does', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto(PAGE);
+    await visit(page);
     const q = page.locator('.q').nth(3);
     await q.locator('.btn-stuck').scrollIntoViewIfNeeded();
     await q.locator('.btn-stuck').click();
@@ -84,17 +97,35 @@ test.describe('where the icon sits', () => {
       const li = document.querySelector('.rungs li')!;
       window.scrollTo(0, li.getBoundingClientRect().top + window.scrollY - (window.innerHeight - 230));
     });
-    await expect(fab(page)).toHaveClass(/top-fade/);
+    await expect(page.locator('.to-top')).toHaveClass(/top-fade/);
+    await expect(fab(page)).toBeVisible();
+    await expect(fab(page)).not.toHaveClass(/top-fade/);
+    expect(await fab(page).evaluate((n) => getComputedStyle(n).opacity)).toBe('1');
+  });
+
+  test('at 1280px the icon is a pill labelled Calculator; on a phone it is the icon alone, and it turns into a cross when open', async ({ page }) => {
+    await visit(page);
+    await expect(fab(page)).toContainText('Calculator');
+    expect((await fab(page).boundingBox())!.width).toBeGreaterThan(100);
+    await fab(page).click();
+    await expect(fab(page).locator('.ic-x')).toBeVisible();
+    await expect(fab(page).locator('.ic-calc')).toBeHidden();
+    await page.setViewportSize({ width: 375, height: 700 });
+    await page.reload();
+    await page.locator('.q').first().scrollIntoViewIfNeeded();
+    await expect(fab(page)).toBeVisible();
+    expect((await fab(page).boundingBox())!.width).toBe(48);
   });
 
   test('on a phone it never covers a Check button', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto(PAGE);
+    await visit(page);
     const q = page.locator('.q').nth(3);
     await q.locator('.btn-stuck').scrollIntoViewIfNeeded();
     await q.locator('.btn-stuck').click();
     await q.locator('.q-input').focus();
     await page.waitForTimeout(300);
+    await expect(fab(page)).toBeVisible();
     const f = (await fab(page).boundingBox())!;
     for (const check of await page.locator('.q-form .btn-check:visible').all()) {
       const c = (await check.boundingBox())!;
@@ -106,7 +137,7 @@ test.describe('where the icon sits', () => {
 
 test.describe('opening and closing', () => {
   test('keyboard: Enter opens it with focus inside, typed keys work, Escape closes and focus returns to the icon', async ({ page }) => {
-    await page.goto(PAGE);
+    await visit(page);
     await expect(fab(page)).toHaveAttribute('aria-expanded', 'false');
     await expect(panel(page)).toBeHidden();
     await fab(page).focus();
@@ -122,7 +153,7 @@ test.describe('opening and closing', () => {
   });
 
   test('the icon, the Close key and Escape from the icon all close it, and it does not trap focus', async ({ page }) => {
-    await page.goto(PAGE);
+    await visit(page);
     await fab(page).click();
     await expect(panel(page)).toBeVisible();
     await fab(page).click();
@@ -143,7 +174,7 @@ test.describe('opening and closing', () => {
   });
 
   test('it keeps its sum while the page is open, is the same calculator for every question, and starts closed on a new visit', async ({ page }) => {
-    await page.goto(PAGE);
+    await visit(page);
     await fab(page).click();
     await page.keyboard.type('6*7');
     await key(page, 'Close calculator').click();
@@ -153,23 +184,83 @@ test.describe('opening and closing', () => {
     expect(await page.evaluate(() => Object.keys(window.localStorage).filter((k) => /calc/i.test(k)))).toEqual([]);
     await page.reload();
     await expect(panel(page)).toBeHidden();
+    await page.locator('.q').first().scrollIntoViewIfNeeded();
     await fab(page).click();
     await expect(panel(page).locator('.calc-expr')).toHaveText('');
   });
 });
 
+test('the icon is among the first Tab stops, not the last (and Tab reveals it even before the first question)', async ({ page }) => {
+  await page.goto(PAGE);
+  let stops = 0;
+  let tocStop = -1;
+  let fabStop = -1;
+  while (stops < 80 && fabStop < 0) {
+    await page.keyboard.press('Tab');
+    stops += 1;
+    const here = await page.evaluate(() => document.activeElement?.classList.contains('calc-fab') ? 'fab' : document.activeElement?.matches('.toc summary') ? 'toc' : '');
+    if (here === 'toc') tocStop = stops;
+    if (here === 'fab') fabStop = stops;
+  }
+  expect(tocStop, 'found the On this page list').toBeGreaterThan(0);
+  expect(fabStop - tocStop, 'the icon comes straight after the On this page list').toBeLessThanOrEqual(2);
+});
+
+test.describe('the open keypad leaves the work in view', () => {
+  test('on a phone it is a compact sheet, the page scrolls clear of it, and the question in use sits above it', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await visit(page);
+    const q = page.locator('.q').nth(3);
+    await q.locator('.q-input').scrollIntoViewIfNeeded();
+    await q.locator('.q-input').focus();
+    await fab(page).click();
+    const box = (await panel(page).boundingBox())!;
+    expect(box.height).toBeLessThanOrEqual(520);
+    const text = (await q.locator('.qtext').boundingBox())!;
+    expect(text.y).toBeGreaterThanOrEqual(0);
+    expect(text.y + text.height, 'the question text is above the keypad').toBeLessThanOrEqual(box.y);
+    const pad = await page.evaluate(() => parseFloat(document.body.style.paddingBottom));
+    expect(pad).toBeGreaterThanOrEqual(box.height - 1);
+    await key(page, 'Close calculator').click();
+    expect(await page.evaluate(() => document.body.style.paddingBottom)).toBe('');
+  });
+
+  test('at 1280px the page column moves left, so the keypad covers no Check button, and Top stays', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await visit(page);
+    await scrollDown(page);
+    await fab(page).click();
+    const box = (await panel(page).boundingBox())!;
+    for (const check of await page.locator('.q-form .btn-check:visible').all()) {
+      const c = (await check.boundingBox())!;
+      expect(c.x + c.width, 'a Check button is clear of the keypad').toBeLessThanOrEqual(box.x);
+    }
+    await expect(page.locator('.to-top')).toBeVisible();
+  });
+
+  test('on a phone Top is out of the way while the sheet is open', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await visit(page);
+    await scrollDown(page);
+    await fab(page).click();
+    await expect(page.locator('.to-top')).toBeHidden();
+  });
+});
+
 test.describe('degrees and radians', () => {
-  test('it starts in degrees and the DEG/RAD switch changes sin, cos and tan to radians, and says so', async ({ page }) => {
-    await page.goto(PAGE);
+  test('it starts in degrees and the DEG | RAD switch changes sin, cos and tan to radians, and says which is pressed', async ({ page }) => {
+    await visit(page);
     await fab(page).click();
     const result = panel(page).locator('.calc-result');
     await page.keyboard.type('sin30=');
     await expect(result).toHaveText('0.5');
-    const unit = panel(page).getByRole('button', { name: /^DEG, angles are in degrees/ });
-    await expect(unit).toHaveText('DEG');
-    await unit.click();
-    const radians = panel(page).getByRole('button', { name: /^RAD, angles are in radians/ });
-    await expect(radians).toHaveText('RAD');
+    const deg = key(page, 'DEG');
+    const radians = key(page, 'RAD');
+    await expect(deg).toHaveAttribute('aria-pressed', 'true');
+    await expect(radians).toHaveAttribute('aria-pressed', 'false');
+    await radians.click();
+    await expect(radians).toHaveAttribute('aria-pressed', 'true');
+    await expect(deg).toHaveAttribute('aria-pressed', 'false');
     await expect(result).toHaveText(''); // the old answer was worked out in degrees
     await key(page, 'Clear').click();
     await panel(page).focus();
@@ -183,8 +274,8 @@ test.describe('degrees and radians', () => {
     await key(page, 'tan⁻¹, inverse tangent').click();
     await page.keyboard.type('1)=');
     await expect(result).toHaveText('0.7853981634');
-    await radians.click();
-    await expect(panel(page).getByRole('button', { name: /^DEG, angles are in degrees/ })).toHaveText('DEG');
+    await deg.click();
+    await expect(deg).toHaveAttribute('aria-pressed', 'true');
   });
 });
 
@@ -193,7 +284,7 @@ test.describe('the open calculator is accessible', () => {
     test(`no axe violations at 320px, ${scheme}, open with a result showing; it scrolls inside itself, not the page`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.setViewportSize({ width: 320, height: 568 });
-      await page.goto(PAGE);
+      await visit(page);
       await fab(page).click();
       await page.keyboard.type('6*7=');
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -209,7 +300,7 @@ test.describe('the open calculator is accessible', () => {
   }
 
   test('the icon has a visible focus ring', async ({ page }) => {
-    await page.goto(PAGE);
+    await visit(page);
     await fab(page).focus();
     const outline = await fab(page).evaluate((n) => `${getComputedStyle(n).outlineStyle} ${getComputedStyle(n).outlineWidth}`);
     expect(outline).toBe('solid 3px');

@@ -819,6 +819,7 @@ test('no two labels in a figure are closer than 4px, at phone width', async ({ p
 
 test('the scientific calculator is offered on the page', async ({ page }) => {
   await page.goto('/courses/a-level/trig-graphs.html');
+  await page.locator('.q').first().scrollIntoViewIfNeeded(); // the icon appears with the first question
   await page.getByRole('button', { name: 'Calculator', exact: true }).click();
   await expect(page.getByRole('button', { name: 'sin, sine', exact: true })).toBeVisible();
 });

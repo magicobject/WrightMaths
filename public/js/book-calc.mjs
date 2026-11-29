@@ -92,8 +92,10 @@ const el = (tag, attrs = {}, ...kids) => {
 let calcUid = 0;
 
 // The icon on the round calculator button: a calculator body, its screen and nine keys. It is decoration (the button has a label).
-const CALC_ICON = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="5" width="8" height="4" rx="1" fill="currentColor"/>'
+const CALC_ICON = '<svg class="ic-calc" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="5" width="8" height="4" rx="1" fill="currentColor"/>'
   + [13, 16, 19].flatMap((y) => [9, 12, 15].map((x) => `<circle cx="${x}" cy="${y}" r="1.2" fill="currentColor"/>`)).join('') + '</svg>';
+// Shown instead of the calculator while the panel is open.
+const CLOSE_ICON = '<svg class="ic-x" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 
 /**
  * Build a calculator. Returns { root, toggle, panel }.
@@ -114,7 +116,10 @@ export function createCalculator(layout = LAYOUTS.basic, { floating = false } = 
   const toggle = floating
     ? el('button', { type: 'button', class: 'calc-fab', 'aria-label': 'Calculator', 'aria-expanded': 'false', 'aria-controls': panelId })
     : el('button', { type: 'button', class: 'btn-calc calc-toggle', 'aria-expanded': 'false', 'aria-controls': panelId }, el('span', { class: 'calc-icon', 'aria-hidden': 'true', text: '🧮' }), document.createTextNode(' Calculator'));
-  if (floating) toggle.innerHTML = CALC_ICON;
+  if (floating) {
+    toggle.innerHTML = `${CALC_ICON}${CLOSE_ICON}<span class="calc-fab-label">Calculator</span>`; // the label shows on wide screens only (CSS)
+    toggle.title = 'Calculator';
+  }
   // A floating panel is a dialog that does not trap focus (no aria-modal): Tab can still leave it.
   const panel = el('div', { class: `calc calc-${layout.cols ?? 4}col${floating ? ' calc-floating' : ''}`, id: panelId, role: floating ? 'dialog' : 'group', 'aria-label': 'Calculator', tabindex: '-1', hidden: '' });
   const expr = el('div', { class: 'calc-expr', 'aria-label': 'Sum so far' });
@@ -125,19 +130,25 @@ export function createCalculator(layout = LAYOUTS.basic, { floating = false } = 
   let mode = layout.mode
     ? el('span', { class: 'calc-mode' }, el('span', { 'aria-hidden': 'true', text: layout.mode }), el('span', { class: 'sr-only', text: 'Angles are in degrees' }))
     : null;
+  let unitSwitch = null;
   if (mode && floating) {
-    // DEG or RAD: a button, so a student can switch it. Switching clears the old result, which was worked out in the other unit.
-    const unit = el('button', { type: 'button', class: 'calc-mode calc-mode-switch', 'aria-label': 'DEG, angles are in degrees. Switch to radians.', text: 'DEG' });
-    unit.addEventListener('click', () => {
-      const radians = profile === layout.profile;
-      profile = radians ? SCIENTIFIC_RADIANS : layout.profile;
-      unit.textContent = radians ? 'RAD' : 'DEG';
-      unit.setAttribute('aria-label', radians ? 'RAD, angles are in radians. Switch to degrees.' : 'DEG, angles are in degrees. Switch to radians.');
-      show('');
+    // DEG | RAD: two buttons, the pressed one is the unit in use. Switching clears the old result, which was worked out in the other unit.
+    unitSwitch = el('div', { class: 'calc-unit', role: 'group', 'aria-label': 'Angle unit' });
+    const halves = [['DEG', layout.profile], ['RAD', SCIENTIFIC_RADIANS]].map(([label, unit]) => {
+      const half = el('button', { type: 'button', text: label, 'aria-pressed': String(unit === profile) });
+      half.addEventListener('click', () => {
+        if (profile === unit) return;
+        profile = unit;
+        for (const other of halves) other.setAttribute('aria-pressed', String(other === half));
+        show('');
+      });
+      return half;
     });
-    mode = unit;
+    unitSwitch.append(...halves);
+    mode = null;
   }
-  panel.append(el('div', { class: 'calc-head' }, tip, close), el('div', { class: 'calc-screen' }, ...(mode ? [mode] : []), expr, result), pad);
+  // The floating panel puts the unit switch and Close on one row (no tip), so it is as short as it can be.
+  panel.append(el('div', { class: 'calc-head' }, floating ? (unitSwitch ?? el('span')) : tip, close), el('div', { class: 'calc-screen' }, ...(mode ? [mode] : []), expr, result), pad);
   root.append(toggle, panel);
 
   const show = (text) => { result.textContent = text.replaceAll('-', '−'); };

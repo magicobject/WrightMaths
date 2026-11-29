@@ -741,7 +741,7 @@ function initToc(main, after) {
 
   const top = el('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to top', text: 'Top \u2191' });
   top.hidden = true;
-  // The A-level book's one calculator: a round icon button stacked above Top, opening a floating keypad.
+  // The A-level book's one calculator: an icon button stacked above Top, opening a floating keypad.
   const calcRoot = usesPageCalculator(main) ? createCalculator(layoutFor(main), { floating: true }) : null;
   top.addEventListener('click', () => {
     const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -749,20 +749,17 @@ function initToc(main, after) {
     document.querySelector('main')?.focus({ preventScroll: true });
   });
   document.body.append(top);
-  if (calcRoot) document.body.append(calcRoot.root);
-  // On a phone, fade the buttons (Top, and the calculator icon above it) while one would sit on top of a clue or a message, so no text is ever hidden by them.
-  const floaters = [top, calcRoot?.toggle].filter(Boolean);
+  if (calcRoot) addPageCalculator(calcRoot, toc);
+  // On a phone, fade the button while it would sit on top of a clue or a message, so no text is ever hidden by it.
+  // (The calculator icon never fades: a student needs it most when stuck.)
   const dodge = () => {
-    const phone = window.matchMedia('(max-width: 640px)').matches;
-    const notes = [...document.querySelectorAll('.rungs li, .q-feedback.oops, .q-feedback.nearly')];
-    for (const button of floaters) {
-      if (button.hidden || !phone) { button.classList.remove('top-fade'); continue; }
-      const t = button.getBoundingClientRect();
-      button.classList.toggle('top-fade', notes.some((n) => {
-        const r = n.getBoundingClientRect();
-        return r.width > 0 && r.bottom > t.top && r.top < t.bottom && r.right > t.left && r.left < t.right;
-      }));
-    }
+    if (top.hidden || !window.matchMedia('(max-width: 640px)').matches) { top.classList.remove('top-fade'); return; }
+    const t = top.getBoundingClientRect();
+    const covers = [...document.querySelectorAll('.rungs li, .q-feedback.oops, .q-feedback.nearly')].some((n) => {
+      const r = n.getBoundingClientRect();
+      return r.width > 0 && r.bottom > t.top && r.top < t.bottom && r.right > t.left && r.left < t.right;
+    });
+    top.classList.toggle('top-fade', covers);
   };
   let dodgeQueued = false;
   const queueDodge = () => { if (!dodgeQueued) { dodgeQueued = true; window.requestAnimationFrame(() => { dodgeQueued = false; dodge(); }); } };
@@ -770,6 +767,33 @@ function initToc(main, after) {
   document.addEventListener('click', () => setTimeout(queueDodge, 60));
   document.addEventListener('focusin', (e) => { top.classList.toggle('top-away', Boolean(e.target.matches?.('.q-input, .duck-text, .timed-filter'))); });
   document.addEventListener('focusout', () => top.classList.remove('top-away'));
+}
+
+// Place the A-level page's one calculator (see createCalculator in book-calc.mjs).
+function addPageCalculator({ root, toggle, panel }, toc) {
+  // Early in the page, so the icon is among the first Tab stops; it is fixed to the screen, so where it sits in the page does not matter.
+  toc.after(root);
+  // Not over the title and intro: the icon appears once the first question or worked example is on screen, and stays.
+  if ('IntersectionObserver' in window) {
+    toggle.hidden = true;
+    const reveal = () => { toggle.hidden = false; seen.disconnect(); document.removeEventListener('keydown', onKey); };
+    const seen = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) reveal(); });
+    // A keyboard user gets it at once, so it is in the Tab order before they tab past it.
+    const onKey = (e) => { if (e.key === 'Tab') reveal(); };
+    document.addEventListener('keydown', onKey);
+    document.querySelectorAll('main .q, main .worked').forEach((n) => seen.observe(n));
+  }
+  // The question being worked on: the one last focused, else the one nearest the top of the screen.
+  let current = null;
+  document.addEventListener('focusin', (e) => { current = e.target.closest?.('.q') ?? current; });
+  const questionInUse = () => current ?? [...document.querySelectorAll('main .q')].find((q) => q.getBoundingClientRect().bottom > 80);
+  new MutationObserver(() => {
+    const open = !panel.hidden;
+    // On a phone the open keypad is a sheet over the bottom of the screen: let the page scroll clear of it.
+    document.body.style.paddingBottom = open && window.matchMedia('(max-width: 640px)').matches ? `${panel.offsetHeight}px` : '';
+    // Where the keypad would cover the work, bring the question to the top of the screen, above the keypad.
+    if (open && window.matchMedia('(max-width: 1099px)').matches) questionInUse()?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
 }
 
 // A short bar for students who already know the basics: jump to the hard parts, or fold away the recaps and check sets.
