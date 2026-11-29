@@ -135,6 +135,8 @@ const pageDefaults = {
   active: null,
   robots: 'noindex, nofollow',
   extraCss: ['css/book.css', 'css/book-alevel.css'],
+  // The figure-label font (latin, bold), preloaded so labels are first drawn, and measured by the tests, in it.
+  preloadFonts: ['fonts/source-sans-3-latin-700-normal.woff2'],
   extraBootScripts: ['js/book-boot.js'],
   extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs'],
 };

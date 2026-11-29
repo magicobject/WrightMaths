@@ -75,6 +75,20 @@ test.describe('the book in its interactive states', () => {
     expect(await violations(page)).toEqual([]);
   });
 
+  test('"I want to know more" open, with its puzzle answer showing, light and dark, at 320px', async ({ page }) => {
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto('/courses/gcse/pythagoras.html');
+      const panel = page.locator('details.know-more');
+      await panel.locator('summary').first().click();
+      await panel.locator('.know-more-answer summary').click();
+      await expect(panel.locator('.know-more-answer p')).toBeVisible();
+      expect(await violations(page), scheme).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    }
+  });
+
   test('the glossary filtered', async ({ page }) => {
     await page.goto('/courses/gcse/glossary.html');
     await page.locator('[data-glossary-filter]').selectOption('algebra');

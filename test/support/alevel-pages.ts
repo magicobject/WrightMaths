@@ -38,11 +38,13 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/trapezium-rule.html', titleContains: 'The trapezium rule', heading: /^The trapezium rule$/ },
   { path: '/courses/a-level/area-between-curves.html', titleContains: 'Area between curves and integration as a limit', heading: /^Area between curves and integration as a limit$/ },
   { path: '/courses/a-level/vectors-3d.html', titleContains: 'Vectors in three dimensions', heading: /^Vectors in three dimensions$/ },
+  { path: '/courses/a-level/series-arithmetic.html', titleContains: 'Arithmetic sequences and series', heading: /^Arithmetic sequences and series$/ },
   { path: '/courses/a-level/modulus.html', titleContains: 'The modulus function', heading: /^The modulus function$/ },
   { path: '/courses/a-level/trig-reciprocal-inverse.html', titleContains: 'Reciprocal and inverse trigonometric functions', heading: /^Reciprocal and inverse trigonometric functions$/ },
   { path: '/courses/a-level/roots-change-of-sign.html', titleContains: 'Locating roots', heading: /^Locating roots$/ },
   { path: '/courses/a-level/sequences.html', titleContains: 'Sequences and recurrence relations', heading: /^Sequences and recurrence relations$/ },
   { path: '/courses/a-level/series-geometric.html', titleContains: 'Geometric sequences and series', heading: /^Geometric sequences and series$/ },
+  { path: '/courses/a-level/binomial-general.html', titleContains: 'Binomial expansion', heading: /^Binomial expansion \(fractional and negative powers\)$/ },
 ];
 
 export const ALEVEL_PAGES: BookPage[] = [...ALEVEL_HUB_PAGES, ...ALEVEL_TOPICS];
