@@ -198,7 +198,7 @@ const CASES: Case[] = [
   // ----- lesson 1: e^(kx) -----
   anti('Find int() 12e^(4x) dx', (x) => 12 * Math.exp(4 * x), XS, [S('48e^(4x)+c', (x) => 48 * Math.exp(4 * x), /multiplied by k/), S('12e^(4x)+c', (x) => 12 * Math.exp(4 * x), /did not divide the multiplier 12 by k/), S('3e^(4x)', (x) => 3 * Math.exp(4 * x), /left out \+ c/, { noC: true })]),
   anti('Find int() e^(x/2) dx', (x) => Math.exp(x / 2), XS, [S('(1/2)e^(x/2)+c', (x) => 0.5 * Math.exp(x / 2), /divided by 2, the number on the bottom/), S('e^(x/2)+c', (x) => Math.exp(x / 2), /did not divide by k/)]),
-  num('Find the exact value of int(0, ln 2) 6e^(2x) dx', I((x) => 6 * Math.exp(2 * x), 0, ln(2)), [N('12', 3 * Math.exp(2 * ln(2)), /left out the value at the lower limit/), N('18', 6 * Math.exp(2 * ln(2)) - 6, /did not divide the multiplier 6 by k = 2/)]),
+  num('Find the exact value of int(0, ln 3) 4e^(2x) dx', I((x) => 4 * Math.exp(2 * x), 0, ln(3)), [N('18', 2 * Math.exp(2 * ln(3)), /left out the value at the lower limit/), N('32', 4 * Math.exp(2 * ln(3)) - 4, /did not divide the multiplier 4 by k = 2/)]),
   fnc('and passes through the point (0, 3). Find the equation of the curve', through((x) => 4 * Math.exp(2 * x), 0, 3), XS, [S('2e^(2x)+3', (x) => 2 * Math.exp(2 * x) + 3, /used c = 3/), S('2e^(2x)', (x) => 2 * Math.exp(2 * x), /left out the constant/)]),
   // ----- lesson 2: 1/x -----
   anti('Find int() frac(7, x) dx', (x) => 7 / x, [-2.5, -0.8, 0.6, 1.9], [S('7ln|x|', (x) => 7 * ln(Math.abs(x)), /left out \+ c/, { noC: true }), S('ln|7x|+c', (x) => ln(Math.abs(7 * x)), /derivative of ln\(abs\(7x\)\) is frac\(1, x\)/), S('7lnx+c', (x) => 7 * ln(x), /left out the modulus/, { undefinedAt: [-1.2], rightWhereDefined: true })]),
@@ -211,7 +211,7 @@ const CASES: Case[] = [
   num('Find the exact value of int(0, frac(pi, 6)) cos(3x) dx', I((x) => Math.cos(3 * x), 0, PI / 6), [N('3', 3 * Math.sin(3 * (PI / 6)), /multiplied by k = 3/), N('1/6', Math.sin(PI / 6) / 3, /put x=frac\(pi, 6\) into sin x/)]),
   // ----- lesson 4: sec squared -----
   anti('Find int() 10 sec^2(5x) dx', (x) => 10 * sec(5 * x) ** 2, [0.05, 0.12, 0.25], [S('50tan(5x)+c', (x) => 50 * Math.tan(5 * x), /multiplied by k/), S('10tan(5x)+c', (x) => 10 * Math.tan(5 * x), /did not divide by k/), S('2tan(5x)', (x) => 2 * Math.tan(5 * x), /left out \+ c/, { noC: true })]),
-  num('Find the exact value of int(0, frac(pi, 3)) sec^2 x dx', I((x) => sec(x) ** 2, 0, PI / 3), [N('4', sec(PI / 3) ** 2, /put x=frac\(pi, 3\) into sec\^2 x/)]),
+  num('Find the exact value of int(0, frac(pi, 3)) sec^2 x dx', I((x) => sec(x) ** 2, 0, PI / 3), [N('4', sec(PI / 3) ** 2, /put x=frac\(pi, 3\) into sec\^2 x/), N('3', sec(PI / 3) ** 2 - sec(0) ** 2, /put both limits into sec/)]),
   anti('Find int() (1+tan^2(2x)) dx', (x) => 1 + Math.tan(2 * x) ** 2, [0.1, 0.3, 0.55], [S('tan(2x)+c', (x) => Math.tan(2 * x), /did not divide by k/), S('2tan(2x)+c', (x) => 2 * Math.tan(2 * x), /multiplied by k/)]),
   // ----- lesson 5: together -----
   anti('int() (frac(6, x)+10 cos(5x)) dx', (x) => 6 / x + 10 * Math.cos(5 * x), [0.4, 1.2, 2.5], [S('6ln(x)-2sin(5x)+c', (x) => 6 * ln(x) - 2 * Math.sin(5 * x), /put a minus sign in front of the sine term/), S('6ln(x)+50sin(5x)+c', (x) => 6 * ln(x) + 50 * Math.sin(5 * x), /multiplied by k = 5/), S('6ln(x)+2sin(5x)', (x) => 6 * ln(x) + 2 * Math.sin(5 * x), /left out \+ c/, { noC: true })]),
@@ -227,15 +227,15 @@ const CASES: Case[] = [
   anti('Find int() 8 cos^2 x dx', (x) => 8 * cos2(x), XS, [S('4x-2sin(2x)+c', (x) => 4 * x - 2 * Math.sin(2 * x), /formula for sine squared/), S('4x+4sin(2x)+c', (x) => 4 * x + 4 * Math.sin(2 * x), /did not divide by k = 2/), S('4x+2sin(2x)', (x) => 4 * x + 2 * Math.sin(2 * x), /left out \+ c/, { noC: true })]),
   anti('Find int() sin^2(2x) dx', (x) => sin2(2 * x), XS, [S('x/2-(1/4)sin(4x)+c', (x) => x / 2 - Math.sin(4 * x) / 4, /left out the half from the double-angle formula/), S('x/2-(1/4)sin(2x)+c', (x) => x / 2 - Math.sin(2 * x) / 4, /That is int\(\) sin\^2 x dx/)]),
   num('int(0, frac(pi, 4)) 2 cos^2 x dx', I((x) => 2 * cos2(x), 0, PI / 4), [N('pi/4', PI / 4, /left out the second term/), N('pi/4-1/2', PI / 4 - 0.5, /subtracted the sine term/), N('1.29', PI / 4 + 0.5, /That is the decimal value/)]),
-  num('int(0, frac(pi, 2)) (1+sin x)^2 dx', I((x) => (1 + Math.sin(x)) ** 2, 0, PI / 2), [N('3pi/4-2', (3 * PI) / 4 - 2, /added the wrong sign for the value at the lower limit/), N('4.36', (3 * PI) / 4 + 2, /That is the decimal value/)]),
+  num('int(0, frac(pi, 2)) (1+sin x)^2 dx', I((x) => (1 + Math.sin(x)) ** 2, 0, PI / 2), [N('3pi/4-2', (3 * PI) / 4 - 2, /took the sign of the lower-limit value wrongly/), N('4.36', (3 * PI) / 4 + 2, /That is the decimal value/)]),
   // ----- flip it -----
   fnc('Given that int() f(x) dx=3 sin(2x)-x^2+c', (x) => D((t) => 3 * Math.sin(2 * t) - t * t, x), XS, [S('6cos(2x)-x^2', (x) => 6 * Math.cos(2 * x) - x * x, /did not differentiate the second term/), S('3cos(2x)-2x', (x) => 3 * Math.cos(2 * x) - 2 * x, /left out the factor k = 2/)]),
-  fnc('Given that int() f(x) dx=ln(x^2+1)+c', (x) => D((t) => ln(t * t + 1), x), [-1.3, 0.4, 2.2], [S('1/(x^2+1)', (x) => 1 / (x * x + 1), /differentiated as if the bottom were x/)]),
-  num('Given that int(0, k) e^(2x) dx=12', bisect((k) => I(exp2, 0, k, 2000) - 12, 0.01, 4),[N('ln(13)/2', ln(13) / 2, /did not multiply 12 by 2/), N('ln(24)/2', ln(24) / 2, /left out the value at the lower limit/)]),
+  fnc('Given that int() f(x) dx=ln(x^2+1)+c', (x) => D((t) => ln(t * t + 1), x), [-1.3, 0.4, 2.2], [S('1/(x^2+1)', (x) => 1 / (x * x + 1), /left out the derivative of the inside/)]),
+  num('Given that int(0, k) e^(2x) dx=12', bisect((k) => I(exp2, 0, k, 2000) - 12, 0.01, 4),[N('ln(13)/2', ln(13) / 2, /did not multiply 12 by 2/), N('ln(24)/2', ln(24) / 2, /left out the value at the lower limit/), N('(1/2)ln25', ln(5), /write it as a single logarithm/, true)]),
   // ----- mixed review -----
   num('int(1, 2) (frac(3, x)+2x) dx', I((x) => 3 / x + 2 * x, 1, 2), [N('5.08', 3 + 3 * ln(2), /That is the decimal value/), N('3ln2', 3 * ln(2), /left out the second term/), N('3+ln2', 3 + ln(2), /did not multiply the logarithm by 3/)]),
   anti('Find the integral below. Include + c.', (x) => 3 * sec(x / 2) ** 2 - 4 * Math.sin(2 * x), [0.3, 0.9, 1.5], [S('6tan(x/2)-2cos(2x)+c', (x) => 6 * Math.tan(x / 2) - 2 * Math.cos(2 * x), /lost a minus sign/), S('(3/2)tan(x/2)+2cos(2x)+c', (x) => 1.5 * Math.tan(x / 2) + 2 * Math.cos(2 * x), /multiplied by frac\(1, 2\) in the first term/)]),
-  num('Find the exact area under the curve y=frac(5, x)', I((x) => 5 / x, 1, 4), [N('6.93', 5 * ln(4), /That is the decimal value/), N('5ln3', 5 * ln(3), /subtracted the numbers inside the logarithm/)]),
+  num('Find the exact area under the curve y=frac(8, x)', I((x) => 8 / x, 1, 2), [N('5.55', 8 * ln(2), /That is the decimal value/), N('0', 8 * ln(2 - 1), /subtracted the numbers inside the logarithm/)]),
   num('int(0, frac(pi, 8)) 6 cos(2x) dx', I((x) => 6 * Math.cos(2 * x), 0, PI / 8), [N('2.12', (3 * Math.SQRT2) / 2, /That is the decimal value/), N('3sqrt(2)', 6 * Math.sin(PI / 4), /did not divide by k = 2/)]),
   fnc('A curve has gradient frac(dy, dx)=12 sin(3x) and passes through the point (0, 5)', through((x) => 12 * Math.sin(3 * x), 0, 5), XS, [S('-4cos(3x)+5', (x) => -4 * Math.cos(3 * x) + 5, /used c = 5/), S('4cos(3x)+1', (x) => 4 * Math.cos(3 * x) + 1, /lost the minus sign/)]),
   // ----- exam style -----
@@ -273,7 +273,7 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
       // each key: for an indefinite integral its derivative is the integrand and it ends in + c where the question says so; for a function it equals the target
       for (const k of q.answers) {
         if (c.kind === 'anti') {
-          if (c.c !== /\+c$|^c\+/.test(k)) problems.push(`${c.find}: key "${k}" ${c.c ? 'must end in + c' : 'must not have + c'}`);
+          if (c.c !== /\+c$|^c[+-]/.test(k)) problems.push(`${c.find}: key "${k}" ${c.c ? 'must end in + c' : 'must not have + c'}`);
           for (const x of xs) if (!close(D(keyFn(k), x), target(x), 1e-5)) problems.push(`${c.find}: the derivative of key "${k}" is ${D(keyFn(k), x)} at x=${x}, expected ${target(x)}`);
         } else for (const x of xs) if (!close(ev(k, x), target(x), 1e-5)) problems.push(`${c.find}: key "${k}" is ${ev(k, x)} at x=${x}, expected ${target(x)}`);
       }
@@ -421,7 +421,8 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
     expect(D((t) => Math.cos(t) ** 3 / 3, x)).toBeCloseTo(-cos2(x) * Math.sin(x), 6);
     expect(D((t) => t / 2 - Math.sin(2 * t) / 4, x)).toBeCloseTo(sin2(x), 6);
   }
-  expect(correctText('Which is an antiderivative of cos^2 x')).toBe('x/2 + sin(2x)/4');
+  expect(correctText('Which is an antiderivative of cos^2(4x)')).toBe('x/2 + sin(8x)/16');
+  for (const x of [0.3, 1.2]) { expect(D((t) => t / 2 + Math.sin(8 * t) / 16, x)).toBeCloseTo(cos2(4 * x), 6); expect(D((t) => Math.cos(4 * t) ** 3 / 12, x)).toBeCloseTo(-cos2(4 * x) * Math.sin(4 * x), 6); expect(D((t) => t / 2 - Math.sin(8 * t) / 16, x)).toBeCloseTo(sin2(4 * x), 6); }
   // flip: F' = f; for f(x) = 2x, F(x) = x^2
   for (const x of [0.5, 2]) expect(D((t) => t * t, x)).toBeCloseTo(2 * x, 6);
   expect(correctText('which statement is true')).toBe('The derivative of F(x) is f(x)');
@@ -429,10 +430,10 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   for (const x of [0.3, 1]) { expect(D((t) => Math.exp(3 * t) / 3, x)).toBeCloseTo(Math.exp(3 * x), 5); expect(D((t) => 3 * Math.exp(3 * t), x)).toBeCloseTo(9 * Math.exp(3 * x), 4); }
   expect(correctText('Ana says')).toBe('She multiplied by 3. Integrating divides by 3, so the answer is (1/3) e^(3x) + c');
   // Ben: the integral of 1/x from -3 to -1 is -ln 3
-  expect(I((x) => 1 / x, -3, -1)).toBeCloseTo(-ln(3), 8);
-  expect(ln(1) - ln(3)).toBeCloseTo(-ln(3), 12);
+  expect(I((x) => 1 / x, -4, -2)).toBeCloseTo(-ln(2), 8);
+  expect(ln(2) - ln(4)).toBeCloseTo(-ln(2), 12);
   expect(Number.isNaN(ln(-1))).toBe(true);
-  expect(correctText('Ben says')).toBe('A logarithm of a negative number does not exist. Use the modulus: the value is ln 1 - ln 3 = -ln 3');
+  expect(correctText('Ben says')).toBe('A logarithm of a negative number does not exist. Use the modulus: the value is ln 2 - ln 4 = -ln 2');
   // Cam: -(1/2) sin(2x) differentiates to -cos(2x); (1/2) sin(2x) to cos(2x); -(1/2)cos(2x) to sin(2x)
   for (const x of [0.4, 1.3]) {
     expect(D((t) => -0.5 * Math.sin(2 * t), x)).toBeCloseTo(-Math.cos(2 * x), 6);
@@ -440,17 +441,17 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
     expect(D((t) => -0.5 * Math.cos(2 * t), x)).toBeCloseTo(Math.sin(2 * x), 6);
   }
   expect(correctText('Cam says')).toBe('The minus sign belongs to the integral of sine. The answer is (1/2) sin(2x) + c');
-  // Dee: tan pi = 0 and tan 0 = 0; sec^2 is never negative; cos(pi/2) = 0
-  expect(Math.abs(Math.tan(PI))).toBeLessThan(1e-12);
+  // Dee: tan(3pi/4) = -1, which a function that is never negative cannot give; cos(pi/2) = 0
+  expect(Math.tan((3 * PI) / 4)).toBeCloseTo(-1, 12);
   expect(Math.abs(Math.cos(PI / 2))).toBeLessThan(1e-12);
   for (const x of [0.2, 1.4, 2.5]) expect(sec(x) ** 2).toBeGreaterThan(0);
-  expect(correctText('Dee says')).toBe('The curve has an asymptote at x = \u03c0/2, between the limits, so tan x cannot be used between 0 and \u03c0');
-  // Eli: ln|2x+1| differentiates to 2/(2x+1); 2 ln|2x+1| to 4/(2x+1), 4 times too big
-  for (const x of [0.3, 2]) { expect(D((t) => ln(Math.abs(2 * t + 1)), x)).toBeCloseTo(2 / (2 * x + 1), 6); expect(D((t) => 2 * ln(Math.abs(2 * t + 1)), x)).toBeCloseTo(4 / (2 * x + 1), 5); expect(D((t) => 0.5 * ln(Math.abs(2 * t + 1)), x)).toBeCloseTo(1 / (2 * x + 1), 6); }
-  expect(correctText('Eli says')).toBe('He did not divide by a = 2. The answer is (1/2) ln|2x + 1| + c');
-  // Fay: cos^3 x / 3 differentiates to -cos^2 x sin x; sin^2 x differentiates to 2 sin x cos x = sin 2x
-  for (const x of [0.4, 1.6]) { expect(D((t) => sin2(t), x)).toBeCloseTo(Math.sin(2 * x), 6); expect(D((t) => cos2(t) * Math.cos(t) / 3, x)).toBeCloseTo(-cos2(x) * Math.sin(x), 6); }
-  expect(correctText('Fay says')).toBe('The power rule is for powers of x, not of cos x. Use cos\u00b2x = (1 + cos 2x)/2 first'.replace('\u00b2', '^2'));
+  expect(correctText('Dee says')).toBe('The curve has an asymptote at x = \u03c0/2, between the limits, so tan x cannot be used between 0 and 3\u03c0/4');
+  // Eli: ln|4x-3| differentiates to 4/(4x-3); 4 ln|4x-3| to 16/(4x-3), 16 times too big
+  for (const x of [0.3, 2]) { expect(D((t) => ln(Math.abs(4 * t - 3)), x)).toBeCloseTo(4 / (4 * x - 3), 5); expect(D((t) => 4 * ln(Math.abs(4 * t - 3)), x)).toBeCloseTo(16 / (4 * x - 3), 4); expect(D((t) => 0.25 * ln(Math.abs(4 * t - 3)), x)).toBeCloseTo(1 / (4 * x - 3), 6); expect((16 / (4 * x - 3)) / (1 / (4 * x - 3))).toBeCloseTo(16, 9); }
+  expect(correctText('Eli says')).toBe('He did not divide by a = 4. The answer is (1/4) ln|4x - 3| + c');
+  // Fay: cos^3(2x) / 6 differentiates to -cos^2(2x) sin(2x); sin^2(2x)/4 to sin(2x) cos(2x); the right answer is x/2 + sin(4x)/8
+  for (const x of [0.4, 1.6]) { expect(D((t) => Math.cos(2 * t) ** 3 / 6, x)).toBeCloseTo(-cos2(2 * x) * Math.sin(2 * x), 6); expect(D((t) => sin2(2 * t) / 4, x)).toBeCloseTo(Math.sin(2 * x) * Math.cos(2 * x), 6); expect(D((t) => t / 2 + Math.sin(4 * t) / 8, x)).toBeCloseTo(cos2(2 * x), 6); }
+  expect(correctText('Fay says')).toBe('The power rule is for powers of x, not of cos 2x. Use cos^2(2x) = (1 + cos 4x)/2 first');
 });
 
 test('the blanks in every "Now you finish it" are recomputed', () => {
@@ -666,7 +667,12 @@ test('lesson 7: the double-angle formulae, the integrals of cos^2 and sin^2, and
   expect(I(cos2, 0, PI)).toBeCloseTo(PI / 2, 9);
   for (const x of [0.3, 1.7]) expect(D((t) => 1.5 * t + 2 * Math.sin(t) + Math.sin(2 * t) / 4, x)).toBeCloseTo((1 + Math.cos(x)) ** 2, 5);
   // the figure: the curve y = cos^2 x swings equally about 1/2, so its average over a multiple of pi/2 is 1/2
-  for (const n of [1, 2, 3, 4]) expect(I(cos2, 0, (n * PI) / 2) / ((n * PI) / 2)).toBeCloseTo(0.5, 8);
+  for (const n of [1, 2, 3]) for (const a of [0, 0.4, 1.3, -2, PI / 4]) expect(I(cos2, a, a + n * PI) / (n * PI)).toBeCloseTo(0.5, 8);
+  // a length of pi/2 is not enough: from pi/4 to 3pi/4 the average is not 1/2
+  expect(I(cos2, PI / 4, (3 * PI) / 4) / (PI / 2)).toBeCloseTo(0.5 - 1 / PI + 0.0, 1);
+  expect(Math.abs(I(cos2, PI / 4, (3 * PI) / 4) / (PI / 2) - 0.5)).toBeGreaterThan(0.1);
+  expect(SOURCE).not.toContain('multiple of {m:frac(pi, 2)}');
+  expect(SOURCE).toContain('so over any interval whose length is a multiple of {m:pi} its average height is {m:frac(1, 2)}.');
   for (const x of [0.2, 1.1, 2.6]) expect(cos2(x) - 0.5).toBeCloseTo(0.5 * Math.cos(2 * x), 12);
   // the faded example: 6 sin^2 x -> 3x - (3/2) sin 2x
   for (const x of [0.4, 1.8]) expect(D((t) => 3 * t - 1.5 * Math.sin(2 * t), x)).toBeCloseTo(6 * sin2(x), 6);
@@ -697,7 +703,7 @@ test('the page states its scope and the conditions of every rule', () => {
   expect(SOURCE).toContain('A definite integral has no + c.');
   const needC = typedQs().filter((q) => /Include \+ c/.test(q.plain));
   expect(needC.length).toBeGreaterThanOrEqual(15);
-  for (const q of needC) expect(q.answers.every((a) => /\+c$|^c\+/.test(a)), q.plain.slice(0, 50)).toBe(true);
+  for (const q of needC) expect(q.answers.every((a) => /\+c$|^c[+-]/.test(a)), q.plain.slice(0, 50)).toBe(true);
   for (const q of typedQs().filter((x) => /int\(\d|int\([a-z-]/.test(x.plain) || /exact (value|area)/.test(x.plain))) expect(q.answers.every((a) => !/\+c$/.test(a)), q.plain.slice(0, 50)).toBe(true);
   // the board claim for lesson 7 is hedged, and says only what the syllabus plan says
   expect(SOURCE).toContain('The specifications of Edexcel and OCR list this. Check your own specification if you sit another board.');
@@ -1310,7 +1316,19 @@ test('the wording the reviews asked for is on the page', () => {
   expect(SOURCE).toContain('A reflection in the y-axis changes the sign of a gradient.');
   expect(SOURCE).toContain('The integral is a signed area.');
   expect(SOURCE).toContain('The case {m:k=0} is left out, because dividing by 0 is not possible.');
-  expect(SOURCE).toContain('The power rule does not work on a function.');
+  expect(SOURCE).toContain('The power rule does not work on a power of cos x.');
+  expect(SOURCE).toContain('That rule works for a power of x, or of a linear bracket {m:a x+b}. The bracket {m:e^x+3} is not linear, so expand it.');
+  expect(SOURCE).toContain('For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears.');
+  expect(SOURCE).toContain('the gradient of {m:y=ln x} at {m:x=1} is {m:frac(1, 1)=1}, and {m:ln 1=0}');
+  expect(SOURCE).toContain('Moving the graph of {m:ln x} sideways by {m:frac(b, a)} moves its gradients with it');
+  expect(SOURCE).toContain('<h3>Worked example: tan squared</h3>');
+  expect(SOURCE).toContain('<b>Reminders.</b>');
+  expect(SOURCE).toContain('If you have done <a href="trapezium-rule.html">The trapezium rule</a>: it estimated');
+  expect(SOURCE).toContain('is negative for {m:x<root(3, 4)}');
+  // tan^2 x = sec^2 x - 1, so its integral is tan x - x
+  for (const x of [0.3, 0.9, 1.3]) expect(D((t) => Math.tan(t) - t, x)).toBeCloseTo(Math.tan(x) ** 2, 5);
+  for (const x of [0.5, 1.7]) expect(sec(x) ** 2 - 1).toBeCloseTo(Math.tan(x) ** 2, 12);
+  expect(4 ** (1 / 3)).toBeCloseTo(1.5874, 4);
   expect(SOURCE).toContain('The top must be the derivative of the bottom, or a constant multiple of it.');
   // the page does not use a method that its prerequisites do not teach
   expect(SOURCE).not.toMatch(/product rule|quotient rule|integration by parts is used|substitution is used/i);
@@ -1320,4 +1338,37 @@ test('the wording the reviews asked for is on the page', () => {
   expect(SOURCE).toContain('<li class="rounded" data-if="0.33;0.333;0.3333">Give the exact fraction.');
   expect(SOURCE).toContain('<b>B1</b> for {m:sin(frac(2*pi, 3))=frac(sqrt(3), 2)}');
   expect(SOURCE).toContain('<b>B1</b> for {m:c=0}');
+});
+
+test('no integrand or pair of limits of a worked example comes back in a question, and a faded blank is never printed in the next step', () => {
+  const norm = (t: string) => t.replace(/\s+/g, '').toLowerCase();
+  const worked = [...SOURCE.matchAll(/<div class="worked[^"]*">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  // the integrals a worked example sets: from its heading paragraph, the first {m:int...} it contains
+  const integrals = (html: string) => [...html.matchAll(/\{m:int\(([^)]*)\) ([^{}=]*?) d[xy]/g)].map((m) => ({ limits: norm(m[1]), f: norm(m[2]) }));
+  const set = new Set<string>();
+  for (const w of worked) { const first = /<p>([\s\S]*?)<\/p>/.exec(w)?.[1] ?? ''; for (const i of integrals(first)) set.add(`${i.limits}|${i.f}`); }
+  expect(set.size).toBeGreaterThan(20);
+  const problems: string[] = [];
+  const start = SOURCE.indexOf('<h2>1. ');
+  for (const q of typedQs().concat(mcQs())) {
+    if (SOURCE.indexOf(q.block.slice(0, 200)) < start) continue;
+    const text = /<p class="qtext">([\s\S]*?)<\/p>/.exec(q.block)?.[1] ?? '';
+    for (const i of integrals(text)) if (set.has(`${i.limits}|${i.f}`) && i.f.length > 4) problems.push(`${q.plain.slice(0, 60)} repeats the worked integrand ${i.f}`);
+  }
+  expect(problems).toEqual([]);
+  // a faded blank (a number, a fraction or a short expression) is not written in the next step
+  const faded = [...SOURCE.matchAll(/<div class="worked faded">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  const bad: string[] = [];
+  for (const f of faded) {
+    const steps = [...(/<ol class="steps">([\s\S]*?)<\/ol>/.exec(f)?.[1] ?? '').matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+    steps.forEach((step, i) => {
+      const next = plain((steps[i + 1] ?? '').replace(/<span class="blank"[^>]*>___<\/span>/g, ''));
+      for (const b of step.matchAll(/class="blank"[^>]*data-answers="([^"]*)"/g)) for (const k of decode(b[1]).split(';')) {
+        if (!/^-?[\d./]+$/.test(k)) continue;
+        const esc = k.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+        if (new RegExp(`(?<![\\w.^/])${esc}(?![\\w.^/])`).test(next)) bad.push(`blank "${k}" appears in the next step: ${next.slice(0, 80)}`);
+      }
+    });
+  }
+  expect(bad).toEqual([]);
 });

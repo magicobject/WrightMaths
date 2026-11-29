@@ -420,7 +420,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The curve C and the shaded region R, which is between the curve, the x-axis and a vertical line',
-      desc: 'The curve C starts at the origin and rises to the right, first slowly and then more steeply. A dashed vertical line marks x = pi/3. The region R is shaded and labelled R. It is bounded by the curve above, the x-axis below, and the dashed line on the right.',
+      desc: 'The curve C starts at the origin and rises to the right, slowly at first and then more steeply. A dashed vertical line marks x = pi/3. The region R is shaded and labelled R. It is bounded by the curve above, the x-axis below, and the dashed line on the right.',
     });
   },
 
