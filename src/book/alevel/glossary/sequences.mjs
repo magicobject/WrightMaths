@@ -401,4 +401,28 @@ export const TERMS = [
     flip: 'Why it works: as n grows, {m:r^n} shrinks to 0 when {m:abs(r) < 1}, so {m:S_n} gets closer to {m:frac(a, 1 - r)}.',
     see: ['geometric-series', 'convergent', 'common-ratio'],
   },
+
+  // ---------- Geometric series in use (Year 2) ----------
+  {
+    id: 'compound-interest', term: 'Compound interest', strand: 'al-sequences', level: 'Y2', aka: ['compound growth of money'],
+    def: 'Interest that is added to the money each time, so the next interest is worked out on the new, bigger total.',
+    example: [
+      '&pound;500 at 6% a year: the value after n years is {m:500*1.06^n}. After 4 years it is &pound;631.24.',
+      'The yearly values 530, 561.80, 595.51 &hellip; are a geometric sequence with common ratio 1.06.',
+    ],
+    watch: 'Simple interest adds the same amount every year, so its values form an arithmetic sequence. Compound interest multiplies by the same number every year, so its values form a geometric sequence.',
+    flip: 'To find how long money takes to reach a target, put the target in the formula and take logarithms of both sides.',
+    see: ['geometric-sequence', 'exponential-growth', 'growth-factor'],
+  },
+  {
+    id: 'recurring-decimal', term: 'Recurring decimal', strand: 'al-sequences', level: 'Y2', aka: ['repeating decimal'],
+    def: 'A decimal in which a digit, or a block of digits, repeats for ever.',
+    example: [
+      '0.454545&hellip; repeats the block 45. It is {m:0.45 + 0.0045 + 0.000045 + "..."}, a geometric series with {m:a = 0.45} and {m:r = 0.01}.',
+      'Its sum to infinity is {m:frac(0.45, 0.99) = frac(5, 11)}, so 0.454545&hellip; is the fraction {m:frac(5, 11)}.',
+    ],
+    watch: 'Use r = 0.1 for a block of one digit, r = 0.01 for a block of two digits, and so on. In every case {m:abs(r) < 1}, so the sum to infinity exists.',
+    flip: 'A fraction in lowest terms gives a decimal that stops or recurs. Every recurring decimal is a rational number.',
+    see: ['sum-to-infinity', 'rational-number', 'geometric-series'],
+  },
 ];
