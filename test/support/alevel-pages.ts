@@ -46,6 +46,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/trig-compound.html', titleContains: 'Addition formulae, double angles and the R-form', heading: /^Addition formulae, double angles and the R-form$/ },
   { path: '/courses/a-level/series-geometric.html', titleContains: 'Geometric sequences and series', heading: /^Geometric sequences and series$/ },
   { path: '/courses/a-level/binomial-general.html', titleContains: 'Binomial expansion', heading: /^Binomial expansion \(fractional and negative powers\)$/ },
+  { path: '/courses/a-level/differentiation-standard.html', titleContains: 'Differentiating standard functions', heading: /^Differentiating standard functions$/ },
   { path: '/courses/a-level/parametric.html', titleContains: 'Parametric equations', heading: /^Parametric equations$/ },
 ];
 
