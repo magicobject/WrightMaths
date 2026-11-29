@@ -285,6 +285,20 @@ test('no hint gives the answer, and a "Type it like" example is never the key', 
   expect(problems).toEqual([]);
 });
 
+test('no correct multiple-choice option repeats a worked example', () => {
+  const workedText = [...SOURCE.matchAll(/<div class="worked[^"]*">([\s\S]*?)<\/div>/g)].map((m) => plain(m[1])).join(' | ');
+  const compact = (x: string) => x.toLowerCase().replace(/[\s*]/g, '');
+  const hay = compact(workedText);
+  const problems: string[] = [];
+  for (const q of questions().filter((x) => /data-type="mc"/.test(x.block))) {
+    const right = /<li data-correct>([\s\S]*?)<\/li>/.exec(q.block)?.[1];
+    if (!right) continue;
+    const k = compact(plain(right));
+    if (k.length >= 6 && hay.includes(k)) problems.push(`${q.plain.slice(0, 50)}: the correct option "${k}" is in a worked example`);
+  }
+  expect(problems).toEqual([]);
+});
+
 // ---------- multiple-choice keys, decided from the maths ----------
 const options = (find: string) => {
   const q = questions().filter((x) => x.plain.includes(find));
@@ -324,8 +338,13 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(D((t) => Math.cos(t) / t, PI / 2)).toBeCloseTo(-2 / PI, 6);
   expect(correctText('derivative of y=frac(cos x, x)')).toBe('-(x sin x + cos x) / x^2');
   // cot x
-  for (const x of xs) expect(D(cot, x)).toBeCloseTo(-(cosec(x) ** 2), 5);
-  expect(correctText('derivative of y=cot x')).toBe('-cosec^2 x');
+  for (const x of xs) {
+    expect(D(cot, x)).toBeCloseTo(-(cosec(x) ** 2), 5);
+    expect(D((t) => cot(3 * t), x)).toBeCloseTo(-3 * cosec(3 * x) ** 2, 4);
+    expect(D((t) => cot(3 * t), x)).not.toBeCloseTo(-(cosec(3 * x) ** 2), 1);
+    expect(D((t) => cot(3 * t), x)).not.toBeCloseTo(3 * cosec(3 * x) ** 2, 1);
+  }
+  expect(correctText('derivative of y=cot(3x)')).toBe('-3 cosec^2(3x)');
   // vertical tangent, chain rule for rates
   expect(correctText('vertical tangent at one point')).toBe('dx/dy = 0');
   expect(correctText('rate at which V changes with time')).toBe('dV/dh * dh/dt');
@@ -580,7 +599,7 @@ test('the typed derivative keys accept the usual written forms, and every plausi
   ok('y=x^3 e^(2x)', ['3x^2e^(2x)+2x^3e^(2x)', 'x^2e^(2x)(2x+3)', 'e^(2x)(2x^3+3x^2)'], ['3x^2e^(2x)', '6x^2e^(2x)', 'x^3e^(2x)(2x+3)']);
   ok('y=frac(3x+2, x-1)', ['-5/(x-1)^2', '-5(x-1)^(-2)', '-5/(1-x)^2'], ['5/(x-1)^2', '-5/(x-1)', '-5']);
   ok('y=2 cosec(3x)', ['-6cosec(3x)cot(3x)', '-6 cosec(3x) cot(3x)', '-6cot(3x)cosec(3x)', '-6cosec3xcot3x'], ['6cosec(3x)cot(3x)', '-6cosec^2(3x)']);
-  ok('y=(ln x)^3', ['3(ln(x))^2/x', '3(ln x)^2/x', '3(lnx)^2/x', '3ln^2(x)/x', '(3/x)(ln(x))^2', '3/x(lnx)^2', '(3(lnx)^2)/x'], ['3ln(x)^2/x', '3(ln(x))^2', '3ln(x^2)/x']);
+  ok('y=(ln x)^3', ['3(ln(x))^2/x', '3(ln x)^2/x', '3(lnx)^2/x', '3ln^2(x)/x', '(3/x)(ln(x))^2', '(3(lnx)^2)/x'], ['3/x(ln(x))^2', '3/x(lnx)^2', '3ln(x)^2/x', '3(ln(x))^2', '3ln(x^2)/x']);
   ok('x=3e^(2y)-y. Find', ['1/(6e^(2y)-1)', '1/(-1+6e^(2y))'], ['6e^(2y)-1', '1/(3e^(2y)-1)']);
   ok('tangent to the curve C at the point P', ['y=x/2+1/2', '(x+1)/2', '0.5x+0.5', '1/2(x+1)', 'y=0.5x+1/2'], ['x/2', 'y=x+1/2', '0.5x']);
   ok('tangent to the curve D at P', ['y=(x-3)/5', 'x/5-3/5', '0.2x-0.6', '1/5(x-3)'], ['y=5x-15', '(x+3)/5', 'x/5']);
@@ -778,9 +797,12 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(SOURCE).toContain('the {term:product-rule|product rule}. <b>[Learn]</b>');
   expect(SOURCE).toContain('the {term:quotient-rule|quotient rule}. <b>[Given]</b>');
   expect(SOURCE).toContain('<b>[Given]</b></p>');
-  expect(SOURCE).toContain('the {term:derivative-of-inverse|inverse rule}. <b>[Learn]</b>');
-  expect(SOURCE).not.toContain('inverse rule}. <b>[Rebuild]</b>');
-  expect(SOURCE).toContain('Write down the one such function that has no constant added.');
+  expect(SOURCE).toContain('the {term:derivative-of-inverse|inverse rule}. <b>[Rebuild]</b>');
+  expect(SOURCE).not.toContain('inverse rule}. <b>[Learn]</b>');
+  expect(SOURCE).toContain('The OCR, Edexcel and MEI specifications expect you to use this relation; check your own specification.');
+  expect(SOURCE).toContain('Simplify the top. Type it like (3-x)/(x^2+1)^2.');
+  expect(SOURCE).toContain('Write down one such function as a single power of a bracket, with no constant added.');
+  expect(SOURCE).toContain('Write down one such function as a single power of e, with no constant added.');
   expect(SOURCE).toContain('The booklet gives these for x.');
   expect(SOURCE).toContain('because {m:frac(du, dx)=3}');
   expect(SOURCE).toContain('{m:tan x} repeats every {m:pi}');
@@ -855,8 +877,10 @@ test('no keyed number or function in a practice, review or exam question is a wo
   expect(problems).toEqual([]);
 });
 
-test('the inverse rule is on the Learn list of the syllabus notes, and the other rules keep their markers', async () => {
+test('the syllabus notes say which boards expect the inverse rule, and the markers match them', async () => {
   const doc = readFileSync(join(ROOT, 'docs', 'alevel-pure-syllabus.md'), 'utf8');
-  expect(doc).toContain('the product and chain rules; dy/dx = 1/(dx/dy);');
-  expect(SOURCE).toContain('{m:frac(1, frac(dx, dy))} <b>[Learn]</b>');
+  expect(doc).toContain('the product and chain rules;');
+  expect(doc).not.toContain('the product and chain rules; dy/dx');
+  expect(doc).toContain('OCR H240 1.07r, Edexcel 7.4 and MEI c15 expect the relation');
+  expect(SOURCE).toContain('{m:frac(1, frac(dx, dy))} <b>[Rebuild]</b>');
 });
