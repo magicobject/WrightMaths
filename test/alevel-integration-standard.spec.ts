@@ -230,7 +230,7 @@ const CASES: Case[] = [
   num('int(0, frac(pi, 2)) (1+sin x)^2 dx', I((x) => (1 + Math.sin(x)) ** 2, 0, PI / 2), [N('3pi/4-2', (3 * PI) / 4 - 2, /took the sign of the lower-limit value wrongly/), N('4.36', (3 * PI) / 4 + 2, /That is the decimal value/)]),
   // ----- flip it -----
   fnc('Given that int() f(x) dx=3 sin(2x)-x^2+c', (x) => D((t) => 3 * Math.sin(2 * t) - t * t, x), XS, [S('6cos(2x)-x^2', (x) => 6 * Math.cos(2 * x) - x * x, /did not differentiate the second term/), S('3cos(2x)-2x', (x) => 3 * Math.cos(2 * x) - 2 * x, /left out the factor k = 2/)]),
-  fnc('Given that int() f(x) dx=ln(x^2+1)+c', (x) => D((t) => ln(t * t + 1), x), [-1.3, 0.4, 2.2], [S('1/(x^2+1)', (x) => 1 / (x * x + 1), /left out the derivative of the inside/)]),
+  fnc('Given that int() f(x) dx=ln(x^2+6)+c', (x) => D((t) => ln(t * t + 6), x), [-1.3, 0.4, 2.2], [S('1/(x^2+6)', (x) => 1 / (x * x + 6), /left out the derivative of the inside/)]),
   num('Given that int(0, k) e^(2x) dx=12', bisect((k) => I(exp2, 0, k, 2000) - 12, 0.01, 4),[N('ln(13)/2', ln(13) / 2, /did not multiply 12 by 2/), N('ln(24)/2', ln(24) / 2, /left out the value at the lower limit/), N('(1/2)ln25', ln(5), /write it as a single logarithm/, true)]),
   // ----- mixed review -----
   num('int(1, 2) (frac(3, x)+2x) dx', I((x) => 3 / x + 2 * x, 1, 2), [N('5.08', 3 + 3 * ln(2), /That is the decimal value/), N('3ln2', 3 * ln(2), /left out the second term/), N('3+ln2', 3 + ln(2), /did not multiply the logarithm by 3/)]),
@@ -854,14 +854,15 @@ test('the answer checker accepts the usual typings', async () => {
   ok('Find int() 10 sec^2(5x) dx', ['2tan(5x)+c', '2 tan(5x) + c', '2tan5x+c'], ['2tan(5x)', '2sec(5x)+c', '50tan(5x)+c']);
   ok('Find the exact value of int(0, frac(pi, 3)) sec^2 x dx', ['sqrt(3)', 'sqrt3', '\u221a3', 'root 3'], ['1.732', 'sqrt(2)', '3', '1.73']);
   ok('Find the exact value of int(2, 8) frac(1, x) dx', ['ln4', 'ln 4', 'ln(4)', 'x=ln4'], ['2ln2', 'ln6', '1.386', 'ln 16']);
-  ok('Find int() tan(2x) dx', ['-(1/2)ln(cos(2x))+c', '-1/2ln|cos(2x)|+c', '-ln(cos(2x))/2+c', '-0.5ln(cos2x)+c'], ['(1/2)ln(cos(2x))+c', '-ln(cos(2x))+c', '-(1/2)ln(sin(2x))+c']);
+  ok('Find int() tan(2x) dx', ['1/2ln(sec2x)+c', '0.5ln(sec(2x))+c', '(1/2)ln|sec(2x)|+c', '-(1/2)ln(cos(2x))+c', '-1/2ln|cos(2x)|+c', '-ln(cos(2x))/2+c', '-0.5ln(cos2x)+c'], ['(1/2)ln(cos(2x))+c', '-ln(cos(2x))+c', '-(1/2)ln(sin(2x))+c']);
+  ok('Find int() sin^2(2x) dx', ['x/2-0.125sin(4x)+c', 'x/2-(1/8)sin(4x)+c'], ['x/2-0.25sin(4x)+c', 'x/2+0.125sin(4x)+c']);
   ok('Find int() 8 cos^2 x dx', ['4x+2sin(2x)+c', '2sin(2x)+4x+c', '4x + 2 sin 2x + c'.replace(/ sin 2x/, 'sin2x').replace(/\s/g, '')], ['4x-2sin(2x)+c', '4x+4sin(2x)+c']);
   ok('Write 4 sin^2 x in the form', ['2,-2', '2, -2', '2 and -2', '(2,-2)', 'a=2, b=-2', 'a=2 and b=-2'], ['-2,2', '-2 and 2', '2,2', '2']);
   ok('Find the exact area of the region R. Type it like 3pi/4', ['2pi/3-sqrt(3)/2', '2pi/3 - sqrt(3)/2', '(2pi)/3-sqrt3/2', '2pi/3-sqrt3/2'], ['2pi/3+sqrt(3)/2', '1.23', '2pi/3']);
   ok('Find the exact y-coordinate of the stationary point where x>0', ['2-pi', '-pi+2', 'y=2-pi'], ['pi-2', '2+pi', '-1.14']);
   ok('Find the integral below. Include + c.', ['6tan(x/2)+2cos(2x)+c', '2cos(2x)+6tan(x/2)+c'], ['6tan(x/2)-2cos(2x)+c', '6tan(x/2)+2cos(2x)']);
   ok('Given that int(0, k) e^(2x) dx=12', ['ln5', 'ln(5)', 'ln 5'], ['1.609', 'ln25', '5']);
-  ok('Given that int() f(x) dx=ln(x^2+1)+c', ['2x/(x^2+1)', '2x / (x^2 + 1)'], ['1/(x^2+1)', '2x/x^2+1']);
+  ok('Given that int() f(x) dx=ln(x^2+6)+c', ['2x/(x^2+6)', '2x / (x^2 + 6)', '(2x)/(x^2+6)'], ['1/(x^2+6)', '2x/x^2+6', '2x/(x^2+1)']);
   // a key given as a fraction does not accept its rounded decimal
   ok('Find the exact value of int(0, frac(pi, 6)) cos(3x) dx', ['1/3', '2/6', 'x=1/3'], ['0.333', '0.33', '3', '1/6']);
   // the keys never use e^2x without brackets, which the checker would not read as e^(2x)
@@ -969,7 +970,15 @@ test('no blank of a "Now you finish it" box is printed in its own step or the ne
 });
 
 test('no keyed number or function in a practice, review or exam question is a worked example\'s result', () => {
-  const workedText = [...SOURCE.matchAll(/<div class="worked[^"]*">([\s\S]*?)<\/div>/g)].map((m) => plain(m[1])).join(' | ');
+  const fracMap = (t: string) => { let o = t; for (let k = 0; k < 6; k += 1) o = o.replace(/frac\(([^(),]*), ([^(),]*)\)/g, '($1)/($2)'); return o; };
+  const workedText = fracMap([...SOURCE.matchAll(/<div class="worked[^"]*">([\s\S]*?)<\/div>/g)].map((m) => plain(m[1])).join(' | '));
+  // a question that gives an integral's value ("Given that int() f(x) dx=...") does not repeat one that a worked example has
+  for (const q of typedQs().filter((x) => /Given that int\(\) f\(x\) dx=/.test(x.plain))) {
+    const rhs = /dx=(.*?)\+c,/.exec(q.plain)?.[1] ?? '';
+    expect(rhs.length, q.plain.slice(0, 50)).toBeGreaterThan(3);
+    expect(workedText.replace(/\s+/g, ''), `${rhs} is in a worked example`).not.toContain(rhs.replace(/\s+/g, ''));
+    for (const k of q.answers) expect(Math.abs(ev(k, 0.7) - (2 * 0.7) / (0.7 * 0.7 + 1)), `the flip key ${k} equals a worked example's function`).toBeGreaterThan(1e-3);
+  }
   const compact = workedText.toLowerCase().replace(/[\s*]/g, '');
   const start = SOURCE.indexOf('<h2>1. ');
   const qs = typedQs().filter((q) => SOURCE.indexOf(q.block.slice(0, 200)) > start);
@@ -1317,7 +1326,12 @@ test('the wording the reviews asked for is on the page', () => {
   expect(SOURCE).toContain('The integral is a signed area.');
   expect(SOURCE).toContain('The case {m:k=0} is left out, because dividing by 0 is not possible.');
   expect(SOURCE).toContain('The power rule does not work on a power of cos x.');
-  expect(SOURCE).toContain('That rule works for a power of x, or of a linear bracket {m:a x+b}. The bracket {m:e^x+3} is not linear, so expand it.');
+  expect(SOURCE).toContain('That rule works for a power of x. For a power of a linear bracket it needs one more step: {m:int() (a x+b)^n dx=frac((a x+b)^(n+1), a(n+1))+c}, for {m:n != -1}. The bracket {m:e^x+3} is not linear, so expand it.');
+  expect(SOURCE).not.toMatch(/rule works for a power of x, or of a linear bracket/);
+  // the linear-bracket rule needs the division by a: (2x+1)^2 from 0 to 1 is 13/3, and (2x+1)^3/3 would give 26/3
+  expect(I((x) => (2 * x + 1) ** 2, 0, 1)).toBeCloseTo(13 / 3, 8);
+  expect(((3 ** 3 - 1) / 3)).toBeCloseTo(26 / 3, 12);
+  for (const [a, b, n] of [[2, 1, 2], [3, -1, 4], [-2, 5, 3], [4, 0, 1]]) for (const x of [0.3, 1.2]) expect(D((t) => (a * t + b) ** (n + 1) / (a * (n + 1)), x)).toBeCloseTo((a * x + b) ** n, 4);
   expect(SOURCE).toContain('For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears.');
   expect(SOURCE).toContain('the gradient of {m:y=ln x} at {m:x=1} is {m:frac(1, 1)=1}, and {m:ln 1=0}');
   expect(SOURCE).toContain('Moving the graph of {m:ln x} sideways by {m:frac(b, a)} moves its gradients with it');
