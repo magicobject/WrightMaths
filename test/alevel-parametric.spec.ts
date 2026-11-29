@@ -217,7 +217,7 @@ const L2a = cv((t) => 3 * t - 2, (t) => t * t, -6, 6);
 const L2b = cv((t) => t - 4, (t) => 3 * t + 1, -6, 6);
 const L2c = cv((t) => 5 * t, (t) => 2 / t, 0.1, 6);
 const L2d = cv((t) => Math.exp(t), (t) => 4 * Math.exp(-t), -3, 3);
-const L2e = cv((t) => 4 * t - 3, (t) => t * t, 0, 2);
+const L2e = cv((t) => 5 * t - 2, (t) => t * t, 0, 2);
 const L2f = cv((t) => t * t, (t) => 3 * t, -6, 6);
 const L2g = cv((t) => t * t - 1, (t) => t + 1, 0, 50);
 const L3a = cv((t) => 7 * C(t), (t) => 7 * S(t), 0, 360);
@@ -292,9 +292,9 @@ const CHECKS: Check[] = [
   // ----- 2. eliminating the parameter -----
   yOfX(L2a, 'x=3t-2 and y=t^2. Find y in terms of x', [{ value: '(x-2)^2/9', fn: (v) => ((v.x - 2) / 3) ** 2, says: /t=frac\(x-2, 3\).*add 2 to both sides/ }, { value: '(x+2)^2/3', fn: (v) => (v.x + 2) ** 2 / 3, says: /squared the top but not the 3.*3\^2=9/ }]),
   yOfX(L2b, 'x=t-4 and y=3t+1. Find y in terms of x', [{ value: '3x-11', fn: (v) => 3 * (v.x - 4) + 1, says: /t=x-4.*add 4 to both sides to get t=x\+4/ }, { value: '3x+1', fn: (v) => 3 * v.x + 1, says: /put x in place of t.*t=x\+4/ }]),
-  yOfX(L2c, 'x=5t and y=frac(2, t)', [{ value: '2/(5x)', fn: (v) => 2 / v.x / 5, says: /divided 2 by x and then by 5.*multiplied by frac\(5, x\)/ }, { value: '2x/5', fn: (v) => (2 * v.x) / 5, says: /That is 2t.*bottom of the fraction/ }]),
+  yOfX(L2c, 'x=5t and y=frac(2, t)', [{ value: '2/(5x)', fn: (v) => 2 / v.x / 5, says: /t=5x.*t=frac\(x, 5\).*frac\(10, x\)/ }, { value: '2x/5', fn: (v) => (2 * v.x) / 5, says: /That is 2t.*bottom of the fraction/ }]),
   yOfX(L2d, 'x=e^t and y=4 e^(-t)', [{ value: '4x', fn: (v) => 4 * v.x, says: /replaced e\^\(-t\) by x.*reciprocal/ }]),
-  { kind: 'lim', find: 'x=4t-3 and y=t^2 for 0<=t<=2. Write the limits on x', lo: rangeOf(L2e, 'x').lo, hi: rangeOf(L2e, 'x').hi, slips: [{ value: '0<=x<=2', lim: [0, 2], says: /limits on t.*Put t=0 and t=2 into x=4t-3/ }] },
+  { kind: 'lim', find: 'x=5t-2 and y=t^2 for 0<=t<=2. Write the limits on x', lo: rangeOf(L2e, 'x').lo, hi: rangeOf(L2e, 'x').hi, slips: [{ value: '0<=x<=2', lim: [0, 2], says: /limits on t.*Put t=0 and t=2 into x=5t-2/ }] },
   xOfY(L2f, 'x=t^2 and y=3t, for every real t', [{ value: 'y^2/3', fn: (v) => v.y ** 2 / 3, says: /squared y but not the 3/ }]),
   // ----- 3. trigonometric parameters and the circle -----
   onCircle(L3a, 'x=7 cos t and y=7 sin t', [{ value: 'x^2+y^2=7', fn: (v) => v.x ** 2 + v.y ** 2 - 7, says: /wrote r instead of r\^2.*radius squared/ }]),
@@ -322,10 +322,10 @@ const CHECKS: Check[] = [
   num('Find the first time, in minutes', cleanStr(Math.round(roots((t) => WHEEL.y(t) - 25.5, 0, 36)[0] * 1e6) / 1e6), [{ value: cleanStr(Math.round(roots((t) => C(10 * t) - 0.5, 0, 36)[0] * 1e6) / 1e6), says: /solved cos\(10t\)=0\.5.*15 cos\(10t\)=-7\.5.*negative/ }]),
   onCircle(WHEEL, 'Find the Cartesian equation of the path of the pod', [{ value: 'x^2+(y+18)^2=225', fn: (v) => v.x ** 2 + (v.y + 18) ** 2 - 225, says: /centre is at height 18.*\(y-18\).*opposite/ }, { value: 'x^2+(y-18)^2=15', fn: (v) => v.x ** 2 + (v.y - 18) ** 2 - 15, says: /wrote r instead of r\^2/ }]),
   // ----- flip it -----
-  { kind: 'alg', find: 'A curve has the equation y=x^2-6x', vars: ['t'], pts: [-3, -1, 0, 2, 5].map((t) => [t]), want: [-3, -1, 0, 2, 5].map((t) => (t + 1) ** 2 - 6 * (t + 1)), slips: [{ value: 't^2-4t+1', fn: (v) => (v.t + 1) ** 2 - 6 * v.t, says: /replaced x by t\+1 in the first term only.*-6\(t\+1\)/ }] },
-  { kind: 'alg', find: 'The circle x^2+y^2=36 has x=6 cos t', vars: ['t'], pts: [20, 45, 60, 100, 150].map((t) => [t]), want: [20, 45, 60, 100, 150].map((t) => Math.sqrt(36 - (6 * C(t)) ** 2)), slips: [{ value: '36sint', fn: (v) => 36 * S(v.t), says: /used r\^2 where the radius belongs/ }, { value: '6cost', fn: (v) => 6 * C(v.t), says: /equation for x.*also 6 cos t.*line y=x/ }] },
+  { kind: 'alg', find: 'A curve has the equation y=x^2-6x', vars: ['t'], pts: [-3, -1, 0, 2, 5].map((t) => [t]), want: [-3, -1, 0, 2, 5].map((t) => (t + 1) ** 2 - 6 * (t + 1)), slips: [{ value: 't^2-4t+1', fn: (v) => (v.t + 1) ** 2 - 6 * v.t, says: /put t in place of x in -6x.*-6\(t\+1\)/ }] },
+  { kind: 'alg', find: 'The circle x^2+y^2=36 has x=6 cos t', vars: ['t'], pts: [20, 45, 60, 100, 150].map((t) => [t]), want: [20, 45, 60, 100, 150].map((t) => Math.sqrt(36 - (6 * C(t)) ** 2)), slips: [{ value: '36sint', fn: (v) => 36 * S(v.t), says: /used r\^2 where the radius belongs/ }, { value: '6cost', fn: (v) => 6 * C(v.t), says: /equation for x.*also 6 cos t.*part of the line y=x/ }] },
   { kind: 'alg', find: 'The line through (1, 2) with gradient 3', vars: ['t'], pts: [-3, -1, 0, 2, 5].map((t) => [t]), want: [-3, -1, 0, 2, 5].map((t) => 3 * (t + 1) - 1), slips: [{ value: '3t-1', fn: (v) => 3 * v.t - 1, says: /put x=t.*x=t\+1/ }] },
-  { kind: 'alg', find: 'The circle (x-2)^2+(y+3)^2=16 has x=2+4 cos t', vars: ['t'], pts: [0, 30, 100, 200, 300].map((t) => [t]), want: [0, 30, 100, 200, 300].map((t) => -3 + 4 * S(t)), slips: [{ value: '3+4sint', fn: (v) => 3 + 4 * S(v.t), says: /y-coordinate -3.*\(y\+3\).*added is -3, not 3/ }] },
+  { kind: 'alg', find: 'The circle (x+2)^2+(y-5)^2=36 has x=-2+6 cos t', vars: ['t'], pts: [0, 30, 100, 200, 300].map((t) => [t]), want: [0, 30, 100, 200, 300].map((t) => 5 + 6 * S(t)), slips: [{ value: '-5+6sint', fn: (v) => -5 + 6 * S(v.t), says: /y-coordinate 5.*\(y-5\).*added is 5, not -5/ }] },
   // ----- mixed review -----
   num('x=f(t) and y=t^2', cleanStr(MIX1.y(roots((t) => MIX1.x(t) - 7, -50, 50)[0])), [{ value: '49', says: /squared x.*first find t/ }]),
   num('x=t^2-2t-3 and y=2t+1', typedList(roots(MIX2.x, -20, 20).map((t) => MIX2.y(t))), [{ value: typedList(roots(MIX2.x, -20, 20)), says: /values of t.*put each t into y=2t\+1/ }]),
@@ -346,7 +346,7 @@ const CHECKS: Check[] = [
   yOfX(EE, 'x=e^t+1, y=2-e^t, for every real t', [{ value: '2-x', fn: (v) => 2 - v.x, says: /e\^t=x.*e\^t=x-1/ }]),
   { kind: 'gt', find: 'Write the values of x that the curve has', slips: [{ value: 'x>0', lim: [0, 0], says: /values of e\^t.*1 more/ }] },
   num('x=12 sin(15t) and y=14-12 cos(15t)', cleanStr(Math.round(peak(EW.y, 0, 24).value * 1e6) / 1e6), [{ value: '12', says: /radius.*height of the centre plus the radius/ }]),
-  num('Find the times in the first turn', typedList(roots1((t) => EW.y(t) - 20, 0, 24)), [{ value: '8', says: /one time.*second time in the first turn/ }]),
+  num('Find the times in the first turn', typedList(roots1((t) => EW.y(t) - 8, 0, 24)), [{ value: '4', says: /one time.*quadrant 4 as well/ }, { value: typedList([4, (180 - Math.acos(0.5) / RAD) / 15]), says: /180deg-60deg.*pair for sine.*360deg-60deg/ }]),
 ];
 
 const SAMPLE_XY: [number, number][] = [[1, 2], [3, -1], [-2, 5], [4, 4], [0.5, -3], [-3.5, 0.7]];
@@ -452,7 +452,7 @@ test('no hint gives the answer, and a "Type it like" example is never the key', 
       // a hint never writes the key out as a typed answer either
       for (const a of q.answers) if (a.length > 3 && h.replace(/\s+/g, '').includes(a.replace(/\s+/g, ''))) problems.push(`a hint of "${q.plain.slice(0, 50)}" contains the key "${a}"`);
     }
-    const m = /(?:Type|type) (?:it|them|your answers?|only) like (.*?)\.?$/.exec(q.plain);
+    const m = /(?:Type|type) (?:it|them|your answers?|only(?: the equation,)?) like (.*?)\.?$/.exec(q.plain);
     if (m && matches(m[1], q.answers, q.mode)) problems.push(`"${m[1]}" is the key of: ${q.plain.slice(0, 60)}`);
   }
   expect(problems).toEqual([]);
@@ -536,11 +536,11 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(roots(ivo.y, -10, 10).map(Math.round)).toEqual([-2, 2]);
   expect(roots(ivo.y, ivo.t0, ivo.t1).map((t) => ivo.x(t))).toEqual([3]);
   expect(correctText('Ivo says')).toBe('t = -2 is outside the range 0 <= t <= 3, so only x = 3 is on the curve');
-  // Jo: x = t^2 - 4, y = t^3 - 4t: t = 0, 2, -2 give three values of t but two points, (-4, 0) and (0, 0)
-  const jo = cv((t) => t * t - 4, (t) => t ** 3 - 4 * t, -3, 3);
-  expect(roots(jo.y, -3, 3).map((v) => Math.round(v) + 0)).toEqual([-2, 0, 2]);
-  expect(new Set(roots(jo.y, -3, 3).map((t) => `${Math.round(jo.x(t))},${Math.round(jo.y(t) + 0)}`)).size).toBe(2);
-  expect(correctText('Jo says')).toBe('t = 2 and t = -2 both give the point (0, 0), so there are two different points');
+  // Jo: x = t^2 - 9, y = t^3 - 9t: t = 0, 3, -3 give three values of t but two points, (-4, 0) and (0, 0)
+  const jo = cv((t) => t * t - 9, (t) => t ** 3 - 9 * t, -4, 4);
+  expect(roots(jo.y, -4, 4).map((v) => Math.round(v) + 0)).toEqual([-3, 0, 3]);
+  expect(new Set(roots(jo.y, -4, 4).map((t) => `${Math.round(jo.x(t))},${Math.round(jo.y(t) + 0)}`)).size).toBe(2);
+  expect(correctText('Jo says')).toBe('t = 3 and t = -3 both give the point (0, 0), so there are two different points');
   // the ball with x = 8t, y = 25t - 5t^2 lands at t = 5, where x = 40; air resistance slows the ball, so the real range is shorter
   expect(EB.x(roots(EB.y, 0.001, 10)[0])).toBe(40);
   expect(correctText('What effect would including air resistance')).toBe("The real range would be shorter than the model's 40 metres");
@@ -549,19 +549,19 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
 test('the blanks in every "Now you finish it" are recomputed', () => {
   const blanks = [...SOURCE.matchAll(/class="blank" data-answers="([^"]*)"/g)].map((m) => decode(m[1]).split(';'));
   const F2 = cv((t) => 4 * t + 3, (t) => t * t, -1, 2);
-  const F3 = cv((t) => 3 + 5 * C(t), (t) => -1 + 5 * S(t), 0, 360);
+  const F3 = cv((t) => -2 + 5 * C(t), (t) => 3 + 5 * S(t), 0, 360);
   const F4 = cv((t) => 2 * t - 4, (t) => t * t - 1, -2, 3);
   const F5 = cv((t) => t - 3, (t) => t * t, -4, 4);
-  const F6 = cv((t) => 8 * t, (t) => 15 * t - 5 * t * t, 0, 10);
+  const F6 = cv((t) => 7 * t, (t) => 15 * t - 5 * t * t, 0, 10);
   const tGrid = grid(F2, 12);
   // [the key as a number, or as an expression in one letter with its sample points and wanted values]
   const expected: ({ value: number } | { vars: string; pts: number[]; want: number[] })[] = [
     // 1. 3t - 1 = 11, then y = t^2 + 1
-    { value: roots((t) => 3 * t - 1 - 11, 0, 4)[0] }, { value: ((roots((t) => 3 * t - 1 - 11, 0, 4)[0]) ** 2) + 1 },
+    { value: roots((t) => 3 * t + 2 - 14, 0, 5)[0] }, { value: ((roots((t) => 3 * t + 2 - 14, 0, 5)[0]) ** 2) + 1 },
     // 2. x = 4t + 3: t in terms of x, y in terms of x, and x at t = 2
     { vars: 'x', pts: tGrid.map(F2.x), want: tGrid }, { vars: 'x', pts: tGrid.map(F2.x), want: tGrid.map(F2.y) }, { value: F2.x(2) },
     // 3. the circle: sin t in terms of y, (x - 3)^2 + (y + 1)^2, the radius
-    { vars: 'y', pts: grid(F3, 12).map(F3.y), want: grid(F3, 12).map(S) }, { value: (F3.x(70) - 3) ** 2 + (F3.y(70) + 1) ** 2 }, { value: Math.sqrt((F3.x(250) - 3) ** 2 + (F3.y(250) + 1) ** 2) },
+    { vars: 'y', pts: grid(F3, 12).map(F3.y), want: grid(F3, 12).map(S) }, { value: (F3.x(70) + 2) ** 2 + (F3.y(70) - 3) ** 2 }, { value: Math.sqrt((F3.x(250) + 2) ** 2 + (F3.y(250) - 3) ** 2) },
     // 4. x = 2t - 4 = 0, then y, then x at t = -1
     { value: roots(F4.x, -2, 3)[0] }, { value: F4.y(roots(F4.x, -2, 3)[0]) }, { value: F4.x(-1) },
     // 5. the second solution of t^2 = 2t, then x and y there
@@ -851,6 +851,11 @@ test('lesson 6: the path of the ball, the wall, the wheel and the period', () =>
     expect(360 / k).toBe(period);
     for (const t of [0, 1.3, 7]) expect(S(k * (t + period))).toBeCloseTo(S(k * t), 9);
   }
+  // the wheel is turned ANTICLOCKWISE: the cross product of the position from the centre with the next step is positive
+  for (const t of [3, 10, 17, 26]) expect(w.x(t) * (w.y(t + 0.1) - w.y(t)) - (w.y(t) - 25) * (w.x(t + 0.1) - w.x(t))).toBeGreaterThan(0);
+  const wheelCaption = /Look at the wheel[^<]*/.exec(SOURCE)![0];
+  expect(plain(wheelCaption)).toContain('The pod starts at the bottom, at (0, 5), and moves anticlockwise.');
+  expect(plain(wheelCaption)).not.toMatch(/(?<!anti)clockwise/);
   const text = pageText();
   expect(text).toContain('A ball is in the air from t=0 until its height is 0 again.');
   expect(text).toContain('The vertex is halfway between the two times when y=0.');
@@ -1099,6 +1104,8 @@ test('the pictures say what the lessons say: where the points are, the circle, t
   expect([12 * 1.6, 16 * 1.6 - 5 * 1.6 ** 2, 12 * 3.2, 16 * 3.2 - 5 * 3.2 ** 2].map(clean)).toEqual([19.2, 12.8, 38.4, 0]);
   // the wheel: radius 20, centre (0, 25), the pod at the bottom (0, 5) at t = 0
   expect(descOf('wheel')).toContain('radius 20 with its centre at (0, 25)');
+  expect(descOf('wheel')).toContain('moves anticlockwise');
+  expect(descOf('wheel')).not.toMatch(/(?<!anti)clockwise/);
   expect([W_(0)[0], W_(0)[1], W_(7.5)[0], W_(7.5)[1], W_(15)[0], W_(15)[1], W_(22.5)[0], W_(22.5)[1]].map(clean)).toEqual([0, 5, 20, 25, 0, 45, -20, 25]);
   // the key rows of the pictures with a key
   expect(F[`${ID}-part`]()).toContain('the rest, for');
@@ -1249,9 +1256,9 @@ test('the page keeps to its scope: no calculus, no other trigonometry, radians o
   expect(text.match(/differentiat|derivative|integrat|integral|rate of change|maclaurin|dy\/dx/i)?.[0]).toBeUndefined();
   // only the topics this one needs: no reciprocal functions, no addition or double-angle formulae
   expect(text.match(/\bsec\b|cosec|\bcot\b|double-angle|addition formula|R-form/i)?.[0]).toBeUndefined();
-  expect((plain(SOURCE).match(/radian/gi) ?? []).length).toBeLessThanOrEqual(2);
-  expect(text).toContain('Angles are in degrees on this page. If your course uses radians, 360deg becomes 2 pi and nothing else changes.');
-  expect((plain(SOURCE).match(/\bpi\b/g) ?? []).length).toBe(1);
+  expect((plain(SOURCE).match(/radian/gi) ?? []).length).toBeLessThanOrEqual(3);
+  expect(text).toContain('Angles are in degrees on this page. If your course uses radians, write each angle in radians instead (for example 360deg is 2 pi and 90deg is frac(pi, 2)). The methods are the same.');
+  expect((plain(SOURCE).match(/\bpi\b/g) ?? []).length).toBe(2);
 });
 
 test('the page has six numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
@@ -1351,7 +1358,7 @@ test('the formulae are marked Learn, the Extra is marked, and the page says what
   expect(text).toContain('A formula marked [Learn] is not on the exam formula sheet, so you must remember it.');
   expect(text).toContain('The only formula to learn on this page is the identity sin^2 t+cos^2 t=1, which is [Learn].');
   expect(text).toContain('Key idea: the circle in parametric form. [Learn] sin^2 t+cos^2 t=1, for every angle t.');
-  expect(text).toContain('Extra: the ellipse. The specifications ask for the circle in parametric form and do not list other named curves, so this part is an Extra. Skip it if you are short of time.');
+  expect(text).toContain('Extra: the ellipse. Edexcel and MEI name the circle in parametric form, and no board names the ellipse, so this part is an Extra. The method with sin^2 t+cos^2 t=1 is the same as for the circle. Skip it if you are short of time.');
   expect(text).toContain('Extra worked example: an ellipse');
   expect(SOURCE).not.toMatch(/\[Given\]/);
 });
@@ -1405,12 +1412,12 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   yes(['(x-4)^2+(y+1)^2=25', '(y+1)^2+(x-4)^2=25', '25=(x-4)^2+(y+1)^2', '(x - 4)^2 + (y + 1)^2 = 25'], j.key, j.mode);
   no(['(x+4)^2+(y-1)^2=25', '(x-4)^2+(y+1)^2=5', '(x-4)^2+(y-1)^2=25'], j.key, j.mode);
   const k = keyOf('Find the Cartesian equation of the path of the pod');
-  yes(['x^2+(y-18)^2=225', '(y-18)^2+x^2=225', 'x^2+(y-18)^2=15^2'.replace('15^2', '225')], k.key, k.mode);
+  yes(['x^2+(y-18)^2=225', '(y-18)^2+x^2=225', 'x^2+(18-y)^2=225', '(18-y)^2+x^2=225', 'x^2+(y-18)^2=15^2'], k.key, k.mode);
   no(['x^2+(y+18)^2=225', 'x^2+(y-18)^2=15', 'x^2+y^2=225'], k.key, k.mode);
   // limits on x: the usual ways of writing an interval
-  const l = keyOf('x=4t-3 and y=t^2 for 0<=t<=2. Write the limits on x');
-  yes(['-3<=x<=5', '-3 <= x <= 5', '-3\u2264x\u22645', '5>=x>=-3', 'x>=-3 and x<=5'], l.key, l.mode);
-  no(['-3<x<5', '0<=x<=2', '-3<=x<=4', 'x>=-3', '-3<=x'], l.key, l.mode);
+  const l = keyOf('x=5t-2 and y=t^2 for 0<=t<=2. Write the limits on x');
+  yes(['-2<=x<=8', '-2 <= x <= 8', '-2\u2264x\u22648', '8>=x>=-2', 'x>=-2 and x<=8'], l.key, l.mode);
+  no(['-2<x<8', '0<=x<=2', '-2<=x<=7', 'x>=-2', '-2<=x'], l.key, l.mode);
   const m = keyOf('Write the values of x that the curve has');
   yes(['x>1', 'x > 1', '1<x'], m.key, m.mode);
   no(['x>=1', 'x>0', 'x<1', 'x>2'], m.key, m.mode);
@@ -1418,9 +1425,9 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   const n = keyOf('The circle x^2+y^2=36 has x=6 cos t');
   yes(['6sint', '6sin(t)', '6 sin t', '6sin t', 'y=6sin t', '6SIN(T)'], n.key, n.mode);
   no(['6cost', '36sint', 'sint', '6sin2t'], n.key, n.mode);
-  const o = keyOf('The circle (x-2)^2+(y+3)^2=16 has x=2+4 cos t');
-  yes(['-3+4sint', '4sint-3', '-3+4sin(t)', '4 sin t - 3', 'y=-3+4sin t'], o.key, o.mode);
-  no(['3+4sint', '-3+4cost', '4sint', '-3-4sint'], o.key, o.mode);
+  const o = keyOf('The circle (x+2)^2+(y-5)^2=36 has x=-2+6 cos t');
+  yes(['5+6sint', '6sint+5', '5+6sin(t)', '6 sin t + 5', 'y=5+6sin t'], o.key, o.mode);
+  no(['-5+6sint', '5+6cost', '6sint', '5-6sint'], o.key, o.mode);
   // counts and numbers with units
   const p = keyOf('How many points of the curve are on the line y=6');
   yes(['1', '1.0', 'one point'.replace('one point', '1')], p.key, p.mode);

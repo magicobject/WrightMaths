@@ -319,7 +319,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A big wheel of radius 20 with its centre 25 above the ground, with the pod at t = 0, 7.5, 15 and 22.5 minutes',
-      desc: `A circle of radius 20 with its centre at (0, 25), above the x-axis, which is the ground. The pod starts at the bottom and moves clockwise. Four points are marked and labelled with the time t in minutes: 0 at (0, 5), the bottom; 7.5 at (20, 25), the rightmost point; 15 at (0, 45), the top; and 22.5 at (-20, 25), the leftmost point.`,
+      desc: `A circle of radius 20 with its centre at (0, 25), above the x-axis, which is the ground. The pod starts at the bottom and moves anticlockwise. Four points are marked and labelled with the time t in minutes: 0 at (0, 5), the bottom; 7.5 at (20, 25), the rightmost point; 15 at (0, 45), the top; and 22.5 at (-20, 25), the leftmost point.`,
     });
   },
 

@@ -332,7 +332,7 @@ export const TERMS = [
     id: 'parametric-equations', term: 'Parametric equations', strand: 'al-coordinate', level: 'Y2', aka: ['parametric curve'],
     def: 'A pair of equations that give x and y separately, each using a third variable, the parameter.',
     example: [
-      '{m:x = 3 cos t}, {m:y = 3 sin t} for {m:0 <= t < 2pi} is the circle {m:x^2 + y^2 = 9}, with centre the origin and radius 3.',
+      '{m:x = 3 cos t}, {m:y = 3 sin t} for {m:0deg <= t < 360deg} is the circle {m:x^2 + y^2 = 9}, with centre the origin and radius 3.',
       '{m:x = 2t}, {m:y = t^2} is the parabola {m:y = frac(x^2, 4)}.',
     ],
     watch: 'The values allowed for t decide how much of the curve you get. {m:x = 2t, y = t^2} for {m:0 <= t <= 3} is only the part of the parabola from (0, 0) to (6, 9).',
@@ -370,8 +370,8 @@ export const TERMS = [
   {
     id: 'self-intersection', term: 'Self-intersection', strand: 'al-coordinate', level: 'Y2', aka: ['curve crosses itself', 'loop', 'crossing point of a curve'],
     def: 'A point where a curve crosses itself, so that two different values of the parameter give the same point.',
-    example: 'For {m:x = t^2 - 1}, {m:y = t^3 - t}, both {m:t = 1} and {m:t = -1} give the point {m:(0, 0)}, so the curve crosses itself at the origin.',
-    watch: 'Two values of t must give the same x and the same y. Sharing one coordinate is not enough: {m:t = 0} gives {m:y = 0} too, but its x is {m:-1}.',
+    example: 'For {m:x = t^2 - 9}, {m:y = t^3 - 9t}, both {m:t = 3} and {m:t = -3} give the point {m:(0, 0)}, so the curve crosses itself at the origin.',
+    watch: 'Two values of t must give the same x and the same y. Sharing one coordinate is not enough: {m:t = 0} gives {m:y = 0} too, but its x is {m:-9}.',
     flip: 'A curve written as {m:y = f(x)} cannot cross itself, because each x gives one y. A parametric curve can.',
     see: ['parametric-equations', 'parameter', 'point-of-intersection'],
   },
@@ -379,7 +379,7 @@ export const TERMS = [
     id: 'ellipse', term: 'Ellipse', strand: 'al-coordinate', level: 'Y2', aka: ['oval', 'stretched circle'],
     def: 'A stretched circle, with an oval shape. With its centre at the origin its equation is x^2/p^2 + y^2/q^2 = 1, where p and q are positive.',
     example: 'The equations {m:x = 4 cos t}, {m:y = 3 sin t} give {m:frac(x^2, 16) + frac(y^2, 9) = 1}, an ellipse that is 8 wide and 6 tall.',
-    watch: 'This is an Extra in this book. The specifications ask for the circle in parametric form and do not require other named curves. If p and q are equal, the ellipse is a circle.',
+    watch: 'This is an Extra in this book. Edexcel and MEI name the circle in parametric form, and no board names the ellipse. The method with {m:sin^2 t + cos^2 t = 1} is the same as for the circle. If p and q are equal, the ellipse is a circle.',
     flip: 'Stretch a circle in one direction and you get an ellipse: {m:x = p cos t}, {m:y = q sin t} comes from {m:x = cos t}, {m:y = sin t} by stretching.',
     see: ['parametric-equations', 'circle', 'pythagorean-identity'],
   },

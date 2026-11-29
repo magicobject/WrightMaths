@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Parametric equations</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>: domain, range and the inverse of a function, which you use to say which values of x and y a curve has. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: {m:sin^2 theta+cos^2 theta=1}, {m:tan theta=frac(sin theta, cos theta)} and solving a trigonometric equation in an interval. It uses <a href="quadratics.html">Quadratics</a> to solve equations and to use the discriminant, and <a href="exponentials-logs.html">Exponentials and logarithms</a> for {m:e^t}. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees on this page. If your course uses radians, {m:360deg} becomes {m:2 pi} and nothing else changes.</p></div>
+    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>: domain, range and the inverse of a function, which you use to say which values of x and y a curve has. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: {m:sin^2 theta+cos^2 theta=1}, {m:tan theta=frac(sin theta, cos theta)} and solving a trigonometric equation in an interval. It uses <a href="quadratics.html">Quadratics</a> to solve equations and to use the discriminant, and <a href="exponentials-logs.html">Exponentials and logarithms</a> for {m:e^t}. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees on this page. If your course uses radians, write each angle in radians instead (for example {m:360deg} is {m:2 pi} and {m:90deg} is {m:frac(pi, 2)}). The methods are the same.</p></div>
     <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. The only formula to learn on this page is the identity {m:sin^2 t+cos^2 t=1}, which is <b>[Learn]</b>. The rest of the page is a method, not a list of formulae: make t the subject, substitute, and state which values are allowed. Part of lesson 3 is marked <b>Extra</b>. It goes beyond what the specifications ask, so skip it if you are short of time.</p></div>
     <div class="key"><p><b>How to type your answers.</b> Type a point like (3, -2). Type a list of numbers like 1 or 5. Type an equation with ^ for a power, like y=x^2/4 or x^2+y^2=9. Write a limit on x like 0&lt;=x&lt;=5, using &lt;= for &le;. Give a decimal to the number of places the question asks for. Where a question asks for an exact answer, type a fraction like 7/3, not a decimal.</p></div>
   </div>
@@ -109,12 +109,12 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A curve has {m:x=3t-1} and {m:y=t^2+1} for {m:0<=t<=4}. Find the point of the curve where {m:x=11}.</p>
+      <p>A curve has {m:x=3t+2} and {m:y=t^2+1} for {m:0<=t<=5}. Find the point where {m:x=14}.</p>
       <ol class="steps">
-        <li>Solve {m:3t-1=11}. This gives {m:3t=12}, so {m:t=}<span class="blank" data-answers="4">___</span>.</li>
-        <li>Check that this t is in the range {m:0<=t<=4}. Then put it into y. {m:y=t^2+1=}<span class="blank" data-answers="17">___</span>.</li>
+        <li>Solve {m:3t+2=14}. This gives {m:3t=12}, so {m:t=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>Check that this t is in the range {m:0<=t<=5}. Then put it into y. {m:y=t^2+1=}<span class="blank" data-answers="17">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:3t=12} gives {m:t=4}, which is in the range, and {m:y=4^2+1=17}. The point is {m:(11, 17)}, and it is the end of the curve.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3t=12} gives {m:t=4}, which is in the range, and {m:y=4^2+1=17}. The point is {m:(14, 17)}.</p></details>
     </div>
   </div>
 </section>
@@ -218,8 +218,8 @@
       <h3>Now you finish it</h3>
       <p>A curve has {m:x=4t+3} and {m:y=t^2} for {m:-1<=t<=2}. Find its Cartesian equation, with the limits on x.</p>
       <ol class="steps">
-        <li>Make t the subject of the equation for x. {m:t=}<span class="blank" data-answers="(x-3)/4;x/4-3/4">___</span>.</li>
-        <li>Put this into y. {m:y=}<span class="blank" data-answers="(x-3)^2/16;((x-3)/4)^2">___</span>.</li>
+        <li>Make t the subject of the equation for x. {m:t=}<span class="blank" data-answers="(x-3)/4;x/4-3/4;(-3+x)/4;1/4(x-3)" data-mode="exact">___</span>.</li>
+        <li>Put this into y. {m:y=}<span class="blank" data-answers="(x-3)^2/16;((x-3)/4)^2" data-mode="exact">___</span>.</li>
         <li>The ends of the range of t give the limits on x. At {m:t=2}, {m:x=}<span class="blank" data-answers="11">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:t=frac(x-3, 4)} and {m:y=frac((x-3)^2, 16)}. At {m:t=-1}, {m:x=-1}, and at {m:t=2}, {m:x=11}. The curve is {m:y=frac((x-3)^2, 16)} for {m:-1<=x<=11}.</p></details>
@@ -231,37 +231,37 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: eliminating the parameter</h2>
     <div class="q" data-answers="(x+2)^2/9;((x+2)/3)^2;(x^2+4x+4)/9;x^2/9+4x/9+4/9" data-mode="exact">
-      <p class="qtext">A curve has {m:x=3t-2} and {m:y=t^2}. Find y in terms of x. Type it like y=(x+1)^2/5.</p>
+      <p class="qtext">A curve has {m:x=3t-2} and {m:y=t^2}. Find y in terms of x. Type only the equation, like y=(x+1)^2/5.</p>
       <ol class="ladder"><li>Make t the subject of the equation for x.</li><li>Put it into {m:y=t^2}. The whole of t is squared, including the number under the fraction.</li></ol>
       <ul class="wrong"><li data-if="(x-2)^2/9;((x-2)/3)^2">You wrote {m:t=frac(x-2, 3)}. From {m:x=3t-2}, add 2 to both sides to get {m:3t=x+2}.</li><li data-if="(x+2)^2/3">You squared the top but not the 3. The square of {m:frac(x+2, 3)} has {m:3^2=9} on the bottom.</li></ul>
       <div class="solution"><p>{m:3t=x+2}, so {m:t=frac(x+2, 3)}. Then {m:y=(frac(x+2, 3))^2=frac((x+2)^2, 9)}.</p></div>
     </div>
     <div class="q" data-answers="3x+13;13+3x" data-mode="exact">
-      <p class="qtext">A curve has {m:x=t-4} and {m:y=3t+1}. Find y in terms of x. Type it like y=2x+5.</p>
+      <p class="qtext">A curve has {m:x=t-4} and {m:y=3t+1}. Find y in terms of x. Type only the equation, like y=2x+5.</p>
       <ol class="ladder"><li>Make t the subject of the equation for x.</li><li>Put it into y and remove the bracket.</li></ol>
       <ul class="wrong"><li data-if="3x-11">You wrote {m:t=x-4}. From {m:x=t-4}, add 4 to both sides to get {m:t=x+4}.</li><li data-if="3x+1">You put x in place of t without changing it. Here {m:t=x+4}, so {m:3t} is not {m:3x}.</li></ul>
       <div class="solution"><p>{m:t=x+4}. {m:y=3(x+4)+1=3x+13}. The curve is a straight line.</p></div>
     </div>
     <div class="q" data-answers="10/x" data-mode="exact">
-      <p class="qtext">A curve has {m:x=5t} and {m:y=frac(2, t)}, with {m:t != 0}. Find y in terms of x. Type it like y=7/x.</p>
+      <p class="qtext">A curve has {m:x=5t} and {m:y=frac(2, t)}, with {m:t != 0}. Find y in terms of x. Type only the equation, like y=7/x.</p>
       <ol class="ladder"><li>Find t from the equation for x.</li><li>Dividing by a fraction is the same as multiplying by its flip.</li></ol>
-      <ul class="wrong"><li data-if="2/(5x)">You divided 2 by x and then by 5. Here t is {m:frac(x, 5)}, so {m:frac(2, x/5)} means 2 multiplied by {m:frac(5, x)}.</li><li data-if="2x/5">That is {m:2t}, not {m:frac(2, t)}. The equation has t on the bottom of the fraction.</li></ul>
+      <ul class="wrong"><li data-if="2/(5x)">You used {m:t=5x}. From {m:x=5t}, {m:t=frac(x, 5)}, so {m:frac(2, x/5)=frac(10, x)}.</li><li data-if="2x/5">That is {m:2t}, not {m:frac(2, t)}. The equation has t on the bottom of the fraction.</li></ul>
       <div class="solution"><p>{m:t=frac(x, 5)}. {m:y=frac(2, x/5)=frac(10, x)}. The curve is {m:y=frac(10, x)} for {m:x != 0}.</p></div>
     </div>
     <div class="q" data-answers="4/x" data-mode="exact">
-      <p class="qtext">A curve has {m:x=e^t} and {m:y=4 e^(-t)}. Find y in terms of x. Type it like y=7/x.</p>
+      <p class="qtext">A curve has {m:x=e^t} and {m:y=4 e^(-t)}. Find y in terms of x. Type only the equation, like y=7/x.</p>
       <ol class="ladder"><li>Write {m:e^(-t)} using {m:e^t}, with a fraction.</li><li>Then replace {m:e^t} by x.</li></ol>
       <ul class="wrong"><li data-if="4x">You replaced {m:e^(-t)} by x. The negative power means a reciprocal: {m:e^(-t)=frac(1, e^t)}.</li></ul>
       <div class="solution"><p>{m:e^(-t)=frac(1, e^t)=frac(1, x)}. So {m:y=frac(4, x)}. The curve has {m:x>0}.</p></div>
     </div>
-    <div class="q" data-answers="-3&lt;=x&lt;=5;5&gt;=x&gt;=-3" data-mode="exact">
-      <p class="qtext">A curve has {m:x=4t-3} and {m:y=t^2} for {m:0<=t<=2}. Write the limits on x for the curve. Type it like 1&lt;=x&lt;=9.</p>
+    <div class="q" data-answers="-2&lt;=x&lt;=8;8&gt;=x&gt;=-2" data-mode="exact">
+      <p class="qtext">A curve has {m:x=5t-2} and {m:y=t^2} for {m:0<=t<=2}. Write the limits on x for the curve. Type it like 1&lt;=x&lt;=9.</p>
       <ol class="ladder"><li>Put each end of the range of t into the equation for x.</li><li>Here x only increases as t increases, so the ends give the least and greatest values.</li></ol>
-      <ul class="wrong"><li data-if="0&lt;=x&lt;=2">Those are the limits on t. Put {m:t=0} and {m:t=2} into {m:x=4t-3} to find the limits on x.</li></ul>
-      <div class="solution"><p>At {m:t=0}, {m:x=-3}. At {m:t=2}, {m:x=5}. So {m:-3<=x<=5}.</p></div>
+      <ul class="wrong"><li data-if="0&lt;=x&lt;=2">Those are the limits on t. Put {m:t=0} and {m:t=2} into {m:x=5t-2} to find the limits on x.</li></ul>
+      <div class="solution"><p>At {m:t=0}, {m:x=-2}. At {m:t=2}, {m:x=8}. So {m:-2<=x<=8}.</p></div>
     </div>
-    <div class="q" data-answers="y^2/9" data-mode="exact">
-      <p class="qtext">A curve has {m:x=t^2} and {m:y=3t}, for every real t. Write x in terms of y. Type it like x=y^2/5.</p>
+    <div class="q" data-answers="y^2/9;(y/3)^2" data-mode="exact">
+      <p class="qtext">A curve has {m:x=t^2} and {m:y=3t}, for every real t. Write x in terms of y. Type only the equation, like x=y^2/5.</p>
       <ol class="ladder"><li>Use the equation where t is not squared.</li><li>Put {m:t=frac(y, 3)} into x. The 3 is squared too.</li></ol>
       <ul class="wrong"><li data-if="y^2/3">You squared y but not the 3. The square of {m:frac(y, 3)} has {m:3^2} on the bottom.</li></ul>
       <div class="solution"><p>{m:t=frac(y, 3)}, so {m:x=(frac(y, 3))^2=frac(y^2, 9)}. Here t can be any real number, so y can be too, and the whole curve is traced.</p></div>
@@ -335,7 +335,7 @@
       <!-- No figure: this is the top half of a circle like the one in the picture above. -->
     </div>
     <div class="key">
-      <p><b>Extra: the ellipse.</b> The specifications ask for the circle in parametric form and do not list other named curves, so this part is an Extra. Skip it if you are short of time.</p>
+      <p><b>Extra: the ellipse.</b> Edexcel and MEI name the circle in parametric form, and no board names the ellipse, so this part is an Extra. The method with {m:sin^2 t+cos^2 t=1} is the same as for the circle. Skip it if you are short of time.</p>
       <ul class="tick">
         <li>If the numbers in front of {m:cos t} and {m:sin t} are different, the curve is an {term:ellipse}, a stretched circle. For {m:p>0} and {m:q>0}, {m:x=p cos t} and {m:y=q sin t} give {m:frac(x^2, p^2)+frac(y^2, q^2)=1}.</li>
         <li>If {m:p=q}, this is a circle of radius p.</li>
@@ -353,13 +353,13 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A curve has {m:x=3+5 cos t} and {m:y=-1+5 sin t} for {m:0deg<=t<360deg}. Find its Cartesian equation, its centre and its radius.</p>
+      <p>A curve has {m:x=-2+5 cos t} and {m:y=3+5 sin t} for {m:0deg<=t<360deg}. Find its Cartesian equation, its centre and its radius.</p>
       <ol class="steps">
-        <li>Make {m:cos t} and {m:sin t} the subjects. {m:cos t=frac(x-3, 5)} and {m:sin t=}<span class="blank" data-answers="(y+1)/5;y/5+1/5">___</span>.</li>
-        <li>Put them into {m:sin^2 t+cos^2 t=1}, then multiply both sides by {m:5^2}. {m:(x-3)^2+(y+1)^2=}<span class="blank" data-answers="25;5^2">___</span>.</li>
-        <li>Compare with {m:(x-a)^2+(y-b)^2=r^2}. The centre is {m:(3, -1)} and the radius is <span class="blank" data-answers="5">___</span>.</li>
+        <li>Make {m:cos t} and {m:sin t} the subjects. {m:cos t=frac(x+2, 5)} and {m:sin t=}<span class="blank" data-answers="(y-3)/5;y/5-3/5;(-3+y)/5;1/5(y-3)" data-mode="exact">___</span>.</li>
+        <li>Put them into {m:sin^2 t+cos^2 t=1} and clear the fractions. The right-hand side becomes <span class="blank" data-answers="25">___</span>.</li>
+        <li>Compare with {m:(x-a)^2+(y-b)^2=r^2}. The centre is {m:(-2, 3)} and the radius is <span class="blank" data-answers="5">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:sin t=frac(y+1, 5)}. Then {m:(x-3)^2+(y+1)^2=25}, a circle with centre {m:(3, -1)} and radius 5.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sin t=frac(y-3, 5)}. Then {m:(x+2)^2+(y-3)^2=25}, a circle with centre {m:(-2, 3)} and radius 5.</p></details>
     </div>
   </div>
 </section>
@@ -368,7 +368,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: trigonometric parameters and the circle</h2>
     <div class="q" data-answers="x^2+y^2=49;y^2+x^2=49;49=x^2+y^2;49=y^2+x^2" data-mode="exact">
-      <p class="qtext">A curve has {m:x=7 cos t} and {m:y=7 sin t} for {m:0deg<=t<360deg}. Find its Cartesian equation. Type it like x^2+y^2=25.</p>
+      <p class="qtext">A curve has {m:x=7 cos t} and {m:y=7 sin t} for {m:0deg<=t<360deg}. Find its Cartesian equation. Type only the equation, like x^2+y^2=25.</p>
       <ol class="ladder"><li>Write {m:cos t} and {m:sin t} in terms of x and y.</li><li>Use {m:sin^2 t+cos^2 t=1}, then clear the fractions.</li></ol>
       <ul class="wrong"><li data-if="x^2+y^2=7;y^2+x^2=7;7=x^2+y^2;7=y^2+x^2">You wrote r instead of {m:r^2}. In {m:x^2+y^2=r^2}, the number on the right is the radius squared.</li></ul>
       <div class="solution"><p>{m:cos t=frac(x, 7)} and {m:sin t=frac(y, 7)}. So {m:frac(x^2, 49)+frac(y^2, 49)=1}, which is {m:x^2+y^2=49}.</p></div>
@@ -386,13 +386,13 @@
       <div class="solution"><p>{m:x=2+5 sin(0deg)=2} and {m:y=-3+5 cos(0deg)=2}. The point is {m:(2, 2)}, the top of the circle.</p></div>
     </div>
     <div class="q" data-answers="9-x^2;-x^2+9" data-mode="exact">
-      <p class="qtext">A curve has {m:x=3 sin t} and {m:y=9 cos^2 t}. Find y in terms of x. Type it like y=4-x^2.</p>
+      <p class="qtext">A curve has {m:x=3 sin t} and {m:y=9 cos^2 t}. Find y in terms of x. Type only the equation, like y=4-x^2.</p>
       <ol class="ladder"><li>Find {m:sin t} in terms of x, then use {m:cos^2 t=1-sin^2 t}.</li><li>The number in front of {m:sin t} is on the bottom of {m:sin t}.</li></ol>
       <ul class="wrong"><li data-if="9-9x^2;-9x^2+9">You wrote {m:sin t=x}. From {m:x=3 sin t}, {m:sin t=frac(x, 3)}, so {m:sin^2 t=frac(x^2, 9)}.</li><li data-if="9+x^2;x^2+9">The identity gives {m:cos^2 t=1-sin^2 t}, with a minus.</li></ul>
       <div class="solution"><p>{m:sin t=frac(x, 3)}. {m:y=9(1-frac(x^2, 9))=9-x^2}. The limits on x are {m:-3<=x<=3}.</p></div>
     </div>
     <div class="q" data-answers="1-x;-x+1" data-mode="exact">
-      <p class="qtext">A curve has {m:x=cos^2 t} and {m:y=sin^2 t}. Find y in terms of x. Type it like y=2-x.</p>
+      <p class="qtext">A curve has {m:x=cos^2 t} and {m:y=sin^2 t}. Find y in terms of x. Type only the equation, like y=2-x.</p>
       <ol class="ladder"><li>Use the identity that links {m:sin^2 t} and {m:cos^2 t}.</li><li>Replace {m:cos^2 t} by x.</li></ol>
       <ul class="wrong"><li data-if="x-1;-1+x">You rearranged the identity the wrong way round. {m:sin^2 t=1-cos^2 t}, so y is 1 minus x.</li></ul>
       <div class="solution"><p>{m:sin^2 t+cos^2 t=1}, so {m:y+x=1} and {m:y=1-x}. This is a straight line, not a curve.</p></div>
@@ -414,7 +414,7 @@
       <div class="solution"><p>For {m:90deg<=t<=270deg}, {m:cos t<=0}, so {m:x<=0}. The curve runs from {m:(0, 4)} to {m:(0, -4)} through {m:(-4, 0)}: the left half.</p></div>
     </div>
     <div class="q" data-answers="x^2/25+y^2/4=1;y^2/4+x^2/25=1;1=x^2/25+y^2/4;1=y^2/4+x^2/25" data-mode="exact">
-      <p class="qtext"><b>Extra.</b> A curve has {m:x=5 cos t} and {m:y=2 sin t} for {m:0deg<=t<360deg}. Find its Cartesian equation. Type it like x^2/9+y^2/16=1.</p>
+      <p class="qtext"><b>Extra.</b> A curve has {m:x=5 cos t} and {m:y=2 sin t} for {m:0deg<=t<360deg}. Find its Cartesian equation. Type only the equation, like x^2/9+y^2/16=1.</p>
       <ol class="ladder"><li>Write {m:cos t} and {m:sin t} in terms of x and y.</li><li>Use {m:sin^2 t+cos^2 t=1}. Leave the fractions as they are.</li></ol>
       <ul class="wrong"><li data-if="x^2/5+y^2/2=1;y^2/2+x^2/5=1">You did not square the 5 and the 2. The square of {m:frac(x, 5)} has {m:5^2} on the bottom.</li></ul>
       <div class="solution"><p>{m:cos t=frac(x, 5)} and {m:sin t=frac(y, 2)}. So {m:frac(x^2, 25)+frac(y^2, 4)=1}, an ellipse.</p></div>
@@ -444,7 +444,7 @@
       <ol class="steps">
         <li>The table for {m:t=-3} to {m:t=3} in steps of 1 gives the points {m:(6, 5)}, {m:(5, 0)}, {m:(4, -3)}, {m:(3, -4)}, {m:(2, -3)}, {m:(1, 0)} and {m:(0, 5)}.</li>
         <li>The curve meets the x-axis where {m:t^2-4=0}. That is {m:t=2} or {m:t=-2}, both in the range. They give {m:x=1} and {m:x=5}. It meets the y-axis where {m:3-t=0}, so {m:t=3}, which gives {m:y=5}. This is the end point {m:(0, 5)}.</li>
-        <li>The lowest point is at {m:t=0}, {m:(3, -4)}. Join the points as in the picture. As t grows, x falls, so draw the arrow from right to left.</li>
+        <li>The lowest point is at {m:t=0}, {m:(3, -4)}. Join the points as in the picture. As t grows, x falls, so add an arrow pointing from right to left.</li>
       </ol>
     </div>
     <div class="worked">
@@ -469,10 +469,10 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Find where the curve {m:x=2t-4}, {m:y=t^2-1} for {m:-2<=t<=3} meets the y-axis, and the x-coordinate of its meeting with the x-axis for {m:t=-1}.</p>
+      <p>Find where the curve {m:x=2t-4}, {m:y=t^2-1} for {m:-2<=t<=3} meets the y-axis, and the point where it meets the x-axis with {m:t=-1}.</p>
       <ol class="steps">
         <li>On the y-axis, {m:x=0}. So {m:2t-4=0} and {m:t=}<span class="blank" data-answers="2">___</span>.</li>
-        <li>Put this t into y. {m:y=t^2-1=}<span class="blank" data-answers="3">___</span>. The curve meets the y-axis at {m:(0, 3)}.</li>
+        <li>Put this t into y. {m:y=t^2-1=}<span class="blank" data-answers="3">___</span>.</li>
         <li>On the x-axis, {m:y=0}. So {m:t^2-1=0}, which has {m:t=1} and {m:t=-1}, both in the range. For {m:t=-1}, {m:x=2(-1)-4=}<span class="blank" data-answers="-6">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:t=2} and {m:y=3}. For {m:t=-1}, {m:x=-6}, so the curve meets the x-axis at {m:(-6, 0)}. For {m:t=1}, it meets it at {m:(-2, 0)}.</p></details>
@@ -542,7 +542,7 @@
         <li>Reject any t outside the range of the parameter. For each t that is left, find x and y to get the point.</li>
         <li>Count points, not values of t. A curve that crosses itself can give two values of t for one point, so check whether x and y are both the same.</li>
         <li>To meet the x-axis, solve {m:y(t)=0}. To meet the y-axis, solve {m:x(t)=0}.</li>
-        <li>If {m:x=ct+d} with {m:c != 0}, different values of t give different values of x, so different points. Then the number of points is the number of allowed solutions in t.</li>
+        <li>If {m:x=ct+d} with {m:c != 0}, different values of t give different values of x, so different points. Then the number of points is the number of solutions in t, provided that value of t is in the range of the parameter.</li>
         <li>For a curve with {m:x=ct+d}, {m:c != 0}, and y a quadratic in t, a line {m:y=mx+k} meets the curve where a quadratic in t is 0. A repeated solution, with discriminant 0, means the line touches the curve at one point.</li>
       </ul>
     </div>
@@ -590,7 +590,7 @@
       <p>The curve {m:x=t-3}, {m:y=t^2} for {m:-4<=t<=4} meets the line {m:y=2x+6}. Find the points of intersection.</p>
       <ol class="steps">
         <li>Put x and y into the line: {m:t^2=2(t-3)+6}, which is {m:t^2=2t}. Then {m:t^2-2t=0}, so {m:t(t-2)=0} and {m:t=0} or {m:t=}<span class="blank" data-answers="2">___</span>.</li>
-        <li>Both are in the range. {m:t=0} gives {m:(-3, 0)}. For {m:t=2}, {m:x=}<span class="blank" data-answers="-1">___</span> and {m:y=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>Both are in the range. {m:t=0} gives {m:(-3, 0)}. For the other value of t, {m:x=}<span class="blank" data-answers="-1">___</span> and {m:y=}<span class="blank" data-answers="4">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>The points are {m:(-3, 0)} and {m:(-1, 4)}. Check the second: {m:2(-1)+6=4}.</p></details>
     </div>
@@ -677,7 +677,7 @@
     <div class="worked">
       <h3>Worked example: a turning wheel</h3>
       <p>The pod of a big wheel has {m:x=20 sin(12t)} and {m:y=25-20 cos(12t)}, in metres, where t is the time in minutes after the pod is at the bottom and the angle {m:12t} is in degrees. Find the time for one turn, the greatest height, the path, and the times when the pod is 35 metres high in one turn.</p>
-      <figure class="figure-lg">{fig:parametric-wheel}<figcaption>Look at the wheel. Its centre is 25 metres above the ground and its radius is 20 metres. The pod starts at the bottom, at {m:(0, 5)}, and moves clockwise. It is at the top, {m:(0, 45)}, when {m:t=15}.</figcaption></figure>
+      <figure class="figure-lg">{fig:parametric-wheel}<figcaption>Look at the wheel. Its centre is 25 metres above the ground and its radius is 20 metres. The pod starts at the bottom, at {m:(0, 5)}, and moves anticlockwise. It is at the top, {m:(0, 45)}, when {m:t=15}.</figcaption></figure>
       <ol class="steps">
         <li>One turn is {m:360deg}, so {m:12t=360} and {m:t=30}. One turn takes 30 minutes.</li>
         <li>The height is greatest when {m:cos(12t)=-1}. Then {m:y=25+20=45}. The greatest height is 45 metres, at {m:t=15}.</li>
@@ -697,12 +697,12 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A ball has {m:x=8t} and {m:y=15t-5t^2}, where {m:t>=0}, with x and y in metres and t in seconds. Find the time of flight and the horizontal range.</p>
+      <p>A ball has {m:x=7t} and {m:y=15t-5t^2}, where {m:t>=0}, with x and y in metres and t in seconds. Find the time of flight and the horizontal range.</p>
       <ol class="steps">
-        <li>The ball lands when {m:y=0}. {m:15t-5t^2=5t(3-t)=0}, so {m:t=0} or {m:t=}<span class="blank" data-answers="3">___</span>.</li>
-        <li>The range is the value of x at the landing time. {m:x=8t=}<span class="blank" data-answers="24">___</span> metres.</li>
+        <li>The ball lands when {m:y=0}. {m:15t-5t^2=0}. Take out the common factor {m:5t} and solve: {m:t=0} or {m:t=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The range is the value of x at the landing time. {m:x=7t=}<span class="blank" data-answers="21">___</span> metres.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The time of flight is 3 seconds and the range is {m:8*3=24} metres. The ball is highest at {m:t=1.5}, halfway through the flight.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>The time of flight is 3 seconds and the range is {m:7*3=21} metres. The ball is highest at {m:t=1.5}, halfway through the flight.</p></details>
     </div>
   </div>
 </section>
@@ -740,8 +740,8 @@
       <ul class="wrong"><li data-if="6">You solved {m:cos(10t)=0.5}. The equation {m:18-15 cos(10t)=25.5} gives {m:15 cos(10t)=-7.5}, a negative value.</li></ul>
       <div class="solution"><p>{m:cos(10t)=frac(18-25.5, 15)=-0.5}. The smallest angle is {m:10t=120deg}, so {m:t=12}. (The next is {m:10t=240deg}, at {m:t=24}.)</p></div>
     </div>
-    <div class="q" data-answers="x^2+(y-18)^2=225;(y-18)^2+x^2=225;225=x^2+(y-18)^2;225=(y-18)^2+x^2" data-mode="exact">
-      <p class="qtext">The pod of a big wheel has {m:x=15 sin(10t)} and {m:y=18-15 cos(10t)}. Find the Cartesian equation of the path of the pod. Type it like x^2+(y-4)^2=36.</p>
+    <div class="q" data-answers="x^2+(y-18)^2=225;(y-18)^2+x^2=225;225=x^2+(y-18)^2;225=(y-18)^2+x^2;x^2+(18-y)^2=225;(18-y)^2+x^2=225;x^2+(y-18)^2=15^2" data-mode="exact">
+      <p class="qtext">The pod of a big wheel has {m:x=15 sin(10t)} and {m:y=18-15 cos(10t)}. Find the Cartesian equation of the path of the pod. Type only the equation, like x^2+(y-4)^2=36.</p>
       <ol class="ladder"><li>Write {m:sin(10t)} and {m:cos(10t)} in terms of x and y.</li><li>Use {m:sin^2+cos^2=1}, then clear the fractions.</li></ol>
       <ul class="wrong"><li data-if="x^2+(y+18)^2=225;(y+18)^2+x^2=225">The centre is at height 18, so the bracket is {m:(y-18)}. The signs in the brackets are the opposite of the added numbers.</li><li data-if="x^2+(y-18)^2=15;(y-18)^2+x^2=15">You wrote r instead of {m:r^2}. In the circle equation, the number on the right is the radius squared.</li></ul>
       <div class="solution"><p>{m:sin(10t)=frac(x, 15)} and {m:cos(10t)=frac(18-y, 15)}. So {m:frac(x^2, 225)+frac((18-y)^2, 225)=1}, which is {m:x^2+(y-18)^2=225}.</p></div>
@@ -784,28 +784,28 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="t^2-4t-5;(t+1)^2-6(t+1)" data-mode="exact">
-      <p class="qtext">A curve has the equation {m:y=x^2-6x}. Write parametric equations with {m:x=t+1}. Find y in terms of t. Type it like y=t^2+3.</p>
+      <p class="qtext">A curve has the equation {m:y=x^2-6x}. Write parametric equations with {m:x=t+1}. Find y in terms of t. Type only the equation, like y=t^2+3.</p>
       <ol class="ladder"><li>Replace x by {m:t+1} everywhere that x appears.</li><li>The equation has two terms with x. Expand and collect terms.</li></ol>
-      <ul class="wrong"><li data-if="t^2-4t+1">You replaced x by {m:t+1} in the first term only. The term {m:-6x} becomes {m:-6(t+1)}.</li></ul>
+      <ul class="wrong"><li data-if="t^2-4t+1">You put t in place of x in {m:-6x}. With {m:x=t+1}, {m:-6x} becomes {m:-6(t+1)}.</li></ul>
       <div class="solution"><p>{m:y=(t+1)^2-6(t+1)=t^2+2t+1-6t-6=t^2-4t-5}.</p></div>
     </div>
     <div class="q" data-answers="6sint;6sin(t)" data-mode="exact">
-      <p class="qtext">The circle {m:x^2+y^2=36} has {m:x=6 cos t}. Find y in terms of t, with y positive when t is between {m:0deg} and {m:180deg}. Type it like y=7cos t.</p>
+      <p class="qtext">The circle {m:x^2+y^2=36} has {m:x=6 cos t}. Find y in terms of t, with y positive when t is between {m:0deg} and {m:180deg}. Type only the equation, like y=7cos t.</p>
       <ol class="ladder"><li>Put {m:x=6 cos t} into the circle equation.</li><li>The identity {m:sin^2 t+cos^2 t=1} gives {m:y^2}. Take the root that is positive for {m:0deg<t<180deg}.</li></ol>
-      <ul class="wrong"><li data-if="36sint;36sin(t)">You used {m:r^2} where the radius belongs. The equations use r, not {m:r^2}.</li><li data-if="6cost;6cos(t)">That is the equation for x. If y were also {m:6 cos t}, the curve would be the line {m:y=x}, not a circle.</li></ul>
+      <ul class="wrong"><li data-if="36sint;36sin(t)">You used {m:r^2} where the radius belongs. The equations use r, not {m:r^2}.</li><li data-if="6cost;6cos(t)">That is the equation for x. If y were also {m:6 cos t}, the curve would be part of the line {m:y=x}, not a circle.</li></ul>
       <div class="solution"><p>{m:y^2=36-36 cos^2 t=36 sin^2 t}. For {m:0deg<t<180deg}, {m:sin t>0}, so {m:y=6 sin t}.</p></div>
     </div>
     <div class="q" data-answers="3t+2;2+3t" data-mode="exact">
-      <p class="qtext">The line through {m:(1, 2)} with gradient 3 has the equation {m:y=3x-1}. Write parametric equations with {m:x=t+1}. Find y in terms of t. Type it like y=5t+4.</p>
+      <p class="qtext">The line through {m:(1, 2)} with gradient 3 has the equation {m:y=3x-1}. Write parametric equations with {m:x=t+1}. Find y in terms of t. Type only the equation, like y=5t+4.</p>
       <ol class="ladder"><li>Put {m:x=t+1} into {m:y=3x-1}.</li><li>Check your answer at {m:t=0}: the point should be {m:(1, 2)}.</li></ol>
       <ul class="wrong"><li data-if="3t-1">You put {m:x=t}. The equation for x is {m:x=t+1}, so {m:y=3(t+1)-1}.</li></ul>
       <div class="solution"><p>{m:y=3(t+1)-1=3t+2}. At {m:t=0}, the point is {m:(1, 2)}, as it should be.</p></div>
     </div>
-    <div class="q" data-answers="-3+4sint;-3+4sin(t);4sint-3;4sin(t)-3" data-mode="exact">
-      <p class="qtext">The circle {m:(x-2)^2+(y+3)^2=16} has {m:x=2+4 cos t}. Write y in terms of t, so that the point starts at the right of the circle when {m:t=0deg}. Type it like y=5+6cos t.</p>
-      <ol class="ladder"><li>The centre has y-coordinate {m:-3}. Add the radius times a trigonometric function of t.</li><li>Which of sine and cosine is 0 at {m:t=0deg}, so that the point is level with the centre?</li></ol>
-      <ul class="wrong"><li data-if="3+4sint;3+4sin(t);4sint+3;4sin(t)+3">The centre has y-coordinate {m:-3}, from the bracket {m:(y+3)}. The number added is {m:-3}, not 3.</li></ul>
-      <div class="solution"><p>{m:y=-3+4 sin t}. At {m:t=0deg}, the point is {m:(6, -3)}, level with the centre {m:(2, -3)}.</p></div>
+    <div class="q" data-answers="5+6sint;5+6sin(t);6sint+5;6sin(t)+5" data-mode="exact">
+      <p class="qtext">The circle {m:(x+2)^2+(y-5)^2=36} has {m:x=-2+6 cos t}. Write y in terms of t, so that the point starts at the right of the circle when {m:t=0deg}. Type only the equation, like y=5+6cos t.</p>
+      <ol class="ladder"><li>The centre has y-coordinate 5. Add the radius times a trigonometric function of t.</li><li>Which of sine and cosine is 0 at {m:t=0deg}, so that the point is level with the centre?</li></ol>
+      <ul class="wrong"><li data-if="-5+6sint;-5+6sin(t);6sint-5;6sin(t)-5">The centre has y-coordinate 5, from the bracket {m:(y-5)}. The number added is 5, not {m:-5}.</li></ul>
+      <div class="solution"><p>{m:y=5+6 sin t}. At {m:t=0deg}, the point is {m:(4, 5)}, level with the centre {m:(-2, 5)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which pair of parametric equations gives the straight line {m:y=2x+1}?</p>
@@ -865,14 +865,14 @@
       <div class="solution"><p>The range is {m:0<=t<=3}. The value {m:t=-2} is outside it. Only {m:t=2} gives a point, {m:(3, 0)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Jo says:</b> &ldquo;{m:x=t^2-4} and {m:y=t^3-4t} for {m:-3<=t<=3}. The curve meets the x-axis where {m:y=0}, which is at {m:t=0}, {m:t=2} and {m:t=-2}. So it meets the x-axis at three different points.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Jo says:</b> &ldquo;{m:x=t^2-9} and {m:y=t^3-9t} for {m:-4<=t<=4}. The curve meets the x-axis where {m:y=0}, which is at {m:t=0}, {m:t=3} and {m:t=-3}. So it meets the x-axis at three different points.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>t = 2 and t = &minus;2 both give the point (0, 0), so there are two different points</li>
-        <li data-why="The equation t&sup3; &minus; 4t = 0 has three solutions in the range: 0, 2 and &minus;2. Jo has them right.">t&sup3; &minus; 4t = 0 has only two solutions</li>
+        <li data-correct>t = 3 and t = &minus;3 both give the point (0, 0), so there are two different points</li>
+        <li data-why="The equation t&sup3; &minus; 9t = 0 has three solutions in the range: 0, 3 and &minus;3. Jo has them right.">t&sup3; &minus; 9t = 0 has only two solutions</li>
         <li data-why="The curve meets the x-axis where y = 0, so the equation is right. The error is in counting points.">The curve meets the x-axis where x = 0</li>
       </ul>
       <ol class="ladder"><li>Work out x and y for each of the three values of t.</li><li>Count the different points, not the values of t.</li></ol>
-      <div class="solution"><p>{m:t=0} gives {m:(-4, 0)}. Both {m:t=2} and {m:t=-2} give {m:(0, 0)}. So there are two different points: {m:(-4, 0)} and {m:(0, 0)}.</p></div>
+      <div class="solution"><p>{m:t=0} gives {m:(-9, 0)}. Both {m:t=3} and {m:t=-3} give {m:(0, 0)}. So there are two different points: {m:(-9, 0)} and {m:(0, 0)}.</p></div>
     </div>
   </div>
 </section>
@@ -899,7 +899,7 @@
       <div class="solution"><p>{m:3 sin t=-3 cos t}. If {m:cos t=0}, then {m:sin t=+-1} and the equation fails, so {m:tan t=-1}. In the interval, {m:t=135deg} or {m:t=315deg}.</p></div>
     </div>
     <div class="q" data-answers="x^2+1" data-mode="exact">
-      <p class="qtext">A curve has {m:x=e^t} and {m:y=e^(2t)+1}. Find y in terms of x. Type it like y=x^3-2.</p>
+      <p class="qtext">A curve has {m:x=e^t} and {m:y=e^(2t)+1}. Find y in terms of x. Type only the equation, like y=x^3-2.</p>
       <ol class="ladder"><li>Write {m:e^(2t)} as a power of {m:e^t}.</li><li>Then replace {m:e^t} by x.</li></ol>
       <ul class="wrong"><li data-if="2x+1">You wrote {m:e^(2t)=2 e^t}. A power of an exponential is a power: {m:e^(2t)=(e^t)^2}.</li></ul>
       <div class="solution"><p>{m:e^(2t)=(e^t)^2=x^2}. So {m:y=x^2+1}, for {m:x>0}.</p></div>
@@ -926,8 +926,8 @@
         <ul class="markscheme"><li><b>M1</b> for putting {m:t=-1} into both equations</li><li><b>A1</b> for {m:(-4, 5)}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="(x^2-10x-11)/9;x^2/9-10x/9-11/9;((x+1)/3)^2-4(x+1)/3;(x+1)^2/9-4(x+1)/3" data-mode="exact" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Find the Cartesian equation of C, in the form {m:y=f(x)}. Type it like y=(x^2+3x)/7.</p>
+    <div class="q" data-answers="(x+1)(x-11)/9;(x-11)(x+1)/9;1/9(x^2-10x-11);(x^2-10x-11)/9;x^2/9-10x/9-11/9;((x+1)/3)^2-4(x+1)/3;(x+1)^2/9-4(x+1)/3" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the Cartesian equation of C, in the form {m:y=f(x)}. Type only the equation, like y=(x^2+3x)/7.</p>
       <ol class="ladder"><li>Make t the subject of the equation for x.</li><li>Put it into y, then put everything over a common denominator.</li></ol>
       <ul class="wrong"><li data-if="(x^2-14x+13)/9;x^2/9-14x/9+13/9;((x-1)/3)^2-4(x-1)/3">You wrote {m:t=frac(x-1, 3)}. From {m:x=3t-1}, add 1 to both sides to get {m:t=frac(x+1, 3)}.</li></ul>
       <div class="solution">
@@ -955,7 +955,7 @@
       </div>
     </div>
     <div class="q" data-answers="(x-4)^2+(y+1)^2=25;(y+1)^2+(x-4)^2=25;25=(x-4)^2+(y+1)^2;25=(y+1)^2+(x-4)^2" data-mode="exact" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] A circle D has parametric equations {m:x=4+5 cos t}, {m:y=-1+5 sin t}, {m:0deg<=t<360deg}. Find the Cartesian equation of D. Type it like (x-1)^2+(y+2)^2=9.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] A circle D has parametric equations {m:x=4+5 cos t}, {m:y=-1+5 sin t}, {m:0deg<=t<360deg}. Find the Cartesian equation of D. Type only the equation, like (x-1)^2+(y+2)^2=9.</p>
       <ol class="ladder"><li>Write {m:cos t} and {m:sin t} in terms of x and y.</li><li>Use {m:sin^2 t+cos^2 t=1}, then clear the fractions.</li></ol>
       <ul class="wrong"><li data-if="(x+4)^2+(y-1)^2=25;(y-1)^2+(x+4)^2=25">You used the signs of the numbers added. In the circle equation, the brackets have the opposite signs to the numbers added. Here 4 is added to {m:5 cos t}, so the bracket is {m:(x-4)}.</li></ul>
       <div class="solution">
@@ -990,8 +990,8 @@
         <ul class="markscheme"><li><b>M1</b> for solving {m:y=0}</li><li><b>A1</b> for 5</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="25x/8-5x^2/64;(25/8)x-(5/64)x^2;25x/8-(5x^2)/64" data-mode="exact" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Find the path of the ball, as y in terms of x. Type it like y=3x/4-x^2/9.</p>
+    <div class="q" data-answers="(200x-5x^2)/64;5x(40-x)/64;25x/8-5x^2/64;(25/8)x-(5/64)x^2;25x/8-(5x^2)/64" data-mode="exact" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the path of the ball, as y in terms of x. Type only the equation, like y=3x/4-x^2/9.</p>
       <ol class="ladder"><li>Make t the subject of the equation for x.</li><li>Put it into y. The whole of {m:frac(x, 8)} is squared in the {m:t^2} term.</li></ol>
       <ul class="wrong"><li data-if="25x/8-5x^2/8;(25/8)x-(5/8)x^2">You squared x but not the 8. The square of {m:frac(x, 8)} is {m:frac(x^2, 64)}.</li></ul>
       <div class="solution">
@@ -1018,11 +1018,11 @@
       <ol class="ladder"><li>Does air resistance speed the ball up or slow it down?</li><li>The range of the model is x at the landing time.</li></ol>
       <div class="solution">
         <p>The model has range {m:8*5=40} metres. Air resistance slows the ball, so the real range would be shorter.</p>
-        <ul class="markscheme"><li><b>B1</b> for the range 40 metres</li><li><b>B1</b> for shorter, with the reason that the ball is slowed</li></ul>
+        <ul class="markscheme"><li><b>B1</b> for air resistance slowing the ball</li><li><b>B1</b> for a shorter range</li></ul>
       </div>
     </div>
     <div class="q" data-answers="3-x;-x+3" data-mode="exact" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] A curve has parametric equations {m:x=e^t+1}, {m:y=2-e^t}, for every real t. Find y in terms of x. Type it like y=7-x.</p>
+      <p class="qtext"><b>(a)</b> [3 marks] A curve has parametric equations {m:x=e^t+1}, {m:y=2-e^t}, for every real t. Find y in terms of x. Type only the equation, like y=7-x.</p>
       <ol class="ladder"><li>Make {m:e^t} the subject of the equation for x.</li><li>Put it into y.</li></ol>
       <ul class="wrong"><li data-if="2-x;-x+2">You wrote {m:e^t=x}. The equation for x is {m:x=e^t+1}, so {m:e^t=x-1}.</li></ul>
       <div class="solution">
@@ -1032,7 +1032,7 @@
     </div>
     <div class="q" data-answers="x&gt;1;1&lt;x" data-mode="exact" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Write the values of x that the curve has. Type it like x&gt;5.</p>
-      <ol class="ladder"><li>What values does {m:e^t} take for every real t?</li><li>Then add 1.</li></ol>
+      <ol class="ladder"><li>What values does {m:e^t} take for every real t?</li><li>How does adding 1 change those values?</li></ol>
       <ul class="wrong"><li data-if="x&gt;0;0&lt;x">Those are the values of {m:e^t}. The equation is {m:x=e^t+1}, which is 1 more.</li></ul>
       <div class="solution">
         <p>{m:e^t>0} for every real t, and it takes every positive value. So {m:x=e^t+1>1}. The curve is the part of the line {m:y=3-x} with {m:x>1}.</p>
@@ -1048,13 +1048,13 @@
         <ul class="markscheme"><li><b>M1</b> for using {m:cos(15t)=-1}</li><li><b>A1</b> for 26</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="8 or 16" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Find the times in the first turn when the pod is 20 metres above the ground. Type your answers like 11 or 22.</p>
-      <ol class="ladder"><li>Solve {m:14-12 cos(15t)=20} for {m:cos(15t)}.</li><li>Find both angles for {m:15t} in {m:0deg<=15t<=360deg}, then divide by 15.</li></ol>
-      <ul class="wrong"><li data-if="8">You found one time. The cosine is negative in two quadrants, so there is a second time in the first turn.</li></ul>
+    <div class="q" data-answers="4 or 20" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the times in the first turn when the pod is 8 metres above the ground. Type your answers like 11 or 22.</p>
+      <ol class="ladder"><li>Solve {m:14-12 cos(15t)=8} for {m:cos(15t)}.</li><li>Find both angles for {m:15t} in {m:0deg<=15t<=360deg}, then divide by 15.</li></ol>
+      <ul class="wrong"><li data-if="4">You found one time. The cosine is positive in quadrant 4 as well, so there is a second time in the first turn.</li><li data-if="4 or 8">You used {m:180deg-60deg}, which is the pair for sine. For cosine use {m:360deg-60deg}.</li></ul>
       <div class="solution">
-        <p>{m:cos(15t)=frac(14-20, 12)=-0.5}. In the interval, {m:15t=120deg} or {m:240deg}, so {m:t=8} or {m:t=16}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:cos(15t)=-0.5}</li><li><b>A1</b> for {m:t=8}</li><li><b>A1</b> for {m:t=16}</li></ul>
+        <p>{m:cos(15t)=frac(14-8, 12)=0.5}, so {m:15t=60deg} or {m:300deg}, so {m:t=4} or {m:t=20}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cos(15t)=0.5}</li><li><b>A1</b> for {m:t=4}</li><li><b>A1</b> for {m:t=20}</li></ul>
       </div>
     </div>
   </div>
@@ -1067,7 +1067,7 @@
       <li><b>Why one value of t gives one point, but not the other way round.</b> The equations {m:x(t)} and {m:y(t)} each give one number for each t. So t gives one point. A point can come from two values of t if the curve crosses itself, as at the origin in lesson 4. That is why you count points, not values of t.</li>
       <li><b>Why substituting removes t.</b> If {m:x=2t+1}, then x and t carry the same information, because each x gives one t. So y can be written using x alone. If x were {m:t^2}, two values of t would give one x, and t would not be a function of x.</li>
       <li><b>Why the Cartesian equation can have more points than the curve.</b> Elimination shows that every point of the curve satisfies the new equation. It does not show that every solution of the new equation is on the curve. The curve has only the points that the allowed values of t give, so you state the limits on x or y.</li>
-      <li><b>Why the circle has these equations.</b> By Pythagoras, a point at distance r from the centre has horizontal and vertical distances {m:r cos t} and {m:r sin t} for some angle t. Then {m:(r cos t)^2+(r sin t)^2=r^2(cos^2 t+sin^2 t)=r^2}.</li>
+      <li><b>Why the circle has these equations.</b> Measure the angle t from the horizontal through the centre. The point is {m:r cos t} across and {m:r sin t} up from the centre (a negative value means left or down). By Pythagoras, {m:(r cos t)^2+(r sin t)^2=r^2}, and the identity shows this holds for every t.</li>
       <li><b>Why {m:0deg<=t<360deg} gives the circle once.</b> The sine and the cosine repeat every {m:360deg}. At {m:t=360deg} the point is back at the start, so the range stops before it, and the start is not counted twice.</li>
       <li><b>Why a repeated solution means the line touches.</b> When x is {m:ct+d} with {m:c != 0}, each solution of the quadratic in t is a point where the line meets the curve. A repeated solution means that the two meeting points have joined into one, and the line touches the curve there.</li>
       <li><b>Why dividing by {m:t^2} loses a solution.</b> If {m:t=0}, you would be dividing by 0, which is not allowed. Factorising keeps {m:t=0}.</li>
@@ -1105,7 +1105,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>In Implicit and parametric differentiation, you find the gradient of a parametric curve as the rate of change of y with t divided by the rate of change of x with t, without removing t at all. In Further Pure and at university, a point can be given by its distance and angle from the origin, called polar coordinates, and a path in space is a vector that changes with t. The curve traced by a point on a rolling wheel, the cycloid, has simple parametric equations but no simple Cartesian equation. The smooth curves in computer fonts and animation are described by parametric equations. In complex numbers, the point {m:cos t+i sin t} traces the unit circle, which is the circle of this page.</p>
+    <p>In Implicit and parametric differentiation, you find the gradient of a parametric curve as the rate of change of y with t divided by the rate of change of x with t, without removing t at all. In Further Pure and at university, a point can be given by its distance and angle from the origin, called polar coordinates, and a path in space is a vector that changes with t. The curve traced by a point on a rolling wheel, the cycloid, has simple parametric equations but no simple Cartesian equation. The smooth curves in computer fonts and animation are described by parametric equations. In complex numbers, the point {m:cos t+i sin t} traces the circle {m:x=cos t}, {m:y=sin t}, of radius 1.</p>
     {unlocks}
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
   </div>
