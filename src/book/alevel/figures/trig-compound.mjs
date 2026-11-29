@@ -237,7 +237,7 @@ const rad = (d) => (d * Math.PI) / 180;
 const sinD = (x) => Math.sin(rad(x));
 const cosD = (x) => Math.cos(rad(x));
 const wave = (x) => 3 * sinD(x) + 4 * cosD(x); // = 5 sin(x + 53.13 degrees)
-const waveQ = (x) => 4 * sinD(x) + 3 * cosD(x);
+const waveQ = (x) => 9 * sinD(x) + 40 * cosD(x); // = 41 sin(x + 77.32 degrees)
 const diff2 = (x) => sinD(2 * x) - sinD(x); // sin 2x - sin x, which is sin x (2 cos x - 1)
 const A1 = Math.atan2(3, 4); // the angle of the 3-4-5 triangle (sin A = 3/5)
 const B1 = Math.atan2(12, 5); // the angle of the 5-12-13 triangle (cos B = 5/13)
@@ -385,15 +385,15 @@ export const FIGURES = {
   // ---- question figure: the facts only, no points marked ----
   'trig-compound-q-wave': () => {
     const id = 'trig-compound-q-wave';
-    const p = sketch(id, { xmin: -60, xmax: 420, ymin: -6.4, ymax: 6.4, rows: 2, height: 600 });
-    keyRow(p, id, 0, 'curve', 'y = 4 sin x + 3 cos x');
-    keyRow(p, id, 1, 'guide', 'y = 3');
+    const p = sketch(id, { xmin: -60, xmax: 420, ymin: -48, ymax: 48, rows: 2, height: 600 });
+    keyRow(p, id, 0, 'curve', 'y = 9 sin x + 40 cos x');
+    keyRow(p, id, 1, 'guide', 'y = 40');
     draw(p, id, [{ name: 'f', fn: waveQ, from: 0, to: 360 }]);
-    level(p, id, { name: 'k', y: 3, text: 'y = 3', at: 400 });
+    level(p, id, { name: 'k', y: 40, text: 'y = 40', at: 400 });
     return finish(p, {
       id,
-      title: 'The graph of y = 4 sin x + 3 cos x from 0 degrees to 360 degrees, with a dashed horizontal line at height 3',
-      desc: `The graph of y = 4 sin x + 3 cos x from 0${DEG} to 360${DEG}, a smooth wave. A dashed horizontal line, labelled y = 3, is drawn across the picture.`,
+      title: 'The graph of y = 9 sin x + 40 cos x from 0 degrees to 360 degrees, with a dashed horizontal line at height 40',
+      desc: `The graph of y = 9 sin x + 40 cos x from 0${DEG} to 360${DEG}, a smooth wave. A dashed horizontal line, labelled y = 40, is drawn across the picture.`,
     });
   },
 };

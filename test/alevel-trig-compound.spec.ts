@@ -181,11 +181,11 @@ const CHECKS: Check[] = [
   { find: 'Put A=90deg in cos(A-B)', target: (x) => C(90 - x), at: AT, slips: [{ value: '-sinB', fn: (x) => -S(x), says: /formula for cos\(A\+B\), which has a minus.*cos\(A-B\) has a plus/ }] },
   { find: 'cos A cos B=0.3 and sin A sin B=0.2', answer: cleanStr(0.3 - 0.2), slips: [{ value: cleanStr(0.3 + 0.2), says: /That is cos\(A-B\).*cos\(A\+B\).*minus/ }] },
   // ----- 3. the double-angle formulae -----
-  { find: 'cos A=frac(5, 13). Find sin 2A', answer: String(2 * Math.sqrt(1 - (5 / 13) ** 2) * (5 / 13)), slips: [{ value: String(2 * Math.sqrt(1 - (5 / 13) ** 2)), says: /That is 2 sin A.*multiply by cos A/ }, { value: String(2 * (5 / 13) ** 2 - 1), says: /That is cos 2A/ }] },
+  { find: 'cos A=frac(7, 25). Find sin 2A', answer: String(2 * Math.sqrt(1 - (7 / 25) ** 2) * (7 / 25)), slips: [{ value: String(2 * Math.sqrt(1 - (7 / 25) ** 2)), says: /That is 2 sin A.*multiply by cos A/ }, { value: String(2 * (7 / 25) ** 2 - 1), says: /That is cos 2A/ }] },
   { find: 'exact value of cos^2(15deg)-sin^2(15deg)', answer: String(C(15) ** 2 - S(15) ** 2), slips: [{ value: String(C(15) ** 2 + S(15) ** 2), says: /cos\^2\(15deg\)\+sin\^2\(15deg\), which is 1/ }, { value: '0.866', says: /decimal value/ }] },
   { find: 'tan A=frac(1, 3), find tan 2A', answer: String(2 * (1 / 3) / (1 - (1 / 3) ** 2)), slips: [{ value: String(2 / 3), says: /top of the fraction/ }, { value: String(2 * (1 / 3) / (1 + (1 / 3) ** 2)), says: /plus on the bottom.*1-tan\^2 A/ }] },
-  { find: 'cos 2A=frac(7, 25). Find cos A', answer: String(Math.sqrt((1 + 7 / 25) / 2)), slips: [{ value: String((1 + 7 / 25) / 2), says: /That is cos\^2 A/ }, { value: String(Math.sqrt((1 - 7 / 25) / 2)), says: /That is sin A/ }] },
-  { find: 'The angle A is obtuse and sin A=frac(4, 5)', answer: String(2 * 0.8 * -Math.sqrt(1 - 0.64)), slips: [{ value: String(2 * 0.8 * Math.sqrt(1 - 0.64)), says: /size but not the sign.*cos A.*negative/ }] },
+  { find: 'cos 2A=-frac(41, 841). Find cos A', answer: String(Math.sqrt((1 - 41 / 841) / 2)), slips: [{ value: String((1 - 41 / 841) / 2), says: /That is cos\^2 A/ }, { value: String(Math.sqrt((1 + 41 / 841) / 2)), says: /That is sin A/ }] },
+  { find: 'The angle A is obtuse and sin A=frac(15, 17)', answer: String(2 * (15 / 17) * -Math.sqrt(1 - (15 / 17) ** 2)), slips: [{ value: String(2 * (15 / 17) * Math.sqrt(1 - (15 / 17) ** 2)), says: /size but not the sign.*cos A.*negative/ }] },
   // ----- 4. proving identities and simplifying -----
   { find: 'find the exact value of sin^2(15deg)', answer: String(S(15) ** 2), slips: [{ value: String(C(15) ** 2), says: /That is cos\^2\(15deg\).*minus/ }, { value: '0.067', says: /decimal value/ }] },
   { find: 'find sin 3x when sin x=frac(1, 2)', answer: cleanStr(3 * 0.5 - 4 * 0.5 ** 3), slips: [{ value: cleanStr(3 * 0.5), says: /left out the second term/ }] },
@@ -196,18 +196,18 @@ const CHECKS: Check[] = [
   { find: 'Solve sin 2x=cos x for', answer: listX((x) => S(2 * x) - C(x), 0, 360), slips: [{ value: typedList(solsExact((x) => 2 * S(x) - 1, 0, 360)), says: /divided both sides by cos x.*90deg.*270deg/ }] },
   { find: 'Solve cos 2x+5 cos x+3=0', answer: listX((x) => C(2 * x) + 5 * C(x) + 3, 0, 360), slips: [{ value: '120', says: /one solution.*quadrant 3/ }] },
   { find: 'Solve cos(x-60deg)=sin x', answer: listX((x) => C(x - 60) - S(x), 0, 360), slips: [{ value: typedList(solsExact((x) => T(x) - (2 - SQ3), 0, 360)), says: /tan x upside down.*larger one/ }] },
-  { find: 'Solve 3+5 cos 2x=1 for', answer: list1((x) => 3 + 5 * C(2 * x) - 1, 0, 360), slips: [{ value: typedList(sols1((x) => 3 + 5 * C(2 * x) - 1, 0, 180)), says: /interval 0deg<=2x<=360deg.*twice as long/ }] },
-  { find: 'How many solutions does sin 2x=sin x have', answer: String(sols((x) => S(2 * x) - S(x), 0, 360).length), slips: [{ value: String(sols((x) => 2 * C(x) - 1, 0, 360).length), says: /after dividing by sin x.*loses/ }] },
+  { find: 'Solve 2+5 cos 2x=1 for', answer: list1((x) => 2 + 5 * C(2 * x) - 1, 0, 360), slips: [{ value: typedList(sols1((x) => 2 + 5 * C(2 * x) - 1, 0, 180)), says: /interval 0deg<=2x<=360deg.*twice as long/ }] },
+  { find: 'How many solutions does sin 2x=cos x have', answer: String(sols((x) => S(2 * x) - C(x), 0, 360).length), slips: [{ value: String(sols((x) => 2 * S(x) - 1, 0, 360).length), says: /after dividing by cos x.*loses/ }] },
   // ----- 6. the R-form -----
   { find: '8 cos theta+15 sin theta=R cos(theta-alpha), with R>0 and 0deg<alpha<90deg. Find R', answer: String(Math.hypot(8, 15)), slips: [{ value: '23', says: /added the two numbers.*square each number/ }, { value: String(r1(Math.sqrt(8 + 15))), says: /You found sqrt\(8\+15\)/ }] },
   { find: '8 cos theta+15 sin theta=R cos(theta-alpha), with R>0 and 0deg<alpha<90deg. Find alpha', answer: String(r1(atanD(15 / 8))), slips: [{ value: String(r1(atanD(8 / 15))), says: /tan alpha upside down.*15.*top/ }] },
   { find: '3 sin theta-3 cos theta=R sin(theta-alpha), with R>0 and 0deg<alpha<90deg. Find the exact value of R', answer: String(Math.hypot(3, 3)), slips: [{ value: '6', says: /added the two numbers/ }, { value: '4.24', says: /decimal value/ }] },
-  { find: '6 cos theta-8 sin theta=R cos(theta+alpha)', answer: String(r1(atanD(8 / 6))), slips: [{ value: String(r1(atanD(6 / 8))), says: /tan alpha upside down.*8.*top/ }] },
+  { find: '12 cos theta-5 sin theta=R cos(theta+alpha)', answer: String(r1(atanD(5 / 12))), slips: [{ value: String(r1(atanD(12 / 5))), says: /tan alpha upside down.*5.*top/ }] },
   { find: 'Use the right-hand side to find the value of 3 sin(20deg)+4 cos(20deg)', answer: String(Math.round((3 * S(20) + 4 * C(20)) * 100) / 100), slips: [{ value: String(t3(5 * S(20))), says: /left out the 53\.13deg inside the bracket/ }] },
   // ----- 7. using the R-form -----
   { find: 'greatest value of 12 sin x+5 cos x', answer: cleanStr(Math.round(peak((x) => 12 * S(x) + 5 * C(x), 0, 360).value * 1e6) / 1e6), slips: [{ value: '17', says: /added the two numbers.*square each number/ }] },
   { find: 'least value of 6 cos x-8 sin x', answer: cleanStr(Math.round(trough((x) => 6 * C(x) - 8 * S(x), 0, 360).value * 1e6) / 1e6), slips: [{ value: '10', says: /That is the greatest value.*-R/ }, { value: '-14', says: /added the two numbers/ }] },
-  { find: '5 cos x+12 sin x=13 cos(x-alpha). Find the smallest value of x', answer: String(r1(peak((x) => 5 * C(x) + 12 * S(x), 0, 360).at)), slips: [{ value: String(r1(atanD(5 / 12))), says: /tan alpha upside down.*12.*top/ }] },
+  { find: '20 cos x+21 sin x=29 cos(x-alpha). Find the smallest value of x', answer: String(r1(peak((x) => 20 * C(x) + 21 * S(x), 0, 360).at)), slips: [{ value: String(r1(atanD(20 / 21))), says: /tan alpha upside down.*21.*top/ }] },
   { find: 'Solve sin x+cos x=1 for', answer: listX((x) => S(x) + C(x) - 1, 0, 360), slips: [{ value: '0 or 90', says: /misses a solution.*360deg/ }] },
   { find: 'How many solutions does 5 cos x+12 sin x=14 have', answer: String(sols((x) => 5 * C(x) + 12 * S(x) - 14, 0, 360).length), slips: [{ value: '2', says: /frac\(14, 13\), which is more than 1.*no solutions/ }] },
   { find: 'Find the greatest value of H', answer: cleanStr(Math.round(peak((t) => 10 + 6 * S(15 * t) + 8 * C(15 * t), 0, 24).value * 1e6) / 1e6), slips: [{ value: '24', says: /added all three numbers.*sqrt\(6\^2\+8\^2\)/ }] },
@@ -216,20 +216,20 @@ const CHECKS: Check[] = [
   { find: 'sin(80deg)cos(20deg)-cos(80deg)sin(20deg)', answer: String(S(80) * C(20) - C(80) * S(20)), slips: [{ value: String(t3(S(100))), says: /That is sin\(100deg\).*sin\(A-B\).*80deg-20deg/ }, { value: '0.866', says: /decimal value/ }] },
   { find: 'frac(tan(50deg)-tan(20deg), 1+tan(50deg)tan(20deg))', answer: String((T(50) - T(20)) / (1 + T(50) * T(20))), slips: [{ value: String(t3(T(70))), says: /That is tan\(70deg\).*tan\(A-B\).*50deg-20deg/ }] },
   // ----- mixed review -----
-  { find: 'Given that tan A=2, find cos 2A', answer: String(2 / (1 + 2 ** 2) - 1), slips: [{ value: String(1 / (1 + 2 ** 2)), says: /That is cos\^2 A/ }, { value: String(1 - 2 / (1 + 2 ** 2)), says: /size but not the sign.*negative/ }] },
+  { find: 'Given that tan A=4, find cos 2A', answer: String(2 / (1 + 4 ** 2) - 1), slips: [{ value: String(1 / (1 + 4 ** 2)), says: /That is cos\^2 A/ }, { value: String(1 - 2 / (1 + 4 ** 2)), says: /size but not the sign.*negative/ }] },
   { find: 'Solve sin 2x=tan x for', answer: listX((x) => (Math.abs(C(x)) < 1e-6 ? NaN : S(2 * x) - T(x)), 0, 180), slips: [{ value: '45 or 135', says: /divided by sin x.*sin x=0.*0deg.*180deg/ }] },
   { find: 'tan theta=frac(1, 2), find tan(theta+45deg)', answer: String((0.5 + 1) / (1 - 0.5)), slips: [{ value: String((0.5 + 1) / (1 + 0.5)), says: /plus on the bottom.*1-tan A tan B/ }] },
-  { find: 'cos(2 sin^(-1)(frac(3, 5)))', answer: String(C(2 * asinD(3 / 5))), slips: [{ value: String(C(asinD(3 / 5))), says: /That is cos alpha.*double-angle/ }] },
+  { find: 'cos(2 sin^(-1)(frac(8, 17)))', answer: String(C(2 * asinD(8 / 17))), slips: [{ value: String(C(asinD(8 / 17))), says: /That is cos alpha.*double-angle/ }] },
   // ----- exam style -----
   { find: 'has gradient 3 and the line L_2 has gradient frac(1, 2)', answer: cleanStr(atanD(3) - atanD(1 / 2)), slips: [{ value: cleanStr(T(atanD(3) - atanD(1 / 2))), says: /That is tan\(A-B\).*inverse tangent/ }, { value: String(r1(atanD(3))), says: /angle that L_1 makes/ }, { value: String(r1(atanD(1 / 2))), says: /angle that L_2 makes/ }] },
-  { find: 'Given that cos x=frac(1, 3), find the exact value of cos 3x', answer: String(C(3 * acosD(1 / 3))), slips: [{ value: String((2 * (1 / 3) ** 2 - 1) * (1 / 3)), says: /found only cos 2x cos x.*-sin 2x sin x/ }, { value: String(23 / 27), says: /size but not the sign/ }] },
-  { find: 'Write 4 sin theta+3 cos theta in the form R sin(theta+alpha)', answer: `${Math.hypot(4, 3)},${r1(atanD(3 / 4))}`, ordered: true, slips: [{ value: `${Math.hypot(4, 3)},${r1(atanD(4 / 3))}`, says: /tan alpha upside down.*3.*top/ }, { value: `${4 + 3},${r1(atanD(3 / 4))}`, says: /added the two numbers for R/ }] },
-  { find: 'Hence solve 4 sin theta+3 cos theta=3', answer: list1((x) => 4 * S(x) + 3 * C(x) - 3, 0, 360), slips: [{ value: '106.3', says: /one solution.*two more/ }, { value: '0 or 106.3', says: /missed a solution.*360deg/ }] },
-  { find: 'Find the greatest value of frac(1, 12+4 sin theta+3 cos theta)', answer: String(1 / (12 + trough((x) => 4 * S(x) + 3 * C(x), 0, 360).value)), slips: [{ value: String(1 / (12 + 5)), says: /greatest value of the bottom.*least/ }, { value: String(t3(1 / 7)), says: /decimal value.*fraction/ }] },
+  { find: 'Given that cos x=frac(1, 3), find the exact value of cos 3x', answer: String(C(3 * acosD(1 / 3))), slips: [{ value: String((2 * (1 / 3) ** 2 - 1) * (1 / 3)), says: /found only cos 2x cos x.*-sin 2x sin x/ }, { value: String(23 / 27), says: /size but not the sign.*cos 2x cos x.*negative.*subtracts/ }] },
+  { find: 'Write 9 sin theta+40 cos theta in the form R sin(theta+alpha)', answer: `${Math.hypot(9, 40)},${r1(atanD(40 / 9))}`, ordered: true, slips: [{ value: `${Math.hypot(9, 40)},${r1(atanD(9 / 40))}`, says: /tan alpha upside down.*40.*top/ }, { value: `${9 + 40},${r1(atanD(40 / 9))}`, says: /added the two numbers for R/ }] },
+  { find: 'Hence solve 9 sin theta+40 cos theta=40', answer: list1((x) => 9 * S(x) + 40 * C(x) - 40, 0, 360), slips: [{ value: '25.4', says: /one solution.*two more/ }, { value: '0 or 25.4', says: /missed a solution.*360deg/ }] },
+  { find: 'Find the exact greatest value of frac(1, 60+9 sin theta+40 cos theta)', answer: String(1 / (60 + trough((x) => 9 * S(x) + 40 * C(x), 0, 360).value)), slips: [{ value: String(1 / (60 + 41)), says: /greatest value of the bottom.*least/ }, { value: String(t3(1 / 19)), says: /decimal value.*fraction/ }] },
   { find: 'Write 1+cos 2x in terms of cos x only', target: (x) => 1 + C(2 * x), at: AT, slips: [{ value: 'cos^2x', fn: (x) => C(x) ** 2, says: /half of the answer.*2 in front/ }, { value: '2cos^2x-1', fn: (x) => 2 * C(x) ** 2 - 1, says: /That is cos 2x/ }] },
   { find: 'Hence find the exact value of frac(sin(30deg), 1+cos(30deg))', answer: String(S(30) / (1 + C(30))), slips: [{ value: '0.268', says: /decimal value/ }, { value: String((1 + C(30)) / S(30)), says: /turned upside down.*less than 1/ }] },
-  { find: 'Find the greatest depth of the water', answer: cleanStr(Math.round(peak((t) => 8 + 3 * S(30 * t) + 4 * C(30 * t), 0, 12).value * 1e6) / 1e6), slips: [{ value: '15', says: /added all three numbers.*sqrt\(3\^2\+4\^2\)/ }, { value: '5', says: /amplitude R.*the 8/ }] },
-  { find: 'Find the first time after midnight', answer: String(Math.round(peak((t) => 8 + 3 * S(30 * t) + 4 * C(30 * t), 0, 12).at * 100) / 100), slips: [{ value: String(Math.round(((90 - atanD(3 / 4)) / 30) * 100) / 100), says: /You used tan alpha=frac\(3, 4\).*4/ }] },
+  { find: 'Find the greatest depth of the water', answer: cleanStr(Math.round(peak((t) => 9 + 5 * S(30 * t) + 12 * C(30 * t), 0, 12).value * 1e6) / 1e6), slips: [{ value: '26', says: /added all three numbers.*sqrt\(5\^2\+12\^2\)/ }, { value: '13', says: /amplitude R.*the 9/ }] },
+  { find: 'Find the first time after midnight', answer: String(Math.round(peak((t) => 9 + 5 * S(30 * t) + 12 * C(30 * t), 0, 12).at * 100) / 100), slips: [{ value: String(Math.round(((90 - atanD(5 / 12)) / 30) * 100) / 100), says: /You used tan alpha=frac\(5, 12\).*12/ }] },
   { find: 'Solve 4 cos 2x+2 cos x+1=0', answer: list1((x) => 4 * C(2 * x) + 2 * C(x) + 1, 0, 360), slips: [{ value: '60 or 300', says: /only cos x=frac\(1, 2\).*cos x=-frac\(3, 4\)/ }, { value: '138.6 or 221.4', says: /only cos x=-frac\(3, 4\).*cos x=frac\(1, 2\)/ }] },
   { find: 'Find the exact value of sin(2 cos^(-1)(frac(1, 3)))', answer: String(S(2 * acosD(1 / 3))), slips: [{ value: String(S(acosD(1 / 3))), says: /That is sin alpha.*double-angle/ }, { value: '0.629', says: /decimal value/ }] },
 ];
@@ -708,6 +708,10 @@ test('lesson 5: every equation has exactly the solutions the page gives, and div
   const twoX = sols((u) => C(u) + 0.4, 0, 720).map((v) => Math.round(v * 10) / 10);
   expect(twoX).toEqual([113.6, 246.4, 473.6, 606.4]);
   expect(twoX.map((v) => v / 2)).toEqual([56.8, 123.2, 236.8, 303.2]);
+  // the check question 2 + 5 cos 2x = 1 has cos 2x = -0.2 and four solutions in 0..360
+  expect(sols((u) => C(u) + 0.2, 0, 720).map((v) => Math.round(v * 10) / 10)).toEqual([101.5, 258.5, 461.5, 618.5]);
+  // sin 2x = cos x has 4 solutions, and dividing by cos x leaves 2
+  expect(sols((x) => S(2 * x) - C(x), 0, 360).length).toBe(4);
   expect(sols((u) => C(u) + 0.4, 0, 360).length).toBe(2);
   expect(r1(acosD(-0.4))).toBe(113.6);
   expect(r1(360 - acosD(-0.4))).toBe(246.4);
@@ -856,6 +860,8 @@ test('lesson 7: the range of a wave, when an equation has solutions, and the shi
   expect(solsExact((x) => S(x) + C(x) - 1, 0, 360)).toEqual([0, 90, 360]);
   // 4 sin + 3 cos = 3: 0, 106.3 and 360
   expect(list1((x) => 4 * S(x) + 3 * C(x) - 3, 0, 360)).toBe('0 or 106.3 or 360');
+  expect(list1((x) => 9 * S(x) + 40 * C(x) - 40, 0, 360)).toBe('0 or 25.4 or 360');
+  expect(trough((x) => 9 * S(x) + 40 * C(x), 0, 360).value).toBeCloseTo(-41, 6);
   expect(r1(atanD(3 / 4))).toBe(36.9);
   expect(Math.round(atanD(3 / 4) * 100) / 100).toBe(36.87);
   expect(Math.round((180 - asinD(0.6)) * 100) / 100).toBe(143.13);
@@ -915,13 +921,14 @@ test('every calculator value, exact value and rounded value the page quotes is r
   const quotes: [string, number, number, number][] = [
     ['sin(60deg)=0.866', S(60), 0.866, 3], ['sin(75deg)=0.966', S(75), 0.966, 3], ['tan(15deg)=0.268', T(15), 0.268, 3],
     ['0.259 to 3 decimal places', C(75), 0.259, 3], ['A=36.9deg', asinD(3 / 5), 36.9, 1], ['B=67.4deg', acosD(5 / 13), 67.4, 1], ['A+B=104.3deg', asinD(3 / 5) + acosD(5 / 13), 104.3, 1], ['alpha=53.1deg', atanD(4 / 3), 53.1, 1],
-    ['alpha=67.4deg', atanD(12 / 5), 67.4, 1], ['61.9deg', atanD(15 / 8), 61.9, 1], ['alpha=53.1deg', atanD(8 / 6), 53.1, 1],
+    ['alpha=67.4deg', atanD(12 / 5), 67.4, 1], ['61.9deg', atanD(15 / 8), 61.9, 1], ['alpha=22.6deg', atanD(5 / 12), 22.6, 1], ['alpha=46.4deg', atanD(21 / 20), 46.4, 1], ['alpha=77.3deg', atanD(40 / 9), 77.3, 1], ['77.32deg', atanD(40 / 9), 77.32, 2], ['102.68deg', 180 - atanD(40 / 9), 102.68, 2], ['437.32deg', 360 + atanD(40 / 9), 437.32, 2], ['25.4deg', 180 - 2 * atanD(40 / 9), 25.4, 1],
     ['113.6deg', acosD(-0.4), 113.6, 1], ['246.4deg', 360 - acosD(-0.4), 246.4, 1], ['473.6deg', 360 + acosD(-0.4), 473.6, 1], ['606.4deg', 720 - acosD(-0.4), 606.4, 1],
-    ['23.58deg', asinD(0.4), 23.58, 2], ['156.42deg', 180 - asinD(0.4), 156.42, 2], ['383.58deg', 360 + asinD(0.4), 383.58, 2],
-    ['53.13deg', atanD(4 / 3), 53.13, 2], ['36.87deg', atanD(3 / 4), 36.87, 2], ['143.13deg', 180 - asinD(0.6), 143.13, 2], ['396.87deg', 360 + asinD(0.6), 396.87, 2],
+    ['23.578deg', asinD(0.4), 23.578, 3], ['156.422deg', 180 - asinD(0.4), 156.422, 3], ['383.578deg', 360 + asinD(0.4), 383.578, 3], ['53.130deg', atanD(4 / 3), 53.13, 3], ['103.292deg', 180 - asinD(0.4) - atanD(4 / 3), 103.292, 3], ['330.448deg', 360 + asinD(0.4) - atanD(4 / 3), 330.448, 3],
+    ['101.5deg', acosD(-0.2), 101.5, 1], ['258.5deg', 360 - acosD(-0.2), 258.5, 1], ['461.5deg', 360 + acosD(-0.2), 461.5, 1], ['618.5deg', 720 - acosD(-0.2), 618.5, 1], ['67.38deg', atanD(12 / 5), 67.38, 2], ['frac(22.62, 30)', 90 - atanD(12 / 5), 22.62, 2], ['0.754', (90 - atanD(12 / 5)) / 30, 0.754, 3],
+    ['53.13deg', atanD(4 / 3), 53.13, 2], ['36.87deg', atanD(3 / 4), 36.87, 2], 
     ['216.87deg', 270 - atanD(4 / 3), 216.87, 2], ['103.3deg', 180 - asinD(0.4) - atanD(4 / 3), 103.3, 1], ['330.4deg', 360 + asinD(0.4) - atanD(4 / 3), 330.4, 1],
-    ['138.6deg', acosD(-0.75), 138.6, 1], ['221.4deg', 360 - acosD(-0.75), 221.4, 1], ['106.3deg', 180 - asinD(0.6) - atanD(3 / 4), 106.3, 1],
-    ['73.7deg', atanD(24 / 7), 73.7, 1], ['36.9deg', atanD(3 / 4), 36.9, 1], ['1.026+3.759=4.78', 3 * S(20) + 4 * C(20), 4.78, 2],
+    ['138.6deg', acosD(-0.75), 138.6, 1], ['221.4deg', 360 - acosD(-0.75), 221.4, 1],
+    ['73.7deg', atanD(24 / 7), 73.7, 1], ['36.9deg', atanD(3 / 4), 36.9, 1], ['1.0261+3.7588=4.7849', 3 * S(20) + 4 * C(20), 4.7849, 3],
   ];
   for (const [name, v, quoted, places] of quotes) {
     expect(SOURCE.includes(name), name).toBe(true);
@@ -972,7 +979,7 @@ const B1 = Math.atan2(12, 5);
 const AL = Math.atan2(4, 3);
 const arcFn = (r: number): Fx => (x) => Math.sqrt(Math.max(0, r * r - x * x));
 const wave: Fx = (x) => 3 * S(x) + 4 * C(x);
-const waveQ: Fx = (x) => 4 * S(x) + 3 * C(x);
+const waveQ: Fx = (x) => 9 * S(x) + 40 * C(x);
 const diff2: Fx = (x) => S(2 * x) - S(x);
 const T1 = atanD(3 / 4);
 const T2 = 180 + T1;
@@ -1038,7 +1045,7 @@ const STATED: Record<string, Stated> = {
     labels: { s1: `103.3${DEG}`, s2: `330.4${DEG}`, k: 'y = 2' }, desc: { s1: `(103.3${DEG}, 2)`, s2: `(330.4${DEG}, 2)` }, hlines: { k: 2 }, meets: true,
   },
   [`${ID}-q-wave`]: {
-    curves: [{ cls: 'curve', f: waveQ, from: 0, to: 360 }], points: {}, on: {}, labels: { k: 'y = 3' }, desc: {}, hlines: { k: 3 },
+    curves: [{ cls: 'curve', f: waveQ, from: 0, to: 360 }], points: {}, on: {}, labels: { k: 'y = 40' }, desc: {}, hlines: { k: 40 },
   },
 };
 
@@ -1286,7 +1293,7 @@ test('every figure states every marked coordinate and guide line in its text alt
     if (desc.length < 80) problems.push(`${id}: the description is too short`);
     if (id.includes('-q-')) {
       expect(SOURCE, id).toContain(`{fig:${id}}`);
-      expect(`${title} ${desc}`, id).not.toMatch(/106|answer|solution|36\.9|5 sin|starts at height/i);
+      expect(`${title} ${desc}`, id).not.toMatch(/25\.4|answer|solution|77\.3|41 sin|starts at height/i);
     }
   }
   // a figure with a key says every key row in its text alternative (the picture shows the facts the page uses)
@@ -1446,9 +1453,10 @@ test('the formulae are marked Given or Learn, and the page says what the markers
   const text = plain(SOURCE);
   expect(text).toContain('A formula marked [Learn] is not on the exam formula sheet, so you must remember it.');
   expect(text).toContain('A formula marked [Given] is printed in the formula booklet.');
-  expect(text).toContain('the AQA, OCR and MEI booklets print them, and Edexcel\'s list of formulae to learn leaves them out');
+  expect(text).toContain('the OCR and MEI formula booklets print them, and AQA and Edexcel leave them out of the lists of formulae you must learn');
   for (const label of ['Key idea: the addition formulae. [Given]', 'Key idea: the double-angle formulae. [Learn]', 'Key idea: proving an identity. [Learn]', 'Key idea: the R-form. [Learn]']) expect(text, label).toContain(label);
-  expect((SOURCE.match(/Proof you should be able to write\./g) ?? []).length).toBe(2);
+  expect((SOURCE.match(/Proof you should understand and be able to follow\./g) ?? []).length).toBe(2);
+  expect(SOURCE).not.toContain('Proof you should be able to write');
 });
 
 test('the lessons never use the words "just", "simply", "obviously" or "easy", and there is no audio or embed', () => {
@@ -1473,9 +1481,9 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   yes(['0 or 90 or 360', '0, 90, 360', '360 or 90 or 0', 'x=0, x=90, x=360'], b.key, b.mode);
   no(['90 or 360', '0 or 90', '0 or 90 or 180'], b.key, b.mode);
   // rounded angles
-  const c = keyOf('Solve 3+5 cos 2x=1 for');
-  yes(['56.8 or 123.2 or 236.8 or 303.2', '56.8, 123.2, 236.8, 303.2', '303.2\u00b0 or 236.8\u00b0 or 123.2\u00b0 or 56.8\u00b0'], c.key, c.mode);
-  no(['56.8 or 123.2', '56.7 or 123.2 or 236.8 or 303.2', '57 or 123 or 237 or 303'], c.key, c.mode);
+  const c = keyOf('Solve 2+5 cos 2x=1 for');
+  yes(['50.8 or 129.2 or 230.8 or 309.2', '50.8, 129.2, 230.8, 309.2', '309.2\u00b0 or 230.8\u00b0 or 129.2\u00b0 or 50.8\u00b0'], c.key, c.mode);
+  no(['50.8 or 129.2', '50.7 or 129.2 or 230.8 or 309.2', '51 or 129 or 231 or 309'], c.key, c.mode);
   // a surd with a minus: every usual way of typing it
   const d = keyOf('exact value of sin(15deg)');
   yes(['(sqrt(6)-sqrt(2))/4', '(sqrt6-sqrt2)/4', '(\u221a6\u2212\u221a2)/4', 'sqrt(6)/4-sqrt(2)/4', ' (SQRT(6)-SQRT(2))/4 ', '(sqrt(6) - sqrt(2)) / 4'], d.key, d.mode);
@@ -1495,13 +1503,13 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   const h = keyOf('sin A=frac(4, 5) and cos B=frac(5, 13)');
   yes(['-33/65', '-66/130', '\u221233/65'], h.key, h.mode);
   no(['33/65', '-0.5', '-0.508', '-0.51'], h.key, h.mode);
-  const i = keyOf('Find the greatest value of frac(1, 12+4 sin theta+3 cos theta)');
-  yes(['1/7', '2/14', '0.142857142857'], i.key, i.mode);
-  no(['0.143', '0.14', '7', '1/17'], i.key, i.mode);
+  const i = keyOf('Find the exact greatest value of frac(1, 60+9 sin theta+40 cos theta)');
+  yes(['1/19', '2/38', '0.0526315789473'], i.key, i.mode);
+  no(['0.053', '0.05', '19', '1/101'], i.key, i.mode);
   // a pair, in order
-  const j = keyOf('Write 4 sin theta+3 cos theta in the form R sin(theta+alpha)');
-  yes(['5,36.9', '5, 36.9', '(5, 36.9)', '(5,36.9)', '5 36.9', '5, 36.9deg', '5.0, 36.9'], j.key, j.mode);
-  no(['36.9, 5', '5, 36.8', '5', '7, 36.9', '5, 53.1'], j.key, j.mode);
+  const j = keyOf('Write 9 sin theta+40 cos theta in the form R sin(theta+alpha)');
+  yes(['41,77.3', '41, 77.3', '(41, 77.3)', '(41,77.3)', '41 77.3', '41, 77.3deg', '41.0, 77.3'], j.key, j.mode);
+  no(['77.3, 41', '41, 77.2', '41', '49, 77.3', '41, 12.7'], j.key, j.mode);
   // an algebra answer written in the equivalent ways
   const k = keyOf('Simplify frac(sin 2x, sin x)');
   yes(['2cosx', '2cos(x)', '2cos x', '2 cos x', 'cosx*2', 'cos(x)*2', '2*cos(x)', 'COS(X)*2'], k.key, k.mode);
@@ -1526,13 +1534,59 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   yes(['4.78', '4.780', '4.78\u00b0'.replace('\u00b0', '')], q.key, q.mode);
   no(['4.8', '4.784', '4.7', '1.71'], q.key, q.mode);
   const r = keyOf('Find the first time after midnight');
-  yes(['1.23', '1.230', '1.23 hours', '1.23h'.replace('h', ' hours')], r.key, r.mode);
-  no(['1.2', '1.229', '1.77', '1.24'], r.key, r.mode);
+  yes(['0.75', '0.750', '0.75 hours'], r.key, r.mode);
+  no(['0.7', '0.754', '2.25', '0.76'], r.key, r.mode);
   const s = keyOf('Find the greatest depth of the water');
-  yes(['13', '13 m', '13 metres', '13.0', '13m'], s.key, s.mode);
-  no(['15', '5', '12', '13.5'], s.key, s.mode);
+  yes(['22', '22 m', '22 metres', '22.0', '22m'], s.key, s.mode);
+  no(['26', '13', '21', '22.5'], s.key, s.mode);
   // a negative answer
-  const u = keyOf('Given that tan A=2, find cos 2A');
-  yes(['-3/5', '-0.6', '\u22123/5', '-6/10'], u.key, u.mode);
-  no(['3/5', '1/5', '-0.5', '-3/4'], u.key, u.mode);
+  const u = keyOf('Given that tan A=4, find cos 2A');
+  yes(['-15/17', '-0.88235294117', '\u221215/17', '-30/34'], u.key, u.mode);
+  no(['15/17', '1/17', '-0.88', '-8/17'], u.key, u.mode);
+});
+
+test('a slip message that says positive or negative names a product whose sign it gets right, and no check question repeats a worked example', () => {
+  // cos 3x = cos 2x cos x - sin 2x sin x with cos x = 1/3: the first product is -7/27 (negative) and the second is 16/27
+  const c = 1 / 3;
+  const first = (2 * c * c - 1) * c;
+  const second = 2 * (1 - c * c) * c;
+  expect(first).toBeCloseTo(-7 / 27, 12);
+  expect(second).toBeCloseTo(16 / 27, 12);
+  expect(first - second).toBeCloseTo(-23 / 27, 12);
+  const q = questions().find((x) => x.plain.includes('find the exact value of cos 3x'))!;
+  const msg = plain(q.wrongs.find((w) => w.values.includes('23/27'))!.text);
+  expect(msg).toContain('The first product, cos 2x cos x, is -frac(7, 27), which is negative, and the formula then subtracts frac(16, 27), so the answer is negative.');
+  expect(msg).not.toMatch(/both products are positive/i);
+  // every other message that names a sign is a size-but-not-the-sign slip: the key and the slip value differ only in sign
+  for (const qq of questions()) {
+    for (const w of qq.wrongs) {
+      if (!/size but not the sign/.test(plain(w.text)) || qq.answers.length === 0) continue;
+      let key: number[] = [];
+      try { key = valuesOf(qq.answers[0]); } catch { continue; }
+      for (const v of w.values) {
+        let val: number[] = [];
+        try { val = valuesOf(v); } catch { continue; }
+        if (val.length === 1 && key.length === 1 && Math.abs(Math.abs(val[0]) - Math.abs(key[0])) > 1e-6 * Math.max(1, Math.abs(key[0])) && Math.abs(val[0]) > 1e-9) throw new Error(`"${v}" is not the key with its sign changed: ${qq.plain.slice(0, 60)}`);
+      }
+    }
+  }
+  // no non-whole number or fraction that is the key of a check or exam question appears in the steps of a worked example
+  const workedText = [...SOURCE.matchAll(/<div class="worked">([\s\S]*?)<\/div>/g)].map((m) => plain(m[1])).join(' ');
+  const problems: string[] = [];
+  const sections = SOURCE.split(/(?=<section)/).filter((sec) => /class="ckw"|class="exam-section"/.test(sec.slice(0, 40)) && !/Warm-up/.test(sec));
+  for (const sec of sections) {
+    const qs = [...sec.matchAll(/<div class="q"[^>]*data-answers="([^"]*)"/g)].map((m) => decode(m[1]).split(';')[0]);
+    for (const k of qs) {
+      let vals: number[] = [];
+      try { vals = valuesOf(k); } catch { continue; }
+      for (const [i, v] of vals.entries()) {
+        const written = /\//.test(k) ? k.split(/\s+or\s+|,/)[i]?.trim() : String(Math.abs(v));
+        if (!written) continue;
+        const frac = /^(-?)(\d+)\/(\d+)$/.exec(written);
+        const forms = frac ? (written === '1/2' || written === '-1/2' ? [] : [`frac(${frac[2]}, ${frac[3]})`]) : Number.isInteger(v) ? [] : [String(Math.abs(v))];
+        for (const f of forms) if (new RegExp(`(?<![\\d.])${f.replace(/[().]/g, '\\$&')}(?![\\d])`).test(workedText)) problems.push(`the key ${k} (${f}) of a check or exam question is in a worked example`);
+      }
+    }
+  }
+  expect(problems).toEqual([]);
 });
