@@ -112,7 +112,19 @@ Same base as A-level pages: 30+ questions, 6+ Check-your-knowledge sets, a Flip-
 2. Close the open checks in syllabus section 7 that the pilot topics depend on (OCR Stage split for complex numbers and matrices).
 3. Load the topic graph into `src/book/further/topics.mjs` (all topics `planned`), with the build checks.
 
-## 11. Questions for Greg
+## 11. Decisions (Greg, 29 Nov 2026)
+
+These answer the questions in draft 2.
+
+1. **Name.** "Further Pure Maths". It is an **online course** for now, not a book: say "course" on the Courses page and in page text, and keep "book" only in file and folder names that already use it.
+2. **Public topic by topic.** Each topic goes public as it passes the independent accuracy review, like the A-level Year 1 and Year 2 topics. The A-level hub page lists topics as they go live; do the same for this course.
+3. **Part 3 is in.** Build the extension topics. Say plainly on each extension page which boards need it, because not every board requires the extension topics (AQA's compulsory extras, Edexcel and OCR options; see the syllabus). A student on another board can skip them.
+4. **No print edition.** It could be very large, and the focus is online learning. Figures do not need a print-safe version. Do not build a print route for this course.
+5. **Part 1 is the AS core.** Accepted on the recommendation.
+6. **Order of extension topics does not matter,** because all of them will be covered. Keep the dependency order in section 3.
+7. **Notation.** Use sinh^-1 (inverse hyperbolic functions written with the minus-one power), not arsinh, to match sin^-1 in the A-level course.
+
+## 12. Questions for Greg (answered above, kept for the record)
 
 1. **Public name.** What is the book called on the Courses page? ("Further Pure" is our working name.)
 2. **Hidden preview or public?** Start as a hidden preview like the A-level book, or go public topic by topic as each passes the accuracy gate?
