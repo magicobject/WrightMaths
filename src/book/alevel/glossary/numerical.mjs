@@ -154,7 +154,7 @@ export const TERMS = [
       '{m:x_(n+1)=frac(x_n^2, 2)} from {m:x_0=2.2} gives 2.42, 2.93, 4.29, 9.2 &hellip; The values grow without limit.',
       'The number 2 satisfies {m:2=frac(2^2, 2)}, so it is a fixed point. But the iteration moves away from it, so it never finds it.',
     ],
-    watch: 'Divergence happens when the gradient of {m:g} at the fixed point is bigger than 1 or less than &minus;1. If an iteration diverges, try another rearrangement of the equation.',
+    watch: 'Near the root, divergence happens when the size of the gradient of {m:g} is bigger than 1. From a far start an iteration can diverge even when that size is less than 1. If an iteration diverges, try another rearrangement of the equation.',
     flip: 'The opposite is {term:convergent-iteration}.',
     see: ['convergent-iteration', 'fixed-point', 'staircase-diagram', 'cobweb-diagram'],
     aka: ['diverge', 'diverges', 'divergent'],
@@ -307,6 +307,6 @@ export const TERMS = [
     ],
     watch: 'It is a test for a start close to the root. If the gradient at the root is 1 or -1, the test cannot decide. A negative gradient gives a {term:cobweb-diagram} and a positive gradient gives a {term:staircase-diagram}. Boards other than OCR A do not ask for this test: they ask you to judge convergence from the values or from a diagram.',
     see: ['convergent-iteration', 'divergent-iteration', 'staircase-diagram', 'cobweb-diagram'],
-    aka: ['convergence condition', 'g dash less than 1'],
+    aka: ['convergence condition', 'size of g dash less than 1'],
   },
 ];

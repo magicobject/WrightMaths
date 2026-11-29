@@ -114,7 +114,7 @@ const CHECKS: Check[] = [
   num('root(3, 7-3x_n) with x_0=1', rd(iter((x) => cbrt(7 - 3 * x), 1, 2)[2], 3), [{ value: rd(iter((x) => cbrt(7 - 3 * x), 1, 2)[1], 3), says: /That is x_1/ }]),
   num('[OCR] Let g(x)=frac(x^2+4, 5)', rd((gq(4 + 1e-6) - gq(4 - 1e-6)) / 2e-6, 6), [{ value: gq(4), says: /That is g\(4\)/ }]),
   // 5. Newton-Raphson
-  num('x^2-10 with x_0=3', rd(nr((x) => x * x - 10, (x) => 2 * x, 3, 1)[1], 4), [{ value: rd(3 + (3 * 3 - 10) / 6, 4), says: /subtracted the fraction/ }]),
+  num('x^2-10 with x_0=3', rd(nr((x) => x * x - 10, (x) => 2 * x, 3, 1)[1], 4), [{ value: rd(3 + (3 * 3 - 10) / 6, 4), says: /took away/ }]),
   num('x^3-x^2-3 with x_0=1.5. Work out x_2', nr((x) => x ** 3 - x * x - 3, (x) => 3 * x * x - 2 * x, 1.5, 2)[2], [{ value: nr((x) => x ** 3 - x * x - 3, (x) => 3 * x * x - 2 * x, 1.5, 2)[1], says: /That is x_1/ }]),
   num('e^(2x)-7 with x_0=1', rd(nr((x) => E(2 * x) - 7, (x) => 2 * E(2 * x), 1, 1)[1], 4), [{ value: rd(1 + (E(2) - 7) / (2 * E(2)), 4), says: /added the fraction/ }]),
   num('3 sin x-x with x_0=2.5', rd(nr((x) => 3 * Math.sin(x) - x, (x) => 3 * Math.cos(x) - 1, 2.5, 1)[1], 4), [{ value: rd(degStep((x) => 3 * Math.sin(x * D) - x, (x) => 3 * Math.cos(x * D) - 1)(2.5), 4), says: /degree mode/ }]),
@@ -123,7 +123,7 @@ const CHECKS: Check[] = [
   num('x^3-75x+8', Math.max(...solve((x) => 3 * x * x - 75)), [{ value: 25, says: /value of x\^2/ }]),
   num('x^3-6x+1 with x_0=1.5', rd(nr((x) => x ** 3 - 6 * x + 1, (x) => 3 * x * x - 6, 1.5, 1)[1], 3), [{ value: rd(1.5 + (1.5 ** 3 - 9 + 1) / (3 * 2.25 - 6), 3), says: /fraction as a positive/ }]),
   num('x^2+1 with x_0=2', nr((x) => x * x + 1, (x) => 2 * x, 2, 1)[1], [{ value: 2 + 5 / 4, says: /added the fraction/ }]),
-  num('[Extra] The rule', (() => { const v = iter(rec, 1, 6); return rd(phiErr(v[6]) / phiErr(v[5]), 2); })(), [{ value: (() => { const v = iter(rec, 1, 6); return rd(phiErr(v[5]) / phiErr(v[6]), 2); })(), says: /wrong way round/ }]),
+  num('[Extra] The rule x_(n+1)=frac(5, x_n+2)', (() => { const v = iter((x) => 5 / (x + 2), 1, 6); const r = posFixed((x) => 5 / (x + 2)); return rd(Math.abs(v[6] - r) / Math.abs(v[5] - r), 2); })(), [{ value: (() => { const v = iter((x) => 5 / (x + 2), 1, 6); const r = posFixed((x) => 5 / (x + 2)); return rd(Math.abs(v[5] - r) / Math.abs(v[6] - r), 2); })(), says: /wrong way round/ }]),
   // 7. accuracy
   num('f(x)=x^3+x-5 is 1.52', rd(1.515 ** 3 + 1.515 - 5, 4), [{ value: rd(1.525 ** 3 + 1.525 - 5, 4), says: /That is f\(1\.525\)/ }]),
   num('0.8391 to 4 decimal places', rd(0.8391 - 0.00005, 5), [{ value: 0.839, says: /whole unit/ }]),
@@ -132,7 +132,7 @@ const CHECKS: Check[] = [
   // flip it
   { find: 'x_n^3-30', ref: '30', slips: [{ value: '-30', says: /taken away/ }], custom: (t) => { const c = Number(t); return SAMPLES.every((s) => close(s - (s ** 3 - c) / (3 * s * s), s - (s ** 3 - 30) / (3 * s * s))); } },
   ex('Rearrange x^3+2x-7=0', '(7-x^3)/2', (x) => x ** 3 + 2 * x - 7, [{ value: '(x^3-7)/2', says: /signs are reversed/ }]),
-  num('x_(n+1)=4-frac(6, x_n)', fixed((x) => 4 - 6 / x).length, [{ value: 2, says: /discriminant is negative/ }]),
+  { ...num('x_(n+1)=4-frac(6, x_n)', fixed((x) => 4 - 6 / x).length, [{ value: 2, says: /discriminant is negative/ }]), custom: (t) => t === 'none' || Number(t) === fixed((x) => 4 - 6 / x).length },
   // mixed review
   num('x_(n+1)=1+frac(3, x_n+1) and x_0=1', iter((x) => 1 + 3 / (x + 1), 1, 3)[3], [{ value: rd(iter((x) => 1 + 3 / (x + 1), 1, 3)[2], 3), says: /That is x_2/ }]),
   num('x^3+5x-3 with x_0=1', rd(nr((x) => x ** 3 + 5 * x - 3, (x) => 3 * x * x + 5, 1, 2)[2], 4), [{ value: nr((x) => x ** 3 + 5 * x - 3, (x) => 3 * x * x + 5, 1, 2)[1], says: /That is x_1/ }]),
@@ -141,7 +141,7 @@ const CHECKS: Check[] = [
   num('cos x-2x with x_0=0.5', rd(nr((x) => Math.cos(x) - 2 * x, (x) => -Math.sin(x) - 2, 0.5, 1)[1], 4), [{ value: rd(degStep((x) => Math.cos(x * D) - 2 * x, (x) => -Math.sin(x * D) - 2)(0.5), 4), says: /degree mode/ }]),
   // exam style
   num('f(x)=x^3-4x-7', rd(iter((x) => cbrt(4 * x + 7), 2, 3)[3], 4), [{ value: rd(iter((x) => cbrt(4 * x + 7), 2, 3)[2], 4), says: /That is x_2/ }]),
-  num('f(x)=2 sin x-x', rd(nr((x) => 2 * Math.sin(x) - x, (x) => 2 * Math.cos(x) - 1, 2, 1)[1], 4), [{ value: rd(2 + (2 * Math.sin(2) - 2) / (2 * Math.cos(2) - 1), 4), says: /added the fraction/ }, { value: rd(degStep((x) => 2 * Math.sin(x * D) - x, (x) => 2 * Math.cos(x * D) - 1)(2), 4), says: /degree mode/ }]),
+  num('f(x)=2 sin x-x', rd(nr((x) => 2 * Math.sin(x) - x, (x) => 2 * Math.cos(x) - 1, 2, 1)[1], 4), [{ value: rd(2 + (2 * Math.sin(2) - 2) / (2 * Math.cos(2) - 1), 4), says: /added the fraction/ }, { value: rd(2 - (2 * Math.sin(2) - 2) / (2 * Math.cos(2 * D) - 1), 4), says: /f'\(2\) came out as 0\.9988/ }, { value: rd(degStep((x) => 2 * Math.sin(x * D) - x, (x) => 2 * Math.cos(x * D) - 1)(2), 4), says: /in degrees/ }]),
   num('x_(n+1)=1+frac(3, x_n) converges', rd(posFixed((x) => 1 + 3 / x), 3), [{ value: rd(negFixed((x) => 1 + 3 / x), 3), says: /other solution/ }]),
   num('f(x)=ln x+2x-4', rd(Math.log(1.725) + 3.45 - 4, 4), [{ value: rd(Math.log(1.735) + 3.47 - 4, 3), says: /That is f\(1\.735\)/ }]),
   num('f(x)=x^3-12x+5', Math.max(...solve((x) => 3 * x * x - 12)), [{ value: 4, says: /value of x\^2/ }]),
@@ -339,10 +339,10 @@ test('the blanks in every "Now you finish it" are recomputed, and none repeats a
     ...[0, 0, 0].map(() => 0), // placeholder replaced below
   ];
   void expected;
-  const gx = (x: number) => Math.sqrt(x + 6);
+  const gx = (x: number) => Math.sqrt(x + 12);
   const want = [
-    rd(5 / 3, 4), rd(iter((x) => 5 / (x + 2), 1, 2)[2], 4),
-    (2 ** 3 - 5) / 2, rd(cbrt(9), 4),
+    rd(7 / 4, 4), rd(iter((x) => 7 / (x + 3), 1, 2)[2], 4),
+    rd((2.2 ** 3 - 5) / 2, 4), rd(cbrt(2 * 2.2 + 5), 4),
     rd(gx(1), 4), rd(gx(1), 4), rd(gx(1), 4), rd(gx(gx(1)), 4),
     1.5 * 1.5 - 1, rd(iter((x) => x * x - 1, 1.5, 2)[2], 4), rd(iter((x) => x * x - 1, 1.5, 3)[3], 4),
     2 ** 3 - 10 - 4, 3 * 4 - 5, rd(2 - (2 ** 3 - 10 - 4) / 7, 4),
@@ -364,9 +364,12 @@ test('the blanks in every "Now you finish it" are recomputed, and none repeats a
   }
   expect(problems).toEqual([]);
   // the text after the blanks
-  const g = (x: number) => 5 / (x + 2);
-  expect(iter(g, 1, 4).slice(3).map((v) => rd(v, 4))).toEqual([1.4865, 1.4341]);
-  expect(iter(gx, 1, 3)[3]).toBeLessThan(3);
+  const g = (x: number) => 7 / (x + 3);
+  expect(iter(g, 1, 4).slice(3).map((v) => rd(v, 4))).toEqual([1.5647, 1.5335]);
+  expect(rd(posFixed(g), 2)).toBe(1.54);
+  expect(iter(gx, 1, 3)[3]).toBeLessThan(4);
+  expect(gx(4)).toBe(4);
+  expect(Math.abs((2.2 ** 3 - 5) / 2 - 2.0946)).toBeGreaterThan(Math.abs(cbrt(2 * 2.2 + 5) - 2.0946));
   expect(nr((x) => x ** 3 - 5 * x - 4, (x) => 3 * x * x - 5, 2, 3).slice(2).map((v) => rd(v, 4))).toEqual([2.5987, 2.5623]);
   expect(rd((1 + Math.sqrt(17)) / 2, 4)).toBe(2.5616);
   expect(rd(solve((x) => x ** 3 - 3 * x - 5, 2, 3)[0], 3)).toBe(2.279);
@@ -374,7 +377,10 @@ test('the blanks in every "Now you finish it" are recomputed, and none repeats a
 });
 
 test('no number that a worked example works out reappears as the key of a question', () => {
-  const worked = [...SOURCE.matchAll(/<div class="worked[ "][\s\S]*?(?=<div class="worked|<\/section>|<h3>)/g)].map((m) => plain(m[0])).join(' ');
+  const blocks = [...SOURCE.matchAll(/<div class="worked[^>]*>[\s\S]*?\n    <\/div>/g)].map((m) => m[0]);
+  expect(blocks.length).toBeGreaterThanOrEqual(36); // every worked and faded example, whole
+  for (const b of blocks) expect(b.length, b.slice(0, 80)).toBeGreaterThan(300);
+  const worked = blocks.map((b) => plain(b)).join(' ');
   const tokens = new Set([...worked.matchAll(/(?<![\d.])-?\d+\.\d+(?![\d.])/g)].map((m) => String(Math.abs(Number(m[0])))));
   const clashes: string[] = [];
   for (const q of questions()) for (const a of q.answers) {
@@ -772,7 +778,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect([text.includes('f(x)=x^3-48x+10'), 3 * 4 * 4 - 48]).toEqual([true, 0]);
   expect(text).toContain('check your own board');
   // the iteration of lesson 2's faded example: A moves away from 2.0946, B towards it
-  expect(Math.abs((2 ** 3 - 5) / 2 - 2.0946)).toBeGreaterThan(Math.abs(cbrt(9) - 2.0946));
+  expect(rd(iter((x) => 5 / (x + 2), 1, 7)[7], 6)).toBe(1.450635);
 });
 
 // ---------- the page as a whole ----------
@@ -862,4 +868,24 @@ test('the new glossary entries state facts that are true', () => {
   expect(rd(-1 / PHI ** 2, 3)).toBe(-0.382);
   expect(rd(2 * PHI, 3)).toBe(3.236);
   expect(solve((x) => x * x - x - 1).some((r) => Math.abs(r) < 1e-9)).toBe(false); // dividing by x is allowed: x = 0 is not a root
+});
+
+test('the "How to type your answers" box gives no number or expression that is the key of a question or one of its slips', () => {
+  const box = plain(/<p><b>How to type your answers\.<\/b>([\s\S]*?)<\/p>/.exec(SOURCE)![1]);
+  const examples = [...box.matchAll(/(?:as in|such as) (\S+?)[.,]?(?= |$)/g)].map((m) => m[1].replace(/[.,]$/, ''));
+  expect(examples).toEqual(['-2.5', 'x^3', '(x^2+3)/4', '1.3224', 'sin']); // the last is a function name, not a typed example
+  const used = new Set(questions().flatMap((q) => [...q.answers, ...q.wrongs.flatMap((w) => w.values)]).map((v) => v.replace(/\s+/g, '')));
+  for (const e of examples) expect(used.has(e), e).toBe(false);
+});
+
+test('the [Extra] question does not repeat the [Extra] worked example, and its numbers are right', () => {
+  const r = Math.sqrt(6) - 1;
+  const v = iter((x) => 5 / (x + 2), 1, 7);
+  expect([rd(r, 6), rd(v[5], 6), rd(v[6], 6)]).toEqual([1.44949, 1.455982, 1.446767]);
+  expect([rd(Math.abs(v[5] - r), 6), rd(Math.abs(v[6] - r), 6)]).toEqual([0.006492, 0.002723]);
+  expect([rd(Math.abs(v[7] - r) / Math.abs(v[6] - r), 2), rd(v[7], 6)]).toEqual([0.42, 1.450635]);
+  const extra = questions().find((q) => q.plain.startsWith('[Extra]'))!;
+  expect(extra.plain).not.toContain('1.625');
+  expect(extra.plain).not.toContain('1.615385');
+  expect(extra.block).not.toMatch(/g'/);
 });

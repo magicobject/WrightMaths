@@ -17,9 +17,9 @@
     {prereqs}
     {words}
     <div class="key"><p>This page builds on <a href="roots-change-of-sign.html">Locating roots</a>, <a href="differentiation-standard.html">Differentiating standard functions</a> and <a href="sequences.html">Sequences and recurrence relations</a>. From Locating roots you need the change-of-sign test and how to show that a root is correct to a stated number of decimal places. From Differentiating standard functions you need the derivatives of powers of x, of {m:e^(kx)}, of {m:ln x}, and of {m:sin x} and {m:cos x} for angles in radians. From Sequences you need a recurrence relation such as {m:u_(n+1)=2u_n+1}, and the idea of a limit. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Formula sheet.</b> Learn the Newton&ndash;Raphson formula in lesson 5, so that you can use it without looking it up. Some boards print it in their formula booklet and some may not, so check your own board&rsquo;s booklet. No other formula in this topic is a learn-it formula: the other results are methods, and each is explained where it is used.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> Learn the Newton&ndash;Raphson formula in lesson 5, so that you can use it without looking it up. OCR A and MEI print the Newton&ndash;Raphson iteration in their formula booklets; check your own board&rsquo;s booklet. No other formula in this topic is a learn-it formula: the other results are methods, and each is explained where it is used.</p></div>
     <div class="key"><p><b>Boards.</b> This topic follows the content that the English A-level specifications share. One part is board-specific, and it is marked <b>[OCR]</b>: that part is needed for OCR A only. A part marked <b>[Extra]</b> is not asked by any board in this book&rsquo;s check of the specifications. Check your own specification for its exact wording.</p></div>
-    <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -4.667. Write a power with ^, as in x^3, and write brackets round a numerator, as in (7-x^3)/2. Where an angle appears in a function such as {m:sin x} or {m:cos x}, set the calculator on this page to RAD.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -2.5. Write a power with ^, as in x^3, and write brackets round a numerator, as in (x^2+3)/4. Type only the number, such as 1.3224, not x_3 = 1.3224. The calculator on this page has no {m:e^x} key, so where a question needs {m:e^x}, use your own calculator&rsquo;s {m:e^x} key. Where an angle appears in a function such as {m:sin x} or {m:cos x}, set the calculator on this page to RAD.</p></div>
   </div>
 </section>
 
@@ -36,7 +36,7 @@
     </div>
     <div class="q" data-answers="58.257" data-mode="value">
       <p class="qtext">The function f is given by {m:f(x)=e^(3x)-x^2}. Work out {m:f'(1)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>Differentiate each term first. The derivative of {m:e^(kx)} is {m:k e^(kx)}, and the derivative of {m:x^n} is {m:n x^(n-1)}. The topic <a href="differentiation-standard.html">Differentiating standard functions</a> lists them.</li><li>Then put {m:x=1} into the derivative and use the {m:e^x} key on your calculator.</li></ol>
+      <ol class="ladder"><li>Differentiate each term first. The derivative of {m:e^(kx)} is {m:k e^(kx)}, and the derivative of {m:x^n} is {m:n x^(n-1)}. The topic <a href="differentiation-standard.html">Differentiating standard functions</a> lists them.</li><li>Then put {m:x=1} into the derivative and use your own calculator&rsquo;s {m:e^x} key, because the calculator on this page does not have one.</li></ol>
       <ul class="wrong">
         <li data-if="18.086">You left out the 3 that comes down from the power. The derivative of {m:e^(3x)} is {m:3e^(3x)}, not {m:e^(3x)}.</li>
         <li data-if="19.086">That is {m:f(1)}, the value of the function. The question asks for {m:f'(1)}, the value of the derivative.</li>
@@ -143,12 +143,12 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Use {m:x_(n+1)=frac(5, x_n+2)} with {m:x_0=1}. Give each value to 4 decimal places.</p>
+      <p>Use {m:x_(n+1)=frac(7, x_n+3)} with {m:x_0=1}. Give each value to 4 decimal places.</p>
       <ol class="steps">
-        <li>{m:x_1=frac(5, 1+2)} = <span class="blank" data-answers="1.6667">___</span>.</li>
-        <li>Type the rule with the Ans key and press equals again. {m:x_2} = <span class="blank" data-answers="1.3636">___</span>.</li>
+        <li>{m:x_1=frac(7, 1+3)} = <span class="blank" data-answers="1.75">___</span>.</li>
+        <li>Type the rule with the Ans key and press equals again. {m:x_2} = <span class="blank" data-answers="1.4737">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The next values are {m:x_3=1.4865} and {m:x_4=1.4341}. The values go above and below about 1.45, and the gaps get smaller, so they appear to settle there.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>The next values are {m:x_3=1.5647} and {m:x_4=1.5335}. The values go above and below about 1.54, and the gaps get smaller, so they appear to settle there.</p></details>
     </div>
   </div>
 </section>
@@ -254,12 +254,12 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>The equation {m:x^3-2x-5=0} can be rearranged two ways. Rearrangement A is {m:x=frac(x^3-5, 2)}. Rearrangement B is {m:x=root(3, 2x+5)}. Start both from {m:x_0=2}.</p>
+      <p>The equation {m:x^3-2x-5=0} can be rearranged two ways. Rearrangement A is {m:x=frac(x^3-5, 2)}. Rearrangement B is {m:x=root(3, 2x+5)}. Start both from {m:x_0=2.2}.</p>
       <ol class="steps">
-        <li>With A: {m:x_1=frac(2^3-5, 2)} = <span class="blank" data-answers="1.5">___</span>.</li>
-        <li>With B: {m:x_1=root(3, 2*2+5)} = <span class="blank" data-answers="2.0801">___</span> to 4 decimal places.</li>
+        <li>With A: {m:x_1=frac(2.2^3-5, 2)} = <span class="blank" data-answers="2.824">___</span>.</li>
+        <li>With B: {m:x_1=root(3, 2*2.2+5)} = <span class="blank" data-answers="2.1105">___</span> to 4 decimal places.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The root of {m:x^3-2x-5=0} is about 2.09. Rearrangement A moves away from it, to 1.5. Rearrangement B moves towards it, to 2.0801. Lesson 4 explains why they behave differently.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>The root of {m:x^3-2x-5=0} is about 2.09. Rearrangement A moves away from it, to 2.824. Rearrangement B moves towards it, to 2.1105. Lesson 4 explains why they behave differently.</p></details>
     </div>
   </div>
 </section>
@@ -372,13 +372,13 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>For {m:x_(n+1)=sqrt(x_n+6)} with {m:x_0=1}, find the first corners of the path. Give each value to 4 decimal places.</p>
+      <p>For {m:x_(n+1)=sqrt(x_n+12)} with {m:x_0=1}, find the first corners of the path. Give each value to 4 decimal places.</p>
       <ol class="steps">
-        <li>The path goes up from {m:(1, 0)} to the curve. The height is {m:x_1=sqrt(1+6)} = <span class="blank" data-answers="2.6458">___</span>.</li>
-        <li>It then goes across to the line {m:y=x}. The corner is at {m:(x_1, x_1)}, which is <span class="blank" data-answers="2.6458">___</span> across and <span class="blank" data-answers="2.6458">___</span> up.</li>
-        <li>Use the Ans key to work out {m:x_2=g(x_1)} = <span class="blank" data-answers="2.9404">___</span>.</li>
+        <li>The path goes up from {m:(1, 0)} to the curve. The height is {m:x_1=sqrt(1+12)} = <span class="blank" data-answers="3.6056">___</span>.</li>
+        <li>It then goes across to the line {m:y=x}. The corner is at {m:(x_1, x_1)}, which is <span class="blank" data-answers="3.6056">___</span> across and <span class="blank" data-answers="3.6056">___</span> up.</li>
+        <li>Use the Ans key to work out {m:x_2=g(x_1)} = <span class="blank" data-answers="3.9504">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The path climbs, so the path is a staircase, and g is increasing. The steps get smaller. The values close in on 3, because {m:sqrt(3+6)=3}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>g is increasing, so the path is a staircase. It climbs, and the steps get smaller. The values close in on 4, because {m:sqrt(4+12)=4}.</p></details>
     </div>
   </div>
 </section>
@@ -476,11 +476,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: which root does it find?</h3>
-      <p>The equation {m:e^x=3x} has two roots, 0.619 and 1.512, to 3 decimal places. Two rearrangements are {m:x=ln(3x)} and {m:x=frac(e^x, 3)}. Where do their values go?</p>
+      <p>The equation {m:e^x=3x} has two roots, 0.619 and 1.512, to 3 decimal places. Two rearrangements are {m:x=ln(3x)} and {m:x=frac(e^x, 3)}. Where do their values go? Use your own calculator&rsquo;s {m:e^x} key.</p>
       <ol class="steps">
         <li>{m:x_(n+1)=ln(3x_n)} from {m:x_0=1}: 1.0986, 1.1927, 1.2748, 1.3414, &hellip; and {m:x_10=1.4952}. The values climb towards 1.512.</li>
         <li>{m:x_(n+1)=frac(e^(x_n), 3)} from {m:x_0=0}: 0.3333, 0.4652, 0.5308, 0.5668, &hellip; The values climb towards 0.619.</li>
-        <li>Each rearrangement fails at the other root. {m:x_(n+1)=frac(e^(x_n), 3)} from {m:x_0=1.6} gives 1.651, 1.7374, 1.8942, 2.2158: the values go up, away from 1.512. And {m:x_(n+1)=ln(3x_n)} from {m:x_0=0.7} gives 0.7419, 0.8001, 0.8756, 0.9658: the values go up, away from 0.619.</li>
+        <li>Each rearrangement fails at the other root. {m:x_(n+1)=frac(e^(x_n), 3)} from {m:x_0=1.6} gives 1.6510, 1.7374, 1.8942, 2.2158: the values go up, away from 1.512. And {m:x_(n+1)=ln(3x_n)} from {m:x_0=0.7} gives 0.7419, 0.8001, 0.8756, 0.9658: the values go up, away from 0.619.</li>
         <li>So {m:x=ln(3x)} finds 1.512, and {m:x=frac(e^x, 3)} finds 0.619. Neither finds both.</li>
       </ol>
       <!-- No figure: the working is lists of values. -->
@@ -490,7 +490,7 @@
     <ul class="tick">
       <li>If {m:-1 < g'(a) < 1}, the iteration converges to a from any starting value close enough to a.</li>
       <li>If {m:g'(a) > 1} or {m:g'(a) < -1}, the values move away from a, unless one of them lands exactly on a.</li>
-      <li>If {m:g'(a)=1} or {m:g'(a)=-1}, this test cannot decide.</li>
+      <li>If {m:g'(a)=1} or {m:g'(a)=-1}, this test cannot decide. From a start far from a, the test tells you nothing.</li>
       <li>A positive {m:g'(a)} gives a staircase. A negative {m:g'(a)} gives a cobweb.</li>
     </ul>
     <div class="worked">
@@ -582,7 +582,7 @@
   <div class="wrap narrow">
     <h2>5. The Newton&ndash;Raphson method</h2>
     <p>The {term:newton-raphson|Newton&ndash;Raphson method} is a special iteration. It uses the tangent to the curve to move from one value to the next. Draw the curve {m:y=f(x)}, where the equation is written as {m:f(x)=0}. At a value {m:x_n}, draw the tangent. Follow it down to the x-axis. Where it meets the axis is the next value, {m:x_(n+1)}.</p>
-    <figure class="figure-lg">{fig:iteration-newton}<figcaption>Look at the curve {m:y=x^2-2} and its tangent at {m:(2, 2)}. The tangent is the dashed line. It meets the x-axis at {m:(1.5, 0)}, which is closer to the point where the curve meets the axis. The two dots on the axis are {m:x_0=2} and {m:x_1=1.5}.</figcaption></figure>
+    <figure class="figure-lg">{fig:iteration-newton}<figcaption>Look at the curve {m:y=x^2-2} and its tangent at {m:(2, 2)}. The tangent is the thick dashed line. It meets the x-axis at {m:(1.5, 0)}, which is closer to the point where the curve meets the axis. The two dots on the axis are {m:x_0=2} and {m:x_1=1.5}.</figcaption></figure>
     <p>The formula comes from the gradient of that tangent. From {m:(x_n, f(x_n))} down to the axis, the height lost is {m:f(x_n)} and the distance across is {m:x_n-x_(n+1)}. The gradient is {m:f'(x_n)}, so {m:f'(x_n)=frac(f(x_n), x_n-x_(n+1))}. Rearranging gives the formula below. In the picture, {m:f(2)=2}, {m:f'(2)=4} and {m:2-1.5=0.5}, so {m:frac(2, 0.5)=4}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:x_(n+1)=x_n-frac(f(x_n), f'(x_n))}, where the equation is written as {m:f(x)=0}. Learn this formula.</p>
@@ -618,7 +618,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: an equation with e<sup>x</sup></h3>
-      <p>Use Newton&ndash;Raphson to solve {m:e^x=3x} near {m:x=1.5}. Give {m:x_1} and {m:x_2} to 4 decimal places.</p>
+      <p>Use Newton&ndash;Raphson to solve {m:e^x=3x} near {m:x=1.5}. Give {m:x_1} and {m:x_2} to 4 decimal places. Use your own calculator&rsquo;s {m:e^x} key.</p>
       <ol class="steps">
         <li>Write the equation as {m:f(x)=0}: {m:f(x)=e^x-3x}, so {m:f'(x)=e^x-3}.</li>
         <li>With {m:x_0=1.5}: {m:f(1.5)=e^(1.5)-4.5=-0.0183} and {m:f'(1.5)=e^(1.5)-3=1.4817}.</li>
@@ -655,7 +655,7 @@
     <div class="q" data-answers="3.1667" data-mode="value">
       <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=x^2-10} with {m:x_0=3}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
       <ol class="ladder"><li>Work out {m:f'(x)}, then {m:f(3)} and {m:f'(3)}.</li><li>Put them into the formula. Take care with the sign: {m:f(3)} is negative.</li></ol>
-      <ul class="wrong"><li data-if="2.8333">You subtracted the fraction, but {m:f(3)} is negative. Subtracting {m:frac(-1, 6)} adds {m:frac(1, 6)}.</li></ul>
+      <ul class="wrong"><li data-if="2.8333">You took away {m:frac(1, 6)}. But {m:f(3)=-1}, so the fraction is {m:-frac(1, 6)}, and taking it away adds {m:frac(1, 6)}.</li></ul>
       <div class="solution"><p>{m:f'(x)=2x}, so {m:f(3)=-1} and {m:f'(3)=6}. Then {m:x_1=3-frac(-1, 6)=3.1667}.</p></div>
     </div>
     <div class="q" data-answers="1.875" data-mode="value">
@@ -666,7 +666,7 @@
     </div>
     <div class="q" data-answers="0.9737" data-mode="value">
       <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=e^(2x)-7} with {m:x_0=1}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
-      <ol class="ladder"><li>The derivative of {m:e^(2x)} is {m:2e^(2x)}. Work out {m:f(1)} and {m:f'(1)}.</li><li>Put them into the formula. {m:f(1)} is positive, so {m:x_1} is smaller than 1.</li></ol>
+      <ol class="ladder"><li>The derivative of {m:e^(2x)} is {m:2e^(2x)}. Work out {m:f(1)} and {m:f'(1)}, using your own calculator&rsquo;s {m:e^x} key.</li><li>Put them into the formula. {m:f(1)} is positive, so {m:x_1} is smaller than 1.</li></ol>
       <ul class="wrong"><li data-if="1.0263">You added the fraction. The formula takes it away, and {m:f(1)} is positive, so {m:x_1} is below 1.</li></ul>
       <div class="solution"><p>{m:f'(x)=2e^(2x)}. {m:f(1)=e^2-7=0.3891} and {m:f'(1)=2e^2=14.7781}. So {m:x_1=1-frac(0.3891, 14.7781)=0.9737}.</p></div>
     </div>
@@ -761,7 +761,7 @@
       <ol class="steps">
         <li>For {m:x_(n+1)=1+frac(1, x_n)}, the root is 1.618034&hellip; The values {m:x_5=1.625} and {m:x_6=1.61538} have errors 0.00697 and 0.00265. The ratio is {m:frac(0.00265, 0.00697)=0.38}. Here {m:g'(1.618)=-0.382}, and its size is 0.382.</li>
         <li>For Newton&ndash;Raphson on {m:x^2-2}, the root is {m:sqrt(2)=1.41421356} to 8 decimal places. The errors of {m:x_0}, {m:x_1}, {m:x_2} and {m:x_3} are 0.5858, 0.0858, 0.0025 and 0.0000021.</li>
-        <li>Each error is about a third of the square of the one before: {m:0.0858^2=0.00736}, and a third of that is 0.0025. The number of correct decimal places goes from 0 to 1 to 2 to 5.</li>
+        <li>Each error is about a third of the square of the one before: {m:0.0858^2=0.00736}, and a third of that is 0.0025. The value {m:x_1} has no correct decimal places, {m:x_2} has 2 and {m:x_3} has 5, so the number of correct places more than doubles at each step.</li>
       </ol>
       <!-- No figure: the working compares four errors. -->
     </div>
@@ -819,11 +819,11 @@
       <ol class="ladder"><li>Check where f changes sign, and which start is near that place.</li><li>Then check that {m:f'} is not close to 0 at the start.</li></ol>
       <div class="solution"><p>{m:f(0)=1} and {m:f(1)=-3} show a root between 0 and 1. At 0.2, {m:f'(0.2)=3*0.04-5=-4.88}, which is not small. So {m:x_0=0.2} is a good start.</p></div>
     </div>
-    <div class="q" data-answers="0.38" data-mode="value">
-      <p class="qtext">[Extra] The rule {m:x_(n+1)=1+frac(1, x_n)} has the fixed point 1.618034&hellip; to 6 decimal places. With {m:x_0=1}, the values are {m:x_5=1.625} and {m:x_6=1.615385}. The error of a value is its distance from 1.618034. Work out the error of {m:x_6} divided by the error of {m:x_5}. Give your answer to 2 decimal places.</p>
-      <ol class="ladder"><li>Work out each error as a positive number: the distance of the value from 1.618034.</li><li>Put the error of {m:x_6} on top, and the error of {m:x_5} underneath.</li></ol>
-      <ul class="wrong"><li data-if="2.63">You divided the wrong way round. The question asks for the error of {m:x_6} divided by the error of {m:x_5}, and the errors shrink, so the answer is less than 1.</li></ul>
-      <div class="solution"><p>The error of {m:x_5} is {m:1.625-1.618034=0.006966}. The error of {m:x_6} is {m:1.618034-1.615385=0.002649}. The ratio is {m:frac(0.002649, 0.006966)=0.38}. This is close to {m:abs(g'(1.618))=0.382}.</p></div>
+    <div class="q" data-answers="0.42" data-mode="value">
+      <p class="qtext">[Extra] The rule {m:x_(n+1)=frac(5, x_n+2)} has the fixed point 1.449490&hellip; to 6 decimal places. With {m:x_0=1}, the values are {m:x_5=1.455982} and {m:x_6=1.446767}. The error of a value is its distance from 1.449490. Work out the error of {m:x_6} divided by the error of {m:x_5}. Give your answer to 2 decimal places.</p>
+      <ol class="ladder"><li>Work out each error as a positive number: the distance of the value from 1.449490.</li><li>Put the error of {m:x_6} on top, and the error of {m:x_5} underneath.</li></ol>
+      <ul class="wrong"><li data-if="2.38">You divided the wrong way round. The question asks for the error of {m:x_6} divided by the error of {m:x_5}, and the errors shrink, so the answer is less than 1.</li></ul>
+      <div class="solution"><p>The error of {m:x_5} is {m:1.455982-1.449490=0.006492}. The error of {m:x_6} is {m:1.449490-1.446767=0.002723}. The ratio is {m:frac(0.002723, 0.006492)=0.4194}, which is 0.42 to 2 decimal places. The next ratio, from {m:x_7=1.450635}, is 0.42 too.</p></div>
     </div>
   </div>
 </section>
@@ -855,7 +855,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: an equation with e<sup>x</sup></h3>
-      <p>Newton&ndash;Raphson on {m:e^x=3x} gave 1.5121. Show that the root is 1.512 to 3 decimal places.</p>
+      <p>Newton&ndash;Raphson on {m:e^x=3x} gave 1.5121. Show that the root is 1.512 to 3 decimal places. Use your own calculator&rsquo;s {m:e^x} key.</p>
       <ol class="steps">
         <li>Let {m:f(x)=e^x-3x}. The numbers to test are 1.5115 and 1.5125.</li>
         <li>{m:f(1.5115)=-0.0010} and {m:f(1.5125)=0.0006}, to 4 decimal places. Both are close to 0, so 4 decimal places are needed to show the signs.</li>
@@ -996,7 +996,7 @@
       <ul class="wrong"><li data-if="(x^3-7)/2">The signs are reversed. Moving {m:x^3} to the right gives {m:-x^3}, and moving {m:-7} gives {m:+7}, so you get {m:7-x^3}, not {m:x^3-7}.</li></ul>
       <div class="solution"><p>{m:2x=7-x^3}, so {m:x=frac(7-x^3, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="0" data-mode="value">
+    <div class="q" data-answers="0;none" data-mode="value">
       <p class="qtext">{m:x_(n+1)=4-frac(6, x_n)}. If the values settle on a real number L, then L satisfies a quadratic equation. How many real numbers could the values settle on?</p>
       <ol class="ladder"><li>Write L in place of {m:x_n} and {m:x_(n+1)}, multiply by L, and rearrange to {m:L^2+bL+c=0}.</li><li>Work out the discriminant. Is it positive, zero or negative?</li></ol>
       <ul class="wrong"><li data-if="2">A quadratic can have two solutions, but this one does not have any real ones. Its discriminant is negative.</li></ul>
@@ -1087,7 +1087,7 @@
       <p class="qtext">A root of {m:f(x)=x^3-x^2-3} is 1.864 to 3 decimal places. To show this, you test the numbers half a unit of the last place either side. Work out {m:f(1.8635)}. Give your answer to 4 decimal places.</p>
       <ol class="ladder"><li>Put 1.8635 in place of every x. Work out the cube and the square separately.</li><li>The answer is small and negative.</li></ol>
       <ul class="wrong"><li data-if="0.0053">That is {m:f(1.8645)}, the value at the other test number. The question asks for {m:f(1.8635)}.</li></ul>
-      <div class="solution"><p>{m:f(1.8635)=1.8635^3-1.8635^2-3=6.4713-3.4726-3=-0.0014}. Also {m:f(1.8645)=0.0053}. The signs differ, so the root is between 1.8635 and 1.8645.</p></div>
+      <div class="solution"><p>{m:f(1.8635)=1.8635^3-1.8635^2-3=6.47125-3.47263-3=-0.00138}, which is {m:-0.0014} to 4 decimal places. Also {m:f(1.8645)=0.0053}. The signs differ, so the root is between 1.8635 and 1.8645.</p></div>
     </div>
     <div class="q" data-answers="0.4506" data-mode="value">
       <p class="qtext">Set the calculator to RAD. Use Newton&ndash;Raphson on {m:f(x)=cos x-2x} with {m:x_0=0.5}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
@@ -1122,7 +1122,8 @@
       <ol class="ladder"><li>Differentiate: the derivative of {m:2 sin x} is {m:2 cos x}. Write {m:f'(x)}.</li><li>Work out {m:f'(2)} in radians, then put it, and the value of {m:f(2)} given above, into the formula.</li></ol>
       <ul class="wrong">
         <li data-if="2.0990">You added the fraction. The formula takes it away, and the fraction {m:frac(f(2), f'(2))} is positive here, so {m:x_1} is less than 2.</li>
-        <li data-if="3.9326">Your calculator is in degree mode. The angle must be in radians, so switch the calculator to RAD and work out {m:f'(2)} again.</li>
+        <li data-if="2.1816">Your calculator is in degree mode, so {m:f'(2)} came out as 0.9988. Switch the calculator to RAD and work out {m:2 cos 2-1} again.</li>
+        <li data-if="3.9326">Your calculator is in degree mode, so you worked out {m:f(2)} and {m:f'(2)} in degrees. Switch the calculator to RAD and work them out again.</li>
       </ul>
       <div class="solution">
         <p>{m:f'(x)=2 cos x-1}, so {m:f'(2)=2 cos 2-1=2*(-0.4161)-1=-1.8323}. Then {m:x_1=2-frac(-0.1814, -1.8323)=2-0.0990=1.9010}.</p>

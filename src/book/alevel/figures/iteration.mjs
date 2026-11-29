@@ -45,7 +45,8 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = '
 /** A key row: a sample of how a curve is drawn, then what it is. */
 function keyRow(p, id, row, cls, text) {
   const y = 40 + ROW * row;
-  p.raw(`<line class="${cls}" x1="${LEFT}" y1="${y - 8}" x2="${LEFT + 56}" y2="${y - 8}"/>`);
+  if (cls === 'dot') p.raw(`<circle class="pt" cx="${LEFT + 28}" cy="${y - 8}" r="7"/>`);
+  else p.raw(`<line class="${cls}" x1="${LEFT}" y1="${y - 8}" x2="${LEFT + 56}" y2="${y - 8}"/>`);
   p.note(LEFT + 72, y, text, { cls: 'alt' });
   PENDING[id].taken.push({ x0: LEFT + 72, x1: LEFT + 72 + text.length * CHAR, y0: y - 26, y1: y + 8 });
 }
@@ -238,7 +239,7 @@ export const FIGURES = {
   'iteration-values': () => {
     const id = 'iteration-values';
     const p = sketch(id, { xmin: -0.6, xmax: 7, ymin: 0, ymax: 2.2, rows: 1, height: 480, xlabel: 'n', ylabel: 'x_n' });
-    keyRow(p, id, 0, 'curve', 'x_(n+1) = √(x_n + 1), x_0 = 1');
+    keyRow(p, id, 0, 'dot', 'x_(n+1) = \u221a(x_n + 1), x_0 = 1');
     guide(p, id, { name: 'limit', y: PHI, text: `y = ${r3(PHI)}`, at: [5, PHI] });
     let x = 1;
     for (let n = 0; n <= 6; n += 1) {
@@ -257,7 +258,7 @@ export const FIGURES = {
   'iteration-meet': () => {
     const id = 'iteration-meet';
     const p = sketch(id, { xmin: -1, xmax: 3.2, ymin: -0.6, ymax: 3.2, rows: 2, equal: true });
-    keyRow(p, id, 0, 'curve', 'y = √(x + 1)');
+    keyRow(p, id, 0, 'curve', 'y = \u221a(x + 1)');
     keyRow(p, id, 1, 'curve-b', 'y = x');
     draw(p, id, [{ name: 'g', fn: sqrtRule, from: -1 }, { name: 'line', cls: 'curve-b', fn: identity }]);
     guide(p, id, { name: 'root', x: PHI, text: `x = ${r3(PHI)}`, at: [PHI, -0.3] });
@@ -273,7 +274,7 @@ export const FIGURES = {
   'iteration-stair': () => {
     const id = 'iteration-stair';
     const p = sketch(id, { xmin: 0, xmax: 2.2, ymin: 0, ymax: 2.2, rows: 2, equal: true });
-    keyRow(p, id, 0, 'curve', 'y = √(x + 1)');
+    keyRow(p, id, 0, 'curve', 'y = \u221a(x + 1)');
     keyRow(p, id, 1, 'curve-b', 'y = x');
     draw(p, id, [{ name: 'g', fn: sqrtRule, from: 0 }, { name: 'line', cls: 'curve-b', fn: identity }]);
     const path = pathOf(sqrtRule, START.stair, 5);
@@ -342,7 +343,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A cobweb for the iteration x(n+1) = 1/(x(n) - 1), starting at x(0) = 1.65',
-      desc: 'The falling curve y = 1/(x - 1), which has a dashed vertical line, labelled x = 1, close to its left end, and the dashed line y = x on the same axes. The curve and the line meet where a second dashed vertical line, labelled x = 1.618, crosses them. A path of straight steps starts at the marked point x_0 = 1.65 on the x-axis, at (1.65, 0), a little to the right of that line. It goes up to the curve, across to the line, up, across, and so on. The path winds around the meeting point in a spiral that gets wider with each turn, and leaves the top of the picture.',
+      desc: 'The falling curve y = 1/(x - 1), which has a dashed vertical line, labelled x = 1, close to its left end, and the dashed line y = x on the same axes. The curve and the line meet where a second dashed vertical line, labelled x = 1.618, crosses them. A path of straight steps starts at the marked point x_0 = 1.65 on the x-axis, at (1.65, 0), a little to the right of that line. It goes up to the curve, across, up, across, down, across, and then straight up out of the top of the picture. The path winds around the meeting point in a spiral that gets wider with each turn, and leaves the top of the picture.',
     });
   },
 
@@ -360,7 +361,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The curve y = x squared - 2 with its tangent at (2, 2), which meets the x-axis at (1.5, 0)',
-      desc: 'A U-shaped curve, y = x squared - 2, that crosses the x-axis a little to the left of the marked point (1.5, 0). The marked point (2, 2) is on the curve, above the marked point (2, 0) on the x-axis, joined to it by a dotted vertical guide. A dashed straight line, the tangent to the curve at (2, 2), rises steeply to the right. It meets the x-axis at the marked point (1.5, 0). The two marked points on the x-axis are labelled x_0 = 2 and x_1 = 1.5.',
+      desc: 'A U-shaped curve, y = x squared - 2, that crosses the x-axis a little to the left of the marked point (1.5, 0). The marked point (2, 2) is on the curve, above the marked point (2, 0) on the x-axis, joined to it by a thin dashed vertical guide. A dashed straight line, the tangent to the curve at (2, 2), rises steeply to the right. It meets the x-axis at the marked point (1.5, 0). The two marked points on the x-axis are labelled x_0 = 2 and x_1 = 1.5.',
     });
   },
 
@@ -418,7 +419,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A curve, a dashed straight line and a path of steps that starts at x_0 = 2.5 on the x-axis',
-      desc: 'A U-shaped curve and a dashed straight line, y = x, that meet at the two marked points (1, 1) and (4, 4). A path of straight steps starts at the marked point x_0 on the x-axis, at (2.5, 0). It goes up to the curve, across to the dashed line, then to the curve again, and so on, for four steps.',
+      desc: 'A curve that rises more and more steeply and a dashed straight line, y = x, that meet at the two marked points (1, 1) and (4, 4). A path of straight steps starts at the marked point x_0 on the x-axis, at (2.5, 0). It goes up to the curve, across to the dashed line, then to the curve again, and so on, for four steps.',
     });
   },
 
