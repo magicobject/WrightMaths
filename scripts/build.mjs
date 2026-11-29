@@ -16,9 +16,11 @@ import { GLOSSARY } from '../src/book/glossary.mjs';
 import { SPEC_REFS, SPEC_STATEMENTS } from '../src/book/spec-refs.mjs';
 import { ROUTES, EXTRA, nextInRoute } from '../src/book/route.mjs';
 import { TERM_FIGURES, figuresFor } from '../src/book/term-figures.mjs';
+import { EXTENSIONS } from '../src/book/extensions.mjs';
+import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import {
   buildGraph, expandInline, addQuestionIds, countQuestions,
-  renderPrereqs, renderUnlocks, renderPyramid, renderGlossaryPage, renderWords, renderPracticeTopics,
+  renderPrereqs, renderUnlocks, renderKnowMore, renderPyramid, renderGlossaryPage, renderWords, renderPracticeTopics,
   buildAutoPatterns, autoLinkQuestionTerms,
   renderAnswerKey,
   extractKey, plainText, addHeadingIds,
@@ -52,6 +54,13 @@ for (const id of Object.keys(TERM_FIGURES)) {
 }
 const usage = new Map(); // term id -> Set of topic ids that use it
 
+// "I want to know more" panels: every entry must be a live topic whose page has {know-more}, and the other way round.
+const alevelTitles = new Map(ALEVEL_TOPICS.map((t) => [t.id, t.title]));
+for (const id of Object.keys(EXTENSIONS)) {
+  if (!graph.has(id) || graph.get(id).status !== 'live') throw new Error(`extensions: "${id}" is not a live GCSE topic`);
+  if (!read(`src/pages/courses/gcse/${id}.html`).includes('{know-more}')) throw new Error(`extensions: ${id}.html has no {know-more}`);
+}
+
 const questionCounts = new Map(
   liveTopics.map((t) => [t.id, countQuestions(read(`src/pages/courses/gcse/${t.id}.html`))]),
 );
@@ -63,6 +72,10 @@ function renderBookContent(page, raw) {
   html = html
     .replaceAll('{prereqs}', () => (topic ? renderPrereqs(topic.id, graph) : ''))
     .replaceAll('{unlocks}', () => (topic ? renderUnlocks(topic.id, graph) : ''))
+    .replaceAll('{know-more}', () => {
+      if (!topic || !EXTENSIONS[topic.id]) throw new Error(`${page.slug}: {know-more} with no entry in src/book/extensions.mjs`);
+      return renderKnowMore(topic.id, EXTENSIONS[topic.id], graph, alevelTitles);
+    })
     .replaceAll('{pyramid}', () => renderPyramid(graph))
     .replaceAll('{words}', () => (topic ? renderWords(topic.id, graph, glossaryById) : ''))
     .replaceAll('{practice-topics}', () => renderPracticeTopics(graph))
@@ -82,7 +95,7 @@ function renderBookContent(page, raw) {
   const usedTerms = [...html.matchAll(/data-term="([a-z0-9-]+)"/g)].map((m) => m[1]);
   const figs = figuresFor(usedTerms);
   if (figs.length) html += `\n<div hidden data-term-figures>${figs.map(([id, svg]) => `<figure data-term-figure="${id}">${svg}</figure>`).join('')}</div>`;
-  const leftover = html.match(/\{(frac|term|qcount|prereqs|unlocks|pyramid|words|practice-topics)[:}]/);
+  const leftover = html.match(/\{(frac|term|qcount|prereqs|unlocks|know-more|pyramid|words|practice-topics)[:}]/);
   if (leftover) throw new Error(`${page.slug}: unexpanded shorthand ${leftover[0]}`);
   return html;
 }
