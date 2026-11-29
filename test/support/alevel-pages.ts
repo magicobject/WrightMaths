@@ -47,6 +47,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/series-geometric.html', titleContains: 'Geometric sequences and series', heading: /^Geometric sequences and series$/ },
   { path: '/courses/a-level/binomial-general.html', titleContains: 'Binomial expansion', heading: /^Binomial expansion \(fractional and negative powers\)$/ },
   { path: '/courses/a-level/differentiation-standard.html', titleContains: 'Differentiating standard functions', heading: /^Differentiating standard functions$/ },
+  { path: '/courses/a-level/integration-standard.html', titleContains: 'Integrating standard functions', heading: /^Integrating standard functions$/ },
   { path: '/courses/a-level/parametric.html', titleContains: 'Parametric equations', heading: /^Parametric equations$/ },
 ];
 
