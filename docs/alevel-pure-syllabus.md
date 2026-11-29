@@ -22,7 +22,7 @@ The differences between boards are in how and where content is examined (paper s
 
 Not covered by this syllabus:
 - Mechanics and Statistics (the applied strands). Pure only.
-- Further Maths content (complex numbers, matrices, hyperbolics, volumes of revolution, polar coordinates, second-order differential equations and so on). A separate "Further Pure" book is planned; it has no syllabus yet.
+- Further Maths content (complex numbers, matrices, hyperbolics, volumes of revolution, polar coordinates, second-order differential equations and so on). A separate "Further Pure" book is planned: its syllabus is [further-pure-syllabus.md](further-pure-syllabus.md).
 - CCEA (Northern Ireland): not read. Compare it separately before claiming coverage.
 
 ## 2. Structure
