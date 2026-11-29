@@ -297,6 +297,58 @@ export const TERMS = [
     see: ['arithmetic-sequence', 'partial-sum', 'sigma-notation'],
   },
 
+  {
+    id: 'last-term', term: 'Last term (of a finite sequence)', strand: 'al-sequences', level: 'Y2', aka: ['final term', 'l'],
+    def: 'The final term of a sequence that stops. In the sum formula for an arithmetic series it is written l.',
+    example: [
+      'In 5, 8, 11, &hellip;, 62 the last term is {m:l = 62}.',
+      'The number of terms is {m:n = frac(l - a, d) + 1 = frac(62 - 5, 3) + 1 = 20}.',
+    ],
+    watch: 'The number of steps is {m:frac(l - a, d)}. There is one more term than there are steps, so add 1.',
+    see: ['arithmetic-series', 'arithmetic-sequence'],
+  },
+  {
+    id: 'arithmetic-mean', term: 'Arithmetic mean', strand: 'al-sequences', level: 'Y2', aka: ['mean of two numbers', 'half way number'],
+    def: 'The number half way between two numbers: add them and halve. In an arithmetic sequence, each term is the arithmetic mean of the term before it and the term after it.',
+    example: [
+      'The arithmetic mean of 7 and 15 is {m:frac(7 + 15, 2) = 11}.',
+      'In 7, 11, 15 the middle term is the mean of the other two. So if {m:x}, {m:2x + 1} and {m:5x - 4} are in this order in an arithmetic sequence, then {m:2x + 1 = frac(x + 5x - 4, 2)}.',
+    ],
+    watch: 'Do not forget to halve. The middle term is half of the sum of its neighbours, not the whole sum.',
+    flip: 'To find three terms of an arithmetic sequence from the middle one, use the middle term and the common difference: it is {m:middle - d}, {m:middle}, {m:middle + d}.',
+    see: ['arithmetic-sequence', 'common-difference'],
+  },
+  {
+    id: 'reverse-and-add', term: 'Reverse and add', strand: 'al-sequences', level: 'Y2', aka: ['proof of the sum formula', 'Gauss method'],
+    def: 'The method that proves the sum formula for an arithmetic series. Write the series forwards, write it again backwards underneath, and add the two lines term by term.',
+    example: [
+      '{m:S = 3 + 7 + 11} and {m:S = 11 + 7 + 3}. Add: {m:2S = 14 + 14 + 14 = 3*14}, so {m:S = frac(3*14, 2) = 21}.',
+      'Every column adds to the same number, the first term plus the last term. That is why this method works for an arithmetic series.',
+    ],
+    watch: 'Adding the two lines gives {m:2S}, not S. The last step is to halve.',
+    see: ['arithmetic-series', 'natural-number-sum'],
+  },
+  {
+    id: 'natural-number-sum', term: 'Sum of the first n whole numbers', strand: 'al-sequences', level: 'Y2', aka: ['sum of natural numbers', 'triangular number', 'Gauss sum'],
+    def: 'The total of 1, 2, 3 and so on up to n, which is n times (n + 1), divided by 2.',
+    example: [
+      '{m:1 + 2 + 3 + 4 + 5 = frac(5*6, 2) = 15}.',
+      'In sigma notation, {m:sum(r=1, 100) r = frac(100*101, 2) = 5050}.',
+    ],
+    watch: 'It is the sum formula for an arithmetic series with {m:a = 1}, {m:d = 1} and last term {m:l = n}. For a sum that starts at a later number, take away the sum of the numbers before it.',
+    see: ['sigma-notation', 'arithmetic-series', 'reverse-and-add'],
+  },
+  {
+    id: 'summation-index', term: 'Summation index', strand: 'al-sequences', level: 'Y2', aka: ['counter in sigma', 'dummy variable', 'index of summation'],
+    def: 'The letter under the sigma sign, often r. It counts up through the whole numbers, one at a time, from the bottom number to the top number.',
+    example: [
+      'In {m:sum(r=3, 6) 2r} the index is r. It takes the values 3, 4, 5, 6, so the sum is {m:6 + 8 + 10 + 12 = 36}.',
+      'The letter does not matter: {m:sum(k=3, 6) 2k} is the same sum.',
+    ],
+    watch: 'The index is only a counter. The answer does not contain r. Count the terms: {m:6 - 3 + 1 = 4}.',
+    see: ['sigma-notation', 'series'],
+  },
+
   // ---------- Geometric (Year 2) ----------
   {
     id: 'geometric-sequence', term: 'Geometric sequence', strand: 'al-sequences', level: 'Y2', aka: ['geometric progression', 'GP'],
