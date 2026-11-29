@@ -74,7 +74,13 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
 .qfig-lg{margin:10px auto 16px;text-align:center;max-width:620px;}
 .qfig-lg svg{width:100%;height:auto;max-width:620px;display:block;margin:0 auto;}
 .qfig-lg figcaption{font-size:.95rem;color:var(--ink-soft);}
-.graph-svg .svg-t{font:700 24px "Source Sans 3",system-ui,sans-serif;fill:var(--ink);}
+/* Figure labels use a bundled copy of Source Sans 3 (SIL OFL, public/fonts/), served from this site, so a label is the same size on every device.
+   Without it each system substitutes its own font and labels that fit on Windows overlap or shrink to 11px on Linux and Android. */
+@font-face{font-family:"WM Figure";font-style:normal;font-weight:600;font-display:block;ascent-override:95%;descent-override:27%;line-gap-override:0%;src:url(../fonts/source-sans-3-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"WM Figure";font-style:normal;font-weight:600;font-display:block;ascent-override:95%;descent-override:27%;line-gap-override:0%;src:url(../fonts/source-sans-3-greek-600-normal.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;}
+@font-face{font-family:"WM Figure";font-style:normal;font-weight:700;font-display:block;ascent-override:95%;descent-override:27%;line-gap-override:0%;src:url(../fonts/source-sans-3-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"WM Figure";font-style:normal;font-weight:700;font-display:block;ascent-override:95%;descent-override:27%;line-gap-override:0%;src:url(../fonts/source-sans-3-greek-700-normal.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;}
+.graph-svg .svg-t{font:700 24px "WM Figure","Source Sans 3",system-ui,sans-serif;fill:var(--ink);}
 .graph-svg .svg-t.small{font-size:20px;font-weight:600;}
 .graph-svg .svg-t.big{font-size:29px;}
 .graph-svg .svg-t.alt{fill:var(--strand,var(--navy));}
