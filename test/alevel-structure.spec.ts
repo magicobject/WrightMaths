@@ -95,7 +95,7 @@ test('the guide names the real "Give me a clue" button, the warm-up and the calc
   expect(guide).not.toContain('Last time');
   expect(guide).toContain('<b>Warm-up and recap.</b>');
   expect(guide).toMatch(/<h2>The calculator<\/h2>/);
-  expect(guide).toMatch(/It starts in degrees (DEG)/);
+  expect(guide).toContain("It starts in degrees (DEG)");
   // the guide says every topic page has a calculator: so every topic page must switch it on
   if (/Every topic page has a scientific calculator/.test(guide)) {
     const missing = topicIds.filter((id) => !/<main[^>]*data-calc="scientific"/.test(source(id)));
