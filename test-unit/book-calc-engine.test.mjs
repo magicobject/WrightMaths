@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluate, calculate, formatNumber, tokenize, CalcError, BASIC, SCIENTIFIC } from '../public/js/book-calc-engine.mjs?m=39'; // same URL as book-calc.mjs uses, so both share one module instance
+import { evaluate, calculate, formatNumber, tokenize, CalcError, BASIC, SCIENTIFIC, SCIENTIFIC_RADIANS } from '../public/js/book-calc-engine.mjs?m=40'; // same URL as book-calc.mjs uses, so both share one module instance
 
 const val = (text, options) => evaluate(text, options);
 const text = (t, options) => calculate(t, options).text;
@@ -158,4 +158,17 @@ test('Ans can be followed straight by a function or another Ans', () => {
   assert.equal(val('Anssin(30)', { profile: SCIENTIFIC, ans: 5 }), 2.5);
   assert.equal(val('Ans×sin(30)', { profile: SCIENTIFIC, ans: 5 }), 2.5);
   assert.equal(val('AnsAns', { ans: 3 }), 9);
+});
+
+test('the radians profile reads angles in radians and gives inverse functions in radians', () => {
+  const rad = { profile: SCIENTIFIC_RADIANS };
+  assert.equal(text('sin(0.8)', rad), '0.7173560909');
+  assert.equal(text('sin(π)', rad), '0');
+  assert.equal(text('cos(π)', rad), '-1');
+  assert.equal(text('tan(π ÷ 4)', rad), '1');
+  assert.equal(text('atan(1)', rad), '0.7853981634');
+  assert.equal(text('asin(1) × 2', rad), '3.141592654');
+  assert.equal(text('tan(π ÷ 2)', rad), 'Cannot work that out');
+  assert.equal(text('log(1000) + 2²', rad), '7'); // everything that is not an angle is unchanged
+  assert.equal(text('sin(30)', { profile: SCIENTIFIC }), '0.5'); // degrees is still the default profile
 });

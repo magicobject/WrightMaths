@@ -85,6 +85,16 @@ The reader may be 16, tired, and new to a big idea. Write for them.
 
 `src/book/alevel/glossary.mjs`: one list for Year 1 and Year 2 together. Format and rules are in the file's header. Every term has a plain-English `def` (one sentence, plain text), at least one `example`, a `watch` where there is a common slip, and a `flip` where the idea has a reverse side. Add a picture in `src/book/alevel/term-figures.mjs` for visual terms (tangent, normal, asymptote, stationary point, radian, ...). `level` is the year the term is first needed.
 
+## The calculator
+
+Every topic page is `<main ... data-calc="scientific">` (and nothing else on the page sets `data-calc`; a test checks it). That gives the **whole page ONE calculator**: a small round calculator icon fixed at the bottom right, stacked above the Top button, which opens a floating scientific keypad. There is no calculator button under each question (that is the GCSE book's way, and it is untouched).
+
+- The page's one calculator keeps its sum while the page is open and starts closed on every visit. Nothing is stored or sent.
+- It has a **DEG | RAD** two-part switch at the top of its keypad. It starts in degrees. Questions in radians can say "set the calculator on this page to RAD", and a lesson no longer needs to teach `sin(x × 180 ÷ π)`. The engine profiles are `SCIENTIFIC` and `SCIENTIFIC_RADIANS` in `public/js/book-calc-engine.mjs`.
+- The icon never fades. It appears once the first question or worked example is on screen (so it does not sit over the title), is a 48px round icon on phones and a "Calculator" pill on wider screens, and is early in the Tab order. Top fades over clues on a phone, as before. The open keypad is a compact sheet across the bottom of a phone (the page gets bottom padding and the question in use scrolls to the top, so it stays in view), and on screens 1100px and wider the page column moves left so the keypad covers nothing.
+- A page with no `data-calc` (the hub, glossary, how-to-use) has no icon. Do not mark single questions: a question does not need its own marker, because the icon is small and out of the way. (A per-question "no calculator" marker was considered and left out; it would need a way to fade the icon while that question is on screen, and the gain is small.)
+- Code: `createCalculator(layout, { floating: true })` in `public/js/book-calc.mjs`, placed by `initToc` in `public/js/book.mjs`; styles are the `.calc-fab` and `.calc-floating` rules in `public/css/book.css`. Tests: `test/alevel-calculator.spec.ts`.
+
 ## No voice, no tracking
 
 - No Listen button, no recorded audio, no speech code reachable from an A-level page, and no `data-say` attribute. The tests fail if any appears.

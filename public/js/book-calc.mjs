@@ -8,13 +8,21 @@
 //   3. otherwise no.
 // A "Non-calculator" tag always wins.
 //
+// A-level pages are different: <main data-calc="scientific"> gives the whole page ONE calculator, opened from a small
+// round icon button fixed above the Top button (createCalculator with { floating: true }, wired up in book.mjs), and no
+// question gets its own button. It keeps its sum while the page is open and starts closed on every visit.
+//
 // Keypads: data-calc="yes" (or a Calculator tag) gives the basic keypad; data-calc="scientific" gives the
 // scientific one (sin, cos, tan and inverses, log, ln, pi, cubes, roots, x10^x, angles in degrees).
 // To add another keypad, add an entry to LAYOUTS: rows of keys, a profile from book-calc-engine.mjs,
 // optional cols, show (how an inserted piece is displayed) and note.
-import { calculate, BASIC, SCIENTIFIC } from './book-calc-engine.mjs?m=39';
+import { calculate, BASIC, SCIENTIFIC, SCIENTIFIC_RADIANS } from './book-calc-engine.mjs?m=40';
+
+/** True inside a page whose one floating calculator replaces the per-question buttons (the A-level book). */
+export const usesPageCalculator = (node) => node.closest('main[data-calc="scientific"]') !== null;
 
 export function calcAllowed(q) {
+  if (usesPageCalculator(q)) return false;
   const tag = q.querySelector(':scope > .qtext .qtag-calc')?.textContent.trim().toLowerCase();
   if (tag === 'non-calculator') return false;
   if (tag === 'calculator') return true;
@@ -83,28 +91,64 @@ const el = (tag, attrs = {}, ...kids) => {
 
 let calcUid = 0;
 
-/** Build the calculator for one question. Returns the element to place after the answer area. */
-export function createCalculator(layout = LAYOUTS.basic) {
+// The icon on the round calculator button: a calculator body, its screen and nine keys. It is decoration (the button has a label).
+const CALC_ICON = '<svg class="ic-calc" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="5" width="8" height="4" rx="1" fill="currentColor"/>'
+  + [13, 16, 19].flatMap((y) => [9, 12, 15].map((x) => `<circle cx="${x}" cy="${y}" r="1.2" fill="currentColor"/>`)).join('') + '</svg>';
+// Shown instead of the calculator while the panel is open.
+const CLOSE_ICON = '<svg class="ic-x" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+
+/**
+ * Build a calculator. Returns { root, toggle, panel }.
+ * By default it is for one question: a wide "Calculator" button and a keypad, to place after the answer area.
+ * With { floating: true } it is the page's one calculator: a small round icon button and a dialog-style panel,
+ * both fixed to the screen by CSS (.calc-fab and .calc-floating), with an RAD/DEG switch where the keypad has angles.
+ */
+export function createCalculator(layout = LAYOUTS.basic, { floating = false } = {}) {
   calcUid += 1;
   const panelId = `calc-${calcUid}`;
   let tokens = [];
   let ans = 0;
   let fresh = false; // true right after "=": the next key starts a new sum (or continues from Ans)
   let errored = false; // true after an error: the next key starts a new sum
+  let profile = layout.profile; // a floating calculator can switch to radians
 
-  const root = el('div', { class: 'q-calc' });
-  const icon = el('span', { class: 'calc-icon', 'aria-hidden': 'true', text: '🧮' });
-  const toggle = el('button', { type: 'button', class: 'btn-calc calc-toggle', 'aria-expanded': 'false', 'aria-controls': panelId }, icon, document.createTextNode(' Calculator'));
-  const panel = el('div', { class: `calc calc-${layout.cols ?? 4}col`, id: panelId, role: 'group', 'aria-label': 'Calculator', tabindex: '-1', hidden: '' });
+  const root = el('div', { class: floating ? 'calc-floating-root' : 'q-calc' });
+  const toggle = floating
+    ? el('button', { type: 'button', class: 'calc-fab', 'aria-label': 'Calculator', 'aria-expanded': 'false', 'aria-controls': panelId })
+    : el('button', { type: 'button', class: 'btn-calc calc-toggle', 'aria-expanded': 'false', 'aria-controls': panelId }, el('span', { class: 'calc-icon', 'aria-hidden': 'true', text: '🧮' }), document.createTextNode(' Calculator'));
+  if (floating) {
+    toggle.innerHTML = `${CALC_ICON}${CLOSE_ICON}<span class="calc-fab-label">Calculator</span>`; // the label shows on wide screens only (CSS)
+    toggle.title = 'Calculator';
+  }
+  // A floating panel is a dialog that does not trap focus (no aria-modal): Tab can still leave it.
+  const panel = el('div', { class: `calc calc-${layout.cols ?? 4}col${floating ? ' calc-floating' : ''}`, id: panelId, role: floating ? 'dialog' : 'group', 'aria-label': 'Calculator', tabindex: '-1', hidden: '' });
   const expr = el('div', { class: 'calc-expr', 'aria-label': 'Sum so far' });
   const result = el('output', { class: 'calc-result', 'aria-live': 'polite', 'aria-label': 'Result' });
   const pad = el('div', { class: 'calc-pad', 'data-cols': String(layout.cols ?? 4) });
   const close = el('button', { type: 'button', class: 'calc-dismiss', 'aria-label': 'Close calculator', text: 'Close' });
   const tip = el('p', { class: 'calc-tip', text: 'Then type your answer in the answer box.' });
-  const mode = layout.mode
+  let mode = layout.mode
     ? el('span', { class: 'calc-mode' }, el('span', { 'aria-hidden': 'true', text: layout.mode }), el('span', { class: 'sr-only', text: 'Angles are in degrees' }))
     : null;
-  panel.append(el('div', { class: 'calc-head' }, tip, close), el('div', { class: 'calc-screen' }, ...(mode ? [mode] : []), expr, result), pad);
+  let unitSwitch = null;
+  if (mode && floating) {
+    // DEG | RAD: two buttons, the pressed one is the unit in use. Switching clears the old result, which was worked out in the other unit.
+    unitSwitch = el('div', { class: 'calc-unit', role: 'group', 'aria-label': 'Angle unit' });
+    const halves = [['DEG', layout.profile], ['RAD', SCIENTIFIC_RADIANS]].map(([label, unit]) => {
+      const half = el('button', { type: 'button', text: label, 'aria-pressed': String(unit === profile) });
+      half.addEventListener('click', () => {
+        if (profile === unit) return;
+        profile = unit;
+        for (const other of halves) other.setAttribute('aria-pressed', String(other === half));
+        show('');
+      });
+      return half;
+    });
+    unitSwitch.append(...halves);
+    mode = null;
+  }
+  // The floating panel puts the unit switch and Close on one row (no tip), so it is as short as it can be.
+  panel.append(el('div', { class: 'calc-head' }, floating ? (unitSwitch ?? el('span')) : tip, close), el('div', { class: 'calc-screen' }, ...(mode ? [mode] : []), expr, result), pad);
   root.append(toggle, panel);
 
   const show = (text) => { result.textContent = text.replaceAll('-', '−'); };
@@ -142,7 +186,7 @@ export function createCalculator(layout = LAYOUTS.basic) {
     }
     if (k.action === 'equals') {
       if (!tokens.length) return;
-      const out = calculate(tokens.join(''), { profile: layout.profile, ans });
+      const out = calculate(tokens.join(''), { profile, ans });
       show(out.text);
       if (out.ok) { ans = out.value; fresh = true; errored = false; } else errored = true;
       return;
@@ -194,6 +238,7 @@ export function createCalculator(layout = LAYOUTS.basic) {
   }
   toggle.addEventListener('click', () => (panel.hidden ? open() : shut(false)));
   close.addEventListener('click', () => shut());
+  toggle.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !panel.hidden) shut(); });
 
   // Typed names: s-i-n presses the sin key, and so on, so typing sin30 is never silently read as 30.
   let letters = '';
