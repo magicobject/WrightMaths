@@ -684,8 +684,8 @@ test('every figure on the page exists, is used once, and every figure file entry
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
   // the question figures sit in a question, straight after the question text
-  expect(SOURCE).toMatch(/<\/p>\n      <figure class="qfig-lg">\{fig:differentiation-standard-q-exp\}/);
-  expect(SOURCE).toMatch(/<\/p>\n      <figure class="qfig-lg">\{fig:differentiation-standard-q-wave\}/);
+  expect(SOURCE).toMatch(/<\/p>\r?\n      <figure class="qfig-lg">\{fig:differentiation-standard-q-exp\}/);
+  expect(SOURCE).toMatch(/<\/p>\r?\n      <figure class="qfig-lg">\{fig:differentiation-standard-q-wave\}/);
 });
 
 test('at 320px every figure label is at least 12px tall and nothing leaves its picture', async ({ page }) => {
