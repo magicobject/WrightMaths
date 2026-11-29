@@ -9,8 +9,8 @@ import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=44';
 import { unitText, playClip, stopClip } from './book-audio.mjs?m=46';
-import { enhanceFaded } from './book-blanks.mjs?m=46';
-import { calcAllowed, layoutFor, createCalculator } from './book-calc.mjs?m=39';
+import { enhanceFaded } from './book-blanks.mjs?m=47';
+import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=40';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
 import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=39';
 
@@ -741,21 +741,28 @@ function initToc(main, after) {
 
   const top = el('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to top', text: 'Top \u2191' });
   top.hidden = true;
+  // The A-level book's one calculator: a round icon button stacked above Top, opening a floating keypad.
+  const calcRoot = usesPageCalculator(main) ? createCalculator(layoutFor(main), { floating: true }) : null;
   top.addEventListener('click', () => {
     const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
     document.querySelector('main')?.focus({ preventScroll: true });
   });
   document.body.append(top);
-  // On a phone, fade the button while it would sit on top of a clue or a message, so no text is ever hidden by it.
+  if (calcRoot) document.body.append(calcRoot.root);
+  // On a phone, fade the buttons (Top, and the calculator icon above it) while one would sit on top of a clue or a message, so no text is ever hidden by them.
+  const floaters = [top, calcRoot?.toggle].filter(Boolean);
   const dodge = () => {
-    if (top.hidden || !window.matchMedia('(max-width: 640px)').matches) { top.classList.remove('top-fade'); return; }
-    const t = top.getBoundingClientRect();
-    const covers = [...document.querySelectorAll('.rungs li, .q-feedback.oops, .q-feedback.nearly')].some((n) => {
-      const r = n.getBoundingClientRect();
-      return r.width > 0 && r.bottom > t.top && r.top < t.bottom && r.right > t.left && r.left < t.right;
-    });
-    top.classList.toggle('top-fade', covers);
+    const phone = window.matchMedia('(max-width: 640px)').matches;
+    const notes = [...document.querySelectorAll('.rungs li, .q-feedback.oops, .q-feedback.nearly')];
+    for (const button of floaters) {
+      if (button.hidden || !phone) { button.classList.remove('top-fade'); continue; }
+      const t = button.getBoundingClientRect();
+      button.classList.toggle('top-fade', notes.some((n) => {
+        const r = n.getBoundingClientRect();
+        return r.width > 0 && r.bottom > t.top && r.top < t.bottom && r.right > t.left && r.left < t.right;
+      }));
+    }
   };
   let dodgeQueued = false;
   const queueDodge = () => { if (!dodgeQueued) { dodgeQueued = true; window.requestAnimationFrame(() => { dodgeQueued = false; dodge(); }); } };

@@ -467,6 +467,24 @@ footer li a{display:inline-block;padding:.45rem .25rem;}
 /* The floating Top button would cover the right-hand keys on a phone. */
 body:has(.calc:not([hidden])) .to-top{display:none;}
 
+/* The A-level book has ONE calculator for the page: a round icon button stacked above the Top button (whose own place is
+   14px from the bottom, or 150px on a phone, clear of the sticky Check bar), opening a floating panel. Colours: white on
+   navy 15.7:1 (and navy on white once open). Both fade over clues with the Top button (see dodge() in book.mjs). */
+.calc-fab{position:fixed;right:14px;bottom:72px;z-index:70;display:grid;place-items:center;box-sizing:border-box;width:48px;height:48px;padding:0;border:2px solid var(--navy);border-radius:50%;background:var(--navy);color:var(--white);box-shadow:var(--shadow);cursor:pointer;}
+.calc-fab:hover{background:var(--navy-mid);}
+.calc-fab[aria-expanded="true"]{background:var(--white);color:var(--navy);}
+.calc-fab.top-fade{opacity:0;pointer-events:none;}
+.calc-fab.top-fade:focus-visible{opacity:1;pointer-events:auto;}
+.calc.calc-floating{position:fixed;right:14px;bottom:130px;z-index:90;box-sizing:border-box;width:min(340px,calc(100vw - 28px));max-width:none;max-height:calc(100vh - 146px);max-height:calc(100dvh - 146px);margin:0;overflow-y:auto;overscroll-behavior:contain;box-shadow:var(--shadow);}
+.calc-floating .calc-expr{padding-left:56px;}
+.calc-mode-switch{box-sizing:border-box;min-width:44px;min-height:32px;padding:0 8px;border:2px solid var(--navy-mid);border-radius:8px;background:var(--white);color:var(--navy);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;}
+.calc-mode-switch:hover{background:var(--paper);}
+/* On a phone the panel is a sheet across the bottom of the screen (it covers the buttons, and has its own Close key). */
+@media (max-width:640px){
+  .calc-fab{bottom:208px;}
+  .calc.calc-floating{left:8px;right:8px;bottom:8px;width:auto;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);}
+}
+
 /* ---------- print: everything open, no controls ---------- */
 @media print{
   .qtable-wide{overflow:visible;}
@@ -475,7 +493,7 @@ body:has(.calc:not([hidden])) .to-top{display:none;}
   .site-header,footer,.hero-actions,.q-form,.q-help,.btn,.g-tools,[data-reset-progress],.crumbs{display:none !important;}
   .js .q .ladder,.js .q .solution{display:none !important;}
   .js .print-answers .q .solution{display:block !important;}
-  .fast-route,.toc,.to-top,.listen,.sym-row,.timed-panel,.q-calc{display:none !important;}
+  .fast-route,.toc,.to-top,.listen,.sym-row,.timed-panel,.q-calc,.calc-floating-root{display:none !important;}
   .book section{padding:14px 0;}
   .q,.worked,.key{box-shadow:none;break-inside:avoid;}
   .term{background:none;}

@@ -819,9 +819,8 @@ test('no two labels in a figure are closer than 4px, at phone width', async ({ p
 
 test('the scientific calculator is offered on the page', async ({ page }) => {
   await page.goto('/courses/a-level/trig-graphs.html');
-  const q = page.locator('.q').first();
-  await q.locator('.calc-toggle').click();
-  await expect(q.getByRole('button', { name: 'sin, sine', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Calculator', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'sin, sine', exact: true })).toBeVisible();
 });
 
 test('the exact-value multiple choice shows its options with the root sign and a slash, not words', async ({ page }) => {
