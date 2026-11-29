@@ -290,7 +290,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graphs of sin h over h and cos h minus 1 over h, near h = 0',
-      desc: 'Two curves drawn for h between about minus 3.4 and 3.4, with a gap at h = 0 where neither is defined. The solid curve y = sin h / h is a smooth hump that rises towards the open point (0, 1) from both sides. The dashed curve y = (cos h - 1) / h falls steadily through the open point (0, 0). As h gets close to 0 the first curve gets close to 1 and the second gets close to 0.',
+      desc: 'Two curves drawn for h between about minus 3.4 and 3.4, with a gap at h = 0 where neither is defined. The solid curve y = sin h / h is a smooth hump that rises towards the open point (0, 1) from both sides. The dashed curve y = (cos h - 1) / h is a wave: it rises to a top near h = -2.3, falls through the open point (0, 0) to a bottom near h = 2.3, then turns back up. As h gets close to 0 the first curve gets close to 1 and the second gets close to 0.',
     });
   },
 
