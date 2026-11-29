@@ -16,9 +16,9 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Arithmetic sequences and series</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="sequences.html">Sequences and recurrence relations</a>. An arithmetic sequence is the sequence whose recurrence relation is {m:u_(n+1)=u_n+d}: the same number is added each time. The page uses the notation {m:u_n}, the idea that a position is a positive whole number, and finding terms from a rule, all from that topic. Lesson 5 solves quadratic equations with the methods in <a href="quadratics.html">Quadratics</a>. The warm-up shows you where to look if you have forgotten any of it. No angles appear on this page, so degrees and radians are not needed.</p></div>
-    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. A formula marked <b>[Given]</b> is on the sheet, so you must know how to use it. The nth term of an arithmetic sequence is <b>[Learn]</b>. The two formulae for the sum of an arithmetic series are <b>[Given]</b>: check your own board&rsquo;s formula sheet to be sure. The sum of the first n whole numbers is <b>[Learn]</b>, and you can rebuild it from the sum formula. The proof of the sum formula is named in the AQA and Edexcel specifications, so be ready to write it out.</p></div>
-    <div class="key"><p><b>How to type your answers.</b> A single number is typed like 43 or -7. A list of two numbers is typed like 4,5. A fraction is typed like 3/4. Money is typed in pounds, like 570 or 12.50. For an expression in n, type only the expression, like 5n-1.</p></div>
+    <div class="key"><p>This page builds on <a href="sequences.html">Sequences and recurrence relations</a>. An arithmetic sequence is the sequence whose recurrence relation is {m:u_(n+1)=u_n+d}: the same number is added each time. The page uses the notation {m:u_n}, the idea that a position is a positive whole number, and finding terms from a rule, all from that topic. Lesson 5 solves quadratic equations with the methods in <a href="quadratics.html">Quadratics</a>. The warm-up shows you where to look if you have forgotten any of it. No trigonometry appears on this page, so you do not need to choose between degrees and radians.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. A formula marked <b>[Given]</b> is on the sheet, so you must know how to use it. The nth term of an arithmetic sequence is <b>[Learn]</b>. The two formulae for the sum of an arithmetic series are <b>[Given]</b>: check your own board&rsquo;s formula sheet to be sure. The sum of the whole numbers from 1 to n is <b>[Learn]</b>, and you can rebuild it from the sum formula. The proof of the sum formula is named in the Edexcel specification, and any board can ask you to prove it, so be ready to write it out.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> A single number is typed like 43 or -7. A list of two numbers is typed like 4,5. A fraction is typed like 3/4. Money is typed in pounds, like 570 or 12.50. For an expression in n, type only the expression, like 5n-1. Type only the number, not S_10 = or u_n =. Type large numbers without spaces, like 13467 or 13,467.</p></div>
   </div>
 </section>
 
@@ -85,7 +85,7 @@
     <div class="key">
       <p><b>Key idea:</b> the nth term of an arithmetic sequence. <b>[Learn]</b></p>
       <ul class="tick">
-        <li>A sequence is arithmetic when {m:u_(n+1)-u_n} is the same number d for every {m:n >= 1}. One difference is not enough: check at least three terms.</li>
+        <li>A sequence is arithmetic when {m:u_(n+1)-u_n} is the same number d for every {m:n >= 1}. One difference is not enough: check the difference between every pair of neighbouring terms you are given.</li>
         <li>The nth term is {m:u_n=a+(n-1)d}, where a is the first term, d is the common difference and n is a positive whole number. Put {m:n=1} to check: you must get a.</li>
         <li>It is {m:(n-1)d} and not {m:nd}, because there is one fewer step than the position number.</li>
         <li>If {m:d > 0} the sequence is increasing. If {m:d < 0} it is decreasing. If {m:d=0} every term is the same.</li>
@@ -222,7 +222,7 @@
       <ul class="tick">
         <li>To test whether k is a term, solve {m:a+(n-1)d=k} for n. When {m:d != 0}, k is a term only if n is a positive whole number.</li>
         <li>A finite arithmetic sequence has first term a, last term l and common difference d. Its number of terms is {m:n=frac(l-a, d)+1}. The fraction counts the steps, and there is one more term than there are steps.</li>
-        <li>To find the first term greater than a value, solve the inequality for n and take the next whole number above the answer. If the boundary value is itself a term, it is not greater than the boundary, so the answer is the term after it.</li>
+        <li>When {m:d > 0}, to find the first term greater than a value, solve the inequality for n and take the next whole number above the answer. If the boundary value is itself a term, it is not greater than the boundary, so the answer is the term after it.</li>
         <li>If you divide both sides of an inequality by a negative number, the inequality sign reverses.</li>
         <li>Three numbers x, y and z are consecutive terms of an arithmetic sequence when {m:y-x=z-y}. Equivalently, the middle term is the {term:arithmetic-mean} of the other two: {m:y=frac(x+z, 2)}.</li>
       </ul>
@@ -353,7 +353,7 @@
         <li>{m:S_n=frac(n, 2)(a+l)}, where l is the {term:last-term}, {m:l=a+(n-1)d}. Use this form when you know the first and the last term.</li>
         <li>Both formulae work for any run of n consecutive terms of an arithmetic sequence: take a as the first term of the run and l as its last term.</li>
         <li>If you do not know n, find it first: {m:n=frac(l-a, d)+1}.</li>
-        <li>If the nth term is a rule such as {m:u_n=3n+2}, the sequence is arithmetic, and d is the number in front of n.</li>
+        <li>If the nth term is a linear rule, a number times n plus a number, such as {m:u_n=3n+2}, the sequence is arithmetic, and d is the number in front of n.</li>
         <li>Do not forget the halving. The formula has {m:frac(n, 2)}, and the number of terms n is a positive whole number.</li>
       </ul>
     </div>
@@ -366,7 +366,7 @@
         <li>Divide by 2: {m:S_n=frac(n, 2)(a+l)}. Then put in {m:l=a+(n-1)d}: {m:S_n=frac(n, 2)(2a+(n-1)d)}.</li>
       </ol>
       <p>Every column adds to the same total because one place along the first line adds d, and one place along the second line takes away d, so the total of a column does not change.</p>
-      <p>The sum of the first n whole numbers is the case {m:a=1}, {m:d=1} and {m:l=n}. It gives {m:1+2+3+"..."+n=frac(n(n+1), 2)}. Lesson 4 uses this result.</p>
+      <p>The sum of the whole numbers from 1 to n is the case {m:a=1}, {m:d=1} and {m:l=n}. It gives {m:1+2+3+"..."+n=frac(n(n+1), 2)}. Lesson 4 uses this result.</p>
     </div>
     <div class="worked">
       <h3>Worked example: using a and d</h3>
@@ -490,13 +490,13 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Sigma notation and the sum of the first n whole numbers</h2>
+    <h2>4. Sigma notation and the sum of the whole numbers from 1 to n</h2>
     <p>The Greek capital letter sigma, &Sigma;, means &ldquo;add up&rdquo;. Writing a sum with it is called {term:sigma-notation}. The number below sigma is the first value of r, and the number above is the last. The expression after sigma says what to add. So {m:sum(r=1, 4) 2r} means: put {m:r=1}, 2, 3 and 4 in turn into {m:2r}, and add. The sum is {m:2+4+6+8=20}.</p>
     <p>The letter r is the {term:summation-index}. It is only a counter, and the answer does not contain it. The number of terms is the top number minus the bottom number, plus 1. In {m:sum(r=3, 6) 2r} there are {m:6-3+1=4} terms.</p>
-    <p>One sum is used so often that it has its own result: the {term:natural-number-sum|sum of the first n whole numbers}. The picture shows why it is {m:frac(n(n+1), 2)}.</p>
+    <p>One sum is used so often that it has its own result: the {term:natural-number-sum|sum of the whole numbers from 1 to n}. The picture shows why it is {m:frac(n(n+1), 2)}.</p>
     <figure class="figure-lg">{fig:series-arithmetic-staircase}<figcaption>Look at the five columns. The plain bars are the numbers 1 to 5, and the hatched bars are the same numbers in reverse. Every column is 6 tall, so the two staircases make a rectangle that is 5 wide and 6 tall, with 30 squares. One staircase is half of that: {m:1+2+3+4+5=frac(5*6, 2)=15}.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> sigma notation. <b>[Learn]</b> the sum of the first n whole numbers.</p>
+      <p><b>Key idea:</b> sigma notation. <b>[Learn]</b> the sum of the whole numbers from 1 to n.</p>
       <ul class="tick">
         <li>{m:sum(r=k, n)f(r)} means {m:f(k)+f(k+1)+"..."+f(n)}. It has {m:n-k+1} terms, for whole numbers k and n with {m:k <= n}.</li>
         <li>A constant c does not change as r changes, so {m:sum(r=1, n)c=nc}. There are n terms, and each is c.</li>
@@ -514,7 +514,7 @@
         <li>The sum is {m:2+5+8+11+14=40}.</li>
         <li>Check: this is an arithmetic series with {m:a=2}, {m:d=3} and {m:n=5}, and {m:frac(5, 2)(4+12)=40}.</li>
       </ol>
-      <!-- The picture above the Key idea box shows the sum of the first five whole numbers: the same idea with a simpler rule. -->
+      <!-- The picture above the Key idea box shows the sum of the whole numbers from 1 to 5: the same idea with a simpler rule. -->
     </div>
     <div class="worked">
       <h3>Worked example: splitting a sum</h3>
@@ -556,13 +556,13 @@
         <li>Put over a common denominator: {m:frac(5n^2+5n-4n, 2)=frac(5n^2+n, 2)}.</li>
         <li>So the sum is {m:frac(n(5n+1), 2)}. Check with {m:n=4}: the terms are 3, 8, 13 and 18, which add to 42, and {m:frac(4*21, 2)=42}.</li>
       </ol>
-      <!-- No figure: this example is algebra with the sum of the first n whole numbers. -->
+      <!-- No figure: this example is algebra with the sum of the whole numbers from 1 to n. -->
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Evaluate {m:sum(r=1, 30)(2r+1)}.</p>
       <ol class="steps">
-        <li>The sum of the first 30 whole numbers is {m:frac(30*31, 2)=}<span class="blank" data-answers="465">___</span>.</li>
+        <li>The sum of the whole numbers from 1 to 30 is {m:frac(30*31, 2)=}<span class="blank" data-answers="465">___</span>.</li>
         <li>Double that total, and then add the 30 ones: <span class="blank" data-answers="960">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:sum(r=1, 30)(2r+1)=2*465+30=930+30=960}.</p></details>
@@ -587,7 +587,7 @@
     </div>
     <div class="q" data-answers="820" data-mode="value">
       <p class="qtext">Work out {m:sum(r=1, 40)r}.</p>
-      <ol class="ladder"><li>Use the sum of the first n whole numbers with {m:n=40}.</li><li>The second factor is {m:n+1}.</li></ol>
+      <ol class="ladder"><li>Use the sum of the whole numbers from 1 to n with {m:n=40}.</li><li>The second factor is {m:n+1}.</li></ol>
       <ul class="wrong">
         <li data-if="1640">You left out the halving. The result is {m:frac(n(n+1), 2)}.</li>
         <li data-if="800">You used {m:frac(40*40, 2)}. The second factor is {m:n+1}, which is 41.</li>
@@ -625,13 +625,13 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Using sums to find unknowns</h2>
-    <p>Many sum questions give you a total and ask for something else: the number of terms, the first term or the common difference. You put what you know into the sum formula, and solve. When the unknown is n, the equation is a quadratic in n, because {m:S_n=frac(n, 2)(2a+(n-1)d)} has n multiplied by another bracket containing n.</p>
+    <p>Many sum questions give you a total and ask for something else: the number of terms, the first term or the common difference. You put what you know into the sum formula, and solve. When the unknown is n and {m:d != 0}, the equation is a quadratic in n, because {m:S_n=frac(n, 2)(2a+(n-1)d)} has n multiplied by another bracket containing n.</p>
     <p>The sums {m:S_1}, {m:S_2}, {m:S_3}, &hellip; of an arithmetic series are themselves a list of numbers, which you can plot. The picture shows the sums of 3 + 7 + 11 + &hellip;, with a dashed line at 60.</p>
     <figure class="figure-lg">{fig:series-arithmetic-sums}<figcaption>Look at the dots at {m:n=5} and {m:n=6}. The dot at {m:n=5} has height 55, which is below the dashed line {m:y=60}. The dot at {m:n=6} has height 78, which is above it. All the terms are positive, so each sum is bigger than the one before, and {m:n=6} is the first time the sum is more than 60.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> finding unknowns from a sum.</p>
       <ul class="tick">
-        <li>Putting a given total T into {m:S_n=frac(n, 2)(2a+(n-1)d)} gives a quadratic equation in n. Solve it by factorising or with the quadratic formula. A number of terms is a positive whole number, so reject a negative or fractional root.</li>
+        <li>Putting a given total T into {m:S_n=frac(n, 2)(2a+(n-1)d)} gives a quadratic equation in n (when {m:d != 0}). Solve it by factorising or with the quadratic formula. A number of terms is a positive whole number, so reject a negative or fractional root.</li>
         <li>If you know two facts about a and d, write two equations and solve them together. The sum formula gives an equation in a and d when you know n and {m:S_n}.</li>
         <li>To find the least n for which {m:S_n > T}, solve {m:S_n=T}. Then work out {m:S_n} for the two whole numbers either side of the root. This works when every term is positive, because then each sum is bigger than the one before.</li>
         <li>The sum of the terms from the p-th to the q-th is {m:S_q-S_(p-1)}. Take away the terms before the p-th, which are the first {m:p-1} terms.</li>
@@ -701,6 +701,7 @@
     <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">How many terms of the arithmetic series {m:7+10+13+"..."} must be added to make 205? Type only the value of n.</p>
       <ol class="ladder"><li>Write {m:S_n} with {m:a=7} and {m:d=3}, and set it equal to 205. This gives a quadratic equation in n.</li><li>Factorise, and decide which root can be a number of terms.</li></ol>
+      <ul class="wrong"><li data-if="10 or -41/3;10 or -13.67;10 or -13.7">A number of terms is a positive whole number, so reject {m:n=-frac(41, 3)}. The answer is one value of n.</li></ul>
       <div class="solution"><p>{m:S_n=frac(n, 2)(14+3(n-1))=frac(n(3n+11), 2)}. Set it equal to 205: {m:3n^2+11n=410}, so {m:3n^2+11n-410=0}, which factorises as {m:(3n+41)(n-10)=0}. So {m:n=10} or {m:n=-frac(41, 3)}. A number of terms is a positive whole number, so {m:n=10}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
@@ -928,7 +929,7 @@
     </div>
     <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">Given that {m:sum(r=1, n)(3r+1)=175}, find the value of n. Type only the value of n.</p>
-      <ol class="ladder"><li>Split the sum: {m:sum(r=1, n)(3r+1)=3*sum(r=1, n)r+n}. Use the sum of the first n whole numbers.</li><li>Clear the fraction, collect the terms, and solve the quadratic equation in n.</li></ol>
+      <ol class="ladder"><li>Split the sum: {m:sum(r=1, n)(3r+1)=3*sum(r=1, n)r+n}. Use the sum of the whole numbers from 1 to n.</li><li>Clear the fraction, collect the terms, and solve the quadratic equation in n.</li></ol>
       <div class="solution"><p>{m:sum(r=1, n)(3r+1)=frac(3n(n+1), 2)+n=frac(3n^2+5n, 2)}. Set it equal to 175: {m:3n^2+5n-350=0}, which factorises as {m:(3n+35)(n-10)=0}. So {m:n=10}, because the other root is negative.</p></div>
     </div>
   </div>
@@ -1083,11 +1084,11 @@
       </div>
     </div>
     <div class="q" data-answers="14" data-mode="value" data-marks="5">
-      <p class="qtext">[5 marks] Company A pays &pound;22 000 in year 1, and the pay rises by &pound;1500 each year. Company B pays &pound;25 000 in year 1, and the pay rises by &pound;1000 each year. Find the least number of years n for which the total pay from company A over n years is greater than the total pay from company B over n years.</p>
+      <p class="qtext">[5 marks] Company A pays &pound;22 000 in year 1, and the pay rises by &pound;1500 each year. Company B pays &pound;25 000 in year 1, and the pay rises by &pound;1000 each year. Find the least number of years n for which the total pay from company A over n years is greater than the total pay from company B over n years. Type only the value of n.</p>
       <ol class="ladder"><li>Write the total for each company with the sum formula, and simplify each one.</li><li>Form the difference of the two totals and factorise it. Check the boundary value.</li></ol>
       <ul class="wrong"><li data-if="13">At {m:n=13} the two totals are equal, both &pound;403 000, so A is not greater. The least n for which A is greater is the next whole number.</li></ul>
       <div class="solution">
-        <p>Company A: {m:frac(n, 2)(44000+1500(n-1))=750n^2+21250n}. Company B: {m:frac(n, 2)(50000+1000(n-1))=500n^2+24500n}. The difference is {m:250n^2-3250n=250n(n-13)}. This is positive when {m:n > 13}. At {m:n=13} the totals are equal, so the least n is 14.</p>
+        <p>Company A: {m:frac(n, 2)(44000+1500(n-1))=750n^2+21250n}. Company B: {m:frac(n, 2)(50000+1000(n-1))=500n^2+24500n}. The difference is {m:250n^2-3250n=250n(n-13)}. This is positive when {m:n > 13}. At {m:n=13} the totals are equal, so the least n is 14. At {m:n=14} the total from A is &pound;3500 more than the total from B.</p>
         <ul class="markscheme">
           <li><b>M1</b> for a sum formula for company A</li>
           <li><b>M1</b> for a sum formula for company B</li>
@@ -1121,7 +1122,7 @@
       <li><b>The nth term takes n &minus; 1 steps.</b> The first term is already in place, so reaching the nth term takes {m:n-1} steps of size d. That is why the formula is {m:a+(n-1)d}, and why putting {m:n=1} gives a.</li>
       <li><b>Reverse and add works because every column has the same total.</b> In the first line you move one place right and add d. In the second line the same place is one place from the other end, and you take away d. The two changes cancel, so every column adds to {m:a+l}.</li>
       <li><b>The sum has a half in it because the proof counts every term twice.</b> The two lines together hold each term twice, so they total {m:n(a+l)}. One copy of the series is half of that.</li>
-      <li><b>{m:S_n} is a quadratic in n.</b> Multiplying out gives {m:S_n=frac(d, 2)n^2+(a-frac(d, 2))n}. There is no constant term, because the sum of no terms is 0. This is why problems about the number of terms lead to quadratic equations, with two roots to test.</li>
+      <li><b>{m:S_n} is a quadratic in n when {m:d != 0}.</b> Multiplying out gives {m:S_n=frac(d, 2)n^2+(a-frac(d, 2))n}. There is no constant term, because the sum of no terms is 0. This is why problems about the number of terms lead to quadratic equations, with two roots to test.</li>
       <li><b>A single term comes from two totals.</b> {m:S_n} contains the terms up to the nth, and {m:S_(n-1)} contains the terms up to the one before. The difference is the nth term. This works for {m:n >= 2}, and {m:u_1=S_1}.</li>
       <li><b>A sum in sigma notation splits because addition can be regrouped.</b> {m:sum(r=1, n)(pr+q)} is p times the sum of the r values, plus q added n times. The constant is added once for every term.</li>
       <li><b>A model is an arithmetic sequence chosen for a purpose.</b> What the terms stand for, how many steps there are and where the numbers stop making sense are all part of the answer.</li>
@@ -1151,14 +1152,14 @@
       <li><label><input type="checkbox"> find the number of terms in a finite arithmetic sequence</label></li>
       <li><label><input type="checkbox"> use the sum formulae, in both forms, to find a total</label></li>
       <li><label><input type="checkbox"> write out the proof of the sum formula</label></li>
-      <li><label><input type="checkbox"> read and write sigma notation, and use the sum of the first n whole numbers</label></li>
+      <li><label><input type="checkbox"> read and write sigma notation, and use the sum of the whole numbers from 1 to n</label></li>
       <li><label><input type="checkbox"> find n, a or d from a given total, and reject a root that is not a number of terms</label></li>
       <li><label><input type="checkbox"> find a term from two sums, and a sum of terms from one position to another</label></li>
       <li><label><input type="checkbox"> build an arithmetic model, and say where the model stops being sensible</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>Everything on this page prepares for Further Pure and for university. In Further Pure, you prove formulae for sums by proof by induction, and you find sums of squares and cubes, such as the sum of the first n squares, which is not an arithmetic series. At university, a series that goes on for ever is studied in analysis. An arithmetic series with infinitely many terms never settles on a total, unless every term is 0. The next topic, geometric sequences and series, adds up repeated multiplying, and it is the case where an infinite series can settle on a total.</p>
+    <p>Everything on this page prepares for Further Pure and for university. In Further Pure, you prove formulae for sums by proof by induction, and you find sums of squares and cubes, such as the sum of the first n squares, which is not an arithmetic series. At university, a series that goes on for ever is studied in analysis. An arithmetic series with infinitely many terms never settles on a total, unless every term is 0. The next topic, geometric sequences and series, adds up repeated multiplying, and there you meet infinite series that do settle on a total.</p>
     {unlocks}
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
   </div>

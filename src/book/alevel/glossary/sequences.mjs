@@ -309,7 +309,7 @@ export const TERMS = [
   },
   {
     id: 'arithmetic-mean', term: 'Arithmetic mean', strand: 'al-sequences', level: 'Y2', aka: ['mean of two numbers', 'half way number'],
-    def: 'The number half way between two numbers: add them and halve. In an arithmetic sequence, each term is the arithmetic mean of the term before it and the term after it.',
+    def: 'The number half way between two numbers: add them and halve. In an arithmetic sequence, each term after the first is the mean of the terms either side of it.',
     example: [
       'The arithmetic mean of 7 and 15 is {m:frac(7 + 15, 2) = 11}.',
       'In 7, 11, 15 the middle term is the mean of the other two. So if {m:x}, {m:2x + 1} and {m:5x - 4} are in this order in an arithmetic sequence, then {m:2x + 1 = frac(x + 5x - 4, 2)}.',
@@ -329,7 +329,7 @@ export const TERMS = [
     see: ['arithmetic-series', 'natural-number-sum'],
   },
   {
-    id: 'natural-number-sum', term: 'Sum of the first n whole numbers', strand: 'al-sequences', level: 'Y2', aka: ['sum of natural numbers', 'triangular number', 'Gauss sum'],
+    id: 'natural-number-sum', term: 'Sum of the whole numbers from 1 to n', strand: 'al-sequences', level: 'Y2', aka: ['sum of natural numbers', 'triangular number', 'Gauss sum'],
     def: 'The total of 1, 2, 3 and so on up to n, which is n times (n + 1), divided by 2.',
     example: [
       '{m:1 + 2 + 3 + 4 + 5 = frac(5*6, 2) = 15}.',

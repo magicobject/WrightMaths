@@ -160,7 +160,7 @@ const CHECKS: Check[] = [
   { find: 'Work out sum(r=5, 15)r', answer: s(SIGMA(5, 15, (r) => r)), slips: [{ value: s(SIGMA(1, 15, (r) => r) - SIGMA(1, 5, (r) => r)), says: /took away the sum from 1 to 5/ }, { value: s(SIGMA(1, 15, (r) => r)), says: /sum from r=1 to 15/ }] },
   { find: 'Work out sum(r=1, 20)(5r-2)', answer: s(SIGMA(1, 20, (r) => 5 * r - 2)), slips: [{ value: s(5 * SIGMA(1, 20, (r) => r) - 2), says: /took 2 away only once/ }] },
   // 5. using sums to find unknowns
-  { find: 'must be added to make 205', answer: s(firstN((n) => sumFirst(7, 3, n) === 205)) },
+  { find: 'must be added to make 205', answer: s(firstN((n) => sumFirst(7, 3, n) === 205)), slips: [{ value: '10 or -41/3', says: /reject n=-frac\(41, 3\)/ }, { value: '10 or -13.67', says: /reject n=-frac\(41, 3\)/ }, { value: '10 or -13.7', says: /reject n=-frac\(41, 3\)/ }] },
   { find: 'the sum of its first 5 terms is 70. Find the common difference', answer: s(solve((d) => sumFirst(6, d, 5) - 70)[0]), slips: [{ value: s(solve((d) => 5 * (2 * 6 + 4 * d) - 70)[0]), says: /left out the halving/ }] },
   { find: 'find the least value of n for which S_n > 1000', answer: s(firstN((n) => sumFirst(5, 3, n) > 1000)), slips: [{ value: s(Math.floor(solve((n) => sumFirst(5, 3, 1) * 0 + (n / 2) * (2 * 5 + (n - 1) * 3) - 1000, 0, 60)[0])), says: /rounded the root 24.68 down/ }] },
   { find: 'Find the sum of the 11th to the 20th terms', answer: s(total(terms(2, 3, 20).slice(10))), slips: [{ value: s(sumFirst(2, 3, 20) - sumFirst(2, 3, 11)), says: /took away S_11/ }] },
@@ -587,6 +587,9 @@ test('the numbers worked in the lessons are right', () => {
   expect(sumFirst(1, 2, 7)).toBe(49);
   for (const n of [1, 2, 3, 9, 25]) expect(sumFirst(1, 2, n)).toBe(n * n);
   expect(SIGMA(1, 20, (r) => 5 * r + 3)).toBe(1110);
+  // exam pay question: at n = 14, A is 3500 more than B; and the quadratic 3n^2+11n-410 has the roots 10 and -41/3
+  expect(pay(22000, 1500, 14) - pay(25000, 1000, 14)).toBe(3500);
+  expect(solve((n) => 3 * n * n + 11 * n - 410)).toEqual([-13.666667, 10]);
 });
 
 // ---------- the general rules, pinned with the maths behind them (brute force over many sequences) ----------
@@ -674,7 +677,12 @@ test('the general rules on the page are true, and each rule sentence is on the p
   expect(sumFirst(0, 0, 100000)).toBe(0);
   // each rule sentence is on the page, with its condition
   const rules = [
-    'A sequence is arithmetic when u_(n+1)-u_n is the same number d for every n >= 1. One difference is not enough: check at least three terms.',
+    'A sequence is arithmetic when u_(n+1)-u_n is the same number d for every n >= 1. One difference is not enough: check the difference between every pair of neighbouring terms you are given.',
+    'When d > 0, to find the first term greater than a value, solve the inequality for n and take the next whole number above the answer.',
+    'If the nth term is a linear rule, a number times n plus a number, such as u_n=3n+2, the sequence is arithmetic, and d is the number in front of n.',
+    'When the unknown is n and d != 0, the equation is a quadratic in n',
+    'gives a quadratic equation in n (when d != 0).',
+    'S_n is a quadratic in n when d != 0.',
     'The nth term is u_n=a+(n-1)d, where a is the first term, d is the common difference and n is a positive whole number. Put n=1 to check: you must get a.',
     'It is (n-1)d and not nd, because there is one fewer step than the position number.',
     'If d > 0 the sequence is increasing. If d < 0 it is decreasing. If d=0 every term is the same.',
@@ -1115,7 +1123,7 @@ test('no figure text leaves its picture', async ({ page }) => {
 
 // ---------- the page as a whole ----------
 test('the page keeps to its scope: arithmetic sequences and series, sigma notation and the sum of whole numbers, and nothing from later topics in the lessons', () => {
-  const text = plain(SOURCE.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<p class="where-use">[\s\S]*?<\/p>/, ' ').replace(/<h2>Where this goes next<\/h2>\s*<p>[\s\S]*?<\/p>/, ' ').replace(/<p class="lead">[\s\S]*?<\/p>/, ' ').replace('No angles appear on this page, so degrees and radians are not needed.', ' '));
+  const text = plain(SOURCE.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<p class="where-use">[\s\S]*?<\/p>/, ' ').replace(/<h2>Where this goes next<\/h2>\s*<p>[\s\S]*?<\/p>/, ' ').replace(/<p class="lead">[\s\S]*?<\/p>/, ' ').replace('No trigonometry appears on this page, so you do not need to choose between degrees and radians.', ' '));
   expect(text).not.toMatch(/geometric|common ratio|sum to infinity|binomial|induction|derivative|dy\/dx|differentiat|integrat|radian|newton|modulus|arcsin|logarithm|\bln\b|sum of squares|r\^2|r\^3|cubes/i);
   expect(SOURCE).not.toMatch(/data-calc="(?!scientific)/);
   expect(SOURCE.match(/data-calc=/g)?.length).toBe(1);
@@ -1130,7 +1138,7 @@ test('the page keeps to its scope: arithmetic sequences and series, sigma notati
 
 test('the page has six numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
   const lessons = SOURCE.split('<section').filter((sec) => /<h2>\d+\./.test(sec));
-  expect(lessons.map((sec) => /<h2>([^<]*)<\/h2>/.exec(sec)![1])).toEqual(['1. Arithmetic sequences and the nth term', '2. Using the nth term: positions, number of terms and unknowns', '3. The sum of an arithmetic series', '4. Sigma notation and the sum of the first n whole numbers', '5. Using sums to find unknowns', '6. Modelling with arithmetic sequences']);
+  expect(lessons.map((sec) => /<h2>([^<]*)<\/h2>/.exec(sec)![1])).toEqual(['1. Arithmetic sequences and the nth term', '2. Using the nth term: positions, number of terms and unknowns', '3. The sum of an arithmetic series', '4. Sigma notation and the sum of the whole numbers from 1 to n', '5. Using sums to find unknowns', '6. Modelling with arithmetic sequences']);
   for (const sec of lessons) {
     const name = /<h2>([^<]*)<\/h2>/.exec(sec)?.[1];
     expect(sec, `${name}: a Key idea box`).toContain('class="key"');
@@ -1211,15 +1219,19 @@ test('the formula markers and the board notes are the ones the syllabus supports
   expect(text).toContain('A formula marked [Learn] is not on the exam formula sheet, so you must remember it. A formula marked [Given] is on the sheet, so you must know how to use it.');
   expect(text).toContain('The nth term of an arithmetic sequence is [Learn].');
   expect(text).toContain('The two formulae for the sum of an arithmetic series are [Given]: check your own board\'s formula sheet to be sure.');
-  expect(text).toContain('The sum of the first n whole numbers is [Learn], and you can rebuild it from the sum formula.');
-  expect(text).toContain('The proof of the sum formula is named in the AQA and Edexcel specifications, so be ready to write it out.');
+  expect(text).toContain('The sum of the whole numbers from 1 to n is [Learn], and you can rebuild it from the sum formula.');
+  expect(text).toContain('The proof of the sum formula is named in the Edexcel specification, and any board can ask you to prove it, so be ready to write it out.');
   expect(text).toContain('Key idea: the nth term of an arithmetic sequence. [Learn]');
   expect(text).toContain('Key idea: the sum of an arithmetic series. [Given] Check your own board\'s formula sheet to be sure.');
-  expect(text).toContain('Key idea: sigma notation. [Learn] the sum of the first n whole numbers.');
+  expect(text).toContain('Key idea: sigma notation. [Learn] the sum of the whole numbers from 1 to n.');
   // the rebuild claim is true: a = 1, d = 1 and l = n give n(n+1)/2
   for (const n of [1, 2, 9, 50]) expect(total(terms(1, 1, n))).toBe((n / 2) * (1 + n));
   // no board is named for content that is the same for every board, apart from the two sentences above
   expect(text).not.toMatch(/\[(?:AQA|Edx|OCR|MEI)\]/);
+  // the hexagon question uses degrees, so the page does not claim that no angles appear
+  expect(text).not.toContain('No angles appear');
+  expect(text).toContain('No trigonometry appears on this page, so you do not need to choose between degrees and radians.');
+  expect(text).toContain('Type only the number, not S_10 = or u_n =. Type large numbers without spaces, like 13467 or 13,467.');
 });
 
 test('multiple-choice options are plain text: no maths markup and no spoken fractions', () => {
