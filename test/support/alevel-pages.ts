@@ -48,6 +48,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/binomial-general.html', titleContains: 'Binomial expansion', heading: /^Binomial expansion \(fractional and negative powers\)$/ },
   { path: '/courses/a-level/differentiation-standard.html', titleContains: 'Differentiating standard functions', heading: /^Differentiating standard functions$/ },
   { path: '/courses/a-level/parametric.html', titleContains: 'Parametric equations', heading: /^Parametric equations$/ },
+  { path: '/courses/a-level/iteration.html', titleContains: 'Iterative methods and Newton', heading: /^Iterative methods and Newton.Raphson$/ },
 ];
 
 export const ALEVEL_PAGES: BookPage[] = [...ALEVEL_HUB_PAGES, ...ALEVEL_TOPICS];

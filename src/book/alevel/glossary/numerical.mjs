@@ -142,7 +142,7 @@ export const TERMS = [
       '{m:x_(n+1)=cos x_n} from {m:x_0=0.2}: the values go 0.98, 0.56, 0.85, 0.66, 0.79 &hellip; and settle on 0.739. This is convergence.',
       'The limit {m:L} satisfies {m:L=g(L)}. That is how you can find the exact limit or check it.',
     ],
-    watch: 'Convergence is a property of the iteration and the starting value. Start close enough to the limit. Then the iteration is sure to converge when the gradient of {m:g} at the limit is between &minus;1 and 1. If that gradient is exactly 1 or &minus;1, this test cannot tell you. If the gradient is positive, the values approach from one side, as in a {term:staircase-diagram}. If it is negative, the values go either side of the limit, as in a {term:cobweb-diagram}.',
+    watch: 'Convergence is a property of the iteration and the starting value. Start close enough to the limit. Then the iteration is sure to converge when the gradient of {m:g} at the limit is between &minus;1 and 1 (see {term:gradient-test}, which only OCR A asks for). If that gradient is exactly 1 or &minus;1, this test cannot tell you. If the gradient is positive, the values approach from one side, as in a {term:staircase-diagram}. If it is negative, the values go either side of the limit, as in a {term:cobweb-diagram}.',
     flip: 'The opposite is {term:divergent-iteration}.',
     see: ['divergent-iteration', 'fixed-point', 'staircase-diagram', 'cobweb-diagram'],
     aka: ['converge', 'converges', 'convergent'],
@@ -274,5 +274,39 @@ export const TERMS = [
     watch: 'The answer is an approximation, so say "to 3 decimal places" or similar. More strips give a better approximation.',
     see: ['trapezium-rule', 'numerical-method'],
     aka: ['approximating an integral'],
+  },
+  {
+    id: 'ans-key', term: 'Ans key (previous answer)', strand: 'al-numerical', level: 'Y2',
+    def: 'The calculator key that holds the last answer, so that the next calculation can use it without typing it again.',
+    example: [
+      'To iterate {m:x_(n+1)=sqrt(x_n+1)} from {m:x_0=1}: type 1 and press equals. Then type the square root key, Ans, + 1, close the bracket, and press equals. That gives {m:x_1}. Type the same keys again for {m:x_2}.',
+      'For {term:newton-raphson}, type Ans in every place where {m:x_n} appears in the formula.',
+    ],
+    watch: 'Ans keeps every digit the calculator holds, not only the digits on the screen, so do not retype a rounded value. Ans holds only the latest answer, so write each value down as you go.',
+    see: ['iteration', 'iterative-formula', 'newton-raphson'],
+    aka: ['Ans', 'previous answer', 'answer memory'],
+  },
+  {
+    id: 'iteration-rearrangement', term: 'Rearranging to x = g(x)', strand: 'al-numerical', level: 'Y2',
+    def: 'Rewriting an equation f(x) = 0 so that x is alone on one side, as x = g(x). The right-hand side then gives an iterative formula.',
+    example: [
+      '{m:x^2-x-1=0} can be written {m:x=sqrt(x+1)}, for the positive root, or {m:x=1+frac(1, x)}. Divide {m:x^2-x-1=0} by x to get the second form. This is allowed because {m:x=0} is not a root.',
+      'To show an equation can be written as {m:x=g(x)}, start from one and rearrange step by step until you reach the other.',
+    ],
+    watch: 'Many different rearrangements of one equation are possible, and each gives a different iteration. Some converge and some do not. Dividing by an expression is only allowed when it cannot be 0 at a root. Taking a square root keeps only the positive root.',
+    flip: 'From an iterative formula back to the equation: replace {m:x_(n+1)} and {m:x_n} by x and rearrange.',
+    see: ['iterative-formula', 'fixed-point', 'iteration'],
+    aka: ['make x the subject', 'rearrange the equation', 'show that the equation can be written as'],
+  },
+  {
+    id: 'gradient-test', term: 'Gradient test for convergence', strand: 'al-numerical', level: 'Y2',
+    def: 'A rule, needed for OCR A only, that uses the gradient of g at a root to decide whether x(n+1) = g(x(n)) converges. From a start close enough to the root, it converges when the gradient is between -1 and 1.',
+    example: [
+      "For {m:g(x)=1+frac(1, x)} the gradient is {m:g'(x)=-frac(1, x^2)}. At the root {m:x=1.618} it is {m:-0.382}, which is between {m:-1} and 1, so the iteration converges.",
+      "For {m:g(x)=x^2-1} the gradient is {m:g'(x)=2x}. At {m:x=1.618} it is {m:3.236}, which is more than 1, so the values move away from the root.",
+    ],
+    watch: 'It is a test for a start close to the root. If the gradient at the root is 1 or -1, the test cannot decide. A negative gradient gives a {term:cobweb-diagram} and a positive gradient gives a {term:staircase-diagram}. Boards other than OCR A do not ask for this test: they ask you to judge convergence from the values or from a diagram.',
+    see: ['convergent-iteration', 'divergent-iteration', 'staircase-diagram', 'cobweb-diagram'],
+    aka: ['convergence condition', 'g dash less than 1'],
   },
 ];
