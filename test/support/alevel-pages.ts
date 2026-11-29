@@ -42,6 +42,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/trig-reciprocal-inverse.html', titleContains: 'Reciprocal and inverse trigonometric functions', heading: /^Reciprocal and inverse trigonometric functions$/ },
   { path: '/courses/a-level/roots-change-of-sign.html', titleContains: 'Locating roots', heading: /^Locating roots$/ },
   { path: '/courses/a-level/sequences.html', titleContains: 'Sequences and recurrence relations', heading: /^Sequences and recurrence relations$/ },
+  { path: '/courses/a-level/binomial-general.html', titleContains: 'Binomial expansion', heading: /^Binomial expansion \(fractional and negative powers\)$/ },
 ];
 
 export const ALEVEL_PAGES: BookPage[] = [...ALEVEL_HUB_PAGES, ...ALEVEL_TOPICS];

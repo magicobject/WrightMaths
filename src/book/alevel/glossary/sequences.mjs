@@ -102,6 +102,16 @@ export const TERMS = [
     watch: 'Write the whole of the term you are expanding inside the modulus. For {m:(2 + x)^(-1) = frac(1, 2)(1 + frac(x, 2))^(-1)}, the condition is {m:abs(frac(x, 2)) < 1}, so {m:abs(x) < 2}, not {m:abs(x) < 1}.',
     see: ['binomial-expansion-rational'],
   },
+  {
+    id: 'approximation', term: 'Approximation (estimate)', strand: 'al-sequences', level: 'Y2', aka: ['estimate', 'approximate value', 'truncated expansion'],
+    def: 'A number that is close to the exact value but not equal to it. An expansion gives one when you keep its first few terms and leave out the rest.',
+    example: [
+      '{m:sqrt(1.02)} is about {m:1+0.01-0.00005=1.00995}, from the first three terms of {m:(1+x)^(1/2)} with {m:x=0.02}.',
+      'More terms give a closer approximation, as long as the value of x is inside the range of validity.',
+    ],
+    watch: 'Never put a value of x into an expansion if it is outside the range of validity. The terms get bigger and the answer is wrong.',
+    see: ['binomial-expansion-rational', 'binomial-validity'],
+  },
 
   // ---------- Sequences and recurrence (Year 2) ----------
   {
