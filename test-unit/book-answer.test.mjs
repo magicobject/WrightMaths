@@ -551,16 +551,20 @@ test('function names give honest feedback: a different log is not "equal to the 
   assert.equal(sameAlgebra('ln(2)', 'ln2'), 'same');
 });
 
-test('a name before "=" is ignored: sequences, series, derivatives, Greek letters and functions', () => {
-  for (const typed of ['S_10=1060', 'S10=1060', 'S_10 = 1060', 's10=1060']) assert.ok(matches(typed, ['1060']), typed);
-  for (const typed of ['u_n=3n+1', 'un=3n+1', 'u_n = 3n + 1']) assert.ok(matches(typed, ['3n+1'], 'exact'), typed);
-  assert.ok(matches('u_13=40', ['40']));
-  for (const typed of ['S\u221e=8', 'S_\u221e=8', 'S_inf=8', 'S_infinity=8']) assert.ok(matches(typed, ['8']), typed);
-  for (const typed of ['dy/dx=6x', 'dy/dx = 6x', "f'(x)=6x", "y'=6x", 'd2y/dx2=6x', 'd^2y/dx^2=6x']) assert.ok(matches(typed, ['6x'], 'exact'), typed);
-  for (const typed of ['\u03b1=30', '\u03b8 = 30', 'alpha=30', 'theta = 30']) assert.ok(matches(typed, ['30']), typed);
-  for (const typed of ['sin t = 0.8', 'sin(t)=0.8', 'cos x = 0.8', 'tan \u03b8 = 0.8', 'sin theta = 0.8']) assert.ok(matches(typed, ['0.8']), typed);
-  assert.ok(!matches('S_10=1061', ['1060']));
-  assert.ok(!matches('dy/dx=6x', ['6x^2'], 'exact'));
+test('a name before "=" is ignored where the question uses it: sequences, series, derivatives, Greek letters and functions', () => {
+  for (const typed of ['S_10=1060', 'S10=1060', 'S_10 = 1060', 's10=1060']) assert.ok(matches(typed, ['1060'], 'value', 'Find S_10.'), typed);
+  for (const typed of ['u_n=3n+1', 'un=3n+1', 'u_n = 3n + 1']) assert.ok(matches(typed, ['3n+1'], 'exact', 'Find a formula for u_n.'), typed);
+  assert.ok(matches('u_13=40', ['40'], 'value', 'Work out u_13.'));
+  for (const typed of ['S\u221e=8', 'S_\u221e=8', 'S_inf=8', 'S_infinity=8']) assert.ok(matches(typed, ['8'], 'value', 'Find the sum to infinity, S_\u221e.'), typed);
+  for (const typed of ['dy/dx=6x', 'dy/dx = 6x', 'd2y/dx2=6x', 'd^2y/dx^2=6x']) assert.ok(matches(typed, ['6x'], 'exact', 'Find dy/dx and d^2y/dx^2.'), typed);
+  for (const typed of ["f'(x)=6x", "y'=6x"]) assert.ok(matches(typed, ['6x'], 'exact', "Find f'(x), also written y'."), typed);
+  for (const typed of ['\u03b1=30', 'alpha=30']) assert.ok(matches(typed, ['30'], 'value', 'Find the angle \u03b1.'), typed);
+  for (const typed of ['\u03b8 = 30', 'theta = 30']) assert.ok(matches(typed, ['30'], 'value', 'Solve for theta.'), typed);
+  for (const typed of ['sin t = 0.8', 'sin(t)=0.8']) assert.ok(matches(typed, ['0.8'], 'value', 'Find sin t.'), typed);
+  assert.ok(!matches('S_10=1061', ['1060'], 'value', 'Find S_10.'));
+  assert.ok(!matches('dy/dx=6x', ['6x^2'], 'exact', 'Find dy/dx.'));
+  // The short names main always dropped still need no mention in the question.
+  for (const typed of ['x=5', 'y = 5', 'ab=5', 'f(x)=5', 'f^(-1)(x)=5']) assert.ok(matches(typed, ['5']), typed);
 });
 
 test('an equation is never cut down to its right-hand side', () => {
@@ -756,14 +760,83 @@ test('a name before "=" in the key must not be swapped for another name', () => 
   assert.ok(matches('ln y = 2x+1', ['ln y = 2x+1'], 'exact'));
   assert.ok(matches('2x+1', ['ln y = 2x+1'], 'exact'), 'leaving the name off is still fine');
   assert.ok(matches('S10=8', ['S_10=8']), 'the same name written another way');
-  assert.ok(matches('u_n=3n+1', ['3n+1'], 'exact'), 'a key with no name takes any name');
+  assert.ok(matches('u_n=3n+1', ['3n+1'], 'exact', 'Find u_n.'), 'a key with no name takes a name the question uses');
+  assert.ok(!matches('T_n=3n+1', ['3n+1', 'u_n=3n+1'], 'exact', 'Find u_n.'), 'one named key: the typed name must be that one');
 });
 
-test('a typed name is not checked against the question where the key has none (a teaching decision left to the page)', () => {
-  // Documented, not endorsed: the question asks for S_10, the student labels it S_5, the number is right.
-  assert.ok(matches('S_5=1060', ['1060']));
-  assert.ok(matches('u_3=7', ['7']));
-  assert.ok(matches('wrong=12', ['12']));
+test('where no key has a name, a typed name must be one the question uses (or a short one main always dropped)', () => {
+  assert.ok(!matches('S_5=1060', ['1060'], 'value', 'Find S_10.'));
+  assert.ok(!matches('S_9=1060', ['1060'], 'value', 'Find S_10.'));
+  assert.ok(!matches('u_3=7', ['7'], 'value', 'Work out u_4.'));
+  assert.ok(!matches('wrong=12', ['12'], 'value', 'Work out 3 x 4.'));
+  assert.ok(!matches('radius=5', ['5'], 'value', 'Find the diameter.'));
+  assert.ok(matches('radius=5', ['5'], 'value', 'Find the radius.'));
+  assert.ok(!matches('f1(x)=x^3', ['x^3'], 'exact', 'Find f(x).'));
+  assert.ok(!matches('S_10=1060', ['1060']), 'with no question text, only the short names');
+});
+
+test('a right value under a name the question does not use gets a message about the name, not "very near"', async () => {
+  const { feedbackFor } = await import('../public/js/book-answer.mjs');
+  assert.match(feedbackFor('S_9=1060', ['1060'], 'Find S_10.') ?? '', /name before the "="/);
+  assert.match(feedbackFor('theta=2', ['2'], 'Solve 3x = 6.') ?? '', /name before the "="/);
+  assert.doesNotMatch(feedbackFor('S_9=1061', ['1060'], 'Find S_10.') ?? '', /name before the "="/);
+  assert.doesNotMatch(feedbackFor('1061', ['1060'], 'Find S_10.') ?? '', /name before the "="/);
+});
+
+test('a labelled answer is right only with each value against its own name', async () => {
+  const keys = ['5 or 0.927', '5, 0.927', 'R=5, alpha=0.927', 'R=5 and alpha=0.927'];
+  for (const typed of ['R=5, alpha=0.927', 'alpha=0.927, R=5', 'R=5 and \u03b1=0.927', '\u03b1=0.927 and R=5', '5, 0.927', '0.927 or 5']) assert.ok(matches(typed, keys, 'value'), typed);
+  for (const typed of ['R=0.927, alpha=5', 'alpha=5, R=0.927', 'R=0.927 and alpha=5', '\u03b1=5, R=0.927', 'R=5, lapha=0.927']) assert.ok(!matches(typed, keys, 'value'), typed);
+  assert.ok(matches('b=-8, a=-1', ['(-1,-8)', 'a=-1,b=-8'], 'exact'));
+  assert.ok(!matches('a=-8, b=-1', ['(-1,-8)', 'a=-1,b=-8'], 'exact'));
+  // Every labelled key on the pages: its values swapped between the names is wrong.
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const root = join(import.meta.dirname, '..', 'src', 'pages', 'courses');
+  const decode = (t) => t.replace(/&alpha;/g, '\u03b1').replace(/&theta;/g, '\u03b8').replace(/&minus;/g, '-').replace(/&amp;/g, '&');
+  let checked = 0;
+  const wrong = [];
+  for (const book of ['gcse', 'a-level']) {
+    for (const file of readdirSync(join(root, book)).filter((f) => f.endsWith('.html'))) {
+      const html = readFileSync(join(root, book, file), 'utf8');
+      for (const part of html.split(/(?=<div class="q")/).filter((x) => x.startsWith('<div class="q"'))) {
+        const attrs = /^<div class="q"([^>]*)>/.exec(part)[1];
+        const all = decode(/data-answers="([^"]*)"/.exec(attrs)?.[1] ?? '').split(';').map((x) => x.trim()).filter(Boolean);
+        const mode = /data-mode="exact"/.test(attrs) ? 'exact' : 'value';
+        const context = part.replace(/<[^>]+>/g, ' ');
+        for (const key of all) {
+          const m = /^\s*(\S+?)\s*=\s*(\S+?)\s*(,|and)\s*(\S+?)\s*=\s*(\S+?)\s*$/.exec(key);
+          if (!m || m[2] === m[5]) continue;
+          checked += 1;
+          const swapped = `${m[1]}=${m[5]}, ${m[4]}=${m[2]}`;
+          if (matches(swapped, all, mode, context)) wrong.push(`${file}: "${swapped}" accepted for "${key}"`);
+        }
+      }
+    }
+  }
+  assert.ok(checked > 10, `found labelled keys (${checked})`);
+  assert.deepEqual(wrong, []);
+});
+
+test('a time unit is not accepted where the question uses no unit of time', () => {
+  assert.ok(!matches('8 days', ['8'], 'value', 'Find the length in cm. It is 8 cm.'));
+  assert.ok(!matches('year 13', ['13'], 'value', 'Find the length in cm. It is 13 cm.'));
+  assert.ok(!matches('2 or 3 hours', ['2 or 3'], 'value', 'Solve x^2-5x+6=0.'));
+  assert.ok(matches('2 or 3', ['2 or 3'], 'value', 'Solve x^2-5x+6=0.'));
+  assert.ok(matches('8 days', ['8'], 'value', 'How many days does it take?'));
+  assert.ok(matches('8 or 16 mins', ['8 or 16'], 'value', 'After how many minutes is it 20 degrees?'));
+  assert.ok(matches('13th', ['13'], 'value', 'Which term is the first over 100?'));
+  assert.ok(matches('5sec^2(5x)', ['5sec^2(5x)'], 'exact', 'Differentiate y=tan(5x). Type it like 3sec^2(2x).'), 'sec here is secant, not seconds');
+  assert.ok(matches('2sec x', ['2secx'], 'exact', 'Differentiate y=2tan x.'));
+});
+
+test('thousands spacing needs a real number: no leading zero, and not on a clock time', () => {
+  for (const typed of ['0 500', '00 500', '000 500', '-0 500']) assert.ok(!matches(typed, ['500']), typed);
+  assert.ok(!matches('010 000', ['10000']));
+  assert.ok(matches('10 000', ['10000']));
+  assert.ok(!matches('1,205', ['12:05', '1205', '12.05'], 'exact'));
+  assert.ok(!matches('1 205', ['12:05', '1205', '12.05'], 'exact'));
+  assert.ok(matches('1205', ['12:05', '1205', '12.05'], 'exact'));
 });
 
 test('a space after a number ends a function argument: "ln 2 x" is x ln 2', () => {

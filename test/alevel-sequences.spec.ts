@@ -243,8 +243,8 @@ test('students\' usual typings go through the real answer checker', async () => 
   accept('Solve n^2-3n-10=0', ['-2 or 5', '5 or -2', '-2, 5', 'n=-2 or n=5', '-2 and 5', '5,-2']);
   reject('Solve n^2-3n-10=0', ['2 or -5', '5', '-2']);
   accept('goes up by 5%', ['210', '210.00', '\u00a3210']);
-  accept('Given that u_3=10 and u_6=19', ['3n+1', '1+3n', 'n*3+1', '3*n+1', '3n + 1', 'u_n=3n+1', 'u_n = 3n + 1']);
-  reject('Given that u_3=10 and u_6=19', ['3n', '3n-1', 'u_n=3n-1', 'u_n=3n']);
+  accept('Given that u_3=10 and u_6=19', ['3n+1', '1+3n', 'n*3+1', '3*n+1', '3n + 1']);
+  reject('Given that u_3=10 and u_6=19', ['3n', '3n-1', 'u_n=3n+1']);
   accept('u_n=(-1)^n(2n-1). Find u_5', ['-9', '- 9', '\u22129']);
   reject('u_n=(-1)^n(2n-1). Find u_5', ['9']);
   accept('Find u_99', ['2/3', '4/6', '2 / 3']);

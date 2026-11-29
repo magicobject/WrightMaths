@@ -80,7 +80,7 @@ function nameOf(raw) {
   const rest = dropPrefix(dropPrefix(lowered));
   return lowered.slice(0, lowered.length - rest.length)
     .replace(/theta/g, '\u03b8').replace(/alpha/g, '\u03b1').replace(/beta/g, '\u03b2').replace(/infinity|inf/g, '\u221e')
-    .replace(/[\s_=]/g, '');
+    .replace(/[\s_=^]/g, ''); // d^2y/dx^2 and d2y/dx2 are one name
 }
 
 /** False only when the key names what it gives and the typed answer names something else: "cos x = 0.8" for "sin x = 0.8". */
@@ -89,6 +89,43 @@ function sameName(input, key) {
   if (keyName === '') return true;
   const typedName = nameOf(input);
   return typedName === '' || typedName === keyName;
+}
+
+// The names main always dropped before "=": one or two letters, with an optional ^(-1) and one bracket (x =, AB =, f(x) =, f^(-1)(x) =).
+const SHORT_NAME = /^[a-z]{1,2}(?:\^\(-1\))?(?:\([^()]*\))?\s*=(?![<>])/;
+
+/** True when the question text uses `name` (as nameOf writes it) as a word: "S_10" for s10, "sin t" for sint, "theta" for \u03b8. */
+function questionUses(context, name) {
+  const text = lower(context).replace(/[_^()]/g, '')
+    .replace(/theta/g, '\u03b8').replace(/alpha/g, '\u03b1').replace(/beta/g, '\u03b2').replace(/infinity|inf/g, '\u221e');
+  const spelt = [...name.replace(/[()]/g, '')].map((ch) => ch.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('\\s?');
+  return new RegExp(`(?<![a-z0-9])${spelt}(?![a-z0-9])`).test(text);
+}
+
+/**
+ * A typed name is fine when it is one of the keys' names, or, where no key has a name, when it is a short name
+ * main always dropped or a name the question uses. So "S_9 = 1060" is wrong where the question asks for S_10.
+ */
+function allowedName(input, list, context) {
+  const typedName = nameOf(input);
+  if (typedName === '') return true;
+  const keyNames = list.map(nameOf).filter(Boolean);
+  if (keyNames.length > 0) return keyNames.includes(typedName);
+  return SHORT_NAME.test(lower(input)) || (context !== '' && questionUses(context, typedName));
+}
+
+/** "R=5, alpha=0.927" as [["r", 5], ["\u03b1", 0.927]]: every part of a list named and a number; otherwise null. */
+function namedValues(text) {
+  const parts = String(text).split(/\s*(?:,|;|&|\band\b|\bor\b)\s*/i).filter((p) => p.trim() !== '');
+  if (parts.length < 2) return null;
+  const pairs = parts.map((p) => [nameOf(p), parseNumber(p)]);
+  return pairs.every(([name, value]) => name !== '' && value !== null) ? pairs : null;
+}
+
+/** The same names, each with the same number: order does not matter, which name holds which value does. */
+function sameNamedValues(typed, key) {
+  if (typed.length !== key.length || new Set(typed.map(([n]) => n)).size !== typed.length) return false;
+  return typed.every(([name, value]) => key.some(([n, v]) => n === name && close(v, value)));
 }
 
 /** The cleaned text of a typed answer and the unit that was stripped from its end ('' when none). */
@@ -118,8 +155,9 @@ function clean(raw) {
 }
 
 // A number with its thousands spaced (an ordinary, thin or no-break space): "10 000", "-13 467", "1 060.5".
-const THOUSANDS_SPACED = /^-?\d{1,3}(?:\s\d{3})+(?:\.\d+)?$/;
-const THOUSANDS = /^-?\d{1,3}(?:[,\s]\d{3})+(?:\.\d+)?$/;
+// The first group has no leading zero: "0 500" and "010 000" are not numbers written with thousands.
+const THOUSANDS_SPACED = /^-?[1-9]\d{0,2}(?:\s\d{3})+(?:\.\d+)?$/;
+const THOUSANDS = /^-?[1-9]\d{0,2}(?:[,\s]\d{3})+(?:\.\d+)?$/;
 
 /** Parse a typed number: 12, -3.5, 3/4, "1 1/2", 75%, £4.50, 12cm. Returns null if it is not a number. */
 export function parseNumber(raw, { decimalComma = false, thousandsSpace = true } = {}) {
@@ -270,6 +308,7 @@ export function unitMismatch(input, context) {
   const mentioned = UNIT_TABLE.filter((u) => text.search(u.inText) !== -1);
   const sameKind = mentioned.filter((u) => u.kind === typed.kind);
   if (sameKind.length > 0 && !sameKind.includes(typed)) return true;
+  if (typed.kind === 'time' && sameKind.length === 0) return true; // "8 days" where the question has no time in it
   // The last number-and-unit in the solution is the answer's own unit: a different kind of unit is wrong.
   let last = null;
   let lastAt = -1;
@@ -298,7 +337,7 @@ export function decimalCommaTip(input, answers) {
 }
 
 // A unit after each number of a list: "30 degrees, 150 degrees", "8 mins or 16 mins". Words only: a lone letter may be algebra.
-const LIST_UNITS = /(?<=\d)\s*(?:degrees?|deg|years?|yrs?|months?|weeks?|days?|hours?|hrs?|minutes?|mins?|seconds?|secs?|cm|mm|km|kg|ml|litres?|metres?)(?![a-z])/g;
+const LIST_UNITS = /(?<=\d)\s*(?:degrees?|deg|years?|yrs?|months?|weeks?|days?|hours?|hrs?|minutes?|mins?|seconds?|secs?|cm|mm|km|kg|ml|litres?|metres?)(?![a-z^(])/g;
 
 /** The numbers in a typed list ("1 5", "1, 5", "5 and 1", "x = 1 or x = 5"), sorted; null when it is not a list of two or more plain numbers. */
 function numberList(text) {
@@ -381,9 +420,19 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   if (options.complete === 'linear' && hasNonLinearBracket(input)) return false;
   let typed = String(input);
   if (typed.trim() === '') return false;
-  // A key that names what it gives ("sin x = 0.8", "S_10 = 8", "ln y = 2x+1") is right with that name or none, never another.
-  let list = (Array.isArray(answers) ? answers : [answers]).filter((a) => sameName(typed, a));
-  if (list.length === 0) return false;
+  let list = Array.isArray(answers) ? answers : [answers];
+  // A labelled list ("R=5, alpha=0.927") is right only with each value against its own name: "R=0.927, alpha=5" is wrong.
+  const typedPairs = namedValues(typed);
+  if (!typedPairs) {
+    // A key that names what it gives ("sin x = 0.8", "S_10 = 8", "ln y = 2x+1") is right with that name or none, never another.
+    list = list.filter((a) => sameName(typed, a));
+    if (list.length === 0 || !allowedName(typed, list, context)) return false;
+  } else {
+    const distinct = (pairs) => new Set(pairs.map(([name]) => name)).size === pairs.length; // not "x=1 or x=5"
+    const namedKeys = list.map(namedValues).filter((pairs) => pairs && distinct(pairs));
+    if (namedKeys.length > 0) return namedKeys.some((key) => sameNamedValues(typedPairs, key));
+    if (typedPairs.some(([name]) => !SHORT_NAME.test(`${name}=`))) return false; // where no key is labelled, only the short names main read
+  }
   // A key such as 3h (algebra, not hours) keeps its letter: only the same written form is right.
   if (list.some((a) => /^-?[\d.]+\s*[sh]$/i.test(String(a).trim()))) {
     const plain = (t) => String(t).toLowerCase().replace(/\s+/g, '');
@@ -391,7 +440,9 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   }
   if (context) {
     if (unitMismatch(typed, context)) return false;
-    const pi = /^(.*\d)\s*(?:π|pi)$/i.exec(typed.trim());
+    // Each unit inside a typed list ("2 or 3 hours", "8 mins or 16 mins") must suit the question too.
+    if (numberList(typed)) for (const unit of String(typed).toLowerCase().matchAll(LIST_UNITS)) if (unitMismatch(`1 ${unit[0].trim()}`, context)) return false;
+    const pi =/^(.*\d)\s*(?:\u03c0|pi)$/i.exec(typed.trim());
     // Only where the question asks for "the number that goes in front of the \u03c0": elsewhere 1/3pi is not 1/3.
     if (pi && !list.some((a) => /\u03c0|pi/i.test(String(a))) && /in front of (?:the )?(?:\u03c0|pi\b)/i.test(context)) typed = pi[1];
   }
@@ -411,8 +462,8 @@ export function matches(input, answers, mode = 'value', context = '', options = 
     if (asList && list.some((a) => LIST_WORD.test(String(a)) && sameNumbers(asList, numberList(a)))) return true;
   }
   // Thousands spaced or comma'd ("1 060", "13 467", "1,060"), in the typed answer or in a key, are the plain number,
-  // where no key is a pair or a list (so "4 100" can still be the pair 4,100).
-  const plainThousands = noCommaKeys(list) && !listKey;
+  // where no key is a pair, a list or a clock time (so "4 100" can still be the pair 4,100, and "1 205" is not 12:05).
+  const plainThousands = noCommaKeys(list) && !listKey && !list.some((a) => String(a).includes(':'));
   if (plainThousands) {
     const unspaced = (t) => (THOUSANDS.test(clean(t)) ? clean(t).replace(/[,\s]/g, '') : t);
     typed = unspaced(typed);
@@ -746,6 +797,13 @@ export function feedbackFor(input, answers, context = '') {
   const typedValue = parseNumber(typed);
   const keyValues = list.map((a) => parseNumber(a)).filter((x) => x !== null);
   if (context && unitMismatch(typed, context) && typedValue !== null && keyValues.some((k) => close(typedValue, k))) return 'Check the unit. The number is right, but that unit does not fit the question.';
+  // A right value under a name the question does not use ("S_9 = 1060" where S_10 is asked): say so, not "very near".
+  if (nameOf(typed) !== '' && !namedValues(typed)) {
+    const bare = dropPrefix(dropPrefix(lower(typed)));
+    if (bare !== lower(typed) && (matches(bare, list, 'exact', context) || matches(bare, list, 'value', context))) {
+      return 'The value is right, but check the name before the "=": it is not the one the question asks for.';
+    }
+  }
   // "|x|<1/2" or "n>=9" where the answer is the number 1/2 or 9: the right boundary, typed as an inequality.
   const bound = /^(?:\|\s*[a-z]\s*\||abs\s*\(\s*[a-z]\s*\)|[a-z])\s*(?:<=|>=|=<|=>|<|>|\u2264|\u2265)\s*(.+)$/i.exec(typed.replace(MINUS, '-'));
   if (numeric && bound && keyValues.some((k) => parseNumber(bound[1]) !== null && close(parseNumber(bound[1]), k))) return 'Type only the number, not the inequality.';
