@@ -159,7 +159,7 @@ const CHECKS: Check[] = [
   val('u_3=18 and u_5=162. Every term is positive', s(solve((r) => 18 * r ** 2 - 162).filter((r) => r > 0)[0]), [{ value: s(9), says: /value of r\^2/ }, { value: typedList(solve((r) => 18 * r ** 2 - 162)), says: /signs alternate/ }]),
   val('r=-2 and u_4=-24. Find a', s(solve((a) => term(a, -2, 4) + 24)[0]), [{ value: s(-24 / 8), says: /took \(-2\)\^3 as \+8/ }, { value: s(-24 * -8), says: /multiplied by -8/ }]),
   val('has a term u_n=768. Find n', s(firstN((n) => term(3, 2, n) === 768)), [{ value: s(firstN((n) => term(3, 2, n) === 768) - 1), says: /That is n-1/ }, { value: s(768 / 3), says: /value of 2\^\(n-1\)/ }]),
-  rule('Find u_n for the geometric sequence 5, 15, 45', '5*3^(n-1)', (n) => term(5, 3, n), [{ value: '5*3^n', fn: (n) => 5 * 3 ** n, says: /gives 15, not 5/ }, { value: '3*5^(n-1)', fn: (n) => 3 * 5 ** (n - 1), says: /swapped a and r/ }]),
+  rule('Find u_n for the geometric sequence 5, 15, 45', '5*3^(n-1)', (n) => term(5, 3, n), [{ value: '5*3^n-1', fn: (n) => 5 * 3 ** n - 1, says: /Put brackets round the power: 5\*3\^\(n-1\)/ }, { value: '5*3^n', fn: (n) => 5 * 3 ** n, says: /gives 15, not 5/ }, { value: '3*5^(n-1)', fn: (n) => 3 * 5 ** (n - 1), says: /swapped a and r/ }]),
   // ----- 2. the sum of the first n terms -----
   val('first 5 terms of the geometric series with first term 2 and common ratio 3', s(sumTo(2, 3, 5)), [{ value: s(2 * (3 ** 5 - 1)), says: /did not divide by r-1/ }, { value: s(2 * (1 - 3 ** 5) / (3 - 1)), says: /mixed the two forms/ }]),
   val('first 8 terms of 1+frac(1, 2)', '255/128', [{ value: '255/256', says: /stopped before dividing by 1-r/ }]),
@@ -169,12 +169,12 @@ const CHECKS: Check[] = [
   val('a=7 and r=1. Find S_10', s(sumTo(7, 1, 10)), [{ value: s(7), says: /one term/ }]),
   val('a=100 and r=1.1. Find S_12', s(round(sumTo(100, 1.1, 12), 1)), [{ value: s(round(sumTo(100, 1.1, 12) + 1000, 1)), says: /forgot to subtract 1/ }]),
   // ----- 3. the sum to infinity -----
-  val('sum to infinity of 1+frac(1, 2)+frac(1, 4)+frac(1, 8)', s(sumInfinity(1, 0.5)), [{ value: s(1 - 0.5), says: /value of 1-r/ }, { value: s(1 / (1 + 0.5)), says: /added r to 1/ }]),
+  val('sum to infinity of 1+frac(1, 2)+frac(1, 4)+frac(1, 8)', s(sumInfinity(1, 0.5)), [{ value: s(1 - 0.5), says: /value of r, and also of 1-r.*1 \/ frac\(1, 2\)/ }, { value: s(1 / (1 + 0.5)), says: /added r to 1/ }]),
   val('a=6 and r=0.75. Find its sum to infinity', s(sumInfinity(6, 0.75)), [{ value: s(6 / 0.75), says: /divided a by r/ }, { value: s(6 / 1.75), says: /added r to 1/ }]),
   val('sum to infinity of 18-6+2', s(sumInfinity(18, -1 / 3)), [{ value: s(sumInfinity(18, 1 / 3)), says: /took r as \+frac\(1, 3\)/ }]),
   val('first term 5 and sum to infinity 20. Find r', s(solve((r) => 5 / (1 - r) - 20, -0.99, 0.99)[0]), [{ value: s(1 - 0.75), says: /value of 1-r/ }, { value: s(20 / 5), says: /frac\(20, 5\)/ }]),
   range('first term 5 and common ratio frac(x+2, 4)', '-6<x<2', converges((x) => (x + 2) / 4), [{ value: '-4<x<4', says: /did not take away the 2/ }, { value: '-2<x<6', says: /added 2 to every part/ }]),
-  val('Write 0.272727... as a fraction', lowestFraction(decimalValue(0.27, 0.01)), [{ value: '27/100', says: /0\.27, which stops/ }]),
+  val('Write 0.272727... as a fraction', lowestFraction(decimalValue(0.27, 0.01)), [{ value: '27/100', says: /0\.27 is not exact/ }]),
   val('from the 4th onwards of 160+80+40', s(sumBlock(160, 0.5, 4, 3000)), [{ value: s(sumBlock(160, 0.5, 1, 3000)), says: /whole series/ }, { value: s(sumTo(160, 0.5, 3)), says: /first three terms/ }]),
   val('first four terms of a geometric sequence. Find the sum to infinity', s(sumInfinity(16, 8 / 16)), [{ value: s(sumTo(16, 0.5, 4)), says: /sum of the four terms in the picture/ }, { value: s(16 / (1 + 0.5)), says: /added r to 1/ }]),
   val('sum of the first n terms of a geometric series, for n=1 to n=4', s(sumInfinity(10, (15 - 10) / 10)), [{ value: s(sumTo(10, 0.5, 4)), says: /That is S_4, the last dot/ }, { value: s(15 / (1 - 0.5)), says: /used 15 as the first term/ }]),
@@ -190,13 +190,13 @@ const CHECKS: Check[] = [
   val('500 is invested at 6% compound interest', s(round(500 * 1.06 ** 4, 2)), [{ value: s(500 + 4 * 0.06 * 500), says: /added 6% of the original/ }]),
   val('population of 2000 falls by 5% each year', s(Math.round(term(2000, 0.95, 7))), [{ value: s(2000 - 6 * 0.05 * 2000), says: /took 5% of the original 2000 off each year/ }, { value: s(Math.round(term(2000, 1.05, 7))), says: /multiplier 1\.05/ }]),
   val('television costs', s(firstN((n) => 300 * 0.9 ** n < 100)), [{ value: s(firstN((n) => 300 * 0.9 ** n < 100) - 1), says: /104\.60/ }]),
-  val('1000 is paid into an account at the start of each year', s(round(sumTo(1040, 1.04, 5), 2)), [{ value: s(round(sumTo(1000, 1.04, 5), 2)), says: /used a=1000/ }]),
+  val('1000 is paid into an account at the start of each year', s(round(sumTo(1040, 1.04, 5), 2)), [{ value: s(round(sumTo(1000, 1.04, 5), 2)), says: /used a=1000.*last payment earns one year of interest.*a=1040/ }]),
   val('A ball is dropped from a height of 4 m', s(4 + 2 * sumInfinity(3, 0.75)), [{ value: s(2 * sumInfinity(3, 0.75)), says: /left out the first fall/ }, { value: s(sumInfinity(4, 0.75)), says: /added each height once/ }]),
   // ----- flip it -----
-  rule('u_1=4 and u_(n+1)=3u_n. Find u_n', '4*3^(n-1)', (n) => term(4, 3, n), [{ value: '4*3^n', fn: (n) => 4 * 3 ** n, says: /gives 12, not 4/ }, { value: '3*4^(n-1)', fn: (n) => 3 * 4 ** (n - 1), says: /swapped a and r/ }]),
+  rule('u_1=4 and u_(n+1)=3u_n. Find u_n', '4*3^(n-1)', (n) => term(4, 3, n), [{ value: '4*3^n-1', fn: (n) => 4 * 3 ** n - 1, says: /Put brackets round the power: 4\*3\^\(n-1\)/ }, { value: '4*3^n', fn: (n) => 4 * 3 ** n, says: /gives 12, not 4/ }, { value: '3*4^(n-1)', fn: (n) => 3 * 4 ** (n - 1), says: /swapped a and r/ }]),
   val('S_3=21 and S_6=189. Find r', s(solve((x) => sumTo(21 / sumTo(1, x, 3), x, 6) - 189, -5, 5)[0]), [{ value: s(8), says: /value of r\^3/ }, { value: s(189 / 21), says: /1\+r\^3/ }]),
   val('u_2=2 and S_(infinity)=8. Find r', s(((): number => { let best = 0; let gap = Infinity; for (let r = -0.999; r < 1; r += 0.0005) { const rr = Math.round(r * 1e4) / 1e4; if (rr === 0) continue; const g = Math.abs(sumInfinity(2 / rr, rr) - 8); if (g < gap) { gap = g; best = rr; } } return best; })()), [{ value: s(solve((r) => 2 / (1 - r) - 8, -0.99, 0.99)[0]), says: /used 2 as the first term/ }]),
-  rule('Find u_n for the geometric sequence 100, 80, 64', '100*0.8^(n-1)', (n) => term(100, 0.8, n), [{ value: '100*0.8^n', fn: (n) => 100 * 0.8 ** n, says: /gives 80, not 100/ }]),
+  rule('Find u_n for the geometric sequence 100, 80, 64', '100*0.8^(n-1)', (n) => term(100, 0.8, n), [{ value: '100*0.8^n-1', fn: (n) => 100 * 0.8 ** n - 1, says: /Put brackets round the power: 100\*0.8\^\(n-1\)/ }, { value: '100*0.8^n', fn: (n) => 100 * 0.8 ** n, says: /gives 80, not 100/ }]),
   // ----- mixed review -----
   surd('common ratio sqrt(2). Find u_7', '16', term(2, Math.SQRT2, 7), [{ value: '16sqrt(2)', says: /used the power 7/ }]),
   val('Find u_8 of the geometric sequence 100, 50, 25', '25/32', [{ value: s(term(100, 0.5, 7)), says: /That is u_7/ }]),
@@ -210,7 +210,7 @@ const CHECKS: Check[] = [
   val('first term 4 and common ratio 1.5. Find the smallest value of n for which S_n > 100000', s(firstN((n) => sumTo(4, 1.5, n) > 1e5)), [{ value: s(firstN((n) => sumTo(4, 1.5, n) > 1e5) - 1), says: /S_23=89774/ }]),
   val('common ratio frac(x, 4). Given that the series converges to 8', s(solve((x) => sumInfinity(6, x / 4) - 8, -3.9, 3.9)[0]), [{ value: s(3), says: /set frac\(x, 4\) equal to frac\(3, 4\)/ }]),
   val('A company makes a profit of', s(firstN((n) => term(40000, 1.08, n) > 1e5)), [{ value: s(firstN((n) => term(40000, 1.08, n) > 1e5) - 1), says: /93 266/ }]),
-  val('Write 0.363636... as a fraction in its lowest terms', lowestFraction(decimalValue(0.36, 0.01)), [{ value: s(0.36), says: /0\.36, which stops/ }]),
+  val('Write 0.363636... as a fraction', lowestFraction(decimalValue(0.36, 0.01)), [{ value: s(0.36), says: /0\.36 is not exact/ }]),
 ];
 
 test('every typed key is recomputed, and every wrong-answer value is tied to the slip its message names', async () => {
@@ -340,15 +340,16 @@ test('students\' usual typings go through the real answer checker', async () => 
   accept('first term 4 and common ratio sqrt(3)'.replace('first term 4 and common ratio sqrt(3)', 'common ratio sqrt(3)'), ['16+16sqrt(3)', '16+16sqrt3', '16 + 16sqrt(3)', '16sqrt(3)+16', '16(1+sqrt(3))', '16+16\u221a3']);
   accept('x+3, x+6 and 2x+4 are the first three terms', ['4/3', '1.3333333333', '8/6', 'r=4/3']);
   reject('x+3, x+6 and 2x+4 are the first three terms', ['1.33', '1.333', '-2', '3/4']);
-  accept('Write 0.363636... as a fraction in its lowest terms', ['4/11', '36/99', '8/22']);
-  reject('Write 0.363636... as a fraction in its lowest terms', ['0.36', '9/25', '0.3636']);
+  accept('Write 0.363636... as a fraction', ['4/11', '36/99', '8/22']);
+  reject('Write 0.363636... as a fraction', ['0.36', '9/25', '0.3636']);
   accept('common ratio frac(x, 4). Given that the series converges to 8', ['1', '1.0', 'x=1']);
   accept('u_2=2 and S_(infinity)=8. Find r', ['1/2', '0.5']);
-  accept('Find u_8 of the geometric sequence 100, 50, 25', ['25/32', '0.78125', '100/128']);
+  accept('Find u_8 of the geometric sequence 100, 50, 25', ['25/32', '100/128']);
   reject('Find u_8 of the geometric sequence 100, 50, 25', ['0.78', '0.781']);
   accept('common ratio sqrt(2). Find u_7', ['16']);
   reject('common ratio sqrt(2). Find u_7', ['16sqrt(2)', '22.6']);
-  accept('Find u_n for the geometric sequence 100, 80, 64', ['100*0.8^(n-1)', '100(0.8)^(n-1)', '100*(4/5)^(n-1)', '100(4/5)^(n-1)']);
+  accept('Find u_n for the geometric sequence 100, 80, 64', ['100*0.8^(n-1)', '100(0.8)^(n-1)', '100*(4/5)^(n-1)', '100(4/5)^(n-1)', '125*0.8^n', '125(0.8^n)']);
+  reject('Find u_n for the geometric sequence 100, 80, 64', ['100*0.8^n-1', '100*0.8^n']);
 });
 
 // ---------- multiple-choice keys, decided from the sequence ----------
@@ -399,12 +400,17 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(Math.round(500 * 1.3 ** 40)).toBe(18059432);
   expect(correctText('A model says that the number of fish')).toContain('about 18 million');
   expect(options('A model says that the number of fish')[2].why).toContain('about 18 million');
+  expect(options('A model says that the number of fish')[1].text).toBe('The answer is reliable, because it is a whole number of fish');
+  expect(options('A model says that the number of fish')[1].why).toContain('food and space run out');
   expect(Number.isInteger(40)).toBe(true);
   // Priya: r = 3, 1/(1-3) = -1/2, the sums 1, 4, 13, 40
   expect(1 / (1 - 3)).toBe(-0.5);
   expect([1, 2, 3, 4].map((n) => sumTo(1, 3, n))).toEqual([1, 4, 13, 40]);
   expect(correctText('Priya says')).toContain('The ratio is 3');
   expect(options('Priya says')[1].why).toContain('1 divided by (1 - 3) is -1/2');
+  expect(1 / (1 + 3)).toBe(0.25);
+  expect(options('Priya says')[2].text).toBe('The bottom should be 1 + 3, so the sum to infinity is 1/4');
+  expect(options('Priya says')[2].why).toContain('here r = 3, which is not between -1 and 1');
   // Sam: S_6 of 4 + 8 + 16 + ... is 252; 1 - 2 = -1; 2^6 = 64
   expect(sumTo(4, 2, 6)).toBe(252);
   expect(4 * (1 - 2 ** 6)).toBe(-252);
@@ -761,6 +767,10 @@ test('the general rules on the page are pinned with the maths behind them', () =
     expect(Math.log(r) < 0).toBe(true);
     expect(Math.floor(bound) + 2, `${a},${r},${k}`).toBe(firstN((n) => term(a, r, n) < k));
   }
+  expect(text).toContain('This method needs r > 0, because ln of a negative number does not exist.');
+  expect(text).toContain('Lessons 1 and 2, the Flip it section and the exam questions solve quadratic equations');
+  expect(text).toContain('n ln 0.5 < -ln 12000. ln 0.5 is negative, so dividing flips the inequality: n > frac(-ln 12000, ln 0.5)=frac(ln 12000, ln 2)=13.55.');
+  expect(solve((n) => 12 * 0.5 ** n - 0.001, 0, 40)[0]).toBeCloseTo(Math.log(12000) / Math.log(2), 3);
   expect(text).toContain('If r > 1, then ln r > 0 and the inequality keeps its direction. If 0 < r < 1, then ln r < 0 and the inequality flips.');
   // when the bound is a whole number a strict inequality does not include it: 2^(n-1) > 8 gives n - 1 > 3, so n = 5
   expect(firstN((n) => term(1, 2, n) > 8)).toBe(5);
@@ -779,7 +789,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   // the formula-sheet note, the Edexcel proof tag, scope note and "where this goes next" paragraph
   expect(text).toContain('[Learn] is not given in the exam');
   expect(text).toContain('[Given] is on the formula sheet');
-  expect(text).toContain('are [Given] on the AQA and OCR formula sheets, so check the sheet for your own board');
+  expect(text).toContain('are [Given] on the formula sheets for AQA, Edexcel, OCR A and MEI. Check your own sheet to be sure.');
   expect(text).toContain('[Edx] The Edexcel specification says that you must know the proof of the sum formula.');
   expect(text).toContain('The AQA, OCR A and MEI specifications do not list it');
   expect(text).toMatch(/Where this goes next Everything on this page prepares for Further Pure and for university/);
@@ -800,7 +810,7 @@ const STATED: Record<string, Stated> = {
   'series-geometric-settle': { terms: withN(runningSums(8, 0.5, 8)), labelled: [1, 2, 3], hline: 16, key: 'Sn for 8 + 4 + 2 + ...', words: 'Eight', yLetter: 'Sn' },
   'series-geometric-jump': { terms: withN(runningSums(12, -0.5, 8)), labelled: [1, 2, 3, 4], hline: 8, key: 'Sn for 12 - 6 + 3 - ...', words: 'Eight', yLetter: 'Sn' },
   'series-geometric-target': { terms: withN(terms(3, 2, 7)), labelled: [5, 6, 7], hline: 150, key: 'un = 3 \u00d7 2n-1', words: 'Seven', yLetter: 'un' },
-  'series-geometric-machine': { terms: withN(terms(7500, 0.75, 4)), labelled: [1, 2, 3], hline: 5000, key: 'un = 10000 \u00d7 0.75n', words: 'Four', yLetter: 'un' },
+  'series-geometric-machine': { terms: withN(terms(7500, 0.75, 4)), labelled: [1, 2, 3], hline: 5000, key: 'V = 10000 \u00d7 0.75n', words: 'Four', yLetter: 'V' },
   'series-geometric-q-terms': { terms: withN(terms(16, 0.5, 4)), labelled: [1, 2, 3, 4], words: 'Four', yLetter: 'un' },
   'series-geometric-q-sums': { terms: withN(runningSums(10, 0.5, 4)), labelled: [1, 2, 3, 4], words: 'Four', yLetter: 'Sn' },
 };

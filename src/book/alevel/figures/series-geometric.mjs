@@ -251,13 +251,13 @@ export const FIGURES = {
   // ---- 5. a model: the value of a machine that loses a quarter of its value each year ----
   'series-geometric-machine': () => {
     const id = 'series-geometric-machine';
-    const p = sketch(id, { xmin: 0, xmax: 6, ymin: -400, ymax: 8600, height: 700 });
-    keyRow(p, id, 0, 'u_n = 10000 × 0.75^n');
+    const p = sketch(id, { xmin: 0, xmax: 6, ymin: -400, ymax: 8600, height: 700, ylabel: 'V' });
+    keyRow(p, id, 0, 'V = 10000 × 0.75^n');
     dots(id, geometric(7500, 0.75, 4), { label: [1, 2, 3] });
     guide(p, id, { name: 'limit', y: 5000, text: 'y = 5000', at: [4.8, 5000] });
     return finish(p, {
       id,
-      title: 'The value of a machine after 1, 2, 3 and 4 years, drawn as four dots that fall, with a dashed line at y = 5000',
+      title: 'The value V of a machine after n years for n = 1 to 4, drawn as four dots that fall, with a dashed line at y = 5000',
       desc: 'Four separate dots at n = 1 to 4 that fall from left to right. A dashed horizontal line, labelled y = 5000, runs across the picture. The first two dots are above the line and the last two are below it. The marked dots are (1, 7500), (2, 5625) and (3, 4218.75).',
     });
   },

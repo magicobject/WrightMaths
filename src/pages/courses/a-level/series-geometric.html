@@ -16,8 +16,8 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Geometric sequences and series</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="sequences.html">Sequences and recurrence relations</a> and <a href="indices-surds.html">Indices and surds</a>. A geometric sequence has a term-to-term rule of the form {m:u_(n+1)=r*u_n}, and the idea of a sequence that settles on a limit comes from Sequences. The formulas on this page are built from powers, so the laws of indices, negative indices and surds from Indices and surds are used throughout. Lesson 4 uses logarithms from <a href="exponentials-logs.html">Exponentials and logarithms</a>. Lessons 1, 2 and 3 solve quadratic equations, as in <a href="quadratics.html">Quadratics</a>. The warm-up shows you where to look if you have forgotten any of it. Angles are not used on this page.</p></div>
-    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not given in the exam, so you must remember it. A formula marked <b>[Given]</b> is on the formula sheet, so you must know how to use it. The nth term {m:u_n=a*r^(n-1)} is <b>[Learn]</b>. The sum of the first n terms {m:S_n} and the sum to infinity {m:S_(infinity)} are <b>[Given]</b> on the AQA and OCR formula sheets, so check the sheet for your own board. You must know the condition {m:abs(r) < 1} for the sum to infinity, because the formula only works when it is true. <b>[Edx]</b> The Edexcel specification says that you must know the proof of the sum formula. It is in lesson 2. The AQA, OCR A and MEI specifications do not list it, but it is the best way to remember the formula.</p></div>
+    <div class="key"><p>This page builds on <a href="sequences.html">Sequences and recurrence relations</a> and <a href="indices-surds.html">Indices and surds</a>. A geometric sequence has a term-to-term rule of the form {m:u_(n+1)=r*u_n}, and the idea of a sequence that settles on a limit comes from Sequences. The formulas on this page are built from powers, so the laws of indices, negative indices and surds from Indices and surds are used throughout. Lesson 4 uses logarithms from <a href="exponentials-logs.html">Exponentials and logarithms</a>. Lessons 1 and 2, the Flip it section and the exam questions solve quadratic equations, as in <a href="quadratics.html">Quadratics</a>. The warm-up shows you where to look if you have forgotten any of it. Angles are not used on this page.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not given in the exam, so you must remember it. A formula marked <b>[Given]</b> is on the formula sheet, so you must know how to use it. The nth term {m:u_n=a*r^(n-1)} is <b>[Learn]</b>. The sum of the first n terms {m:S_n} and the sum to infinity {m:S_(infinity)} are <b>[Given]</b> on the formula sheets for AQA, Edexcel, OCR A and MEI. Check your own sheet to be sure. You must know the condition {m:abs(r) < 1} for the sum to infinity, because the formula only works when it is true. <b>[Edx]</b> The Edexcel specification says that you must know the proof of the sum formula. It is in lesson 2. The AQA, OCR A and MEI specifications do not list it, but it is the best way to remember the formula.</p></div>
     <div class="key"><p><b>How to type your answers.</b> A fraction is typed like 2/3. A power is typed with ^, as in 2^5, and a rule in n is typed like 5*2^(n-1). Two answers are typed like 1 or 4. An inequality is typed like -1<x<3. A surd is typed like 3sqrt(2). Money is typed in pounds, like 12.50.</p></div>
   </div>
 </section>
@@ -257,6 +257,7 @@
       <ol class="ladder"><li>Find a and r from the first two terms.</li><li>Put them in {m:u_n=a*r^(n-1)}. Test your rule with {m:n=1} and {m:n=2}.</li></ol>
       <ul class="wrong">
         <li data-if="5*3^n;5(3^n)">Test it with {m:n=1}: this rule gives 15, not 5. The power should be {m:n-1}.</li>
+        <li data-if="5*3^n-1">Put brackets round the power: 5*3^(n-1). Without them, the 1 is taken away after the power.</li>
         <li data-if="3*5^(n-1);3(5^(n-1))">You swapped a and r. The first term a is 5 and the common ratio r is 3.</li>
       </ul>
       <div class="solution"><p>{m:a=5} and {m:r=frac(15, 5)=3}, so {m:u_n=5*3^(n-1)}. Check: {m:u_3=5*9=45}.</p></div>
@@ -556,7 +557,7 @@
       <p class="qtext">Find the sum to infinity of {m:1+frac(1, 2)+frac(1, 4)+frac(1, 8)+"..."}</p>
       <ol class="ladder"><li>Find a and r. Check that {m:abs(r) < 1}.</li><li>Put the values into {m:frac(a, 1-r)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/2;0.5">That is the value of {m:1-r}. Divide a by it.</li>
+        <li data-if="1/2;0.5">That is the value of r, and also of {m:1-r}. The formula divides a by {m:1-r}, so work out {m:1 / frac(1, 2)}.</li>
         <li data-if="2/3">You added r to 1. The bottom of the formula is {m:1-r}, which is {m:1-frac(1, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:a=1} and {m:r=frac(1, 2)}, and {m:abs(r) < 1}. {m:S_(infinity)=frac(1, 1-frac(1, 2))=frac(1, 1/2)=2}.</p></div>
@@ -605,9 +606,9 @@
       <div class="solution"><p>{m:-1 < frac(x+2, 4) < 1}. Multiply by 4: {m:-4 < x+2 < 4}. Take away 2 from every part: {m:-6 < x < 2}.</p></div>
     </div>
     <div class="q" data-answers="3/11" data-mode="value">
-      <p class="qtext">Write 0.272727&hellip; as a fraction in its lowest terms.</p>
+      <p class="qtext">Write 0.272727&hellip; as a fraction.</p>
       <ol class="ladder"><li>Write the decimal as a sum: 0.27 + 0.0027 + &hellip; Find a and r.</li><li>Check that {m:abs(r) < 1}, then use {m:frac(a, 1-r)} and simplify the fraction.</li></ol>
-      <ul class="wrong"><li data-if="27/100;0.27">That is 0.27, which stops. The decimal keeps repeating, so you add infinitely many terms.</li><li class="rounded" data-if="0.273;0.2727;0.27273">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <ul class="wrong"><li data-if="27/100;0.27">0.27 is not exact. The decimal keeps repeating, so you add infinitely many terms, and the answer is a fraction.</li><li class="rounded" data-if="0.273;0.2727;0.27273">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
       <div class="solution"><p>{m:a=0.27} and {m:r=0.01}, so {m:abs(r) < 1}. {m:S_(infinity)=frac(0.27, 0.99)=frac(27, 99)=frac(3, 11)}.</p></div>
     </div>
     <div class="q" data-answers="40" data-mode="value">
@@ -650,6 +651,7 @@
     <div class="key">
       <p><b>Key idea:</b> to find n, isolate the power, take logarithms of both sides, and divide by {m:ln r}. Then choose a whole number.</p>
       <ul class="tick">
+        <li>This method needs {m:r > 0}, because ln of a negative number does not exist.</li>
         <li>For {m:a*r^(n-1) > k}, with {m:a > 0}, divide by a first. Then take ln of both sides, which keeps the direction of the inequality when both sides are positive. Then use {m:ln(r^(n-1))=(n-1)ln r}.</li>
         <li>Dividing by {m:ln r} depends on the size of r. If {m:r > 1}, then {m:ln r > 0} and the inequality keeps its direction. If {m:0 < r < 1}, then {m:ln r < 0} and the inequality <b>flips</b>.</li>
         <li>n is a whole number. If the answer is {m:n > 5.64}, the smallest whole number is 6, so round up. If the answer is {m:n < 5.64}, the largest whole number is 5, so round down. If the bound is itself a whole number, a strict inequality does not include it.</li>
@@ -785,7 +787,7 @@
       <p class="qtext">For the series {m:6+3+1.5+"..."}, find the smallest n for which the sum to infinity minus {m:S_n} is less than 0.001.</p>
       <ol class="ladder"><li>Find {m:S_(infinity)} first. Then write {m:S_(infinity)-S_n} as a multiple of {m:0.5^n}.</li><li>Take logarithms and divide by {m:ln 0.5}. Flip the inequality.</li></ol>
       <ul class="wrong"><li data-if="13">{m:12*0.5^13} is about 0.00146, which is not less than 0.001. The inequality is {m:n > 13.55}, so the smallest whole number is 14.</li></ul>
-      <div class="solution"><p>{m:abs(0.5) < 1}, so {m:S_(infinity)=frac(6, 0.5)=12} and {m:S_n=12(1-0.5^n)}, so the gap is {m:12*0.5^n}. {m:12*0.5^n < 0.001} gives {m:0.5^n < frac(1, 12000)}, so {m:n > frac(ln 12000, ln 2)=13.55}. The smallest n is 14.</p></div>
+      <div class="solution"><p>{m:abs(0.5) < 1}, so {m:S_(infinity)=frac(6, 0.5)=12} and {m:S_n=12(1-0.5^n)}, so the gap is {m:12*0.5^n}. {m:12*0.5^n < 0.001} gives {m:0.5^n < frac(1, 12000)}, so {m:n ln 0.5 < -ln 12000}. {m:ln 0.5} is negative, so dividing flips the inequality: {m:n > frac(-ln 12000, ln 0.5)=frac(ln 12000, ln 2)=13.55}. The smallest n is 14.</p></div>
     </div>
     <div class="q" data-answers="19" data-mode="value">
       <p class="qtext">How many terms of {m:2+4+8+"..."} are needed for the sum to be greater than 1 000 000? Type the smallest number of terms.</p>
@@ -906,7 +908,7 @@
     <div class="q" data-answers="5632.98" data-mode="value">
       <p class="qtext">&pound;1000 is paid into an account at the start of each year. At the end of each year, 4% interest is added. Find the value at the end of year 5, to the nearest penny.</p>
       <ol class="ladder"><li>The first payment earns interest for 5 years. Write the value of the first payment at the end.</li><li>The values of the payments form a geometric series. Find its first term, ratio and number of terms.</li></ol>
-      <ul class="wrong"><li data-if="5416.32">You used {m:a=1000}. The first payment earns interest for a year before the first term of the series is counted, so the series starts at {m:1000*1.04}.</li></ul>
+      <ul class="wrong"><li data-if="5416.32">You used {m:a=1000}. Interest is added at the end of every year, so even the last payment earns one year of interest. The smallest term of the series is {m:1000*1.04=1040}, so {m:a=1040}.</li></ul>
       <div class="solution"><p>The payments are worth {m:1000*1.04}, {m:1000*1.04^2}, &hellip;, {m:1000*1.04^5}. This is a series with {m:a=1040}, {m:r=1.04} and {m:n=5}. {m:S_5=frac(1040(1.04^5-1), 0.04)=5632.98}.</p></div>
     </div>
     <div class="q" data-answers="28" data-mode="value">
@@ -922,7 +924,7 @@
       <p class="qtext">A model says that the number of fish in a lake after n years is {m:500*1.3^n}. A student uses it to predict the number after 40 years. Which comment is best?</p>
       <ul class="options">
         <li data-correct>The answer is about 18 million, which is not sensible, because growth of 30% each year cannot go on for ever</li>
-        <li data-why="A constant ratio is the assumption of the model, not evidence that it works. Real populations are limited by food and space.">The answer is reliable, because the common ratio is a constant</li>
+        <li data-why="Being a whole number does not make the model sensible. About 18 million fish is far more than a lake can hold, because food and space run out.">The answer is reliable, because it is a whole number of fish</li>
         <li data-why="40 is a whole number, so it is allowed. The problem is the size of the answer, which is about 18 million fish.">The model cannot be used, because 40 is not a whole number</li>
       </ul>
       <ol class="ladder"><li>Work out the number for {m:n=40} with a calculator.</li><li>Ask whether the answer is sensible for a lake, and what the model assumes.</li></ol>
@@ -981,6 +983,7 @@
       <ol class="ladder"><li>The rule multiplies each term by the same number. What are a and r?</li><li>Test your rule with {m:n=1} and {m:n=2}.</li></ol>
       <ul class="wrong">
         <li data-if="4*3^n;4(3^n)">Test it with {m:n=1}: this rule gives 12, not 4. The power should be {m:n-1}.</li>
+        <li data-if="4*3^n-1">Put brackets round the power: 4*3^(n-1). Without them, the 1 is taken away after the power.</li>
         <li data-if="3*4^(n-1);3(4^(n-1))">You swapped a and r. The first term a is 4 and the multiplier r is 3.</li>
       </ul>
       <div class="solution"><p>{m:a=4} and {m:r=3}, so {m:u_n=4*3^(n-1)}. Check: {m:u_3=4*9=36}, and the rule gives {m:u_2=12} and {m:u_3=3*12=36}.</p></div>
@@ -1000,10 +1003,10 @@
       <ul class="wrong"><li data-if="3/4;0.75">You used 2 as the first term. 2 is the second term, so {m:a*r=2}, and a is not 2.</li></ul>
       <div class="solution"><p>{m:a=frac(2, r)}, so {m:frac(2, r(1-r))=8} and {m:2=8r(1-r)}. Then {m:8r^2-8r+2=0}, which is {m:4r^2-4r+1=0}, so {m:(2r-1)^2=0} and {m:r=frac(1, 2)}. {m:abs(frac(1, 2)) < 1}, so it is allowed. Then {m:a=4}, and {m:frac(4, 1/2)=8}.</p></div>
     </div>
-    <div class="q" data-answers="100*0.8^(n-1);100(0.8)^(n-1);100(0.8^(n-1));100*(4/5)^(n-1);100(4/5)^(n-1)" data-mode="exact">
+    <div class="q" data-answers="100*0.8^(n-1);125*0.8^n;125(0.8^n);100(0.8)^(n-1);100(0.8^(n-1));100*(4/5)^(n-1);100(4/5)^(n-1)" data-mode="exact">
       <p class="qtext">Find {m:u_n} for the geometric sequence 100, 80, 64, &hellip; Type only the expression, like 7*2^(n-1).</p>
       <ol class="ladder"><li>Find r by dividing a term by the one before it.</li><li>Test your rule with {m:n=1} and {m:n=3}.</li></ol>
-      <ul class="wrong"><li data-if="100*0.8^n;100(0.8^n);100*(4/5)^n;100(4/5)^n">Test it with {m:n=1}: this rule gives 80, not 100. The power should be {m:n-1}.</li></ul>
+      <ul class="wrong"><li data-if="100*0.8^n;100(0.8^n);100*(4/5)^n;100(4/5)^n">Test it with {m:n=1}: this rule gives 80, not 100. The power should be {m:n-1}.</li><li data-if="100*0.8^n-1">Put brackets round the power: 100*0.8^(n-1). Without them, the 1 is taken away after the power.</li></ul>
       <div class="solution"><p>{m:r=frac(80, 100)=0.8}, so {m:u_n=100*0.8^(n-1)}. Check: {m:u_3=100*0.64=64}.</p></div>
     </div>
   </div>
@@ -1018,7 +1021,7 @@
       <ul class="options">
         <li data-correct>The ratio is 3, which is not between &minus;1 and 1, so the series has no sum to infinity</li>
         <li data-why="The arithmetic is right: 1 divided by (1 - 3) is -1/2. The mistake is to use the formula at all, because the formula needs the size of r to be less than 1.">The arithmetic is wrong, because 1 &divide; (1 &minus; 3) is not &minus;1/2</li>
-        <li data-why="The sum to infinity does not need all the terms to be negative. A series with a ratio between -1 and 1 has one. This series has the ratio 3, so it does not.">The answer must be positive, because every term is positive</li>
+        <li data-why="Changing the sign does not help. The formula is a divided by (1 - r), and here r = 3, which is not between -1 and 1, so the series has no sum to infinity at all.">The bottom should be 1 + 3, so the sum to infinity is 1/4</li>
       </ul>
       <ol class="ladder"><li>Work out r and check the condition for the formula.</li><li>Work out the first few sums: 1, 4, 13, &hellip;</li></ol>
       <div class="solution"><p>{m:r=3} and {m:abs(r)=3}, which is not less than 1. The sums 1, 4, 13, 40, &hellip; grow without limit, so the series is divergent and has no sum to infinity.</p></div>
@@ -1065,9 +1068,9 @@
       <ul class="wrong"><li data-if="16sqrt(2);16sqrt2;16*sqrt(2)">You used the power 7. The 7th term has {m:n-1=6} multiplications by r.</li></ul>
       <div class="solution"><p>{m:u_7=2*(sqrt(2))^6=2*8=16}, because {m:(sqrt(2))^6=((sqrt(2))^2)^3=2^3=8}.</p></div>
     </div>
-    <div class="q" data-answers="25/32;0.78125" data-mode="value">
-      <p class="qtext">Find {m:u_8} of the geometric sequence 100, 50, 25, &hellip; Give your answer as a fraction in its simplest form.</p>
-      <ol class="ladder"><li>Find r. Then use {m:u_n=a*r^(n-1)} with {m:n=8}.</li><li>Write the answer as a fraction and cancel it.</li></ol>
+    <div class="q" data-answers="25/32" data-mode="value">
+      <p class="qtext">Find {m:u_8} of the geometric sequence 100, 50, 25, &hellip; Give your answer as a fraction.</p>
+      <ol class="ladder"><li>Find r. Then use {m:u_n=a*r^(n-1)} with {m:n=8}.</li><li>Write the answer as a fraction.</li></ol>
       <ul class="wrong">
         <li data-if="25/16;1.5625">That is {m:u_7}. The question asks for {m:u_8}, which is half of it.</li>
         <li class="rounded" data-if="0.78;0.781">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li>
@@ -1179,8 +1182,8 @@
           <li><b>M1</b> for {m:frac(6, 1-x/4)=8}</li>
           <li><b>M1</b> for removing the fraction correctly, to give {m:6=8-2x}</li>
           <li><b>A1</b> for {m:x=1}</li>
-          <li><b>B1</b> for checking {m:abs(r) < 1}</li>
-          <li><b>B1</b> for the condition written as an inequality, {m:-4 < x < 4}, or the check {m:abs(frac(1, 4)) < 1}</li>
+          <li><b>B1</b> for the condition for convergence, {m:-1 < frac(x, 4) < 1}, so {m:-4 < x < 4}</li>
+          <li><b>B1</b> for checking that {m:x=1} meets it: {m:r=frac(1, 4)} and {m:abs(frac(1, 4)) < 1}</li>
         </ul>
       </div>
     </div>
@@ -1199,9 +1202,9 @@
       </div>
     </div>
     <div class="q" data-answers="4/11" data-mode="value" data-marks="3">
-      <p class="qtext">[3 marks] Write 0.363636&hellip; as a fraction in its lowest terms. Show that the series you use converges.</p>
+      <p class="qtext">[3 marks] Write 0.363636&hellip; as a fraction. Show that the series you use converges.</p>
       <ol class="ladder"><li>Write the decimal as {m:0.36+0.0036+"..."}. What are a and r?</li><li>State why the series converges, then use the formula for the sum to infinity.</li></ol>
-      <ul class="wrong"><li data-if="9/25;36/100;0.36">That is 0.36, which stops. The decimal keeps repeating, so you add infinitely many terms.</li><li class="rounded" data-if="0.364;0.3636;0.36364">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
+      <ul class="wrong"><li data-if="9/25;36/100;0.36">0.36 is not exact. The decimal keeps repeating, so you add infinitely many terms, and the answer is a fraction.</li><li class="rounded" data-if="0.364;0.3636;0.36364">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li></ul>
       <div class="solution">
         <p>{m:0.363636"..."=0.36+0.0036+0.000036+"..."}. This is geometric with {m:a=0.36} and {m:r=0.01}. {m:abs(0.01) < 1}, so the series converges. {m:S_(infinity)=frac(0.36, 0.99)=frac(36, 99)=frac(4, 11)}.</p>
         <ul class="markscheme">
