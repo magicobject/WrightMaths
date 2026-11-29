@@ -522,4 +522,16 @@ export const TERMS = [
     see: ['addition-formulae', 'amplitude', 'double-angle-formulae'],
     aka: ['R sin(x+alpha)', 'a sin x + b cos x', 'harmonic form', 'R cos(x-alpha)'],
   },
+  {
+    id: 'proving-an-identity', term: 'Proving an identity', strand: 'al-trigonometry', level: 'Y2',
+    def: 'Showing that two expressions are equal for every value where both exist, by changing one side step by step until it matches the other side.',
+    example: [
+      'Prove that {m:frac(sin 2x, 1+cos 2x)=tan x}. Start with the left-hand side: {m:frac(2 sin x cos x, 2 cos^2 x)=frac(sin x, cos x)=tan x}.',
+      'Each step uses a known identity: the {term:double-angle-formulae}, then {m:tan x=frac(sin x, cos x)}. The last line is the right-hand side, so the identity is proved.',
+    ],
+    watch: 'Work on one side only, and finish on the other side. Do not start from the identity and change both sides: that treats the result as true before you have shown it. Say where a step needs a denominator that is not 0.',
+    flip: 'Simplifying an expression is the same skill with no target written down: you keep going until the expression cannot be made shorter.',
+    see: ['trigonometric-identity', 'addition-formulae', 'double-angle-formulae', 'pythagorean-identity'],
+    aka: ['prove that', 'show that', 'prove the identity', 'verify an identity'],
+  },
 ];
