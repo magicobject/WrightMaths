@@ -356,7 +356,7 @@
       <p>A curve has {m:x=-2+5 cos t} and {m:y=3+5 sin t} for {m:0deg<=t<360deg}. Find its Cartesian equation, its centre and its radius.</p>
       <ol class="steps">
         <li>Make {m:cos t} and {m:sin t} the subjects. {m:cos t=frac(x+2, 5)} and {m:sin t=}<span class="blank" data-answers="(y-3)/5;y/5-3/5;(-3+y)/5;1/5(y-3)" data-mode="exact">___</span>.</li>
-        <li>Put them into {m:sin^2 t+cos^2 t=1} and clear the fractions. The right-hand side becomes <span class="blank" data-answers="25">___</span>.</li>
+        <li>Put them into {m:sin^2 t+cos^2 t=1} and clear the fractions. The right-hand side becomes <span class="blank" data-answers="25;5^2">___</span>.</li>
         <li>Compare with {m:(x-a)^2+(y-b)^2=r^2}. The centre is {m:(-2, 3)} and the radius is <span class="blank" data-answers="5">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:sin t=frac(y-3, 5)}. Then {m:(x+2)^2+(y-3)^2=25}, a circle with centre {m:(-2, 3)} and radius 5.</p></details>
@@ -802,9 +802,9 @@
       <div class="solution"><p>{m:y=3(t+1)-1=3t+2}. At {m:t=0}, the point is {m:(1, 2)}, as it should be.</p></div>
     </div>
     <div class="q" data-answers="5+6sint;5+6sin(t);6sint+5;6sin(t)+5" data-mode="exact">
-      <p class="qtext">The circle {m:(x+2)^2+(y-5)^2=36} has {m:x=-2+6 cos t}. Write y in terms of t, so that the point starts at the right of the circle when {m:t=0deg}. Type only the equation, like y=5+6cos t.</p>
+      <p class="qtext">The circle {m:(x+2)^2+(y-5)^2=36} has {m:x=-2+6 cos t}. Write y in terms of t, so that the point starts at the right of the circle when {m:t=0deg}. Type only the equation, like y=1+4cos t.</p>
       <ol class="ladder"><li>The centre has y-coordinate 5. Add the radius times a trigonometric function of t.</li><li>Which of sine and cosine is 0 at {m:t=0deg}, so that the point is level with the centre?</li></ol>
-      <ul class="wrong"><li data-if="-5+6sint;-5+6sin(t);6sint-5;6sin(t)-5">The centre has y-coordinate 5, from the bracket {m:(y-5)}. The number added is 5, not {m:-5}.</li></ul>
+      <ul class="wrong"><li data-if="-5+6sint;-5+6sin(t);6sint-5;6sin(t)-5">The centre has y-coordinate 5, from the bracket {m:(y-5)}. The number added is 5, not {m:-5}.</li><li data-if="5+6cost;5+6cos(t);6cost+5;6cos(t)+5">With {m:y=5+6 cos t}, at {m:t=0deg} the point is {m:(4, 11)}, which is not level with the centre {m:(-2, 5)}. Use sine, which is 0 at {m:t=0deg}.</li></ul>
       <div class="solution"><p>{m:y=5+6 sin t}. At {m:t=0deg}, the point is {m:(4, 5)}, level with the centre {m:(-2, 5)}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1048,13 +1048,13 @@
         <ul class="markscheme"><li><b>M1</b> for using {m:cos(15t)=-1}</li><li><b>A1</b> for 26</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="4 or 20" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] Find the times in the first turn when the pod is 8 metres above the ground. Type your answers like 11 or 22.</p>
-      <ol class="ladder"><li>Solve {m:14-12 cos(15t)=8} for {m:cos(15t)}.</li><li>Find both angles for {m:15t} in {m:0deg<=15t<=360deg}, then divide by 15.</li></ol>
-      <ul class="wrong"><li data-if="4">You found one time. The cosine is positive in quadrant 4 as well, so there is a second time in the first turn.</li><li data-if="4 or 8">You used {m:180deg-60deg}, which is the pair for sine. For cosine use {m:360deg-60deg}.</li></ul>
+    <div class="q" data-answers="6 or 18" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the times in the first turn when the pod is 14 metres above the ground. Type your answers like 11 or 22.</p>
+      <ol class="ladder"><li>Solve {m:14-12 cos(15t)=14} for {m:cos(15t)}.</li><li>Find both angles for {m:15t} in {m:0deg<=15t<=360deg}, then divide by 15.</li></ol>
+      <ul class="wrong"><li data-if="6">You found one time. The cosine is 0 at two angles in the first turn, so there is a second time.</li><li data-if="90 or 270">Those are the values of {m:15t}. The question asks for t, so divide by 15.</li></ul>
       <div class="solution">
-        <p>{m:cos(15t)=frac(14-8, 12)=0.5}, so {m:15t=60deg} or {m:300deg}, so {m:t=4} or {m:t=20}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:cos(15t)=0.5}</li><li><b>A1</b> for {m:t=4}</li><li><b>A1</b> for {m:t=20}</li></ul>
+        <p>{m:cos(15t)=frac(14-14, 12)=0}, so {m:15t=90deg} or {m:270deg}, so {m:t=6} or {m:t=18}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cos(15t)=0}</li><li><b>A1</b> for {m:t=6}</li><li><b>A1</b> for {m:t=18}</li></ul>
       </div>
     </div>
   </div>

@@ -325,7 +325,7 @@ const CHECKS: Check[] = [
   { kind: 'alg', find: 'A curve has the equation y=x^2-6x', vars: ['t'], pts: [-3, -1, 0, 2, 5].map((t) => [t]), want: [-3, -1, 0, 2, 5].map((t) => (t + 1) ** 2 - 6 * (t + 1)), slips: [{ value: 't^2-4t+1', fn: (v) => (v.t + 1) ** 2 - 6 * v.t, says: /put t in place of x in -6x.*-6\(t\+1\)/ }] },
   { kind: 'alg', find: 'The circle x^2+y^2=36 has x=6 cos t', vars: ['t'], pts: [20, 45, 60, 100, 150].map((t) => [t]), want: [20, 45, 60, 100, 150].map((t) => Math.sqrt(36 - (6 * C(t)) ** 2)), slips: [{ value: '36sint', fn: (v) => 36 * S(v.t), says: /used r\^2 where the radius belongs/ }, { value: '6cost', fn: (v) => 6 * C(v.t), says: /equation for x.*also 6 cos t.*part of the line y=x/ }] },
   { kind: 'alg', find: 'The line through (1, 2) with gradient 3', vars: ['t'], pts: [-3, -1, 0, 2, 5].map((t) => [t]), want: [-3, -1, 0, 2, 5].map((t) => 3 * (t + 1) - 1), slips: [{ value: '3t-1', fn: (v) => 3 * v.t - 1, says: /put x=t.*x=t\+1/ }] },
-  { kind: 'alg', find: 'The circle (x+2)^2+(y-5)^2=36 has x=-2+6 cos t', vars: ['t'], pts: [0, 30, 100, 200, 300].map((t) => [t]), want: [0, 30, 100, 200, 300].map((t) => 5 + 6 * S(t)), slips: [{ value: '-5+6sint', fn: (v) => -5 + 6 * S(v.t), says: /y-coordinate 5.*\(y-5\).*added is 5, not -5/ }] },
+  { kind: 'alg', find: 'The circle (x+2)^2+(y-5)^2=36 has x=-2+6 cos t', vars: ['t'], pts: [0, 30, 100, 200, 300].map((t) => [t]), want: [0, 30, 100, 200, 300].map((t) => 5 + 6 * S(t)), slips: [{ value: '-5+6sint', fn: (v) => -5 + 6 * S(v.t), says: /y-coordinate 5.*\(y-5\).*added is 5, not -5/ }, { value: '5+6cost', fn: (v) => 5 + 6 * C(v.t), says: /(4, 11).*not level.*Use sine/ }] },
   // ----- mixed review -----
   num('x=f(t) and y=t^2', cleanStr(MIX1.y(roots((t) => MIX1.x(t) - 7, -50, 50)[0])), [{ value: '49', says: /squared x.*first find t/ }]),
   num('x=t^2-2t-3 and y=2t+1', typedList(roots(MIX2.x, -20, 20).map((t) => MIX2.y(t))), [{ value: typedList(roots(MIX2.x, -20, 20)), says: /values of t.*put each t into y=2t\+1/ }]),
@@ -346,7 +346,7 @@ const CHECKS: Check[] = [
   yOfX(EE, 'x=e^t+1, y=2-e^t, for every real t', [{ value: '2-x', fn: (v) => 2 - v.x, says: /e\^t=x.*e\^t=x-1/ }]),
   { kind: 'gt', find: 'Write the values of x that the curve has', slips: [{ value: 'x>0', lim: [0, 0], says: /values of e\^t.*1 more/ }] },
   num('x=12 sin(15t) and y=14-12 cos(15t)', cleanStr(Math.round(peak(EW.y, 0, 24).value * 1e6) / 1e6), [{ value: '12', says: /radius.*height of the centre plus the radius/ }]),
-  num('Find the times in the first turn', typedList(roots1((t) => EW.y(t) - 8, 0, 24)), [{ value: '4', says: /one time.*quadrant 4 as well/ }, { value: typedList([4, (180 - Math.acos(0.5) / RAD) / 15]), says: /180deg-60deg.*pair for sine.*360deg-60deg/ }]),
+  num('Find the times in the first turn', typedList(roots1((t) => EW.y(t) - 14, 0, 24)), [{ value: '6', says: /one time.*0 at two angles/ }, { value: typedList([90, 270]), says: /values of 15t.*divide by 15/ }]),
 ];
 
 const SAMPLE_XY: [number, number][] = [[1, 2], [3, -1], [-2, 5], [4, 4], [0.5, -3], [-3.5, 0.7]];
@@ -454,6 +454,9 @@ test('no hint gives the answer, and a "Type it like" example is never the key', 
     }
     const m = /(?:Type|type) (?:it|them|your answers?|only(?: the equation,)?) like (.*?)\.?$/.exec(q.plain);
     if (m && matches(m[1], q.answers, q.mode)) problems.push(`"${m[1]}" is the key of: ${q.plain.slice(0, 60)}`);
+    // the numbers of the example are not the numbers of any key (an example with the key's numbers gives the answer away)
+    const nums = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).sort().join(',');
+    if (m && q.answers.some((a) => nums(a) !== '' && nums(a) === nums(m[1]))) problems.push(`the example "${m[1]}" uses the numbers of a key: ${q.plain.slice(0, 60)}`);
   }
   expect(problems).toEqual([]);
 });
@@ -536,7 +539,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(roots(ivo.y, -10, 10).map(Math.round)).toEqual([-2, 2]);
   expect(roots(ivo.y, ivo.t0, ivo.t1).map((t) => ivo.x(t))).toEqual([3]);
   expect(correctText('Ivo says')).toBe('t = -2 is outside the range 0 <= t <= 3, so only x = 3 is on the curve');
-  // Jo: x = t^2 - 9, y = t^3 - 9t: t = 0, 3, -3 give three values of t but two points, (-4, 0) and (0, 0)
+  // Jo: x = t^2 - 9, y = t^3 - 9t: t = 0, 3, -3 give three values of t but two points, (-9, 0) and (0, 0)
   const jo = cv((t) => t * t - 9, (t) => t ** 3 - 9 * t, -4, 4);
   expect(roots(jo.y, -4, 4).map((v) => Math.round(v) + 0)).toEqual([-3, 0, 3]);
   expect(new Set(roots(jo.y, -4, 4).map((t) => `${Math.round(jo.x(t))},${Math.round(jo.y(t) + 0)}`)).size).toBe(2);

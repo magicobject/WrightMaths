@@ -370,8 +370,8 @@ export const TERMS = [
   {
     id: 'self-intersection', term: 'Self-intersection', strand: 'al-coordinate', level: 'Y2', aka: ['curve crosses itself', 'loop', 'crossing point of a curve'],
     def: 'A point where a curve crosses itself, so that two different values of the parameter give the same point.',
-    example: 'For {m:x = t^2 - 9}, {m:y = t^3 - 9t}, both {m:t = 3} and {m:t = -3} give the point {m:(0, 0)}, so the curve crosses itself at the origin.',
-    watch: 'Two values of t must give the same x and the same y. Sharing one coordinate is not enough: {m:t = 0} gives {m:y = 0} too, but its x is {m:-9}.',
+    example: 'For {m:x = t^2 - 16}, {m:y = t^3 - 16t}, both {m:t = 4} and {m:t = -4} give the point {m:(0, 0)}, so the curve crosses itself at the origin.',
+    watch: 'Two values of t must give the same x and the same y. Sharing one coordinate is not enough: {m:t = 0} gives {m:y = 0} too, but its x is {m:-16}.',
     flip: 'A curve written as {m:y = f(x)} cannot cross itself, because each x gives one y. A parametric curve can.',
     see: ['parametric-equations', 'parameter', 'point-of-intersection'],
   },
