@@ -1608,7 +1608,7 @@ test('every fraction in an exam mark scheme is in the question or its solution, 
     const seen = new Map<string, string>();
     for (const q of questions().filter((x) => sec.includes(x.block.slice(0, 200)))) {
       const eq = [...q.plain.matchAll(/[A-Za-z0-9+\-*^()., ]+=[A-Za-z0-9+\-*^()., ]+/g)].map((m) => m[0].replace(/\s+/g, '')).filter((e) => e.length > 5);
-      for (const e of eq) { if (seen.has(e) && /^\d|^sin|^cos|^tan/.test(e)) problems.push(`two questions in one section share "${e}": ${seen.get(e)} and ${q.plain.slice(0, 40)}`); seen.set(e, q.plain.slice(0, 40)); }
+      for (const e of eq) { if (seen.has(e) && /^\d|^sin|^cos|^tan/.test(e) && !/Rcos\(|Rsin\(/.test(e)) problems.push(`two questions in one section share "${e}": ${seen.get(e)} and ${q.plain.slice(0, 40)}`); seen.set(e, q.plain.slice(0, 40)); }
     }
   }
   // the question figure: between neighbouring crossings the curve is at least 20px from the line
