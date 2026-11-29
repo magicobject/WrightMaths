@@ -49,6 +49,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/differentiation-standard.html', titleContains: 'Differentiating standard functions', heading: /^Differentiating standard functions$/ },
   { path: '/courses/a-level/integration-standard.html', titleContains: 'Integrating standard functions', heading: /^Integrating standard functions$/ },
   { path: '/courses/a-level/parametric.html', titleContains: 'Parametric equations', heading: /^Parametric equations$/ },
+  { path: '/courses/a-level/differentiation-rules.html', titleContains: 'The chain, product, quotient and inverse rules', heading: /^The chain, product, quotient and inverse rules$/ },
 ];
 
 export const ALEVEL_PAGES: BookPage[] = [...ALEVEL_HUB_PAGES, ...ALEVEL_TOPICS];
