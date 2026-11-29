@@ -29,6 +29,7 @@
   "homepage": "https://github.com/magicobject/WrightMaths#readme",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
+    "@fontsource/source-sans-3": "^5.3.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "docx": "9.15.3",
