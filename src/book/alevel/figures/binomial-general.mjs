@@ -186,7 +186,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graph of y = (1 + x) to the power 1/2 for x from -1 to 1, with its one-term and two-term approximations',
-      desc: `Three curves for x from -1 to 1. The solid curve is y = (1 + x) to the power 1/2, the square root of 1 + x. It starts at the marked point (-1, 0) on the x-axis and rises, passing through the marked point (0, 1), and ends at x = 1 above the x-axis, at height about 1.41. The dashed line is y = 1 + x/2. It touches the solid curve at (0, 1) and lies above it on both sides. The dotted curve is y = 1 + x/2 - x^2/8. It stays closer to the solid curve than the dashed line does. The point (1, 0) on the x-axis marks the other end of the range.`,
+      desc: `Three curves for x from -1 to 1. The solid curve is y = (1 + x) to the power 1/2, the square root of 1 + x. It starts at the point marked x = -1 on the x-axis, which is the point (-1, 0), and rises, passing through the marked point (0, 1), and ends at x = 1 above the x-axis, at height about 1.41. The dashed line is y = 1 + x/2. It touches the solid curve at (0, 1) and lies above it on both sides. The dotted curve is y = 1 + x/2 - x^2/8. It stays closer to the solid curve than the dashed line does. The point marked x = 1 on the x-axis, which is (1, 0), marks the other end of the range.`,
     });
   },
 
@@ -206,7 +206,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graph of y = 1/(1 + x) with the curve y = 1 - x + x^2 - x^3, which follows it for x between -1 and 1 and leaves it outside',
-      desc: `Two curves for x from -0.8 to 2.2. The solid curve is y = 1/(1 + x). It falls from a large value at the left, through the marked point (0, 1), towards 0 on the right. The dashed curve is y = 1 - x + x^2 - x^3. The two curves are almost the same close to the marked point (0, 1). They move apart as x gets nearer to 1 or to -1. To the right of x = 1 the solid curve is still positive, but the dashed curve falls steeply below the x-axis. The marked points (-1, 0) and (1, 0) on the x-axis show the two ends of the range -1 < x < 1.`,
+      desc: `Two curves for x from -0.8 to 2.2. The solid curve is y = 1/(1 + x). It falls from a large value at the left, through the marked point (0, 1), towards 0 on the right. The dashed curve is y = 1 - x + x^2 - x^3. The two curves are almost the same close to the marked point (0, 1). They move apart as x gets nearer to 1 or to -1. To the right of x = 1 the solid curve is still positive, but the dashed curve falls steeply below the x-axis. The points marked x = -1 and x = 1 on the x-axis, which are (-1, 0) and (1, 0), show the two ends of the range -1 < x < 1.`,
     });
   },
 

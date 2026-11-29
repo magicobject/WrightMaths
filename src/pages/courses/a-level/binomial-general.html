@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Binomial expansion (fractional and negative powers)</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a> and on <a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>. It also uses negative and fractional indices from <a href="indices-surds.html">Indices and surds</a>. The warm-up shows you where to look if you have forgotten any of it. <b>[Given]</b> The series for {m:(1+x)^n} is on the formula sheet of AQA and OCR, so you must know how to use it: check your own board&rsquo;s sheet to see exactly what it gives. <b>[Learn]</b> You must remember the range of x for which the expansion is true, and the step of taking {m:a^n} out of the bracket.</p></div>
+    <div class="key"><p>This page builds on <a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a> and on <a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>. It also uses negative and fractional indices from <a href="indices-surds.html">Indices and surds</a>. The warm-up shows you where to look if you have forgotten any of it. <b>[Given]</b> The series for {m:(1+x)^n} is on the formula sheet of AQA and OCR, so you must know how to use it: check your own board&rsquo;s sheet to see exactly what it gives. On the OCR A and MEI sheets, {m:abs(x) < 1} is printed next to the series. <b>[Learn]</b> You must remember how the range changes to {m:abs(frac(bx, a)) < 1} for {m:(a+bx)^n}, and the step of taking {m:a^n} out of the bracket.</p></div>
   </div>
 </section>
 
@@ -48,6 +48,7 @@
       <p class="qtext">Find the coefficient of {m:x^2} in the expansion of {m:(1+3x)^4}.</p>
       <ol class="ladder"><li>The term in {m:x^2} is the number of ways to choose, times {m:(3x)^2}. See <a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a> if you need a reminder.</li><li>Row 4 of Pascal&rsquo;s triangle is 1, 4, 6, 4, 1.</li></ol>
       <ul class="wrong">
+        <li data-if="54x^2;(54)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
         <li data-if="18">You multiplied by 3 but did not square it. {m:(3x)^2=9x^2}.</li>
         <li data-if="6">That is the number of ways to choose. Multiply by {m:3^2} as well.</li>
       </ul>
@@ -118,7 +119,7 @@
         <li>The coefficient of {m:x^2} is {m:frac((-2)(-3), 2!)=frac(6, 2)=3}.</li>
         <li>The coefficient of {m:x^3} is {m:frac((-2)(-3)(-4), 3!)=frac(-24, 6)=-4}.</li>
         <li>{m:(1+x)^(-2)=1-2x+3x^2-4x^3+"..."}, valid for {m:abs(x) < 1}.</li>
-        <li>Check with {m:x=0.1}: {m:1-0.2+0.03-0.004=0.826}, and {m:frac(1, 1.1^2)=frac(1, 1.21)=0.82645"..."}.</li>
+        <li>Check with {m:x=0.1}: {m:1-0.2+0.03-0.004=0.826}, and {m:frac(1, 1.1^2)=frac(1, 1.21)=0.82644"..."}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -163,6 +164,7 @@
       <p class="qtext">Find the coefficient of {m:x^2} in the expansion of {m:(1+x)^(-3)}.</p>
       <ol class="ladder"><li>Use {m:frac(n(n-1), 2!)} with {m:n=-3}.</li><li>Work out the top first. Two negative numbers multiplied give a positive number.</li></ol>
       <ul class="wrong">
+        <li data-if="6x^2;(6)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
         <li data-if="12">You left out the {m:2!} on the bottom. Divide your answer by 2.</li>
         <li data-if="-3">That is the coefficient of x, which is n. The coefficient of {m:x^2} is {m:frac(n(n-1), 2!)}.</li>
       </ul>
@@ -172,14 +174,15 @@
       <p class="qtext">Find the coefficient of {m:x^3} in the expansion of {m:(1+x)^(1/2)}. Type it like 3/5.</p>
       <ol class="ladder"><li>Use {m:frac(n(n-1)(n-2), 3!)} with {m:n=frac(1, 2)}.</li><li>Count the minus signs on the top. {m:n-1} and {m:n-2} are both negative.</li><li>{m:3! =6}.</li></ol>
       <ul class="wrong">
+        <li data-if="1/16x^3;(1/16)x^3">Type only the number in front of {m:x^3}, without the letter.</li>
         <li data-if="-1/16">Two of the three factors on the top are negative, so the top is positive.</li>
         <li data-if="3/8">That is the top, before you divide by {m:3! =6}.</li>
       </ul>
       <div class="solution"><p>{m:frac(frac(1, 2)(-frac(1, 2))(-frac(3, 2)), 6)=frac(frac(3, 8), 6)=frac(1, 16)}. This is valid for {m:abs(x) < 1}.</p></div>
     </div>
-    <div class="q" data-answers="1-2x+3x^2-4x^3" data-mode="exact">
+    <div class="q" data-answers="1-2x+3x^2-4x^3;1-2x+3x^2-4x^3+...;1-2x+3x^2-4x^3+&hellip;" data-mode="exact">
       <p class="qtext">Expand {m:(1+x)^(-2)} up to and including the term in {m:x^3}. Type it like 1+x-2x^2+3x^3.</p>
-      <ol class="ladder"><li>The coefficients are n, then {m:frac(n(n-1), 2!)}, then {m:frac(n(n-1)(n-2), 3!)}, with {m:n=-2}.</li><li>Check one of them: put {m:x=0.1} into the original and into your expansion.</li></ol>
+      <ol class="ladder"><li>The coefficients are n, then {m:frac(n(n-1), 2!)}, then {m:frac(n(n-1)(n-2), 3!)}, with {m:n=-2}.</li><li>Check one of them: put {m:x=0.1} into the original and into your expansion.</li><li>Type the terms, without the dots.</li></ol>
       <ul class="wrong">
         <li data-if="1-2x+6x^2-24x^3">You left out the factorials. The terms in {m:x^2} and {m:x^3} need {m:2!} and {m:3!} on the bottom.</li>
         <li data-if="1+2x+3x^2+4x^3">That is the expansion of {m:(1-x)^(-2)}. In {m:(1+x)^(-2)} the first coefficient is {m:-2}, and the signs alternate.</li>
@@ -215,11 +218,11 @@
     <p>The expansion {m:(1+x)^(-1)=1-x+x^2-x^3+"..."} adds infinitely many terms. For some values of x the sum settles on a single number, and that number is {m:frac(1, 1+x)}. For other values the terms grow, and the sum never settles. The expansion is only true for the values of x where it settles.</p>
     <p>The {term:modulus|modulus} of x, written {m:abs(x)}, is the size of x with the sign ignored. For example {m:abs(0.3)=0.3} and {m:abs(-0.4)=0.4}. The statement {m:abs(x) < 1} means that x is less than 1 away from 0. That is the same as {m:-1 < x < 1}.</p>
     <div class="key">
-      <p><b>Key idea:</b> the {term:binomial-validity|range of validity}. <b>[Learn]</b></p>
+      <p><b>Key idea:</b> the {term:binomial-validity|range of validity}. <b>[Learn]</b> Some sheets print the range with the series: check yours.</p>
       <ul class="tick">
         <li>The expansion of {m:(1+x)^n}, where n is negative or a fraction, is valid when {m:abs(x) < 1}. That is {m:-1 < x < 1}.</li>
         <li>The inequality is strict: the ends {m:x=1} and {m:x=-1} are not in the range. At an end, whether the sums settle depends on n. You do not need to decide that. State the range as {m:abs(x) < 1}.</li>
-        <li>When {m:abs(x) > 1}, the terms get bigger and the sums do not settle, so the expansion does not give the value of {m:(1+x)^n}.</li>
+        <li>When {m:abs(x) > 1}, the terms eventually get bigger and bigger, so the sums do not settle, so the expansion does not give the value of {m:(1+x)^n}.</li>
         <li>When n is a positive whole number, the expansion stops after {m:x^n}. It is true for every x, and there is no range to state.</li>
         <li>Write the range of validity whenever you write an expansion with a negative or fractional power.</li>
       </ul>
@@ -277,7 +280,7 @@
       <ul class="options">
         <li data-correct>x = 0.9</li>
         <li data-why="The size of 1 is 1, which is not less than 1. At x = 1 the terms are 1, -3, 6, -10, 15 and so on. They get bigger, so the sums do not settle.">x = 1</li>
-        <li data-why="The size of -1.5 is 1.5, which is more than 1. The terms get bigger and bigger, so the sums do not settle.">x = &minus;1.5</li>
+        <li data-why="The size of -1.5 is 1.5, which is more than 1. The terms eventually get bigger and bigger, so the sums do not settle.">x = &minus;1.5</li>
       </ul>
       <ol class="ladder"><li>The condition is {m:abs(x) < 1}.</li><li>Find the size of each value of x.</li></ol>
       <div class="solution"><p>{m:abs(0.9)=0.9 < 1}, so {m:x=0.9} is allowed. {m:abs(1)=1} and {m:abs(-1.5)=1.5} are not less than 1.</p></div>
@@ -322,7 +325,7 @@
       <ul class="tick">
         <li>Put brackets round the whole of {m:bx}. The power applies to the number b as well as to x.</li>
         <li>For a negative or fractional n, the expansion is valid when {m:abs(bx) < 1}. That is the same as {m:abs(x) < frac(1, abs(b))}.</li>
-        <li>The range is not {m:abs(x) < 1} unless {m:b=1} or {m:b=-1}. A bigger b makes the range narrower.</li>
+        <li>The range is not {m:abs(x) < 1} unless {m:b=1} or {m:b=-1}. A bigger size of b, {m:abs(b)}, makes the range narrower.</li>
       </ul>
     </div>
     <div class="worked">
@@ -387,14 +390,15 @@
       <p class="qtext">The expansion of {m:(1+5x)^(-1)} is valid for {m:abs(x) < k}. Find k. Type it like 3/5.</p>
       <ol class="ladder"><li>The condition is {m:abs(5x) < 1}.</li><li>{m:abs(5x)=5*abs(x)}. Divide both sides of the inequality by 5.</li></ol>
       <ul class="wrong">
+        <li data-if="abs(x)<1/5;|x|<1/5;-1/5<x<1/5">Type only the value of k, not the inequality.</li>
         <li data-if="5">You used the 5 itself. From {m:5*abs(x) < 1}, divide by 5 to get an upper limit for {m:abs(x)}.</li>
         <li data-if="1">That is the range for {m:(1+x)^(-1)}, with no number in front of x. Here the condition is {m:abs(5x) < 1}.</li>
       </ul>
       <div class="solution"><p>{m:abs(5x) < 1} gives {m:5*abs(x) < 1}, so {m:abs(x) < frac(1, 5)}. The expansion is {m:1-5x+25x^2-"..."}.</p></div>
     </div>
-    <div class="q" data-answers="1+4x+12x^2" data-mode="exact">
+    <div class="q" data-answers="1+4x+12x^2;1+4x+12x^2+...;1+4x+12x^2+&hellip;" data-mode="exact">
       <p class="qtext">Expand {m:(1-2x)^(-2)} up to and including the term in {m:x^2}. Type it like 1-2x+5x^2.</p>
-      <ol class="ladder"><li>Start from {m:1-2X+3X^2} and put {m:X=-2x}.</li><li>{m:(-2x)^2} is positive.</li></ol>
+      <ol class="ladder"><li>Start from {m:1-2X+3X^2} and put {m:X=-2x}.</li><li>{m:(-2x)^2} is positive.</li><li>Type the terms, without the dots.</li></ol>
       <ul class="wrong">
         <li data-if="1+4x-6x^2">You used {m:-2} where the x&sup2; term needs {m:(-2)^2=4}. The term is {m:3*(-2x)^2}.</li>
         <li data-if="1-4x+12x^2">The term in x is {m:-2*(-2x)}. A negative times a negative is positive.</li>
@@ -405,7 +409,8 @@
       <p class="qtext">Find the coefficient of {m:x^2} in the expansion of {m:(1-2x)^(1/2)}. Type it like 3/5.</p>
       <ol class="ladder"><li>The coefficient of {m:X^2} in {m:(1+X)^(1/2)} is {m:-frac(1, 8)}.</li><li>Put {m:X=-2x}, and square it.</li></ol>
       <ul class="wrong">
-        <li data-if="-1/8">You did not square the {m:-2}. The term is {m:-frac(1, 8)(-2x)^2}.</li>
+        <li data-if="-1/2x^2;(-1/2)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
+        <li data-if="-1/8">You left out the {m:(-2)^2=4}. The term is {m:-frac(1, 8)(-2x)^2}.</li>
         <li data-if="1/2">{m:(-2x)^2=4x^2}, which is positive. The sign comes from the {m:-frac(1, 8)}.</li>
       </ul>
       <div class="solution"><p>{m:-frac(1, 8)(-2x)^2=-frac(1, 8)*4x^2=-frac(1, 2)x^2}. The expansion is valid for {m:abs(x) < frac(1, 2)}.</p></div>
@@ -424,6 +429,7 @@
       <p class="qtext">Find the coefficient of {m:x^3} in the expansion of {m:(1+2x)^(-3)}.</p>
       <ol class="ladder"><li>The coefficient of {m:X^3} in {m:(1+X)^(-3)} is {m:frac((-3)(-4)(-5), 3!)}.</li><li>Put {m:X=2x}. The 2 is cubed as well.</li></ol>
       <ul class="wrong">
+        <li data-if="-80x^3;(-80)x^3">Type only the number in front of {m:x^3}, without the letter.</li>
         <li data-if="80">The sign is wrong. {m:(-3)(-4)(-5)} has three minus signs, so it is negative.</li>
         <li data-if="-10">That is the coefficient of {m:X^3}. Cube the 2 as well: {m:(2x)^3=8x^3}.</li>
       </ul>
@@ -435,7 +441,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. When the bracket does not start with 1</h2>
-    <p>The rule needs the bracket to start with 1. A bracket such as {m:(4+x)^(1/2)} or {m:frac(1, 3-2x)} does not. Take the first number out of the bracket, so that what is left starts with 1. This is the same step you used for {m:(a+bx)^n} in Year 1, but now the number you take out has a negative or fractional power.</p>
+    <p>The rule needs the bracket to start with 1. A bracket such as {m:(4+x)^(1/2)} or {m:frac(1, 3-2x)} does not. Take the first number out of the bracket, so that what is left starts with 1. In Year 1 you expanded {m:(a+bx)^n} directly, with a power of a in every term. The rule for a negative or fractional power needs the bracket to start with 1, so here you take {m:a^n} out first.</p>
     <div class="key">
       <p><b>Key idea:</b> the expansion of {m:(a+bx)^n}, where a is positive and b is not 0. <b>[Learn]</b></p>
       {md:(a+bx)^n=a^n(1+frac(b, a)x)^n}
@@ -443,7 +449,7 @@
         <li>Work out {m:a^n} first. It multiplies every term of the expansion, so put the whole expansion in a bracket and multiply at the end.</li>
         <li>Then expand {m:(1+frac(b, a)x)^n} by the rule from lesson 3, with {m:frac(b, a)} in the place of b.</li>
         <li>For a negative or fractional n, the expansion is valid when {m:abs(frac(bx, a)) < 1}. That is {m:abs(x) < frac(a, abs(b))}.</li>
-        <li>On this page a is positive. For a fractional power, a negative a would need the root of a negative number, which does not exist as a real number. The number b can be negative.</li>
+        <li>On this page a is positive. For a power such as {m:frac(1, 2)}, a negative a would need the square root of a negative number, which is not a real number. The number b can be negative.</li>
       </ul>
     </div>
     <div class="worked">
@@ -454,7 +460,7 @@
         <li>Expand with {m:X=frac(x, 4)}: {m:1+frac(1, 2)*frac(x, 4)-frac(1, 8)*frac(x^2, 16)+frac(1, 16)*frac(x^3, 64)=1+frac(x, 8)-frac(x^2, 128)+frac(x^3, 1024)}.</li>
         <li>Multiply every term by 2: {m:(4+x)^(1/2)=2+frac(x, 4)-frac(x^2, 64)+frac(x^3, 512)+"..."}.</li>
         <li>The expansion is valid when {m:abs(frac(x, 4)) < 1}, which is {m:abs(x) < 4}.</li>
-        <li>Check with {m:x=0.4}: {m:2+0.1-0.0025+0.000125=2.097625}, and {m:sqrt(4.4)=2.09762"..."}.</li>
+        <li>Check with {m:x=0.4}: {m:2+0.1-0.0025+0.000125=2.097625}, and {m:sqrt(4.4)=2.09761"..."}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -476,7 +482,7 @@
         <li>Use {m:(1+X)^(-1)=1-X+X^2-X^3+"..."} with {m:X=-frac(2x, 3)}: {m:1+frac(2x, 3)+frac(4x^2, 9)+frac(8x^3, 27)+"..."}.</li>
         <li>Multiply every term by {m:frac(1, 3)}: {m:frac(1, 3-2x)=frac(1, 3)+frac(2, 9)x+frac(4, 27)x^2+frac(8, 81)x^3+"..."}.</li>
         <li>The expansion is valid when {m:abs(frac(2x, 3)) < 1}, which is {m:abs(x) < frac(3, 2)}.</li>
-        <li>Check with {m:x=0.3}: {m:0.33333+0.06667+0.01333+0.00267=0.416}, and {m:frac(1, 2.4)=0.41667"..."}.</li>
+        <li>Check with {m:x=0.3}: {m:0.33333+0.06667+0.01333+0.00267=0.416}, and {m:frac(1, 2.4)=0.41666"..."}.</li>
       </ol>
       <figure class="figure-lg">{fig:binomial-general-line-abx}<figcaption>The shaded stretch is the values of x for which the expansion of {m:frac(1, 3-2x)} is valid. The open circles mean that {m:-frac(3, 2)} and {m:frac(3, 2)} are not included.</figcaption></figure>
     </div>
@@ -488,7 +494,7 @@
         <li>From lesson 1, {m:(1+X)^(1/3)=1+frac(1, 3)X-frac(1, 9)X^2+"..."}. Put {m:X=frac(x, 8)}: {m:1+frac(x, 24)-frac(x^2, 576)+"..."}.</li>
         <li>Multiply by 2: {m:(8+x)^(1/3)=2+frac(x, 12)-frac(x^2, 288)+"..."}.</li>
         <li>The expansion is valid when {m:abs(frac(x, 8)) < 1}, which is {m:abs(x) < 8}.</li>
-        <li>Check with {m:x=0.8}: {m:2+frac(0.8, 12)-frac(0.64, 288)=2.06444"..."}, and the calculator gives {m:8.8^(1/3)=2.0646"..."}.</li>
+        <li>Check with {m:x=0.8}: {m:2+frac(0.8, 12)-frac(0.64, 288)=2.06444"..."}, and the calculator gives {m:8.8^(1/3)=2.0645"..."}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -499,7 +505,7 @@
         <li>From lesson 1, {m:(1+X)^(-1/2)=1-frac(1, 2)X+frac(3, 8)X^2+"..."}. Put {m:X=-frac(2x, 9)}: {m:1+frac(x, 9)+frac(3, 8)*frac(4x^2, 81)=1+frac(x, 9)+frac(x^2, 54)}.</li>
         <li>Multiply by {m:frac(1, 3)}: {m:frac(1, sqrt(9-2x))=frac(1, 3)+frac(x, 27)+frac(x^2, 162)+"..."}.</li>
         <li>The expansion is valid when {m:abs(frac(2x, 9)) < 1}, which is {m:abs(x) < frac(9, 2)}.</li>
-        <li>Check with {m:x=0.09}: {m:frac(1, 3)+frac(0.09, 27)+frac(0.0081, 162)=0.33671"..."}, and {m:frac(1, sqrt(8.82))=0.33672"..."}.</li>
+        <li>Check with {m:x=0.09}: {m:frac(1, 3)+frac(0.09, 27)+frac(0.0081, 162)=0.3367166"..."}, and {m:frac(1, sqrt(8.82))=0.3367175"..."}.</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -510,7 +516,7 @@
         <li>The term in x inside the bracket is {m:frac(1, 2)*frac(x, 9)}. After you multiply by {m:9^(1/2)}, the coefficient of x is <span class="blank" data-answers="1/6">___</span>.</li>
         <li>The expansion is valid when {m:abs(frac(x, 9)) < 1}, so {m:abs(x) < }<span class="blank" data-answers="9">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:(9+x)^(1/2)=3+frac(x, 6)-frac(x^2, 216)+"..."}, valid for {m:abs(x) < 9}. Check with {m:x=0.9}: {m:3+0.15-0.00375=3.14625}, and {m:sqrt(9.9)=3.14643"..."}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(9+x)^(1/2)=3+frac(x, 6)-frac(x^2, 216)+"..."}, valid for {m:abs(x) < 9}. Check with {m:x=0.9}: {m:3+0.15-0.00375=3.14625}, and {m:sqrt(9.9)=3.14642"..."}.</p></details>
     </div>
   </div>
 </section>
@@ -522,6 +528,7 @@
       <p class="qtext">The expansion of {m:(4+3x)^(1/2)} is valid for {m:abs(x) < k}. Find k. Type it like 3/5.</p>
       <ol class="ladder"><li>Take 4 out of the bracket. The term in the bracket is then {m:frac(3x, 4)}.</li><li>The condition is {m:abs(frac(3x, 4)) < 1}.</li></ol>
       <ul class="wrong">
+        <li data-if="abs(x)<4/3;|x|<4/3;-4/3<x<4/3">Type only the value of k, not the inequality.</li>
         <li data-if="3/4">You turned the fraction upside down. Solve {m:frac(3, 4)*abs(x) < 1} again: which number do you divide both sides by?</li>
         <li data-if="4">That ignores the 3. The condition is {m:abs(frac(3x, 4)) < 1}, not {m:abs(frac(x, 4)) < 1}.</li>
       </ul>
@@ -531,14 +538,15 @@
       <p class="qtext">Find the coefficient of x in the expansion of {m:(16+x)^(1/2)}. Type it like 3/5.</p>
       <ol class="ladder"><li>Take 16 out: {m:(16+x)^(1/2)=16^(1/2)(1+frac(x, 16))^(1/2)}.</li><li>The coefficient of X in {m:(1+X)^(1/2)} is {m:frac(1, 2)}. Here {m:X=frac(x, 16)}.</li></ol>
       <ul class="wrong">
+        <li data-if="1/8x;(1/8)x">Type only the number in front of {m:x}, without the letter.</li>
         <li data-if="1/32">You did not multiply by {m:16^(1/2)}. The whole expansion is multiplied by this number.</li>
         <li data-if="2">You did not divide x by 16 inside the bracket. The bracket is {m:1+frac(x, 16)}.</li>
       </ul>
       <div class="solution"><p>{m:(16+x)^(1/2)=4(1+frac(x, 16))^(1/2)=4(1+frac(x, 32)+"...")=4+frac(x, 8)+"..."}. The coefficient of x is {m:frac(1, 8)}. The expansion is valid for {m:abs(x) < 16}.</p></div>
     </div>
-    <div class="q" data-answers="1/2+x/4+x^2/8;1/2+(1/4)x+(1/8)x^2;1/2+1/4x+1/8x^2;0.5+0.25x+0.125x^2" data-mode="exact">
+    <div class="q" data-answers="1/2+x/4+x^2/8;1/2+(1/4)x+(1/8)x^2;1/2+1/4x+1/8x^2;0.5+0.25x+0.125x^2;1/2+x/4+x^2/8+...;1/2+x/4+x^2/8+&hellip;;1/2+(1/4)x+(1/8)x^2+...;1/2+(1/4)x+(1/8)x^2+&hellip;;1/2+1/4x+1/8x^2+...;1/2+1/4x+1/8x^2+&hellip;;0.5+0.25x+0.125x^2+...;0.5+0.25x+0.125x^2+&hellip;" data-mode="exact">
       <p class="qtext">Expand {m:frac(1, 2-x)} up to and including the term in {m:x^2}. Type it like 1/3+x/5+x^2/7.</p>
-      <ol class="ladder"><li>{m:frac(1, 2-x)=(2-x)^(-1)}. Take 2 out of the bracket.</li><li>{m:2^(-1)} multiplies every term.</li></ol>
+      <ol class="ladder"><li>{m:frac(1, 2-x)=(2-x)^(-1)}. Take 2 out of the bracket.</li><li>{m:2^(-1)} multiplies every term.</li><li>Type the terms, without the dots.</li></ol>
       <ul class="wrong">
         <li data-if="1+x/2+x^2/4;1+(1/2)x+(1/4)x^2;1+1/2x+1/4x^2;1+0.5x+0.25x^2">You expanded the bracket but did not multiply by {m:2^(-1)=frac(1, 2)}.</li>
         <li data-if="1/2-x/4+x^2/8;1/2-(1/4)x+(1/8)x^2;1/2-1/4x+1/8x^2;0.5-0.25x+0.125x^2">Check the sign of the term in x. The bracket is {m:(1-frac(x, 2))^(-1)}, so X is {m:-frac(x, 2)}, and {m:(1+X)^(-1)=1-X+"..."}.</li>
@@ -549,6 +557,7 @@
       <p class="qtext">Find the coefficient of {m:x^2} in the expansion of {m:(3+x)^(-1)}. Type it like 3/5.</p>
       <ol class="ladder"><li>{m:(3+x)^(-1)=3^(-1)(1+frac(x, 3))^(-1)}.</li><li>The coefficient of {m:X^2} in {m:(1+X)^(-1)} is 1. Put {m:X=frac(x, 3)}, and multiply by {m:3^(-1)}.</li></ol>
       <ul class="wrong">
+        <li data-if="1/27x^2;(1/27)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
         <li data-if="1/9">That is the coefficient of {m:x^2} in {m:(1+frac(x, 3))^(-1)}. You did not multiply by {m:3^(-1)=frac(1, 3)}.</li>
         <li data-if="-1/27">The coefficient of {m:X^2} is {m:+1}, because {m:(-1)(-2)=2} is positive. The square of {m:frac(x, 3)} is also positive.</li>
       </ul>
@@ -652,6 +661,7 @@
       <p class="qtext">Find the coefficient of {m:x^4} in the expansion of {m:(1+x)^(-2)}.</p>
       <ol class="ladder"><li>There are four factors on the top: n, {m:n-1}, {m:n-2} and {m:n-3}.</li><li>Divide by {m:4!}.</li></ol>
       <ul class="wrong">
+        <li data-if="5x^4;(5)x^4">Type only the number in front of {m:x^4}, without the letter.</li>
         <li data-if="-5">Count the minus signs. All four factors on the top are negative, and four negative numbers multiply to a positive number.</li>
         <li data-if="120">That is the top, before you divide by {m:4! =24}.</li>
       </ul>
@@ -661,6 +671,7 @@
       <p class="qtext">Find the coefficient of {m:x^2} in the expansion of {m:(2+x)^(-3)}. Type it like 3/5.</p>
       <ol class="ladder"><li>The term in {m:x^2} has the number {m:frac(n(n-1), 2!)}, then {m:a^(n-r)}, then {m:b^2}.</li><li>Here {m:a=2}, {m:b=1}, {m:n=-3} and {m:r=2}, so {m:n-r} is a different number from n.</li></ol>
       <ul class="wrong">
+        <li data-if="3/16x^2;(3/16)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
         <li data-if="3/4">You used {m:2^(-3)}. The power of a in the term in {m:x^2} is {m:n-r=-5}.</li>
         <li data-if="6">That is {m:frac(n(n-1), 2!)} only. Multiply by {m:a^(n-r)} as well.</li>
       </ul>
@@ -670,6 +681,7 @@
       <p class="qtext">The coefficient of x in the expansion of {m:(1+kx)^(-1/2)} is 2. Find k.</p>
       <ol class="ladder"><li>The coefficient of x is n times k.</li><li>Write an equation, and solve it. Take care with the sign.</li></ol>
       <ul class="wrong">
+        <li data-if="-4x;(-4)x">Type only the number in front of {m:x}, without the letter.</li>
         <li data-if="4">Check the sign. {m:n=-frac(1, 2)}, so the coefficient of x is {m:-frac(1, 2)k}. Solve {m:-frac(1, 2)k=2}.</li>
       </ul>
       <div class="solution"><p>{m:-frac(1, 2)k=2} gives {m:k=-4}. Check: {m:(1-4x)^(-1/2)=1+2x+"..."}, valid for {m:abs(x) < frac(1, 4)}.</p></div>
@@ -678,6 +690,7 @@
       <p class="qtext">The coefficient of {m:x^2} in the expansion of {m:(1+ax)^(1/2)} is {m:-2}, and a is positive. Find a.</p>
       <ol class="ladder"><li>The coefficient of {m:X^2} in {m:(1+X)^(1/2)} is {m:-frac(1, 8)}. Here {m:X=ax}.</li><li>Write {m:-frac(1, 8)a^2=-2}.</li></ol>
       <ul class="wrong">
+        <li data-if="4x^2;(4)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
         <li data-if="16">That is {m:a^2}. Take the square root.</li>
         <li data-if="-4">The equation does give {m:a=4} or {m:a=-4}, but the question says a is positive.</li>
       </ul>
@@ -687,7 +700,8 @@
       <p class="qtext">Find the coefficient of {m:x^3} in the expansion of {m:(1+2x)^(1/2)}. Type it like 3/5.</p>
       <ol class="ladder"><li>The coefficient of {m:X^3} in {m:(1+X)^(1/2)} is {m:frac(1, 16)}. Put {m:X=2x}.</li><li>Cube the 2.</li></ol>
       <ul class="wrong">
-        <li data-if="1/16">You did not cube the 2. The term is {m:frac(1, 16)(2x)^3}.</li>
+        <li data-if="1/2x^3;(1/2)x^3">Type only the number in front of {m:x^3}, without the letter.</li>
+        <li data-if="1/16">You left out {m:2^3=8}. The term is {m:frac(1, 16)(2x)^3}.</li>
         <li data-if="-1/2">The sign is positive. {m:frac(1, 2)(-frac(1, 2))(-frac(3, 2))} has two negative factors.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 16)*(2x)^3=frac(1, 16)*8x^3=frac(1, 2)x^3}. The expansion is valid for {m:abs(x) < frac(1, 2)}.</p></div>
@@ -705,8 +719,8 @@
         <li>Write the number as a bracket of the form {m:(a+bx)^n}, where a is a number whose power {m:a^n} you can work out exactly, and x is small. For {m:sqrt(26)}, write {m:26=25+1}, so {m:a=25}.</li>
         <li>Check the range of validity for the value of x you use: {m:abs(frac(bx, a)) < 1}. The smaller {m:abs(frac(bx, a))} is, the fewer terms you need.</li>
         <li>Expand, keep the number of terms the question asks for, and put in the value of x.</li>
-        <li>More terms give a closer value, but the estimate never becomes exact.</li>
-        <li>Do not put in a value of x that is outside the range of validity. The terms get bigger, and the estimate is wrong.</li>
+        <li>When x is small, more terms give a closer value. Near the ends of the range the first few terms can be far out, so choose a split that makes x small. The estimate is never exact.</li>
+        <li>Do not put in a value of x that is outside the range of validity. The terms eventually grow, the sums do not settle, and the estimate can be far out.</li>
       </ul>
     </div>
     <div class="worked">
@@ -728,7 +742,7 @@
         <li>{m:(1+x)^(-2)=1-2x+3x^2-"..."}.</li>
         <li>The terms are {m:1}, {m:-2*0.03=-0.06} and {m:3*0.0009=0.0027}.</li>
         <li>{m:1-0.06+0.0027=0.9427}.</li>
-        <li>The calculator gives {m:0.94260"..."}. The next term is {m:-4*0.03^3=-0.000108}, which accounts for the small gap.</li>
+        <li>The calculator gives {m:0.94259"..."}. The next term is {m:-4*0.03^3=-0.000108}, which accounts for the small gap.</li>
       </ol>
     </div>
     <div class="worked">
@@ -739,7 +753,7 @@
         <li>Here {m:x=0.04}, and {m:abs(0.04) < 1}, so the expansion is valid.</li>
         <li>Inside the bracket: {m:1+frac(1, 2)*0.04-frac(1, 8)*0.0016=1+0.02-0.0002=1.0198}.</li>
         <li>Multiply by 5: {m:5*1.0198=5.099}.</li>
-        <li>The calculator gives {m:sqrt(26)=5.09902"..."}. The estimate is correct to 3 decimal places.</li>
+        <li>The calculator gives {m:sqrt(26)=5.09901"..."}. The estimate is correct to 3 decimal places.</li>
       </ol>
     </div>
     <div class="worked">
@@ -813,7 +827,7 @@
       <ul class="wrong">
         <li data-if="1.031">You worked out the bracket but did not multiply by {m:16^(1/2)=4}.</li>
       </ul>
-      <div class="solution"><p>{m:x=frac(1, 16)=0.0625}, and {m:abs(x) < 1}. Inside the bracket: {m:1+frac(1, 2)*0.0625-frac(1, 8)*0.00390625=1+0.03125-0.00048828125=1.03076171875}. Multiply by 4: {m:4.123046875}. The calculator gives {m:sqrt(17)=4.12311"..."}.</p></div>
+      <div class="solution"><p>{m:x=frac(1, 16)=0.0625}, and {m:abs(x) < 1}. Inside the bracket: {m:1+frac(1, 2)*0.0625-frac(1, 8)*0.00390625=1+0.03125-0.00048828125=1.03076171875}. Multiply by 4: {m:4.123046875}. The calculator gives {m:sqrt(17)=4.12310"..."}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the best way to estimate {m:sqrt(10)} with a binomial expansion?</p>
@@ -848,7 +862,7 @@
         <li>Multiply by {m:(1+x)(1-2x)}: {m:x+4=A(1-2x)+B(1+x)}.</li>
         <li>Put {m:x=-1}: {m:3=3A}, so {m:A=1}. Put {m:x=frac(1, 2)}: {m:frac(9, 2)=frac(3, 2)B}, so {m:B=3}.</li>
         <li>{m:frac(1, 1+x)=1-x+x^2-x^3+"..."}, valid for {m:abs(x) < 1}.</li>
-        <li>{m:frac(3, 1-2x)=3(1-2x)^(-1)}. Expand it: {m:3(1+2x+4x^2+"...")}. Multiply out: {m:3+6x+12x^2+24x^3+"..."}. This is valid for {m:abs(2x) < 1}, which is {m:abs(x) < frac(1, 2)}.</li>
+        <li>{m:frac(3, 1-2x)=3(1-2x)^(-1)}. Expand it up to {m:x^3}: {m:3(1+2x+4x^2+8x^3)}. Multiply out: {m:3+6x+12x^2+24x^3+"..."}. This is valid for {m:abs(2x) < 1}, which is {m:abs(x) < frac(1, 2)}.</li>
         <li>Add: {m:frac(x+4, (1+x)(1-2x))=4+5x+13x^2+23x^3+"..."}.</li>
         <li>Both pieces must be valid, so {m:abs(x) < 1} and {m:abs(x) < frac(1, 2)} must both be true. That is {m:abs(x) < frac(1, 2)}.</li>
         <li>Check with {m:x=0.1}: the fraction is {m:frac(4.1, 1.1*0.8)=4.659"..."}, and {m:4+0.5+0.13+0.023=4.653}.</li>
@@ -861,7 +875,7 @@
       <ol class="steps">
         <li>Multiply by {m:(1+x)^2}: {m:3+x=A(1+x)+B}.</li>
         <li>Put {m:x=-1}: {m:2=B}. The coefficients of x give {m:1=A}.</li>
-        <li>{m:frac(1, 1+x)=1-x+x^2-x^3+"..."}. Also {m:frac(2, (1+x)^2)=2(1+x)^(-2)}, which is {m:2(1-2x+3x^2+"...")}. Multiply out: {m:2-4x+6x^2-8x^3+"..."}.</li>
+        <li>{m:frac(1, 1+x)=1-x+x^2-x^3+"..."}. Also {m:frac(2, (1+x)^2)=2(1+x)^(-2)}, which is, up to {m:x^3}, {m:2(1-2x+3x^2-4x^3)}. Multiply out: {m:2-4x+6x^2-8x^3+"..."}.</li>
         <li>Add: {m:frac(3+x, (1+x)^2)=3-5x+7x^2-9x^3+"..."}. Both pieces are valid for {m:abs(x) < 1}, so this is the range for the sum.</li>
         <li>Check with {m:x=0.1}: the fraction is {m:frac(3.1, 1.21)=2.56198"..."}, and {m:3-0.5+0.07-0.009=2.561}.</li>
       </ol>
@@ -908,6 +922,7 @@
       <p class="qtext">Given that {m:frac(3, (1-x)(2+x))=frac(1, 1-x)+frac(1, 2+x)}, find the coefficient of x in the expansion of {m:frac(3, (1-x)(2+x))}. Type it like 3/5.</p>
       <ol class="ladder"><li>Find the coefficient of x in each piece, then add. For {m:frac(1, 2+x)}, take 2 out of the bracket first.</li><li>{m:frac(1, 2+x)=frac(1, 2)(1+frac(x, 2))^(-1)}.</li></ol>
       <ul class="wrong">
+        <li data-if="3/4x;(3/4)x">Type only the number in front of {m:x}, without the letter.</li>
         <li data-if="0">You expanded {m:frac(1, 2+x)} as if the bracket started with 1. Take 2 out first: x becomes {m:frac(x, 2)}, and the whole expansion is multiplied by {m:frac(1, 2)}.</li>
         <li data-if="5/4">The coefficient of x in {m:frac(1, 2+x)} is negative. {m:(1+X)^(-1)=1-X+"..."}.</li>
       </ul>
@@ -917,13 +932,14 @@
       <p class="qtext">The expansion of {m:frac(1, 1-x)+frac(1, 2+x)} is valid for {m:abs(x) < k}. Find k.</p>
       <ol class="ladder"><li>Find the range for each piece on its own.</li><li>Both pieces must be valid at the same time.</li></ol>
       <ul class="wrong">
+        <li data-if="abs(x)<1;|x|<1;-1<x<1">Type only the value of k, not the inequality.</li>
         <li data-if="2">That is the range for {m:frac(1, 2+x)} only. The piece {m:frac(1, 1-x)} needs {m:abs(x) < 1}, and both must hold.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 1-x)} is valid for {m:abs(x) < 1}. {m:frac(1, 2+x)} is valid for {m:abs(x) < 2}. Both are true when {m:abs(x) < 1}.</p></div>
     </div>
-    <div class="q" data-answers="2+7x+21x^2" data-mode="exact">
+    <div class="q" data-answers="2+7x+21x^2;2+7x+21x^2+...;2+7x+21x^2+&hellip;" data-mode="exact">
       <p class="qtext">Expand {m:(2+x)(1-3x)^(-1)} up to and including the term in {m:x^2}. Type it like 1+x-2x^2.</p>
-      <ol class="ladder"><li>{m:(1-3x)^(-1)=1+3x+9x^2+"..."}.</li><li>Multiply each term of {m:(2+x)} by each term of the series, then collect the terms with the same power of x.</li></ol>
+      <ol class="ladder"><li>{m:(1-3x)^(-1)=1+3x+9x^2+"..."}.</li><li>Multiply each term of {m:(2+x)} by each term of the series, then collect the terms with the same power of x.</li><li>Type the terms, without the dots.</li></ol>
       <ul class="wrong">
         <li data-if="2+6x+18x^2">You multiplied only by the 2. The term {m:x} in the first bracket also multiplies the series.</li>
         <li data-if="2+7x+18x^2">The term in {m:x^2} has two parts: {m:2*9x^2} and {m:x*3x}. You left out the second.</li>
@@ -1074,7 +1090,7 @@
       <p class="qtext"><b>Cal says:</b> the expansion of {m:(1+3x)^(-1)} is valid for {m:abs(x) < 3}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The condition is |3x| &lt; 1, which gives |x| &lt; 1/3</li>
-        <li data-why="Only (1 + x) has the range |x| less than 1. With 3x in the bracket, the condition is |3x| less than 1.">The range is |x| &lt; 1 for every bracket</li>
+        <li data-why="Only a bracket with x on its own, such as (1 + x) or (1 - x), has the range |x| less than 1. With 3x in the bracket, the condition is |3x| less than 1.">The range is |x| &lt; 1 for every bracket</li>
         <li data-why="The sign does not matter. |-3x| and |3x| are the same. The range of (1 - 3x) is also |x| less than 1/3.">The number 3 should be &minus;3</li>
       </ul>
       <ol class="ladder"><li>Put {m:x=1} into {m:3x}. Is the size of {m:3x} less than 1?</li></ol>
@@ -1121,16 +1137,17 @@
       <p class="qtext">Find the coefficient of {m:x^2} in the expansion of {m:(1+x)^(-1/3)}. Type it like 3/5.</p>
       <ol class="ladder"><li>Use {m:frac(n(n-1), 2!)} with {m:n=-frac(1, 3)}.</li><li>{m:n-1=-frac(4, 3)}.</li></ol>
       <ul class="wrong">
+        <li data-if="2/9x^2;(2/9)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
         <li data-if="4/9">That is the top, before you divide by {m:2! =2}.</li>
         <li data-if="-2/9">Two negative factors multiply to a positive number, so the coefficient is positive.</li>
       </ul>
       <div class="solution"><p>{m:frac((-frac(1, 3))(-frac(4, 3)), 2)=frac(frac(4, 9), 2)=frac(2, 9)}. The expansion is valid for {m:abs(x) < 1}.</p></div>
     </div>
-    <div class="q" data-answers="1-x+3x^2/2;1-x+(3/2)x^2;1-x+3/2x^2;1-x+1.5x^2" data-mode="exact">
+    <div class="q" data-answers="1-x+3x^2/2;1-x+(3/2)x^2;1-x+3/2x^2;1-x+1.5x^2;1-x+3x^2/2+...;1-x+3x^2/2+&hellip;;1-x+(3/2)x^2+...;1-x+(3/2)x^2+&hellip;;1-x+3/2x^2+...;1-x+3/2x^2+&hellip;;1-x+1.5x^2+...;1-x+1.5x^2+&hellip;" data-mode="exact">
       <p class="qtext">Expand {m:(1+2x)^(-1/2)} up to and including the term in {m:x^2}. Type it like 1+x/3-x^2/4.</p>
-      <ol class="ladder"><li>Start from {m:1-frac(1, 2)X+frac(3, 8)X^2} and put {m:X=2x}.</li><li>Square the 2 in the term in {m:x^2}.</li></ol>
+      <ol class="ladder"><li>Start from {m:1-frac(1, 2)X+frac(3, 8)X^2} and put {m:X=2x}.</li><li>Square the 2 in the term in {m:x^2}.</li><li>Type the terms, without the dots.</li></ol>
       <ul class="wrong">
-        <li data-if="1-x+3x^2/8;1-x+(3/8)x^2;1-x+3/8x^2;1-x+0.375x^2">You did not square the 2. {m:(2x)^2=4x^2}, and {m:frac(3, 8)*4=frac(3, 2)}.</li>
+        <li data-if="1-x+3x^2/8;1-x+(3/8)x^2;1-x+3/8x^2;1-x+0.375x^2">You left out {m:2^2=4}. {m:(2x)^2=4x^2}, and {m:frac(3, 8)*4=frac(3, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:-frac(1, 2)(2x)=-x} and {m:frac(3, 8)(2x)^2=frac(3, 2)x^2}. So {m:(1+2x)^(-1/2)=1-x+frac(3, 2)x^2+"..."}, valid for {m:abs(x) < frac(1, 2)}.</p></div>
     </div>
@@ -1138,6 +1155,7 @@
       <p class="qtext">The expansion of {m:(2-3x)^(-1)} is valid for {m:abs(x) < k}. Find k. Type it like 3/5.</p>
       <ol class="ladder"><li>Take 2 out of the bracket: {m:(2-3x)^(-1)=2^(-1)(1-frac(3x, 2))^(-1)}.</li><li>The condition is {m:abs(frac(3x, 2)) < 1}.</li></ol>
       <ul class="wrong">
+        <li data-if="abs(x)<2/3;|x|<2/3;-2/3<x<2/3">Type only the value of k, not the inequality.</li>
         <li data-if="3/2">You turned the fraction upside down. Solve {m:frac(3, 2)*abs(x) < 1} again.</li>
         <li data-if="2">That ignores the 3. The condition is {m:abs(frac(3x, 2)) < 1}.</li>
       </ul>
@@ -1166,6 +1184,7 @@
       <p class="qtext">Find the coefficient of x in the expansion of {m:(3-2x)^(-2)}. Type it like 3/5.</p>
       <ol class="ladder"><li>{m:(3-2x)^(-2)=3^(-2)(1-frac(2x, 3))^(-2)}.</li><li>The coefficient of X in {m:(1+X)^(-2)} is {m:-2}. Here {m:X=-frac(2x, 3)}.</li></ol>
       <ul class="wrong">
+        <li data-if="4/27x;(4/27)x">Type only the number in front of {m:x}, without the letter.</li>
         <li data-if="4/3">That is the coefficient of x inside the bracket. Multiply by {m:3^(-2)=frac(1, 9)} as well.</li>
         <li data-if="-4/27">The coefficient inside the bracket is {m:(-2)(-frac(2, 3))=+frac(4, 3)}. A negative times a negative is positive.</li>
       </ul>
@@ -1175,6 +1194,7 @@
       <p class="qtext">The expansion of {m:frac(1, 1+2x)+frac(1, 2-x)} is valid for {m:abs(x) < k}. Find k. Type it like 3/5.</p>
       <ol class="ladder"><li>Find the range for each piece. For {m:frac(1, 2-x)}, take 2 out first.</li><li>Both pieces must be valid at the same time.</li></ol>
       <ul class="wrong">
+        <li data-if="abs(x)<1/2;|x|<1/2;-1/2<x<1/2">Type only the value of k, not the inequality.</li>
         <li data-if="2">That is the range for {m:frac(1, 2-x)} only. The piece {m:frac(1, 1+2x)} has a narrower range, and both must hold.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 1+2x)} is valid for {m:abs(2x) < 1}, so {m:abs(x) < frac(1, 2)}. {m:frac(1, 2-x)} is valid for {m:abs(frac(x, 2)) < 1}, so {m:abs(x) < 2}. Both hold when {m:abs(x) < frac(1, 2)}.</p></div>
@@ -1195,9 +1215,9 @@
   <div class="wrap narrow">
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
-    <div class="q" data-answers="1/2+x/16+3x^2/256;1/2+(1/16)x+(3/256)x^2;1/2+1/16x+3/256x^2;0.5+0.0625x+0.01171875x^2" data-mode="exact" data-marks="4">
+    <div class="q" data-answers="1/2+x/16+3x^2/256;1/2+(1/16)x+(3/256)x^2;1/2+1/16x+3/256x^2;0.5+0.0625x+0.01171875x^2;1/2+x/16+3x^2/256+...;1/2+x/16+3x^2/256+&hellip;;1/2+(1/16)x+(3/256)x^2+...;1/2+(1/16)x+(3/256)x^2+&hellip;;1/2+1/16x+3/256x^2+...;1/2+1/16x+3/256x^2+&hellip;;0.5+0.0625x+0.01171875x^2+...;0.5+0.0625x+0.01171875x^2+&hellip;" data-mode="exact" data-marks="4">
       <p class="qtext">[4 marks] Find the first three terms, in ascending powers of x, of the expansion of {m:frac(1, sqrt(4-x))}. Type it like 1/3+x/5+x^2/7.</p>
-      <ol class="ladder"><li>Write the fraction as {m:(4-x)^(-1/2)}, and take 4 out of the bracket.</li><li>The number you take out has the power {m:-frac(1, 2)}. It multiplies every term.</li><li>In the bracket, X is {m:-frac(x, 4)}.</li></ol>
+      <ol class="ladder"><li>Write the fraction as {m:(4-x)^(-1/2)}, and take 4 out of the bracket.</li><li>The number you take out has the power {m:-frac(1, 2)}. It multiplies every term.</li><li>In the bracket, X is {m:-frac(x, 4)}.</li><li>Type the terms, without the dots.</li></ol>
       <ul class="wrong">
         <li data-if="1+x/8+3x^2/128;1+(1/8)x+(3/128)x^2;1+1/8x+3/128x^2;1+0.125x+0.0234375x^2">You expanded the bracket but did not multiply by {m:4^(-1/2)=frac(1, 2)}. Every term is multiplied by it.</li>
         <li data-if="1/2-x/16+3x^2/256;1/2-(1/16)x+(3/256)x^2;1/2-1/16x+3/256x^2;0.5-0.0625x+0.01171875x^2">Check the sign of the term in x. The bracket is {m:(1-frac(x, 4))^(-1/2)}, so {m:-frac(1, 2)*(-frac(x, 4))} is positive.</li>
@@ -1216,6 +1236,7 @@
       <p class="qtext">[1 mark] The expansion of {m:frac(1, sqrt(4-x))} is valid for {m:abs(x) < k}. Find k.</p>
       <ol class="ladder"><li>The condition is that the size of the term inside the bracket is less than 1.</li></ol>
       <ul class="wrong">
+        <li data-if="abs(x)<4;|x|<4;-4<x<4">Type only the value of k, not the inequality.</li>
         <li data-if="1">That is the range for {m:(1+x)^n}. Here the bracket is {m:(1-frac(x, 4))^(-1/2)}, and the term in it is {m:frac(x, 4)}.</li>
         <li data-if="1/4">You turned the fraction upside down. Solve {m:frac(abs(x), 4) < 1}.</li>
       </ul>
@@ -1241,10 +1262,11 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="11" data-mode="value" data-marks="5">
-      <p class="qtext">[5 marks] Using the partial fractions {m:frac(5+4x, (1-x)(1+2x))=frac(3, 1-x)+frac(2, 1+2x)}, find the coefficient of {m:x^2} in the expansion of {m:frac(5+4x, (1-x)(1+2x))} in ascending powers of x. On paper, also state the range of x for which the expansion is valid. Type only the coefficient.</p>
+    <div class="q" data-answers="11" data-mode="value" data-marks="4">
+      <p class="qtext">[4 marks] Using the partial fractions {m:frac(5+4x, (1-x)(1+2x))=frac(3, 1-x)+frac(2, 1+2x)}, find the coefficient of {m:x^2} in the expansion of {m:frac(5+4x, (1-x)(1+2x))} in ascending powers of x. Type only the coefficient.</p>
       <ol class="ladder"><li>Expand each piece on its own, as far as the term in {m:x^2}.</li><li>Each piece has its own range of validity. The expansion of the whole fraction needs both.</li></ol>
       <ul class="wrong">
+        <li data-if="11x^2;(11)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
         <li data-if="7">You used {m:(1+2x)^(-1)} without the factor 2. The second piece is {m:frac(2, 1+2x)}, so multiply its expansion by 2.</li>
       </ul>
       <div class="solution">
@@ -1254,14 +1276,14 @@
           <li><b>M1</b> for expanding {m:(1+2x)^(-1)} with {m:X=2x}</li>
           <li><b>A1</b> for the terms in {m:x^2}, 3 and 8</li>
           <li><b>A1</b> for 11</li>
-          <li><b>B1</b> for {m:abs(x) < frac(1, 2)}</li>
         </ul>
       </div>
     </div>
     <div class="q" data-answers="18" data-mode="value" data-marks="5">
-      <p class="qtext">[5 marks] Find the coefficient of {m:x^2} in the expansion of {m:frac((1+x)^4, 1-2x)} in ascending powers of x. On paper, also state the range of x for which the expansion is valid. Type only the coefficient.</p>
+      <p class="qtext">[5 marks] Find the coefficient of {m:x^2} in the expansion of {m:frac((1+x)^4, 1-2x)} in ascending powers of x. Type only the coefficient.</p>
       <ol class="ladder"><li>Write the fraction as {m:(1+x)^4(1-2x)^(-1)}.</li><li>Expand each bracket as far as {m:x^2}, then multiply and collect the terms in {m:x^2}. There are three products.</li></ol>
       <ul class="wrong">
+        <li data-if="18x^2;(18)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
         <li data-if="14">The term in {m:x^2} has three parts. You left out the product of the constant term 1 in the first bracket and the {m:x^2} term in the second.</li>
       </ul>
       <div class="solution">
@@ -1282,7 +1304,7 @@
         <li data-if="3.167">You used two terms. The third term is {m:-frac(x^2, 54)=-frac(1, 216)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:(9+2x)^(1/2)=3(1+frac(2x, 9))^(1/2)=3(1+frac(x, 9)-frac(1, 8)*frac(4x^2, 81)+"...")=3+frac(x, 3)-frac(x^2, 54)+"..."}, valid for {m:abs(x) < frac(9, 2)}. At {m:x=frac(1, 2)} the bracket is {m:9+1=10}, and {m:abs(frac(1, 2)) < frac(9, 2)}, so the expansion is valid. {m:3+frac(1, 6)-frac(1, 216)=3.16204"..."}, which is 3.162 to 3 decimal places. The calculator gives {m:sqrt(10)=3.16228"..."}.</p>
+        <p>{m:(9+2x)^(1/2)=3(1+frac(2x, 9))^(1/2)=3(1+frac(x, 9)-frac(1, 8)*frac(4x^2, 81)+"...")=3+frac(x, 3)-frac(x^2, 54)+"..."}, valid for {m:abs(x) < frac(9, 2)}. At {m:x=frac(1, 2)} the bracket is {m:9+1=10}, and {m:abs(frac(1, 2)) < frac(9, 2)}, so the expansion is valid. {m:3+frac(1, 6)-frac(1, 216)=3.16203"..."}, which is 3.162 to 3 decimal places. The calculator gives {m:sqrt(10)=3.16227"..."}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for taking out 9 to leave {m:(1+frac(2x, 9))^(1/2)}</li>
           <li><b>A1</b> for {m:3+frac(x, 3)-frac(x^2, 54)}</li>
@@ -1316,11 +1338,11 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>The same pattern, carried on.</b> For a positive whole number n, the coefficient of {m:x^r} in {m:(1+x)^n} is {m:frac(n!, r!(n-r)!)}. Cancel {m:(n-r)!} and it becomes {m:frac(n(n-1)"..."(n-r+1), r!)}. This product makes sense for any number n. The page uses it as the pattern for other n. Showing that it really gives {m:(1+x)^n} needs calculus: it comes with Maclaurin series in Further Pure.</li>
-      <li><b>Why a whole number power stops.</b> When n is a positive whole number, the factor {m:(n-n)=0} is on the top of every coefficient from {m:x^(n+1)} on. For any other n the factors {m:n}, {m:n-1}, {m:n-2} and so on are never 0.</li>
+      <li><b>Why a whole number power stops.</b> When n is a positive whole number, the factor {m:(n-n)=0} is on the top of every coefficient from {m:x^(n+1)} on. For a negative or fractional n, the factors {m:n}, {m:n-1}, {m:n-2} and so on are never 0.</li>
       <li><b>Why the range is {m:abs(x) < 1}.</b> Take {m:n=-1}. Multiply {m:(1+x)} by {m:1-x+x^2-"..."+(-x)^k}, which is the expansion stopped after the term in {m:x^k}. The answer is {m:1-(-x)^(k+1)}. So {m:frac(1, 1+x)} minus the stopped expansion is {m:frac((-x)^(k+1), 1+x)}, for {m:x != -1}. When {m:abs(x) < 1}, the power {m:(-x)^(k+1)} gets as close to 0 as you like as k grows, and the stopped expansion gets as close as you like to {m:frac(1, 1+x)}. When {m:abs(x) > 1}, the power {m:abs(x)^(k+1)} grows, so the expansion does not settle.</li>
       <li><b>Why you take out a.</b> For {m:a > 0}, {m:(a+bx)^n=(a(1+frac(b, a)x))^n=a^n(1+frac(b, a)x)^n}. The power of a product is the product of the powers when each factor is positive, and {m:a^n} is a number that multiplies the whole expansion.</li>
       <li><b>Why the range is {m:abs(frac(bx, a)) < 1}.</b> After you take out a, the expansion is in the variable {m:X=frac(bx, a)}. The range {m:abs(X) < 1} is the range for X.</li>
-      <li><b>Why a sum needs the smaller range.</b> If a sum of two pieces settles, and one piece settles, then the other piece settles too. A sum is valid only where both pieces are valid.</li>
+      <li><b>Why a sum needs the smaller range.</b> Where one piece settles and the other does not, the sum cannot settle: if it did, the other piece would be the sum minus the first piece, and would settle too. A sum is valid only where both pieces are valid.</li>
       <li><b>Why a few terms estimate well.</b> When {m:abs(X)} is small, each power of X is much smaller than the one before it. The terms left out are tiny, so the first few terms hold almost all of the value.</li>
     </ul>
     <h2>Common traps</h2>

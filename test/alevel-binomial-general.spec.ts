@@ -122,7 +122,7 @@ function parsePoly(text: string): Poly | null {
   return new Map([...out].filter(([, c]) => c.n !== 0n));
 }
 function parseVal(text: string): Val {
-  const t = text.trim();
+  const t = text.trim().replace(/\+(?:\.\.\.|…)$/, ''); // a key may end with "+..." (the student may type the dots)
   if (/x/.test(t)) { const p = parsePoly(t); if (!p) throw new Error(`cannot read the series "${t}"`); return { k: 'poly', p }; }
   if (/\bor\b/.test(t)) return list(...t.split(/\s+or\s+/).map(parseFr));
   if (/^-?[\d./]+\s*,\s*-?[\d./]+$/.test(t)) return pair(...t.split(',').map(parseFr));
@@ -147,7 +147,7 @@ type Question = { plain: string; mode: string; type: string; answers: string[]; 
 function questions(): Question[] {
   return SOURCE.split(/(?=<div class="q")/).filter((b) => b.startsWith('<div class="q"')).map((block) => {
     const attrs = /^<div class="q"([^>]*)>/.exec(block)?.[1] ?? '';
-    const answers = decode(/data-answers="([^"]*)"/.exec(attrs)?.[1] ?? '').split(';').map((x) => x.trim()).filter(Boolean);
+    const answers = decode((/data-answers="([^"]*)"/.exec(attrs)?.[1] ?? '').replace(/&hellip;/g, '…')).split(';').map((x) => x.trim()).filter(Boolean);
     const wrongList = /<ul class="wrong">([\s\S]*?)<\/ul>/.exec(block)?.[1] ?? '';
     const wrongs = [...wrongList.matchAll(/<li data-if="([^"]*)">([\s\S]*?)<\/li>/g)].map((m) => ({ values: decode(m[1]).split(';').map((x) => x.trim()).filter(Boolean), text: m[2], claimed: false }));
     const hints = [...(/<ol class="ladder">([\s\S]*?)<\/ol>/.exec(block)?.[1] ?? '').matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plain(m[1]));
@@ -195,7 +195,7 @@ const CHECKS: Check[] = [
   // ----- 3. a number in front of x -----
   { find: 'The expansion of (1+5x)^(-1) is valid for', ans: num(limit(ONE, F(5))), slips: [{ val: num(F(5)), says: /used the 5 itself/ }, { val: num(ONE), says: /range for \(1\+x\)\^\(-1\)/ }] },
   { find: 'Expand (1-2x)^(-2) up to and including the term in x^2', ans: poly(series(F(-2), ONE, F(-2), 3)), slips: [{ val: poly([ONE, coef(F(-2), F(-2), 1), binom(F(-2), 2).mul(F(-2))]), says: /used -2 where the x\^2 term needs \(-2\)\^2=4/ }, { val: poly([ONE, coef(F(-2), F(-2), 1).neg(), coef(F(-2), F(-2), 2)]), says: /negative times a negative is positive/ }] },
-  { find: 'coefficient of x^2 in the expansion of (1-2x)^(1/2)', ans: num(coef(n12, F(-2), 2)), slips: [{ val: num(binom(n12, 2)), says: /did not square the -2/ }, { val: num(coef(n12, F(-2), 2).neg()), says: /which is positive/ }] },
+  { find: 'coefficient of x^2 in the expansion of (1-2x)^(1/2)', ans: num(coef(n12, F(-2), 2)), slips: [{ val: num(binom(n12, 2)), says: /left out the \(-2\)\^2=4/ }, { val: num(coef(n12, F(-2), 2).neg()), says: /which is positive/ }] },
   { find: 'coefficient of x^3 in the expansion of (1+2x)^(-3)', ans: num(coef(F(-3), F(2), 3)), slips: [{ val: num(coef(F(-3), F(2), 3).neg()), says: /three minus signs/ }, { val: num(binom(F(-3), 3)), says: /coefficient of X\^3\. Cube the 2/ }] },
   // ----- 4. a bracket that does not start with 1 -----
   { find: 'The expansion of (4+3x)^(1/2) is valid for', ans: num(limit(F(4), F(3))), slips: [{ val: num(F(3).div(F(4))), says: /turned the fraction upside down/ }, { val: num(F(4)), says: /ignores the 3/ }] },
@@ -207,7 +207,7 @@ const CHECKS: Check[] = [
   { find: 'coefficient of x^2 in the expansion of (2+x)^(-3)', ans: num(series(F(-3), F(2), ONE, 3)[2]), slips: [{ val: num(binom(F(-3), 2).mul(powRat(F(2), F(-3)))), says: /used 2\^\(-3\)/ }, { val: num(binom(F(-3), 2)), says: /only\. Multiply by a\^\(n-r\)/ }] },
   { find: 'in the expansion of (1+kx)^(-1/2) is 2. Find k', ans: num(F(2).div(F(-1, 2))), slips: [{ val: num(F(2).div(F(1, 2))), says: /Check the sign/ }] },
   { find: 'is -2, and a is positive. Find a', ans: num(((): Fr => { const a2 = F(-2).div(binom(n12, 2)); const r = intRoot(a2.n, 2)!; return F(r); })()), slips: [{ val: num(F(-2).div(binom(n12, 2))), says: /That is a\^2/ }, { val: num(F(-4)), says: /question says a is positive/ }] },
-  { find: 'coefficient of x^3 in the expansion of (1+2x)^(1/2)', ans: num(coef(n12, F(2), 3)), slips: [{ val: num(binom(n12, 3)), says: /did not cube the 2/ }, { val: num(coef(n12, F(2), 3).neg()), says: /two negative factors/ }] },
+  { find: 'coefficient of x^3 in the expansion of (1+2x)^(1/2)', ans: num(coef(n12, F(2), 3)), slips: [{ val: num(binom(n12, 3)), says: /left out 2\^3=8/ }, { val: num(coef(n12, F(2), 3).neg()), says: /two negative factors/ }] },
   // ----- 6. estimating -----
   { find: 'with x=0.08 to estimate sqrt(1.08)', ans: est(n12, dec('0.08'), 3, 4), slips: [{ val: est(n12, dec('0.08'), 2, 4), says: /used two terms/ }, { val: num(decimal(round(ONE.add(n12.mul(dec('0.08'))).add(binom(n12, 2).abs().mul(dec('0.08').mul(dec('0.08')))), 4))), says: /subtracted, not added/ }] },
   { find: 'with x=0.05 to estimate frac(1, 1.05)', ans: est(F(-1), dec('0.05'), 3, 4), slips: [{ val: est(F(-1), dec('0.05'), 2, 4), says: /used two terms/ }, { val: num(decimal(round(ONE.sub(dec('0.05')).sub(dec('0.05').mul(dec('0.05'))), 4))), says: /term in x\^2 is positive/ }] },
@@ -224,7 +224,7 @@ const CHECKS: Check[] = [
   { find: 'The expansion of (a+x)^(1/2) begins', ans: num(frPow(F(2), 2)), slips: [{ val: num(F(2)), says: /That is a\^\(1\/2\)/ }] },
   // ----- mixed review -----
   { find: 'coefficient of x^2 in the expansion of (1+x)^(-1/3)', ans: num(binom(F(-1, 3), 2)), slips: [{ val: num(falling(F(-1, 3), 2)), says: /before you divide by 2! =2/ }, { val: num(binom(F(-1, 3), 2).neg()), says: /positive/ }] },
-  { find: 'Expand (1+2x)^(-1/2) up to and including the term in x^2', ans: poly(series(F(-1, 2), ONE, F(2), 3)), slips: [{ val: poly([ONE, coef(F(-1, 2), F(2), 1), binom(F(-1, 2), 2)]), says: /did not square the 2/ }] },
+  { find: 'Expand (1+2x)^(-1/2) up to and including the term in x^2', ans: poly(series(F(-1, 2), ONE, F(2), 3)), slips: [{ val: poly([ONE, coef(F(-1, 2), F(2), 1), binom(F(-1, 2), 2)]), says: /left out 2\^2=4/ }] },
   { find: 'The expansion of (2-3x)^(-1) is valid for', ans: num(limit(F(2), F(-3))), slips: [{ val: num(F(3, 2)), says: /turned the fraction upside down/ }, { val: num(F(2)), says: /ignores the 3/ }] },
   { find: 'with x=0.12 to estimate sqrt(1.12)', ans: est(n12, dec('0.12'), 3, 4), slips: [{ val: est(n12, dec('0.12'), 2, 4), says: /used two terms/ }, { val: num(decimal(round(ONE.add(n12.mul(dec('0.12'))).add(binom(n12, 2).abs().mul(dec('0.0144'))), 4))), says: /third term is subtracted/ }] },
   { find: 'coefficient of x in the expansion of (3-2x)^(-2)', ans: num(series(F(-2), F(3), F(-2), 2)[1]), slips: [{ val: num(coef(F(-2), F(-2, 3), 1)), says: /Multiply by 3\^\(-2\)/ }, { val: num(series(F(-2), F(3), F(-2), 2)[1].neg()), says: /negative times a negative is positive/ }] },
@@ -260,7 +260,7 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
       if (sameVal(s.val, c.ans)) problems.push(`${c.find}: the slip value ${show(s.val)} is the right answer`);
       for (const v of li.values) { if (matches(v, q.answers, q.mode)) problems.push(`${c.find}: the slip value "${v}" is also accepted as right`); }
     }
-    for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
+    for (const w of q.wrongs) if (!w.claimed && !/^Type only the/.test(plain(w.text))) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
     // a slip value is one kind of mistake only: no value is listed under two messages
     const seen = new Map<string, number>();
     q.wrongs.forEach((w, i) => w.values.forEach((v) => { const key = v.replace(/\s+/g, ''); if (seen.has(key) && seen.get(key) !== i) problems.push(`${c.find}: "${v}" is listed under two messages`); seen.set(key, i); }));
@@ -319,6 +319,41 @@ test('every key is accepted when typed the usual ways, and no slip value is acce
   expect(matches('\u00b16', find('Find the two possible values of b. Type them like 1 or 5.').answers, 'value')).toBe(true);
   expect(matches('6', find('Find the two possible values of b. Type them like 1 or 5.').answers, 'value')).toBe(false);
   expect(tried).toBeGreaterThan(150);
+  expect(problems).toEqual([]);
+});
+
+test('a series may be typed with its trailing dots, and the typing messages for k and for coefficients are real', async () => {
+  const { matches } = await import('../public/js/book-answer.mjs');
+  const problems: string[] = [];
+  const series = QUESTIONS.filter((q) => q.answers.some((a) => /x/.test(a)));
+  expect(series.length).toBe(6);
+  for (const q of series) {
+    const base = q.answers.filter((a) => !/\.\.\.|…/.test(a));
+    for (const a of base) { if (!matches(`${a}+...`, q.answers, q.mode)) problems.push(`${a}+... is not accepted`); if (!matches(`${a}+…`, q.answers, q.mode)) problems.push(`${a}+… is not accepted`); }
+    if (!q.hints.includes('Type the terms, without the dots.')) problems.push(`no dots hint: ${q.plain.slice(0, 50)}`);
+    // the dotted key is the same series as the plain key
+    for (const a of q.answers) if (!sameVal(parseVal(a), parseVal(base[0]))) problems.push(`${a} differs from ${base[0]}`);
+  }
+  // "Type only the value of k" for every k question, and "Type only the number in front of x^r" for every coefficient question
+  let kCount = 0;
+  let cCount = 0;
+  for (const q of QUESTIONS) {
+    const li = q.wrongs.find((w) => /^Type only the/.test(plain(w.text)));
+    const isK = /abs\(x\) < k\./.test(q.plain);
+    const cm = /^Find the coefficient of (?:x\^(\d)|x) in the expansion/.exec(q.plain);
+    if (isK) { kCount += 1; if (!li || !/value of k/.test(plain(li.text))) problems.push(`no k message: ${q.plain.slice(0, 50)}`); }
+    if (cm && q.type === 'typed') { cCount += 1; const pw = cm[1] ?? '1'; if (!li || !plain(li.text).includes(pw === '1' ? 'in front of x,' : `in front of x^${pw},`)) problems.push(`no coefficient message: ${q.plain.slice(0, 50)}`); }
+    if (li) {
+      for (const v of li.values) {
+        if (matches(v, q.answers, q.mode)) problems.push(`the typing "${v}" is accepted as right`);
+        const k = q.answers[0];
+        if (isK && !(v.includes(k))) problems.push(`the k typing ${v} does not use the key ${k}`);
+        if (cm && q.type === 'typed') { const kk = parseFr(k); if (!v.includes(String(kk.n)) ) problems.push(`the typing ${v} does not use the key ${k}`); }
+      }
+    }
+  }
+  expect(kCount).toBeGreaterThanOrEqual(6);
+  expect(cCount).toBeGreaterThanOrEqual(12);
   expect(problems).toEqual([]);
 });
 
@@ -720,16 +755,17 @@ test('the values the calculator is quoted as giving are right to the digits show
   const quoted: [string, number, number][] = [
     ['{m:sqrt(1.1)=1.04880"..."}', Math.sqrt(1.1), 5], ['{m:frac(1, sqrt(1.1))=0.95346"..."}', 1 / Math.sqrt(1.1), 5], ['{m:1.1^(1/3)=1.03228"..."}', 1.1 ** (1 / 3), 5],
     ['{m:frac(1, sqrt(0.6))=1.29099"..."}', 1 / Math.sqrt(0.6), 5], ['{m:sqrt(0.7)=0.83666"..."}', Math.sqrt(0.7), 5], ['{m:frac(1, 1.03^2)=0.94259"..."}', 1 / 1.03 ** 2, 5],
-    ['{m:sqrt(4.4)=2.09762"..."}', Math.sqrt(4.4), 5], ['{m:frac(1, 2.2^2)=0.20661"..."}', 1 / 2.2 ** 2, 5], ['{m:8.8^(1/3)=2.0646"..."}', 8.8 ** (1 / 3), 4], ['{m:frac(1, sqrt(8.82))=0.33672"..."}', 1 / Math.sqrt(8.82), 5], ['{m:sqrt(9.9)=3.14643"..."}', Math.sqrt(9.9), 5],
-    ['{m:sqrt(1.02)=1.00995049"..."}', Math.sqrt(1.02), 8], ['{m:sqrt(26)=5.09902"..."}', Math.sqrt(26), 5], ['{m:sqrt(3)=1.73205"..."}', Math.sqrt(3), 5], ['{m:sqrt(0.98)=0.98994949"..."}', Math.sqrt(0.98), 8],
-    ['{m:frac(1, sqrt(1.04))=0.98058"..."}', 1 / Math.sqrt(1.04), 5], ['{m:sqrt(1.08)=1.03923"..."}', Math.sqrt(1.08), 5], ['{m:frac(1, 1.05)=0.95238"..."}', 1 / 1.05, 5], ['{m:sqrt(17)=4.12311"..."}', Math.sqrt(17), 5],
-    ['{m:sqrt(1.12)=1.05830"..."}', Math.sqrt(1.12), 5], ['{m:sqrt(10)=3.16228"..."}', Math.sqrt(10), 5], ['{m:frac(1, 1.1)=0.90909"..."}', 1 / 1.1, 5], ['{m:frac(1, 1.2)=0.8333"..."}', 1 / 1.2, 4],
-    ['{m:frac(4.1, 1.1*0.8)=4.659"..."}', 4.1 / (1.1 * 0.8), 3], ['{m:frac(3.1, 1.21)=2.56198"..."}', 3.1 / 1.21, 5], ['{m:frac(1, 2.4)=0.41667"..."}', 1 / 2.4, 5],
+    ['{m:sqrt(4.4)=2.09761"..."}', Math.sqrt(4.4), 5], ['{m:frac(1, 2.2^2)=0.20661"..."}', 1 / 2.2 ** 2, 5], ['{m:8.8^(1/3)=2.0645"..."}', 8.8 ** (1 / 3), 4], ['{m:frac(1, sqrt(8.82))=0.3367175"..."}', 1 / Math.sqrt(8.82), 7], ['{m:sqrt(9.9)=3.14642"..."}', Math.sqrt(9.9), 5],
+    ['{m:sqrt(1.02)=1.00995049"..."}', Math.sqrt(1.02), 8], ['{m:sqrt(26)=5.09901"..."}', Math.sqrt(26), 5], ['{m:sqrt(3)=1.73205"..."}', Math.sqrt(3), 5], ['{m:sqrt(0.98)=0.98994949"..."}', Math.sqrt(0.98), 8],
+    ['{m:frac(1, sqrt(1.04))=0.98058"..."}', 1 / Math.sqrt(1.04), 5], ['{m:sqrt(1.08)=1.03923"..."}', Math.sqrt(1.08), 5], ['{m:frac(1, 1.05)=0.95238"..."}', 1 / 1.05, 5], ['{m:sqrt(17)=4.12310"..."}', Math.sqrt(17), 5],
+    ['{m:sqrt(1.12)=1.05830"..."}', Math.sqrt(1.12), 5], ['{m:sqrt(10)=3.16227"..."}', Math.sqrt(10), 5], ['{m:frac(1, 1.1)=0.90909"..."}', 1 / 1.1, 5], ['{m:frac(1, 1.2)=0.8333"..."}', 1 / 1.2, 4],
+    ['{m:frac(4.1, 1.1*0.8)=4.659"..."}', 4.1 / (1.1 * 0.8), 3], ['{m:frac(3.1, 1.21)=2.56198"..."}', 3.1 / 1.21, 5], ['{m:frac(1, 2.4)=0.41666"..."}', 1 / 2.4, 5],
   ];
   for (const [text, truth, dp] of quoted) {
     expect(SOURCE, text).toContain(text);
     const shown = Number(/=(-?[\d.]+)"\.\.\."/.exec(text)![1]);
-    expect(Math.abs(shown - truth), text).toBeLessThan(10 ** -dp * 1.0001);
+    // one convention: the digits before the dots are the true value cut off (truncated), never rounded up
+    expect(Math.floor(truth * 10 ** dp + 1e-9) / 10 ** dp, text).toBeCloseTo(shown, dp + 2);
   }
 });
 
@@ -852,6 +888,8 @@ test('the facts the two graph descriptions state are true', async () => {
   // sqrt: starts at (-1, 0), passes (0, 1), ends at x = 1 at height about 1.41
   const d1 = desc('binomial-general-sqrt');
   expect(d1).toContain('(-1, 0)');
+  expect(d1).toContain('the point marked x = -1 on the x-axis');
+  expect(d1).toContain('The point marked x = 1 on the x-axis');
   expect(d1).toContain('(0, 1)');
   expect(d1).toContain('about 1.41');
   expect(sqrtF(1).toFixed(2)).toBe('1.41');
@@ -872,7 +910,7 @@ test('the facts the two graph descriptions state are true', async () => {
   const recip = STATED['binomial-general-recip'].curves[0].f;
   const cubic = STATED['binomial-general-recip'].curves[1].f;
   for (const p of ['(0, 1)', '(-1, 0)', '(1, 0)']) expect(d2).toContain(p);
-  expect(d2).toContain('The marked points (-1, 0) and (1, 0) on the x-axis show the two ends of the range -1 < x < 1');
+  expect(d2).toContain('The points marked x = -1 and x = 1 on the x-axis, which are (-1, 0) and (1, 0), show the two ends of the range -1 < x < 1');
   expect(Math.abs(recip(0.1) - cubic(0.1))).toBeLessThan(0.001);
   expect(Math.abs(recip(0.8) - cubic(0.8))).toBeGreaterThan(Math.abs(recip(0.4) - cubic(0.4)));
   expect(Math.abs(recip(-0.8) - cubic(-0.8))).toBeGreaterThan(Math.abs(recip(-0.4) - cubic(-0.4)));
@@ -1149,7 +1187,7 @@ test('the page states the condition on each general rule exactly, and each is tr
 
 test('the formula-sheet remarks are honest: [Given] and [Learn] are marked and no board is named for what every board needs', () => {
   const text = plain(SOURCE);
-  expect(text).toContain('[Given] The series for (1+x)^n is on the formula sheet of AQA and OCR, so you must know how to use it: check your own board\'s sheet to see exactly what it gives.');
+  expect(text).toContain('[Given] The series for (1+x)^n is on the formula sheet of AQA and OCR, so you must know how to use it: check your own board\'s sheet to see exactly what it gives. On the OCR A and MEI sheets, abs(x) < 1 is printed next to the series. [Learn] You must remember how the range changes to abs(frac(bx, a)) < 1 for (a+bx)^n, and the step of taking a^n out of the bracket.');
   expect((SOURCE.match(/<b>\[Given\]<\/b>/g) ?? []).length).toBe(2);
   expect((SOURCE.match(/<b>\[Learn\]<\/b>/g) ?? []).length).toBe(3);
   expect(SOURCE).not.toMatch(/\[Edx\]|\[MEI\]|\[OCR\]|\[AQA\]/);
