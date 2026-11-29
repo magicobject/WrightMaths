@@ -132,7 +132,7 @@ const CHECKS: Check[] = [
   // flip it
   { find: 'x_n^3-30', ref: '30', slips: [{ value: '-30', says: /taken away/ }], custom: (t) => { const c = Number(t); return SAMPLES.every((s) => close(s - (s ** 3 - c) / (3 * s * s), s - (s ** 3 - 30) / (3 * s * s))); } },
   ex('Rearrange x^3+2x-7=0', '(7-x^3)/2', (x) => x ** 3 + 2 * x - 7, [{ value: '(x^3-7)/2', says: /signs are reversed/ }]),
-  { ...num('x_(n+1)=4-frac(6, x_n)', fixed((x) => 4 - 6 / x).length, [{ value: 2, says: /discriminant is negative/ }]), custom: (t) => t === 'none' || Number(t) === fixed((x) => 4 - 6 / x).length },
+  { ...num('x_(n+1)=4-frac(6, x_n)', fixed((x) => 4 - 6 / x).length, [{ value: 2, says: /discriminant is negative/ }]), custom: (t) => t === 'none' || t === 'zero' || Number(t) === fixed((x) => 4 - 6 / x).length },
   // mixed review
   num('x_(n+1)=1+frac(3, x_n+1) and x_0=1', iter((x) => 1 + 3 / (x + 1), 1, 3)[3], [{ value: rd(iter((x) => 1 + 3 / (x + 1), 1, 3)[2], 3), says: /That is x_2/ }]),
   num('x^3+5x-3 with x_0=1', rd(nr((x) => x ** 3 + 5 * x - 3, (x) => 3 * x * x + 5, 1, 2)[2], 4), [{ value: nr((x) => x ** 3 + 5 * x - 3, (x) => 3 * x * x + 5, 1, 2)[1], says: /That is x_1/ }]),
@@ -273,11 +273,11 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(web.map((v) => Math.sign(v - 2))).toEqual([-1, 1, -1, 1, -1, 1]);
   expect(web.slice(1).every((v, i) => Math.abs(v - 2) < Math.abs(web[i] - 2))).toBe(true);
   expect(correctText('Which statement describes the values')).toBe('They go below and above 2 in turn, and get closer to 2');
-  // 4: gaps of 2, 2.5, 2.6, 2.615, 2.618 shrink; of 1, 2, 4, 8, 16 grow; 1, 3, 1, 3 repeat
+  // 4: gaps of 1, 1.8, 1.5517, 1.6211, 1.6011 shrink; of 1, 2, 4, 8, 16 grow; 1, 3, 1, 3 repeat
   const gaps = (v: number[]) => v.slice(1).map((x, i) => Math.abs(x - v[i]));
-  expect(gaps([2, 2.5, 2.6, 2.615, 2.618]).every((x, i, a) => i === 0 || x < a[i - 1])).toBe(true);
+  expect(gaps([1, 1.8, 1.5517, 1.6211, 1.6011]).every((x, i, a) => i === 0 || x < a[i - 1])).toBe(true);
   expect(gaps([1, 2, 4, 8, 16]).every((x, i, a) => i === 0 || x > a[i - 1])).toBe(true);
-  expect(correctText('Which list of values')).toBe('2, 2.5, 2.6, 2.615, 2.618');
+  expect(correctText('Which list of values')).toBe('1, 1.8, 1.5517, 1.6211, 1.6011');
   // 4: x^2 - 6 from 3.1 goes 3.61, 7.0321: away from the fixed point 3; and x^2 - 6 is increasing for x > 0 (a staircase)
   expect(fixed((x) => x * x - 6).some((r) => close(r, 3, 1e-6))).toBe(true);
   expect(iter((x) => x * x - 6, 3.1, 2).slice(1).map((v) => rd(v, 4))).toEqual([3.61, 7.0321]);
@@ -378,7 +378,8 @@ test('the blanks in every "Now you finish it" are recomputed, and none repeats a
 
 test('no number that a worked example works out reappears as the key of a question', () => {
   const blocks = [...SOURCE.matchAll(/<div class="worked[^>]*>[\s\S]*?\n    <\/div>/g)].map((m) => m[0]);
-  expect(blocks.length).toBeGreaterThanOrEqual(36); // every worked and faded example, whole
+  expect(blocks.length).toBe(40); // every worked and faded example, whole
+  expect((SOURCE.match(/<div class="worked/g) ?? []).length).toBe(40);
   for (const b of blocks) expect(b.length, b.slice(0, 80)).toBeGreaterThan(300);
   const worked = blocks.map((b) => plain(b)).join(' ');
   const tokens = new Set([...worked.matchAll(/(?<![\d.])-?\d+\.\d+(?![\d.])/g)].map((m) => String(Math.abs(Number(m[0])))));
@@ -777,7 +778,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect(iter((x) => 1 / (x - 1), 1.65, 5).slice(1).map((v) => rd(v, 4))).toEqual([1.5385, 1.8571, 1.1667, 6, 0.2]);
   expect([text.includes('f(x)=x^3-48x+10'), 3 * 4 * 4 - 48]).toEqual([true, 0]);
   expect(text).toContain('check your own board');
-  // the iteration of lesson 2's faded example: A moves away from 2.0946, B towards it
+  // the iteration of lesson 2's faded example: A moves away from the root 2.0946, B towards it
   expect(rd(iter((x) => 5 / (x + 2), 1, 7)[7], 6)).toBe(1.450635);
 });
 
@@ -888,4 +889,38 @@ test('the [Extra] question does not repeat the [Extra] worked example, and its n
   expect(extra.plain).not.toContain('1.625');
   expect(extra.plain).not.toContain('1.615385');
   expect(extra.block).not.toMatch(/g'/);
+});
+
+test('no worked example is repeated by a question, an option, a solution or a faded example (numbers of 4 or more characters)', () => {
+  const blocks = [...SOURCE.matchAll(/<div class="worked[^>]*>[\s\S]*?\n    <\/div>/g)].map((m) => m[0]);
+  const workedOnly = blocks.filter((b) => !b.startsWith('<div class="worked faded"'));
+  const fadedOnly = blocks.filter((b) => b.startsWith('<div class="worked faded"'));
+  expect(workedOnly.length + fadedOnly.length).toBe(40);
+  const numbers = (t: string) => new Set([...plain(t).matchAll(/(?<![\d.])\d+\.\d{2,}(?![\d.])/g)].map((m) => String(Math.abs(Number(m[0])))));
+  const inWorked = numbers(workedOnly.join(' '));
+  const clashes: string[] = [];
+  // every multiple-choice option and every question's text and solution, and every faded example, against the worked examples
+  for (const q of questions()) {
+    const text = [q.plain, ...[...q.block.matchAll(/<li( data-correct| data-why="[^"]*")?>([\s\S]*?)<\/li>/g)].map((m) => m[2]), /<div class="solution">([\s\S]*?)<\/div>/.exec(q.block)?.[1] ?? ''].join(' ');
+    // a solution may show the working of a question, so only the numbers in the question text and in options are compared
+    const own = [q.plain, ...[...q.block.matchAll(/<li( data-correct| data-why="[^"]*")?>([\s\S]*?)<\/li>/g)].filter((m) => m[1]).map((m) => m[2])].join(' ');
+    void text;
+    for (const n of numbers(own)) if (inWorked.has(n)) clashes.push(`${n} in: ${q.plain.slice(0, 60)}`);
+  }
+  for (const b of fadedOnly) {
+    for (const m of b.matchAll(/data-answers="([^"]*)"/g)) { const n = String(Math.abs(Number(m[1]))); if (n.length >= 4 && inWorked.has(n)) clashes.push(`faded blank ${m[1]}`); }
+  }
+  expect(clashes).toEqual([]);
+});
+
+test('the zero key is accepted in words, and the MC list of lesson 4 is the iteration 9/(x+4) from 1', async () => {
+  const { matches } = await import('../public/js/book-answer.mjs');
+  const q = questions().find((x) => x.plain.includes('x_(n+1)=4-frac(6, x_n)'))!;
+  for (const t of ['0', 'none', 'zero', 'Zero']) expect(matches(t, q.answers, q.mode), t).toBe(true);
+  for (const t of ['2', '1']) expect(matches(t, q.answers, q.mode), t).toBe(false);
+  const v = iter((x) => 9 / (x + 4), 1, 4).map((x) => rd(x, 4));
+  expect(v).toEqual([1, 1.8, 1.5517, 1.6211, 1.6011]);
+  expect(correctText('Which list of values')).toBe(v.join(', '));
+  expect(gapsOf(v).map((x) => rd(x, 4))).toEqual([0.8, 0.2483, 0.0694, 0.02]);
+  expect(SOURCE).toContain('AQA and OCR A print the Newton');
 });

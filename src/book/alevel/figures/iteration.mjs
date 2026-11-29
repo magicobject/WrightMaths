@@ -343,7 +343,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A cobweb for the iteration x(n+1) = 1/(x(n) - 1), starting at x(0) = 1.65',
-      desc: 'The falling curve y = 1/(x - 1), which has a dashed vertical line, labelled x = 1, close to its left end, and the dashed line y = x on the same axes. The curve and the line meet where a second dashed vertical line, labelled x = 1.618, crosses them. A path of straight steps starts at the marked point x_0 = 1.65 on the x-axis, at (1.65, 0), a little to the right of that line. It goes up to the curve, across, up, across, down, across, and then straight up out of the top of the picture. The path winds around the meeting point in a spiral that gets wider with each turn, and leaves the top of the picture.',
+      desc: 'The falling curve y = 1/(x - 1), which has a dashed vertical line, labelled x = 1, close to its left end, and the dashed line y = x on the same axes. The curve and the line meet where a second dashed vertical line, labelled x = 1.618, crosses them. A path of straight steps starts at the marked point x_0 = 1.65 on the x-axis, at (1.65, 0), a little to the right of that line. It goes up to the curve, across, up, across, down, across, and then straight up out of the top of the picture. The path winds around the meeting point in a spiral that gets wider with each turn.',
     });
   },
 

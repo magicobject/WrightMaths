@@ -17,7 +17,7 @@
     {prereqs}
     {words}
     <div class="key"><p>This page builds on <a href="roots-change-of-sign.html">Locating roots</a>, <a href="differentiation-standard.html">Differentiating standard functions</a> and <a href="sequences.html">Sequences and recurrence relations</a>. From Locating roots you need the change-of-sign test and how to show that a root is correct to a stated number of decimal places. From Differentiating standard functions you need the derivatives of powers of x, of {m:e^(kx)}, of {m:ln x}, and of {m:sin x} and {m:cos x} for angles in radians. From Sequences you need a recurrence relation such as {m:u_(n+1)=2u_n+1}, and the idea of a limit. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Formula sheet.</b> Learn the Newton&ndash;Raphson formula in lesson 5, so that you can use it without looking it up. OCR A and MEI print the Newton&ndash;Raphson iteration in their formula booklets; check your own board&rsquo;s booklet. No other formula in this topic is a learn-it formula: the other results are methods, and each is explained where it is used.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> Learn the Newton&ndash;Raphson formula in lesson 5, so that you can use it without looking it up. AQA and OCR A print the Newton&ndash;Raphson iteration in their formula booklets, and other boards may too; check your own board&rsquo;s booklet. No other formula in this topic is a learn-it formula: the other results are methods, and each is explained where it is used.</p></div>
     <div class="key"><p><b>Boards.</b> This topic follows the content that the English A-level specifications share. One part is board-specific, and it is marked <b>[OCR]</b>: that part is needed for OCR A only. A part marked <b>[Extra]</b> is not asked by any board in this book&rsquo;s check of the specifications. Check your own specification for its exact wording.</p></div>
     <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -2.5. Write a power with ^, as in x^3, and write brackets round a numerator, as in (x^2+3)/4. Type only the number, such as 1.3224, not x_3 = 1.3224. The calculator on this page has no {m:e^x} key, so where a question needs {m:e^x}, use your own calculator&rsquo;s {m:e^x} key. Where an angle appears in a function such as {m:sin x} or {m:cos x}, set the calculator on this page to RAD.</p></div>
   </div>
@@ -490,7 +490,8 @@
     <ul class="tick">
       <li>If {m:-1 < g'(a) < 1}, the iteration converges to a from any starting value close enough to a.</li>
       <li>If {m:g'(a) > 1} or {m:g'(a) < -1}, the values move away from a, unless one of them lands exactly on a.</li>
-      <li>If {m:g'(a)=1} or {m:g'(a)=-1}, this test cannot decide. From a start far from a, the test tells you nothing.</li>
+      <li>If {m:g'(a)=1} or {m:g'(a)=-1}, this test cannot decide.</li>
+      <li>The test is about starts close to a. From a start far from a, it tells you nothing.</li>
       <li>A positive {m:g'(a)} gives a staircase. A negative {m:g'(a)} gives a cobweb.</li>
     </ul>
     <div class="worked">
@@ -540,12 +541,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which list of values of an iteration suggests that it converges?</p>
       <ul class="options">
-        <li data-correct>2, 2.5, 2.6, 2.615, 2.618</li>
+        <li data-correct>1, 1.8, 1.5517, 1.6211, 1.6011</li>
         <li data-why="Each value is double the one before. The gaps grow, so these values move away from any number. They suggest divergence.">1, 2, 4, 8, 16</li>
         <li data-why="The values jump between 1 and 3 and never settle. They suggest divergence.">1, 3, 1, 3, 1</li>
       </ul>
       <ol class="ladder"><li>Convergence needs the values to get closer and closer to one number.</li><li>Look at the gaps between neighbouring values. Do they shrink?</li></ol>
-      <div class="solution"><p>The gaps are 0.5, 0.1, 0.015, 0.003: they shrink, and the values close in on a number near 2.618. The other two lists do not settle.</p></div>
+      <div class="solution"><p>The gaps are 0.8, 0.2483, 0.0694, 0.02: they shrink, and the values close in on a number near 1.61. The other two lists do not settle.</p></div>
     </div>
     <div class="q" data-answers="1.726" data-mode="value">
       <p class="qtext">The equation {m:x^2-5x+4=0} has roots 1 and 4. The iteration {m:x_(n+1)=frac(x_n^2+4, 5)} starts at {m:x_0=3}. Work out {m:x_3}. Give your answer to 3 decimal places.</p>
@@ -761,7 +762,7 @@
       <ol class="steps">
         <li>For {m:x_(n+1)=1+frac(1, x_n)}, the root is 1.618034&hellip; The values {m:x_5=1.625} and {m:x_6=1.61538} have errors 0.00697 and 0.00265. The ratio is {m:frac(0.00265, 0.00697)=0.38}. Here {m:g'(1.618)=-0.382}, and its size is 0.382.</li>
         <li>For Newton&ndash;Raphson on {m:x^2-2}, the root is {m:sqrt(2)=1.41421356} to 8 decimal places. The errors of {m:x_0}, {m:x_1}, {m:x_2} and {m:x_3} are 0.5858, 0.0858, 0.0025 and 0.0000021.</li>
-        <li>Each error is about a third of the square of the one before: {m:0.0858^2=0.00736}, and a third of that is 0.0025. The value {m:x_1} has no correct decimal places, {m:x_2} has 2 and {m:x_3} has 5, so the number of correct places more than doubles at each step.</li>
+        <li>Each error is about a third of the square of the one before: {m:0.0858^2=0.00736}, and a third of that is 0.0025. The value {m:x_1=1.5} agrees with {m:sqrt(2)=1.4142} in none of its decimal places, {m:x_2=1.4167} agrees in its first 2, and {m:x_3=1.414216} agrees in its first 5, so the number of decimal places that agree more than doubles at each step.</li>
       </ol>
       <!-- No figure: the working compares four errors. -->
     </div>
@@ -996,7 +997,7 @@
       <ul class="wrong"><li data-if="(x^3-7)/2">The signs are reversed. Moving {m:x^3} to the right gives {m:-x^3}, and moving {m:-7} gives {m:+7}, so you get {m:7-x^3}, not {m:x^3-7}.</li></ul>
       <div class="solution"><p>{m:2x=7-x^3}, so {m:x=frac(7-x^3, 2)}.</p></div>
     </div>
-    <div class="q" data-answers="0;none" data-mode="value">
+    <div class="q" data-answers="0;none;zero" data-mode="value">
       <p class="qtext">{m:x_(n+1)=4-frac(6, x_n)}. If the values settle on a real number L, then L satisfies a quadratic equation. How many real numbers could the values settle on?</p>
       <ol class="ladder"><li>Write L in place of {m:x_n} and {m:x_(n+1)}, multiply by L, and rearrange to {m:L^2+bL+c=0}.</li><li>Work out the discriminant. Is it positive, zero or negative?</li></ol>
       <ul class="wrong"><li data-if="2">A quadratic can have two solutions, but this one does not have any real ones. Its discriminant is negative.</li></ul>
@@ -1022,7 +1023,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> {m:x_(n+1)=x_n+0.05(7-x_n^2)} with {m:x_0=2.4} gives {m:x_7=2.61549} and {m:x_8=2.62345}. Both are 2.62 to 2 decimal places, so the root of {m:x^2=7} is 2.62 to 2 decimal places. What went wrong?</p>
       <ul class="options">
-        <li data-correct>Values that agree do not prove the root: the root is &radic;7 = 2.6458, which is 2.65 to 2 decimal places</li>
+        <li data-correct>Values that agree do not prove the root: the root of x&sup2; = 7 is &radic;7, which is 2.65 to 2 decimal places</li>
         <li data-why="The rule is a correct iteration for x&sup2; = 7, because x = x + 0.05(7 &minus; x&sup2;) gives x&sup2; = 7. The mistake is in using the agreement of two values as a proof.">The rule is not an iteration for x&sup2; = 7</li>
         <li data-why="Two values that are both 2.62 to 2 decimal places do agree. The problem is that agreement does not prove the accuracy of the root.">2.61549 and 2.62345 do not agree to 2 decimal places</li>
       </ul>
