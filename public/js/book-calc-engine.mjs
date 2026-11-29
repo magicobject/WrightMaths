@@ -38,27 +38,34 @@ const toRadians = (x) => (x * Math.PI) / 180;
 const clean = (v) => (Math.abs(v) < 1e-12 ? 0 : v); // sin 180 is 0, not 1.2E-16
 const fromRadians = (x) => (x * 180) / Math.PI;
 
-export const SCIENTIFIC = {
-  name: 'scientific',
-  functions: {
-    ...BASIC.functions,
-    sin: (x) => clean(Math.sin(toRadians(x))),
-    cos: (x) => clean(Math.cos(toRadians(x))),
-    tan: (x) => {
-      if (Math.abs(Math.cos(toRadians(x))) < 1e-12) throw new CalcError('math');
-      return clean(Math.tan(toRadians(x)));
+// The scientific profile, built once for each angle unit: toRad turns the angle typed into radians, fromRad turns an answer back.
+function scientific(name, toRad, fromRad) {
+  return {
+    name,
+    functions: {
+      ...BASIC.functions,
+      sin: (x) => clean(Math.sin(toRad(x))),
+      cos: (x) => clean(Math.cos(toRad(x))),
+      tan: (x) => {
+        if (Math.abs(Math.cos(toRad(x))) < 1e-12) throw new CalcError('math');
+        return clean(Math.tan(toRad(x)));
+      },
+      asin: (x) => { if (Math.abs(x) > 1) throw new CalcError('math'); return fromRad(Math.asin(x)); },
+      acos: (x) => { if (Math.abs(x) > 1) throw new CalcError('math'); return fromRad(Math.acos(x)); },
+      atan: (x) => fromRad(Math.atan(x)),
+      log: (x) => { if (x <= 0) throw new CalcError('math'); return Math.log10(x); },
+      ln: (x) => { if (x <= 0) throw new CalcError('math'); return Math.log(x); },
+      abs: Math.abs,
+      cbrt: Math.cbrt,
     },
-    asin: (x) => { if (Math.abs(x) > 1) throw new CalcError('math'); return fromRadians(Math.asin(x)); },
-    acos: (x) => { if (Math.abs(x) > 1) throw new CalcError('math'); return fromRadians(Math.acos(x)); },
-    atan: (x) => fromRadians(Math.atan(x)),
-    log: (x) => { if (x <= 0) throw new CalcError('math'); return Math.log10(x); },
-    ln: (x) => { if (x <= 0) throw new CalcError('math'); return Math.log(x); },
-    abs: Math.abs,
-    cbrt: Math.cbrt,
-  },
-  constants: { pi: Math.PI, e: Math.E },
-  postfix: { ...BASIC.postfix, '³': (x) => x * x * x, '%': (x) => x / 100 },
-};
+    constants: { pi: Math.PI, e: Math.E },
+    postfix: { ...BASIC.postfix, '³': (x) => x * x * x, '%': (x) => x / 100 },
+  };
+}
+
+export const SCIENTIFIC = scientific('scientific', toRadians, fromRadians);
+/** The same keys with angles in radians (the A-level calculator's RAD setting). */
+export const SCIENTIFIC_RADIANS = scientific('scientific-radians', (x) => x, (x) => x);
 
 const SYMBOLS = {
   '−': '-', '–': '-', '×': '*', '÷': '/', '√': 'sqrt', '∛': 'cbrt', 'π': 'pi',

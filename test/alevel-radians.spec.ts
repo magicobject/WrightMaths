@@ -1194,9 +1194,9 @@ test('the corrected rule sentences are pinned, and each is true', () => {
   expect(text).toContain('For cos x=k it is -alpha, which is 2*pi-alpha in an interval from 0 to 2*pi.');
   // an angle written with no degree sign is read as radians: sin 30 is -0.988, not 0.5
   expect(text).toContain('In radian mode, sin 30 means the sine of 30 radians, which is -0.988.');
-  // the calculator on this page: degrees only, and the page tells the student how to use it for radians
-  expect(text).toContain('The calculator on this page works in degrees only.');
-  expect(text).toContain('Type sin(x * 180 / \u03c0) for sin x.');
+  // the calculator on this page: it starts in degrees, has a DEG/RAD button, and the page also shows the degrees route for radians
+  expect(text).toContain('The calculator on this page starts in degrees. Press RAD in the DEG | RAD switch at the top of its keypad, and it works in radians.');
+  expect(text).toContain('type sin(x * 180 / \u03c0) for sin x.');
   // the half-turn and full-turn traps
   expect(text).toContain('A half turn is pi, and a full turn is 2*pi.');
   expect(text).toContain('Rounding pi to 3.14 early in a question.');
@@ -1223,8 +1223,12 @@ test('the page keeps to its scope: no reciprocal or inverse functions, no differ
 });
 
 test('the on-page calculator works in degrees, and the way the page tells students to use it for radians gives the radian answer', async () => {
-  const { calculate, SCIENTIFIC } = await import('../public/js/book-calc-engine.mjs');
+  const { calculate, SCIENTIFIC, SCIENTIFIC_RADIANS } = await import('../public/js/book-calc-engine.mjs');
   const calc = (t: string) => (calculate(t, { profile: SCIENTIFIC }) as { ok: boolean; value: number }).value;
+  // and with the DEG/RAD button on RAD the page's sin(0.8) and cos(2) steps are the radian answers
+  const rad = (t: string) => (calculate(t, { profile: SCIENTIFIC_RADIANS }) as { ok: boolean; value: number }).value;
+  expect(rad('sin(0.8)')).toBeCloseTo(Math.sin(0.8), 12);
+  expect(rad('cos(2)')).toBeCloseTo(Math.cos(2), 12);
   // degrees only: sin(30) is 0.5, not -0.988
   expect(calc('sin(30)')).toBeCloseTo(0.5, 12);
   expect(calc('sin(30)')).not.toBeCloseTo(Math.sin(30), 2);

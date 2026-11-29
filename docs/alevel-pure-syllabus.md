@@ -22,7 +22,7 @@ The differences between boards are in how and where content is examined (paper s
 
 Not covered by this syllabus:
 - Mechanics and Statistics (the applied strands). Pure only.
-- Further Maths content (complex numbers, matrices, hyperbolics, volumes of revolution, polar coordinates, second-order differential equations and so on). A separate "Further Pure" book is planned; it has no syllabus yet.
+- Further Maths content (complex numbers, matrices, hyperbolics, volumes of revolution, polar coordinates, second-order differential equations and so on). A separate "Further Pure" book is planned: its syllabus is [further-pure-syllabus.md](further-pure-syllabus.md).
 - CCEA (Northern Ireland): not read. Compare it separately before claiming coverage.
 
 ## 2. Structure
@@ -85,7 +85,7 @@ IDs follow `src/book/topics.mjs`. `Needs` is the prerequisite graph; layers and 
 |---|---|---|---|---|
 | `straight-lines` | Straight lines | Y1 | GCSE | y = mx + c, y − y₁ = m(x − x₁), ax + by + c = 0; parallel and perpendicular; distance, midpoint; modelling |
 | `circles` | Circles | Y1 | `straight-lines`, `quadratics` | (x − a)² + (y − b)² = r² and x² + y² + 2gx + 2fy + c = 0; the three circle properties (angle in a semicircle, perpendicular from the centre bisects a chord, radius perpendicular to tangent); tangent and normal; line and circle intersection; circumcircle of a triangle [Edx]; do two circles meet [OCR] |
-| `parametric` | Parametric equations | Y2 | `functions`, `trig-identities` | Parameter to Cartesian; domain of the parameter; the circle in parametric form; using parametric equations in modelling. Other named curves are not required [beyond] |
+| `parametric` | Parametric equations | Y2 | `functions`, `trig-identities` | Parameter to Cartesian; domain of the parameter; the circle in parametric form; using parametric equations in modelling. Other named curves are not required [beyond]. Source: the first independent review of the parametric page read the specification texts: Edexcel (3.3 guidance) and MEI (g14) name the parametric circle, and no board names the ellipse, so the ellipse is an Extra |
 
 ### S. Sequences and series
 

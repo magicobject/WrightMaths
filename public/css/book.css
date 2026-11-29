@@ -464,9 +464,47 @@ footer li a{display:inline-block;padding:.45rem .25rem;}
 }
 .calc-equals{background:var(--navy);color:var(--white);}
 .calc-equals:hover{background:var(--navy-dark);}
-/* The floating Top button would cover the right-hand keys on a phone. */
-body:has(.calc:not([hidden])) .to-top{display:none;}
+/* The floating Top button would cover the right-hand keys of a keypad inside a question. */
+body:has(.calc:not([hidden]):not(.calc-floating)) .to-top{display:none;}
 
+/* The A-level book has ONE calculator for the page: an icon button stacked above the Top button (whose own place is
+   14px from the bottom, or 150px on a phone, clear of the sticky Check bar), opening a floating panel. It shows once the
+   first question is on screen (book.mjs) and never fades. Colours: white on navy 15.7:1 (navy on white once open); the
+   white border and navy ring keep it visible on the navy hero as well as on paper. */
+.calc-fab{position:fixed;right:14px;bottom:72px;z-index:70;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:48px;height:48px;padding:0;border:2px solid var(--white);border-radius:999px;background:var(--navy);color:var(--white);font:inherit;font-weight:700;box-shadow:0 0 0 2px var(--navy),var(--shadow);cursor:pointer;}
+.calc-fab[hidden]{display:none;}
+.calc-fab:hover{background:var(--navy-mid);}
+.calc-fab:focus-visible{outline:3px solid var(--white);outline-offset:2px;box-shadow:0 0 0 8px var(--navy);}
+.calc-fab[aria-expanded="true"]{background:var(--white);color:var(--navy);border-color:var(--navy);}
+.calc-fab .ic-x,.calc-fab[aria-expanded="true"] .ic-calc{display:none;}
+.calc-fab[aria-expanded="true"] .ic-x{display:block;}
+.calc-fab-label{display:none;}
+.calc.calc-floating{position:fixed;right:14px;bottom:130px;z-index:90;box-sizing:border-box;width:min(340px,calc(100vw - 28px));max-width:none;max-height:calc(100vh - 146px);max-height:calc(100dvh - 146px);margin:0;overflow-y:auto;overscroll-behavior:contain;box-shadow:var(--shadow);}
+.calc.calc-floating:focus{outline:none;}
+.calc-floating .calc-head{margin-bottom:8px;}
+.calc-unit{display:flex;border:2px solid var(--navy-mid);border-radius:10px;overflow:hidden;background:var(--white);}
+.calc-unit button{font:inherit;font-size:.85rem;font-weight:700;min-width:52px;min-height:40px;padding:0 10px;border:0;background:var(--white);color:var(--navy);cursor:pointer;}
+.calc-unit button[aria-pressed="true"]{background:var(--navy);color:var(--white);}
+/* On a wide screen the icon is a pill with the word on it, and Top stays while the panel is open. */
+@media (min-width:641px){
+  .calc-fab{width:auto;padding:0 18px 0 14px;}
+  .calc-fab-label{display:inline;}
+}
+/* Wide enough: the page column moves left while the keypad is open, so it covers no question or Check button. */
+@media (min-width:1100px){body:has(.calc-floating:not([hidden])) main.book{padding-right:360px;}}
+/* On a phone the panel is a sheet across the bottom of the screen (it covers the buttons and has its own Close key), with
+   smaller keys so the question being worked on stays in view above it. */
+@media (max-width:640px){
+  .calc-fab{bottom:208px;}
+  .calc.calc-floating{left:8px;right:8px;bottom:8px;width:auto;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);}
+  .calc-floating .calc-key{min-height:40px;}
+  .calc-floating .calc-pad{gap:4px;}
+  .calc-floating .calc-screen{margin-bottom:6px;padding:4px 10px;}
+  .calc-floating .calc-result{min-height:1.8rem;font-size:1.4rem;}
+  .calc-floating .calc-head{margin-bottom:6px;}
+  .calc-floating .calc-dismiss{min-height:44px;}
+  body:has(.calc-floating:not([hidden])) .to-top{display:none;}
+}
 /* ---------- print: everything open, no controls ---------- */
 @media print{
   .qtable-wide{overflow:visible;}
@@ -475,7 +513,7 @@ body:has(.calc:not([hidden])) .to-top{display:none;}
   .site-header,footer,.hero-actions,.q-form,.q-help,.btn,.g-tools,[data-reset-progress],.crumbs{display:none !important;}
   .js .q .ladder,.js .q .solution{display:none !important;}
   .js .print-answers .q .solution{display:block !important;}
-  .fast-route,.toc,.to-top,.listen,.sym-row,.timed-panel,.q-calc{display:none !important;}
+  .fast-route,.toc,.to-top,.listen,.sym-row,.timed-panel,.q-calc,.calc-floating-root{display:none !important;}
   .book section{padding:14px 0;}
   .q,.worked,.key{box-shadow:none;break-inside:avoid;}
   .term{background:none;}

@@ -71,8 +71,33 @@ test.describe('the A-level hub', () => {
     await expect(page.locator('.pyr-node')).toHaveCount(47);
     const live = ALEVEL_TOPICS.length;
     await expect(page.locator('.pyr-node a')).toHaveCount(live);
-    await expect(page.locator('.book-year.is-soon', { hasText: 'Year 2' })).toContainText('Coming soon');
+    await expect(page.locator('.book-year.is-soon')).toHaveCount(1);
     await expect(page.locator('.book-year.is-soon', { hasText: 'Further Pure' })).toContainText('Coming soon');
+  });
+
+  test('Year 2 is a section like Year 1: live topics are links, planned ones say coming soon', async ({ page }) => {
+    await page.goto('/courses/a-level/');
+    await expect(page.locator('.hero .eyebrow')).toHaveText('A-level Pure Maths · Years 1 and 2 · free preview');
+    await expect(page.getByRole('link', { name: 'See the Year 2 topics' })).toHaveAttribute('href', '#year-2');
+    const section = page.locator('section#year-2');
+    await expect(section.locator('.kicker')).toHaveText('Year 2');
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText('The Year 2 topics');
+    const items = section.locator('.year-list li');
+    await expect(items).toHaveCount(26);
+    const { TOPICS } = await import('../src/book/alevel/topics.mjs');
+    const year2 = TOPICS.filter((t) => t.year === 2);
+    expect(year2).toHaveLength(26);
+    await expect(section.locator('.year-list li a')).toHaveCount(year2.filter((t) => t.status === 'live').length);
+    for (const li of await items.all()) {
+      const isLink = (await li.locator('a').count()) > 0;
+      if (isLink) await expect(li.locator('.soon')).toHaveCount(0);
+      else await expect(li).toContainText('coming soon');
+    }
+    await expect(page.locator('main')).not.toContainText(/Year 2.{0,40}(is coming|not started|coming soon)/i);
+    await expect(page.locator('main')).not.toContainText(/planned Year 2/i);
+    await expect(page.locator('#coming-soon')).toContainText('Further Pure Maths');
+    await expect(page.locator('#coming-soon')).not.toContainText('Year 2');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   });
 
   test('the pyramid reaches every topic through its prerequisites: no topic is unreachable', async ({ page }) => {
