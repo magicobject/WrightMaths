@@ -60,6 +60,9 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
     const canonicalPath = merged.canonicalPath ?? `${merged.slug}.html`;
     extraHead += `<link rel="canonical" href="https://wrightmaths.uk/${canonicalPath}">\n`;
   }
+  for (const font of merged.preloadFonts ?? []) {
+    extraHead += `<link rel="preload" href="${base}${font}" as="font" type="font/woff2" crossorigin>\n`;
+  }
   for (const css of merged.extraCss ?? []) {
     extraHead += `<link rel="stylesheet" href="${base}${css}?v={{BUILD_ID}}">\n`;
   }
