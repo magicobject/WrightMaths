@@ -17,6 +17,14 @@ const PLAIN_NUMBER = /^-?[\d.,\s/]+%?$/;
 // "9th", "13th year", "year 13", "week 16": the number of a term, a year or a week.
 const ORDINAL = /^(?:(year|week|day|month|term)\s+(\d+)|(\d+)\s*(?:st|nd|rd|th)(?:\s+(year|week|day|month|term))?)$/;
 
+/** True when `typed` gives the number n its right English ending: 1st, 2nd, 3rd, 4th, 11th to 13th, 21st. */
+function ordinalEnding(n, typed) {
+  const last = Number(n) % 10;
+  const teen = Number(n) % 100 >= 11 && Number(n) % 100 <= 13;
+  const ending = teen || last > 3 || last === 0 ? 'th' : ['st', 'nd', 'rd'][last - 1];
+  return new RegExp(`^\\d+\\s*${ending}`).test(typed);
+}
+
 // Function names. In algebra each is one symbol with its argument: "ln" is never the letters l times n.
 const FUNCTION_NAMES = 'arcsin|arccos|arctan|cosec|sin|cos|tan|sec|cot|ln|log|exp';
 const GREEK = '[\\u03b1-\\u03c9]';
@@ -43,15 +51,17 @@ function dropPrefix(text) {
 
 // The end of a typed series, "1+4x+...", "5, 8, 11, ..." or "1+4x\u2026": not part of the answer.
 const SERIES_END = /\s*(?:[+,]\s*)?(?:\.{2,}|\u2026)$/;
+// Only after "+" or ",", or in algebra: "4.12..." is a cut-off decimal, not a series, and is left as typed.
+const dropSeriesEnd = (t) => (/[+,]\s*(?:\.{2,}|\u2026)$/.test(t) || /[a-z,]/.test(t) ? t.replace(SERIES_END, '') : t);
 
 // \u00bd and the other fraction characters, as typed fractions.
 const VULGAR = { '\u00bd': '1/2', '\u2153': '1/3', '\u2154': '2/3', '\u00bc': '1/4', '\u00be': '3/4', '\u2155': '1/5', '\u2156': '2/5', '\u2157': '3/5', '\u2158': '4/5', '\u2159': '1/6', '\u215a': '5/6', '\u215b': '1/8', '\u215c': '3/8', '\u215d': '5/8', '\u215e': '7/8' };
 const VULGAR_CHAR = new RegExp(`[${Object.keys(VULGAR).join('')}]`, 'g');
 
-/** The cleaned text of a typed answer and the unit that was stripped from its end ('' when none). */
-function cleanParts(raw) {
+/** The typed text in lower case, with its signs and fraction characters made plain: the first step of cleanParts. */
+function lower(raw) {
   // A student cannot need more than 200 characters; longer input is junk and must not freeze the tab.
-  const lowered = String(raw).slice(0, 200)
+  return String(raw).slice(0, 200)
     .trim()
     .replace(/(\d)\s*N$/, '$1 newtons') // a capital N after a number is the unit; a lower-case n is algebra (4n)
     .toLowerCase()
@@ -62,19 +72,44 @@ function cleanParts(raw) {
     .replace(/(\d)\s*(?=[\u00bc-\u00be\u2153-\u215e])/g, '$1 ') // "1\u00bd" is the mixed number 1 1/2
     // In front of a letter or a root it keeps its brackets: "\u00bdsqrt(3)" is (1/2)sqrt(3), not the ambiguous 1/2sqrt(3).
     .replace(VULGAR_CHAR, (ch, at, all) => (/[a-z(\u221a]/.test(all[at + 1] ?? '') ? `(${VULGAR[ch]})` : VULGAR[ch]));
+}
+
+/** The name typed before "=" ("S_10", "sin x", "dy/dx"), written one way ("s10", "sinx"), or '' when there is none. */
+function nameOf(raw) {
+  const lowered = lower(raw);
+  const rest = dropPrefix(dropPrefix(lowered));
+  return lowered.slice(0, lowered.length - rest.length)
+    .replace(/theta/g, '\u03b8').replace(/alpha/g, '\u03b1').replace(/beta/g, '\u03b2').replace(/infinity|inf/g, '\u221e')
+    .replace(/[\s_=]/g, '');
+}
+
+/** False only when the key names what it gives and the typed answer names something else: "cos x = 0.8" for "sin x = 0.8". */
+function sameName(input, key) {
+  const keyName = nameOf(key);
+  if (keyName === '') return true;
+  const typedName = nameOf(input);
+  return typedName === '' || typedName === keyName;
+}
+
+/** The cleaned text of a typed answer and the unit that was stripped from its end ('' when none). */
+function cleanParts(raw) {
+  const lowered = lower(raw);
   // "x = 5", "AB = b - a", "g(x) = 3x", "h(t-3) = x^2", "f^(-1)(x) = 2x+3", "S_10 = 1060", "dy/dx = 6x", "sin t = 0.8"
-  const text = dropPrefix(dropPrefix(lowered)) // twice: "y = f^-1(x) = 2x+3"
-    .replace(SERIES_END, '')
+  const text = dropSeriesEnd(dropPrefix(dropPrefix(lowered))) // twice: "y = f^-1(x) = 2x+3"
     .replace(/^\+\s*(?=[\d.])/, '') // "+0.2"; "+-7" keeps its sign
     .replace(/(?<=[a-z)\d])\.$/, '');
   const ordinal = ORDINAL.exec(text);
-  if (ordinal) return { text: ordinal[2] ?? ordinal[3], unit: ordinal[1] ?? ordinal[4] ?? 'th' };
+  if (ordinal) {
+    const n = ordinal[2] ?? ordinal[3];
+    if (ordinal[3] && !ordinalEnding(n, ordinal[0])) return { text, unit: '' }; // "1th", "3th": not an ordinal
+    return { text: n, unit: ordinal[1] ?? ordinal[4] ?? 'th' };
+  }
   const spoken = SPOKEN_UNITS.exec(text);
   if (spoken && PLAIN_NUMBER.test(text.slice(0, spoken.index).trim())) {
-    return { text: text.slice(0, spoken.index).trim().replace(SERIES_END, ''), unit: spoken[1] };
+    return { text: dropSeriesEnd(text.slice(0, spoken.index).trim()), unit: spoken[1] };
   }
   const written = UNITS.exec(text);
-  if (written) return { text: text.slice(0, written.index).trim().replace(SERIES_END, ''), unit: written[1] };
+  if (written) return { text: dropSeriesEnd(text.slice(0, written.index).trim()), unit: written[1] };
   return { text: text.trim(), unit: '' };
 }
 
@@ -82,8 +117,12 @@ function clean(raw) {
   return cleanParts(raw).text;
 }
 
+// A number with its thousands spaced (an ordinary, thin or no-break space): "10 000", "-13 467", "1 060.5".
+const THOUSANDS_SPACED = /^-?\d{1,3}(?:\s\d{3})+(?:\.\d+)?$/;
+const THOUSANDS = /^-?\d{1,3}(?:[,\s]\d{3})+(?:\.\d+)?$/;
+
 /** Parse a typed number: 12, -3.5, 3/4, "1 1/2", 75%, £4.50, 12cm. Returns null if it is not a number. */
-export function parseNumber(raw, { decimalComma = false } = {}) {
+export function parseNumber(raw, { decimalComma = false, thousandsSpace = true } = {}) {
   let s = clean(raw);
   if (s === '') return null;
   let percent = false;
@@ -92,6 +131,7 @@ export function parseNumber(raw, { decimalComma = false } = {}) {
     s = s.slice(0, -1).trim();
   }
   s = s.replace(/^(\d{1,3}(?:,\d{3})+)(\.\d+)?$/, (m) => m.replaceAll(',', ''));
+  if (thousandsSpace) s = s.replace(THOUSANDS_SPACED, (m) => m.replace(/\s/g, '')); // "10 000", "13 467", "1 060.5"
   if (decimalComma) s = s.replace(/^(-?\d+),(\d{1,2})$/, '$1.$2'); // "5,60" is 5.60
   let value = null;
   let m;
@@ -175,7 +215,7 @@ export function textKey(raw) {
     // A pair typed with brackets, "(2,5)", means the same as "2,5".
     .replace(/^\(([^()]*,[^()]*)\)$/, '$1')
     .replace(/^\{(.*)\}$/, '$1')
-    .replace(SERIES_END, '').replace(/^\+\s*(?=[\d.])/, '') // again, once the brackets are off: "{+12}", "{1+4x+...}"
+    .replace(/^.*$/, dropSeriesEnd).replace(/^\+\s*(?=[\d.])/, '') // again, once the brackets are off: "{+12}", "{1+4x+...}"
     .replace(/^(-?\d+(?:\.\d+)?(?:[\s;]+-?\d+(?:\.\d+)?)+)$/, (m) => m.trim().split(/[\s;]+/).join(','));
   if (/[<>≤≥]/.test(s)) s = normaliseInequality(s);
   // Keep one space only in a mixed number such as "1 1/2"; drop all others.
@@ -196,6 +236,7 @@ const UNIT_TABLE = [
   ['g', 'mass', 'g,grams?,grammes?'], ['kg', 'mass', 'kg,kilograms?,kilogrammes?,kilos?'],
   ['ml', 'capacity', 'ml,millilit(?:re|er)s?'], ['l', 'capacity', 'l,lit(?:re|er)s?'],
   ['s', 'time', 's,secs?,seconds?'], ['min', 'time', 'min,mins,minutes?'], ['h', 'time', 'h,hrs?,hours?'],
+  ['day', 'time', 'days?'], ['week', 'time', 'weeks?,wks?'], ['month', 'time', 'months?'], ['year', 'time', 'years?,yrs?'],
   ['mm2', 'area', 'mm2'], ['cm2', 'area', 'cm2'], ['m2', 'area', 'm2'], ['km2', 'area', 'km2'],
   ['mm3', 'volume', 'mm3'], ['cm3', 'volume', 'cm3'], ['m3', 'volume', 'm3'],
   ['m/s', 'speed', 'm/s,ms-1,metres? per second'], ['km/h', 'speed', 'km/h,km/hr,kmh,kph,kilometres? per hour'], ['mph', 'speed', 'mph,miles per hour'],
@@ -338,9 +379,11 @@ function intervalAsInequality(text, list) {
 export function matches(input, answers, mode = 'value', context = '', options = {}) {
   if (String(input).length > 200) return false;
   if (options.complete === 'linear' && hasNonLinearBracket(input)) return false;
-  const list = Array.isArray(answers) ? answers : [answers];
   let typed = String(input);
   if (typed.trim() === '') return false;
+  // A key that names what it gives ("sin x = 0.8", "S_10 = 8", "ln y = 2x+1") is right with that name or none, never another.
+  let list = (Array.isArray(answers) ? answers : [answers]).filter((a) => sameName(typed, a));
+  if (list.length === 0) return false;
   // A key such as 3h (algebra, not hours) keeps its letter: only the same written form is right.
   if (list.some((a) => /^-?[\d.]+\s*[sh]$/i.test(String(a).trim()))) {
     const plain = (t) => String(t).toLowerCase().replace(/\s+/g, '');
@@ -349,7 +392,8 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   if (context) {
     if (unitMismatch(typed, context)) return false;
     const pi = /^(.*\d)\s*(?:π|pi)$/i.exec(typed.trim());
-    if (pi && !list.some((a) => /π|pi/i.test(String(a))) && /π|\bpi\b/i.test(context)) typed = pi[1];
+    // Only where the question asks for "the number that goes in front of the \u03c0": elsewhere 1/3pi is not 1/3.
+    if (pi && !list.some((a) => /\u03c0|pi/i.test(String(a))) && /in front of (?:the )?(?:\u03c0|pi\b)/i.test(context)) typed = pi[1];
   }
   // "±7", "+-7" or "x=±7" is the two numbers 7 and -7, right for a key that lists both.
   const plusMinus = PLUS_MINUS_NUMBER.exec(typed.trim().toLowerCase());
@@ -366,11 +410,16 @@ export function matches(input, answers, mode = 'value', context = '', options = 
     const asList = numberList(typed);
     if (asList && list.some((a) => LIST_WORD.test(String(a)) && sameNumbers(asList, numberList(a)))) return true;
   }
-  // A whole number with its thousands spaced or comma'd ("1 060", "13 467", "1,060") is the number, where no key is a pair or a list.
-  const thousands = /^(-?\d{1,3}(?:[,\s]\d{3})+)(\.\d+)?$/.exec(clean(typed));
-  if (thousands && noCommaKeys(list) && !listKey) typed = thousands[0].replace(/[,\s]/g, '');
+  // Thousands spaced or comma'd ("1 060", "13 467", "1,060"), in the typed answer or in a key, are the plain number,
+  // where no key is a pair or a list (so "4 100" can still be the pair 4,100).
+  const plainThousands = noCommaKeys(list) && !listKey;
+  if (plainThousands) {
+    const unspaced = (t) => (THOUSANDS.test(clean(t)) ? clean(t).replace(/[,\s]/g, '') : t);
+    typed = unspaced(typed);
+    list = list.map(unspaced);
+  }
   if (mode === 'value') {
-    const n = parseNumber(typed, { decimalComma: noCommaKeys(list) });
+    const n = parseNumber(typed, { decimalComma: noCommaKeys(list), thousandsSpace: plainThousands });
     if (n !== null) {
       if (endsPercent(typed) && bareKeys(list)) return false;
       for (const a of list) {
@@ -412,9 +461,9 @@ function equationSides(raw) {
 function sameSide(a, b) {
   if (cleanParts(a).unit !== '' || cleanParts(b).unit !== '') return false; // "=9 years" is not a side of an equation
   if (textKey(a) === textKey(b) || sameAlgebra(a, b) === 'same') return true;
-  const arithmetic = /^[\d.+\-*/^()\s]+$/;
-  if (!arithmetic.test(a) || !arithmetic.test(b)) return false;
-  try { return close(algEval(a, {}), algEval(b, {})); } catch { return false; }
+  // A number side is the key's number as written, or a whole number squared (a radius: "7^2" for 49). Not "00" or "0^2" for 0.
+  if (!/^[1-9]\d*\s*\^\s*2$/.test(a) || !/^\d+$/.test(b)) return false;
+  return close(algEval(a, {}), Number(b));
 }
 
 /**
@@ -445,15 +494,17 @@ const SAMPLE_LETTERS = (ch) => [1.37, 2.11, 0.73].map((k) => k * (ch.charCodeAt(
  * by value ("ln(x-4)" is "ln(-4+x)"). `table` is shared by the typed answer and the key. Throws when unreadable.
  */
 function atomise(src, table) {
-  const s = src.replace(/\s+/g, '').replace(/csc/g, 'cosec').replace(/(?<!arc)(sin|cos|tan)\^\(?-1\)?/g, 'arc$1');
+  // Spaces are kept while reading, so a space after a number ends an argument ("ln 2 x" is x ln 2), then dropped.
+  const s = src.replace(/\s+/g, ' ').trim().replace(/csc/g, 'cosec').replace(/(?<!arc)(sin|cos|tan)\^\(?-1\)?/g, 'arc$1');
   let out = '';
   let i = 0;
   while (i < s.length) {
     const name = FUNCTION_AT.exec(s.slice(i))?.[0];
     if (!name) { out += s[i]; i += 1; continue; }
     i += name.length;
-    const pow = /^\^\(?(\d+)\)?/.exec(s.slice(i)); // sin^2x is (sin x)^2
+    const pow = /^\s?\^\(?(\d+)\)?/.exec(s.slice(i)); // sin^2x is (sin x)^2
     if (pow) i += pow[0].length;
+    if (s[i] === ' ') i += 1;
     let arg;
     if (s[i] === '(') {
       let depth = 0;
@@ -470,9 +521,9 @@ function atomise(src, table) {
       const m = /^(?:\d+(?:\.\d+)?|\.\d+)?(?:[a-z](?:\^\d+)?)?/.exec(s.slice(i))[0];
       const letterAt = m.search(/[a-z]/);
       const taken = letterAt >= 0 && FUNCTION_AT.test(s.slice(i + letterAt)) ? m.slice(0, letterAt) : m;
-      if (taken === '' && /^(?:[)+\-]|$)/.test(s.slice(i)) && !pow) { out += name; continue; } // a bare word such as "cos" is letters
+      if (taken === '' && /^ ?(?:[)+\-]|$)/.test(s.slice(i)) && !pow) { out += name; continue; } // a bare word such as "cos" is letters
       if (taken === '') throw new Error('argument');
-      if (!/[a-z]/.test(taken) && /^[*/]/.test(s.slice(i + taken.length))) throw new Error('ambiguous'); // ln2*3, ln4/3
+      if (!/[a-z]/.test(taken) && /^ ?[*/]/.test(s.slice(i + taken.length))) throw new Error('ambiguous'); // ln2*3, ln4/3
       arg = taken;
       i += taken.length;
     }
@@ -491,7 +542,7 @@ function atomise(src, table) {
     }
     out += pow ? `${table.get(key)}^${pow[1]}` : table.get(key);
   }
-  return out;
+  return out.replace(/ /g, '');
 }
 
 function algEval(src, vars) {
@@ -612,6 +663,12 @@ export function sameAlgebra(input, key) {
     a = unwrap(tidy(atomise(rawA, table)));
     b = unwrap(tidy(atomise(rawB, table)));
   } catch { return null; }
+  // An English word ("cosine") is compared as written: its letters are not algebra, so "cosien" is not "cosine".
+  const word = (raw, atoms) => /^[a-z]{5,}$/.test(raw.replace(/\s+/g, '')) && /[a-z]{2}/.test(atoms);
+  if (word(rawA, a) || word(rawB, b)) return null;
+  // Forms equal only in value are not the written form: a leading zero ("00.5") or a times 1 ("1x", "1(x-2)^2", "ln(4)1").
+  const loose = [/(?:^|[^\d.])0\d/, /(?:^|[+\-*/(])1(?=[a-zA-Z(])/, /[a-zA-Z)]1(?![\d.])/];
+  if (loose.some((re) => re.test(a) && !re.test(b))) return null;
   const letters = [...new Set([...(a + b).replace(/[^a-z]/g, '')])].sort();
   const functions = [...new Set([...(a + b).replace(/[^A-Z]/g, '')])].sort();
   if (letters.length > 3 || functions.length > 3) return null; // up to three letters and three functions

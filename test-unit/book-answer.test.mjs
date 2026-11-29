@@ -685,3 +685,140 @@ test('an inequality typed for a number gets a clear message, not a pass', async 
   assert.doesNotMatch(feedbackFor('n>=8', ['9']) ?? '', /only the number/);
   assert.ok(matches('x>=9', ['x>=9'], 'exact'));
 });
+
+// ---------- round 7 review: calendar units, spaced keys, prefixes on keys, loose forms ----------
+
+test('days, weeks, months and years are units of time: the wrong one is not accepted', async () => {
+  const { unitMismatch } = await import('../public/js/book-answer.mjs');
+  const Q = 'How many days would 6 painters take? 4 painters take 9 days, so 6 painters take 6 days.';
+  assert.ok(!matches('6 weeks', ['6'], 'value', 'How many days would 6 painters take?'));
+  assert.ok(!matches('6 weeks', ['6'], 'value', Q));
+  assert.ok(!matches('6 hours', ['6'], 'value', Q));
+  assert.ok(matches('6 days', ['6'], 'value', Q));
+  assert.ok(matches('6', ['6'], 'value', Q));
+  assert.ok(!matches('28.1 months', ['28.1'], 'value', 'After how many years is the value below 500? t = 28.1 years.'));
+  assert.ok(matches('28.1 years', ['28.1'], 'value', 'After how many years is the value below 500? t = 28.1 years.'));
+  assert.equal(unitMismatch('10.4 weeks', 'How many days until it reaches 50? 10.4 days.'), true);
+});
+
+test('on every page, a question asking how many days, weeks, months or years rejects another calendar unit', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const root = join(import.meta.dirname, '..', 'src', 'pages', 'courses');
+  const units = ['days', 'weeks', 'months', 'years'];
+  const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\{m:([^}]*)\}/g, '$1');
+  let checked = 0;
+  const wrong = [];
+  for (const book of ['gcse', 'a-level']) {
+    for (const file of readdirSync(join(root, book)).filter((f) => f.endsWith('.html'))) {
+      const html = readFileSync(join(root, book, file), 'utf8');
+      for (const part of html.split(/(?=<div class="q")/).filter((x) => x.startsWith('<div class="q"'))) {
+        const attrs = /^<div class="q"([^>]*)>/.exec(part)[1];
+        const keys = (/data-answers="([^"]*)"/.exec(attrs)?.[1] ?? '').split(';').map((x) => x.trim()).filter(Boolean);
+        const mode = /data-mode="exact"/.test(attrs) ? 'exact' : 'value';
+        const qtext = plain(/<p class="qtext">([\s\S]*?)<\/p>/.exec(part)?.[1] ?? '');
+        const asked = /how many (days|weeks|months|years)/i.exec(qtext)?.[1]?.toLowerCase();
+        if (!asked || !keys.length || !/^\d+(\.\d+)?$/.test(keys[0])) continue;
+        const context = `${qtext} ${plain(/<div class="solution">([\s\S]*?)<\/div>/.exec(part)?.[1] ?? '')}`;
+        checked += 1;
+        if (!matches(`${keys[0]} ${asked}`, keys, mode, context)) wrong.push(`${file}: "${keys[0]} ${asked}" rejected`);
+        for (const other of units.filter((u) => u !== asked && !new RegExp(`\\b${u.slice(0, -1)}`, 'i').test(context))) {
+          if (matches(`${keys[0]} ${other}`, keys, mode, context)) wrong.push(`${file}: "${keys[0]} ${other}" accepted for "how many ${asked}"`);
+        }
+      }
+    }
+  }
+  assert.ok(checked > 3, `found the calendar questions (${checked})`);
+  assert.deepEqual(wrong, []);
+});
+
+test('a key written with a thousands space accepts itself and the unspaced number', () => {
+  assert.ok(matches('10 000', ['10 000']));
+  assert.ok(matches('10000', ['10 000']));
+  assert.ok(matches('13 467', ['13 467']));
+  assert.ok(matches('1 060.5', ['1 060.5']));
+  assert.ok(matches('10 000 cm\u00b2', ['10 000']));
+  assert.ok(matches('10000', ['10 000'], 'exact'));
+  assert.ok(matches('10 000', ['10000'], 'exact'));
+  assert.equal(parseNumber('10 000'), 10000);
+  assert.ok(!matches('10 001', ['10 000']));
+});
+
+test('a name before "=" in the key must not be swapped for another name', () => {
+  assert.ok(!matches('cos x = 0.8', ['sin x = 0.8']));
+  assert.ok(!matches('y=2x+1', ['ln y = 2x+1'], 'exact'));
+  assert.ok(!matches('log y=3x', ['ln y=3x'], 'exact'));
+  assert.ok(!matches('dx/dt=3t', ['dy/dt=3t'], 'exact'));
+  assert.ok(!matches('dy/dx=3', ['d2y/dx2=3'], 'exact'));
+  assert.ok(!matches('T_n=3n+1', ['u_n=3n+1'], 'exact'));
+  assert.ok(!matches('u_n=3n+1', ['S_n=3n+1'], 'exact'));
+  assert.ok(!matches('S_inf=8', ['S_10=8']));
+  assert.ok(matches('ln y = 2x+1', ['ln y = 2x+1'], 'exact'));
+  assert.ok(matches('2x+1', ['ln y = 2x+1'], 'exact'), 'leaving the name off is still fine');
+  assert.ok(matches('S10=8', ['S_10=8']), 'the same name written another way');
+  assert.ok(matches('u_n=3n+1', ['3n+1'], 'exact'), 'a key with no name takes any name');
+});
+
+test('a typed name is not checked against the question where the key has none (a teaching decision left to the page)', () => {
+  // Documented, not endorsed: the question asks for S_10, the student labels it S_5, the number is right.
+  assert.ok(matches('S_5=1060', ['1060']));
+  assert.ok(matches('u_3=7', ['7']));
+  assert.ok(matches('wrong=12', ['12']));
+});
+
+test('a space after a number ends a function argument: "ln 2 x" is x ln 2', () => {
+  assert.ok(matches('ln 2 x', ['xln2'], 'exact'));
+  assert.ok(matches('x ln 2', ['xln2'], 'exact'));
+  assert.ok(!matches('ln 2x', ['xln2'], 'exact'), 'ln 2x is ln(2x)');
+});
+
+test('an English word is compared as written, never as letters', () => {
+  assert.ok(!matches('cosien', ['cosine'], 'exact'));
+  assert.ok(!matches('enisoc', ['cosine'], 'exact'));
+  assert.ok(matches('cosine', ['cosine'], 'exact'));
+  assert.ok(matches('Cosine', ['cosine'], 'exact'));
+  assert.ok(matches('xsinx', ['xsinx'], 'exact'));
+  assert.ok(matches('sinxcosx', ['cosxsinx'], 'exact'));
+});
+
+test('a trailing pi is dropped only where the question asks for the number in front of the pi', () => {
+  const INTEGRAL = 'Find the exact value of int_0^(frac(pi, 6)) cos 3x dx. [1/3 sin 3x] from 0 to frac(pi, 6) = 1/3.';
+  assert.ok(!matches('1/3pi', ['1/3'], 'value', INTEGRAL));
+  assert.ok(matches('1/3', ['1/3'], 'value', INTEGRAL));
+  assert.ok(!matches('4pi', ['4'], 'value', 'Solve for 0<=x<=2pi. x = 4.'));
+  assert.ok(!matches('62.8pi', ['62.8'], 'value', 'A circle has a diameter of 20 cm. Work out its circumference. C = \u03c0 \u00d7 20 = 62.8 cm.'));
+  assert.ok(!matches('6pi', ['6'], 'value', 'A circle has an area of 36\u03c0 cm\u00b2. What is its radius?'));
+  const FRONT = 'A circle has a radius of 6 cm. Its area is ___\u03c0 cm\u00b2. Type the number that goes in front of the \u03c0.';
+  assert.ok(matches('36\u03c0', ['36'], 'value', FRONT));
+  assert.ok(matches('36 pi', ['36'], 'value', FRONT));
+  assert.ok(!matches('37pi', ['36'], 'value', FRONT));
+});
+
+test('"..." after a plain number is a cut-off decimal, not a series: it is not read as the number', () => {
+  assert.ok(!matches('4.12...', ['4.12']));
+  assert.ok(!matches('27.3\u2026', ['27.3']));
+  assert.ok(!matches('8...', ['8']));
+  assert.ok(matches('1+4x+...', ['1+4x'], 'exact'));
+  assert.ok(matches('1+4x...', ['1+4x'], 'exact'));
+  assert.ok(matches('5, 8, 11, ...', ['5,8,11'], 'exact'));
+});
+
+test('an ordinal needs its right ending: 1st, 2nd, 3rd, 4th, 11th, 12th, 13th, 21st', () => {
+  for (const [typed, key] of [['1st', '1'], ['2nd', '2'], ['3rd', '3'], ['4th', '4'], ['11th', '11'], ['12th', '12'], ['13th', '13'], ['21st', '21'], ['22nd', '22'], ['103rd', '103']]) assert.ok(matches(typed, [key]), typed);
+  for (const [typed, key] of [['1th', '1'], ['2th', '2'], ['3th', '3'], ['11st', '11'], ['4rd', '4']]) assert.ok(!matches(typed, [key]), typed);
+});
+
+test('loose forms equal in value are not the exact form: leading zeros, times 1, 0^2', () => {
+  const no = (typed, keys) => assert.ok(!matches(typed, keys, 'exact'), `${typed} should not match ${keys}`);
+  no('x^2+y^2=00', ['x^2+y^2=0']);
+  no('x^2+y^2=0^2', ['x^2+y^2=0']);
+  no('1(x-2)^2+(y-5)^2=9', ['(x-2)^2+(y-5)^2=9']);
+  no('ln(4)1', ['ln4']);
+  no('6sint1', ['6sint']);
+  no('00.5+0.25x', ['0.5+0.25x']);
+  no('1x+2', ['x+2']);
+  assert.ok(matches('x^2+y^2=7^2', ['x^2+y^2=49'], 'exact'), 'a radius squared is still fine');
+  assert.ok(matches('cos(x)2', ['2cosx'], 'exact'));
+  assert.ok(matches('0.5+0.25x', ['0.5+0.25x'], 'exact'));
+  assert.ok(matches('x+10', ['10+x'], 'exact'));
+});
