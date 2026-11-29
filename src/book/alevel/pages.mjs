@@ -9,8 +9,8 @@ export const ALEVEL_PAGES = [
     searchSections: false,
     searchWords: 'home hub contents pyramid map',
     book: 'hub',
-    title: `A-level Pure Maths, Year 1 | ${TITLE_TAIL}`,
-    description: 'An online A-level pure maths book. Year 1 first: every idea explained from both sides, every term defined, and large clear diagrams.',
+    title: `A-level Pure Maths, Years 1 and 2 | ${TITLE_TAIL}`,
+    description: 'An online A-level pure maths book. Years 1 and 2, topic by topic: every idea explained from both sides, every term defined, and large clear diagrams.',
     canonicalPath: 'courses/a-level/',
   },
   {

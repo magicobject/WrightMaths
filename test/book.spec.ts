@@ -827,15 +827,15 @@ test.describe('the Courses page', () => {
     await expect(page.locator('h1')).toHaveText(/Maths courses, written by a tutor/);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveText('Courses');
-    // A-level Year 1 is an early preview with one link to its home page. Year 2 and Further Pure are "Coming soon" and link to Contact.
-    const year1 = page.locator('.card', { hasText: 'A-level Pure Maths, Year 1' });
-    await expect(year1).toContainText('Work in progress');
-    await expect(year1.getByRole('link', { name: /Open the work in progress/ })).toHaveAttribute('href', 'a-level/');
-    for (const name of ['A-level Pure Maths, Year 2', 'Further Pure Maths']) {
-      const card = page.locator('.card', { hasText: name });
-      await expect(card, name).toContainText('Coming soon');
-      await expect(card.getByRole('link', { name: /Get in touch/ })).toHaveAttribute('href', '../contact.html');
-    }
+    // A-level Years 1 and 2 are an early preview with one link to its home page. Further Pure is "Coming soon" and links to Contact.
+    const alevel = page.locator('.card', { hasText: 'A-level Pure Maths, Years 1 and 2' });
+    await expect(alevel).toContainText('Work in progress');
+    await expect(alevel).toContainText('topic by topic');
+    await expect(alevel.getByRole('link', { name: /Open the A-level topics so far/ })).toHaveAttribute('href', 'a-level/');
+    const further = page.locator('.card', { hasText: 'Further Pure Maths' });
+    await expect(further).toContainText('Coming soon');
+    await expect(further.getByRole('link', { name: /Get in touch/ })).toHaveAttribute('href', '../contact.html');
+    await expect(alevel).not.toContainText(/Year 2.*coming soon|Open the work in progress/i);
     await expect(page.locator('a[href*="a-level"]')).toHaveCount(1);
     await page.getByRole('link', { name: /Open the GCSE Maths Course/ }).click();
     await expect(page).toHaveURL(/\/courses\/gcse\/$/);
