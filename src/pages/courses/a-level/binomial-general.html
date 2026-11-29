@@ -390,7 +390,7 @@
       <p class="qtext">The expansion of {m:(1+5x)^(-1)} is valid for {m:abs(x) < k}. Find k. Type it like 3/5.</p>
       <ol class="ladder"><li>The condition is {m:abs(5x) < 1}.</li><li>{m:abs(5x)=5*abs(x)}. Divide both sides of the inequality by 5.</li></ol>
       <ul class="wrong">
-        <li data-if="abs(x)<1/5;|x|<1/5;-1/5<x<1/5">Type only the value of k, not the inequality.</li>
+        <li data-if="abs(x)&lt;1/5;|x|&lt;1/5;-1/5&lt;x&lt;1/5">Type only the value of k, not the inequality.</li>
         <li data-if="5">You used the 5 itself. From {m:5*abs(x) < 1}, divide by 5 to get an upper limit for {m:abs(x)}.</li>
         <li data-if="1">That is the range for {m:(1+x)^(-1)}, with no number in front of x. Here the condition is {m:abs(5x) < 1}.</li>
       </ul>
@@ -528,7 +528,7 @@
       <p class="qtext">The expansion of {m:(4+3x)^(1/2)} is valid for {m:abs(x) < k}. Find k. Type it like 3/5.</p>
       <ol class="ladder"><li>Take 4 out of the bracket. The term in the bracket is then {m:frac(3x, 4)}.</li><li>The condition is {m:abs(frac(3x, 4)) < 1}.</li></ol>
       <ul class="wrong">
-        <li data-if="abs(x)<4/3;|x|<4/3;-4/3<x<4/3">Type only the value of k, not the inequality.</li>
+        <li data-if="abs(x)&lt;4/3;|x|&lt;4/3;-4/3&lt;x&lt;4/3">Type only the value of k, not the inequality.</li>
         <li data-if="3/4">You turned the fraction upside down. Solve {m:frac(3, 4)*abs(x) < 1} again: which number do you divide both sides by?</li>
         <li data-if="4">That ignores the 3. The condition is {m:abs(frac(3x, 4)) < 1}, not {m:abs(frac(x, 4)) < 1}.</li>
       </ul>
@@ -932,7 +932,7 @@
       <p class="qtext">The expansion of {m:frac(1, 1-x)+frac(1, 2+x)} is valid for {m:abs(x) < k}. Find k.</p>
       <ol class="ladder"><li>Find the range for each piece on its own.</li><li>Both pieces must be valid at the same time.</li></ol>
       <ul class="wrong">
-        <li data-if="abs(x)<1;|x|<1;-1<x<1">Type only the value of k, not the inequality.</li>
+        <li data-if="abs(x)&lt;1;|x|&lt;1;-1&lt;x&lt;1">Type only the value of k, not the inequality.</li>
         <li data-if="2">That is the range for {m:frac(1, 2+x)} only. The piece {m:frac(1, 1-x)} needs {m:abs(x) < 1}, and both must hold.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 1-x)} is valid for {m:abs(x) < 1}. {m:frac(1, 2+x)} is valid for {m:abs(x) < 2}. Both are true when {m:abs(x) < 1}.</p></div>
@@ -1155,7 +1155,7 @@
       <p class="qtext">The expansion of {m:(2-3x)^(-1)} is valid for {m:abs(x) < k}. Find k. Type it like 3/5.</p>
       <ol class="ladder"><li>Take 2 out of the bracket: {m:(2-3x)^(-1)=2^(-1)(1-frac(3x, 2))^(-1)}.</li><li>The condition is {m:abs(frac(3x, 2)) < 1}.</li></ol>
       <ul class="wrong">
-        <li data-if="abs(x)<2/3;|x|<2/3;-2/3<x<2/3">Type only the value of k, not the inequality.</li>
+        <li data-if="abs(x)&lt;2/3;|x|&lt;2/3;-2/3&lt;x&lt;2/3">Type only the value of k, not the inequality.</li>
         <li data-if="3/2">You turned the fraction upside down. Solve {m:frac(3, 2)*abs(x) < 1} again.</li>
         <li data-if="2">That ignores the 3. The condition is {m:abs(frac(3x, 2)) < 1}.</li>
       </ul>
@@ -1194,7 +1194,7 @@
       <p class="qtext">The expansion of {m:frac(1, 1+2x)+frac(1, 2-x)} is valid for {m:abs(x) < k}. Find k. Type it like 3/5.</p>
       <ol class="ladder"><li>Find the range for each piece. For {m:frac(1, 2-x)}, take 2 out first.</li><li>Both pieces must be valid at the same time.</li></ol>
       <ul class="wrong">
-        <li data-if="abs(x)<1/2;|x|<1/2;-1/2<x<1/2">Type only the value of k, not the inequality.</li>
+        <li data-if="abs(x)&lt;1/2;|x|&lt;1/2;-1/2&lt;x&lt;1/2">Type only the value of k, not the inequality.</li>
         <li data-if="2">That is the range for {m:frac(1, 2-x)} only. The piece {m:frac(1, 1+2x)} has a narrower range, and both must hold.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 1+2x)} is valid for {m:abs(2x) < 1}, so {m:abs(x) < frac(1, 2)}. {m:frac(1, 2-x)} is valid for {m:abs(frac(x, 2)) < 1}, so {m:abs(x) < 2}. Both hold when {m:abs(x) < frac(1, 2)}.</p></div>
@@ -1236,7 +1236,7 @@
       <p class="qtext">[1 mark] The expansion of {m:frac(1, sqrt(4-x))} is valid for {m:abs(x) < k}. Find k.</p>
       <ol class="ladder"><li>The condition is that the size of the term inside the bracket is less than 1.</li></ol>
       <ul class="wrong">
-        <li data-if="abs(x)<4;|x|<4;-4<x<4">Type only the value of k, not the inequality.</li>
+        <li data-if="abs(x)&lt;4;|x|&lt;4;-4&lt;x&lt;4">Type only the value of k, not the inequality.</li>
         <li data-if="1">That is the range for {m:(1+x)^n}. Here the bracket is {m:(1-frac(x, 4))^(-1/2)}, and the term in it is {m:frac(x, 4)}.</li>
         <li data-if="1/4">You turned the fraction upside down. Solve {m:frac(abs(x), 4) < 1}.</li>
       </ul>
