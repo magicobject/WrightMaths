@@ -65,7 +65,7 @@
       <p class="qtext">Which of these is equal to {m:sec x}?</p>
       <ul class="options">
         <li data-correct>1 / cos x</li>
-        <li data-why="1 / sin x is cosec x. The secant goes with the cosine, but the names do not match.">1 / sin x</li>
+        <li data-why="1 / sin x is cosec x. Secant pairs with cosine and cosecant pairs with sine, so the 'co' names do not line up.">1 / sin x</li>
         <li data-why="cos^(-1) x means the inverse cosine, the angle whose cosine is x. The reciprocal of cos x is 1 / cos x.">cos^(-1) x</li>
       </ul>
       <ol class="ladder"><li>The reciprocal of a number is 1 divided by that number.</li><li>See <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>.</li></ol>
@@ -79,7 +79,7 @@
   <div class="wrap narrow">
     <h2>1. The chain rule</h2>
     <p>Some functions are built in two steps. Take {m:y=(3x+1)^5}. First work out {m:3x+1}. Then raise the result to the power 5. The first step is the {term:inner-and-outer-function|inner function}. The second step is the outer function. A function built like this is a {term:composite-function|function of a function}.</p>
-    <p>The power rule does not work on the whole bracket, because the bracket is not x. Think about how fast each step changes. Call the value of the bracket u. If x goes up by 1, then u goes up by 3. When u goes up by 1, y goes up by about {m:5u^4}. So y changes {m:5u^4} times 3 times as fast as x does. The two rates multiply.</p>
+    <p>The power rule does not work on the whole bracket, because the bracket is not x. Think about how fast each step changes. Call the value of the bracket u. At any moment u changes 3 times as fast as x, because {m:frac(du, dx)=3}. And y changes {m:5u^4} times as fast as u, because {m:frac(dy, du)=5u^4}. So y changes {m:5u^4} times 3 times as fast as x. The two rates multiply.</p>
     <figure class="figure-lg">{fig:differentiation-rules-chain-gradient}<figcaption>Look at the point (1, e). The inside, {m:x^2}, has the value 1 there and is changing at the rate {m:2x=2}. The outside, {m:e^u}, is changing at the rate {m:e^1=e}. The two rates multiply, so the gradient is 2e, about 5.44. At (0, 1) the inside is changing at the rate 0, so the gradient is 0.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the {term:chain-rule|chain rule}. <b>[Learn]</b></p>
@@ -250,8 +250,8 @@
       <p>Differentiate {m:y=e^(cos(2x))}.</p>
       <ol class="steps">
         <li>Let {m:u=cos(2x)}, so {m:y=e^u}. Then {m:frac(dy, du)=e^u}.</li>
-        <li>The inner function {m:cos(2x)} has derivative {m:frac(du, dx)=}<span class="blank" data-answers="-2sin(2x)">___</span>.</li>
-        <li>Multiply the two derivatives. Then put {m:cos(2x)} back in place of u: {m:frac(dy, dx)=}<span class="blank" data-answers="-2sin(2x)e^(cos(2x));-2e^(cos(2x))sin(2x)">___</span>.</li>
+        <li>The inner function {m:cos(2x)} has derivative {m:frac(du, dx)=}<span class="blank" data-answers="-2sin(2x);-2sin2x">___</span>.</li>
+        <li>Multiply the two derivatives. Then put {m:cos(2x)} back in place of u: {m:frac(dy, dx)=}<span class="blank" data-answers="-2sin(2x)e^(cos(2x));-2e^(cos(2x))sin(2x);-2sin2xe^(cos2x);-2sin(2x)e^(cos2x);-2sin2xe^(cos(2x));-2e^(cos2x)sin2x;-2e^(cos(2x))sin2x;-2e^(cos2x)sin(2x)">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=-2 sin(2x)*e^(cos(2x))}. The minus sign comes from differentiating the cosine.</p></details>
     </div>
@@ -283,8 +283,8 @@
       <ol class="ladder"><li>Write {m:sin^2 x} as {m:(sin x)^2}. The inside is {m:sin x}.</li><li>Differentiate the outside, then multiply by the derivative of the inside.</li></ol>
       <div class="solution"><p>Let {m:u=sin x}. Then {m:y=u^2}, so {m:frac(dy, dx)=2u*cos x=2 sin x cos x}.</p></div>
     </div>
-    <div class="q" data-answers="3(ln(x))^2/x;3(lnx)^2/x;(3(ln(x))^2)/x;3(ln(x))^2x^-1;3(ln(x))^2x^(-1);3x^-1(ln(x))^2;3/x(ln(x))^2;(ln(x))^2(3/x)" data-mode="value">
-      <p class="qtext">Differentiate {m:y=(ln x)^3}, for {m:x>0}. Put brackets round {m:ln x}. Type it like 5(ln(x))^4/x.</p>
+    <div class="q" data-answers="3(ln(x))^2/x;3(lnx)^2/x;(3(ln(x))^2)/x;3(ln(x))^2x^-1;3(ln(x))^2x^(-1);3x^-1(ln(x))^2;3/x(ln(x))^2;(ln(x))^2(3/x);(3(lnx)^2)/x;3/x(lnx)^2;(3/x)(ln(x))^2;(3/x)(lnx)^2;3ln^2(x)/x;(lnx)^2(3/x)" data-mode="value">
+      <p class="qtext">Differentiate {m:y=(ln x)^3}, for {m:x>0}. Put brackets round {m:ln x}. Type it like 4(ln(x))^2/x^2.</p>
       <ol class="ladder"><li>Let {m:u=ln x}, so {m:y=u^3}.</li><li>Multiply the derivative of the outside by the derivative of the inside.</li></ol>
       <ul class="wrong"><li data-if="3(ln(x))^2;3(lnx)^2">You left out the derivative of the inside. The inside {m:ln x} has derivative {m:frac(1, x)}.</li><li data-if="(ln(x))^2/x;(lnx)^2/x">You left out the 3 that comes down from the power. The derivative of {m:u^3} is {m:3u^2}.</li></ul>
       <div class="solution"><p>Let {m:u=ln x}. Then {m:frac(dy, du)=3u^2} and {m:frac(du, dx)=frac(1, x)}. So {m:frac(dy, dx)=frac(3(ln x)^2, x)}.</p></div>
@@ -352,13 +352,13 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Differentiate {m:y=x cos(2x)}.</p>
+      <p>Differentiate {m:y=x cos(5x)}.</p>
       <ol class="steps">
-        <li>Let {m:u=x} and {m:v=cos(2x)}.</li>
-        <li>Then {m:frac(du, dx)=}<span class="blank" data-answers="1">___</span> and {m:frac(dv, dx)=}<span class="blank" data-answers="-2sin(2x)">___</span>.</li>
-        <li>Put the four pieces in the rule and simplify: {m:frac(dy, dx)=}<span class="blank" data-answers="cos(2x)-2xsin(2x);-2xsin(2x)+cos(2x);cos2x-2xsin2x;-2xsin2x+cos2x">___</span>.</li>
+        <li>Let {m:u=x} and {m:v=cos(5x)}.</li>
+        <li>Then {m:frac(du, dx)=}<span class="blank" data-answers="1">___</span> and {m:frac(dv, dx)=}<span class="blank" data-answers="-5sin(5x);-5sin5x">___</span>.</li>
+        <li>Put the four pieces in the rule and simplify: {m:frac(dy, dx)=}<span class="blank" data-answers="cos(5x)-5xsin(5x);-5xsin(5x)+cos(5x);cos5x-5xsin5x;-5xsin5x+cos5x;cos(5x)-5xsin5x;cos5x-5xsin(5x);-5xsin(5x)+cos5x;-5xsin5x+cos(5x)">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=x*(-2 sin(2x))+cos(2x)*1=cos(2x)-2x sin(2x)}. The derivative of cosine brings a minus sign and the factor 2.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=x*(-5 sin(5x))+cos(5x)*1=cos(5x)-5x sin(5x)}. The derivative of cosine brings a minus sign and the factor 5.</p></details>
     </div>
   </div>
 </section>
@@ -460,8 +460,8 @@
       <p>Differentiate {m:y=frac(e^x, x)}, for {m:x != 0}.</p>
       <ol class="steps">
         <li>Let {m:u=e^x} and {m:v=x}.</li>
-        <li>Then {m:frac(du, dx)=}<span class="blank" data-answers="e^x">___</span> and {m:frac(dv, dx)=}<span class="blank" data-answers="1">___</span>.</li>
-        <li>The top of the rule is {m:v*frac(du, dx)-u*frac(dv, dx)=}<span class="blank" data-answers="xe^x-e^x;e^x(x-1);(x-1)e^x">___</span>. The bottom is {m:x^2}.</li>
+        <li>Then {m:frac(du, dx)=}<span class="blank" data-answers="e^x;e^(x)">___</span> and {m:frac(dv, dx)=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>The top of the rule is {m:v*frac(du, dx)-u*frac(dv, dx)=}<span class="blank" data-answers="xe^x-e^x;e^x(x-1);(x-1)e^x;-e^x+xe^x">___</span>. The bottom is {m:x^2}.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=frac(x e^x-e^x, x^2)=frac((x-1)e^x, x^2)}.</p></details>
     </div>
@@ -477,11 +477,11 @@
       <ul class="wrong"><li data-if="5/(x-1)^2;5/(1-x)^2">You swapped the two products in the top. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the bottom first.</li><li data-if="-5/(x-1);-5(x-1)^-1">You did not square the bottom. The rule divides by {m:v^2}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac((x-1)*3-(3x+2)*1, (x-1)^2)=frac(3x-3-3x-2, (x-1)^2)=-frac(5, (x-1)^2)}.</p></div>
     </div>
-    <div class="q" data-answers="1/4;0.25" data-mode="value">
-      <p class="qtext">Find the gradient of {m:y=frac(e^x, x+2)} at {m:x=0}. Type it like 3/8.</p>
-      <ol class="ladder"><li>Use the quotient rule with {m:u=e^x} and {m:v=x+2}.</li><li>Put in {m:x=0} at the end. Remember that {m:e^0=1}.</li></ol>
-      <ul class="wrong"><li data-if="1/2;0.5">You did not square the bottom. The rule divides by {m:v^2}, which is {m:(x+2)^2}.</li><li data-if="-1/4;-0.25">You swapped the two products in the top. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the bottom first.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=frac((x+2)e^x-e^x*1, (x+2)^2)=frac((x+1)e^x, (x+2)^2)}. At {m:x=0} this is {m:frac(1, 4)}.</p></div>
+    <div class="q" data-answers="0.604" data-mode="value">
+      <p class="qtext">Find the gradient of {m:y=frac(e^x, x+2)} at {m:x=1}, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Use the quotient rule with {m:u=e^x} and {m:v=x+2}.</li><li>Put in {m:x=1} at the end, and use the {m:e^x} key.</li></ol>
+      <ul class="wrong"><li data-if="1.81">You did not square the bottom. The rule divides by {m:v^2}, which is {m:(x+2)^2}.</li><li data-if="-0.604">You swapped the two products in the top. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the bottom first.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=frac((x+2)e^x-e^x*1, (x+2)^2)=frac((x+1)e^x, (x+2)^2)}. At {m:x=1} this is {m:frac(2e, 9)=0.604} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the derivative of {m:y=frac(cos x, x)}, for {m:x != 0}?</p>
@@ -505,14 +505,14 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Secant, cosecant and cotangent</h2>
-    <p>The three {term:reciprocal-trig-functions|reciprocal trigonometric functions} are {m:sec x=frac(1, cos x)}, {m:cosec x=frac(1, sin x)} and {m:cot x=frac(1, tan x)}. You met them in <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>. Their derivatives follow from the chain rule and the quotient rule, and the worked examples below show how. The three results are {term:derivative-of-sec-cosec-cot|given in the formula booklet} for AQA and OCR. You must know how to use them.</p>
+    <p>The three {term:reciprocal-trig-functions|reciprocal trigonometric functions} are {m:sec x=frac(1, cos x)}, {m:cosec x=frac(1, sin x)} and {m:cot x=frac(cos x, sin x)}, which is {m:frac(1, tan x)} wherever {m:tan x} is defined and not 0. You met them in <a href="trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>. Their derivatives follow from the chain rule and the quotient rule, and the worked examples below show how. The three results are {term:derivative-of-sec-cosec-cot|given in the formula booklet} for AQA and OCR. You must know how to use them.</p>
     <div class="key">
       <p><b>Key idea:</b> the derivatives of {m:sec x}, {m:cosec x} and {m:cot x}. <b>[Given]</b></p>
       <ul class="tick">
         <li>{m:frac(d, dx)(sec x)=sec x tan x}, for {m:cos x != 0}.</li>
         <li>{m:frac(d, dx)(cosec x)=-cosec x cot x}, for {m:sin x != 0}.</li>
         <li>{m:frac(d, dx)(cot x)=-cosec^2 x}, for {m:sin x != 0}.</li>
-        <li>These are for x in radians. With an angle kx inside, multiply by k: {m:frac(d, dx)(sec(kx))=k sec(kx) tan(kx)}, and the same for the other two.</li>
+        <li>The booklet gives these for x. With an angle kx inside, the chain rule multiplies by k: {m:frac(d, dx)(sec(kx))=k sec(kx) tan(kx)}, and the same for the other two.</li>
         <li>Memory aid: cosine, cosecant and cotangent all start with &ldquo;co&rdquo;, and all three derivatives have a minus sign. Secant has none.</li>
       </ul>
     </div>
@@ -565,7 +565,7 @@
       <ol class="steps">
         <li>The derivative of {m:cot u} is {m:-cosec^2 u*frac(du, dx)}. Here {m:u=4x}.</li>
         <li>So {m:frac(du, dx)=}<span class="blank" data-answers="4">___</span>.</li>
-        <li>Multiply and put {m:4x} back in place of u: {m:frac(dy, dx)=}<span class="blank" data-answers="-4cosec^2(4x);-4cosec(4x)^2;-4/sin^2(4x)">___</span>.</li>
+        <li>Multiply and put {m:4x} back in place of u: {m:frac(dy, dx)=}<span class="blank" data-answers="-4cosec^2(4x);-4cosec(4x)^2;-4/sin^2(4x);-4(cosec(4x))^2;-4/(sin(4x))^2">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=-cosec^2(4x)*4=-4 cosec^2(4x)}. The minus sign comes from the derivative of cotangent.</p></details>
     </div>
@@ -613,10 +613,10 @@
     <p>The two derivatives are linked. {m:frac(dy, dx)} tells you how fast y changes when x changes. {m:frac(dx, dy)} tells you how fast x changes when y changes. The first is the second turned upside down.</p>
     <figure class="figure-lg">{fig:differentiation-rules-inverse-reflection}<figcaption>The solid curve {m:y=x^3+x} and the dashed curve {m:x=y^3+y} are mirror images in the line {m:y=x}. The solid curve has gradient 4 at (1, 2). Its mirror image has gradient 1/4 at (2, 1). A reflection in that line swaps the run and the rise, so the two gradients are reciprocals.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> the {term:derivative-of-inverse|inverse rule}. <b>[Rebuild]</b></p>
+      <p><b>Key idea:</b> the {term:derivative-of-inverse|inverse rule}. <b>[Learn]</b></p>
       <ul class="tick">
         <li>If x is a differentiable function of y, and {m:frac(dx, dy) != 0}, then {m:frac(dy, dx)=frac(1, frac(dx, dy))}.</li>
-        <li>Why: the chain rule on {m:y=y} gives {m:frac(dy, dx)*frac(dx, dy)=1}.</li>
+        <li>Why: y is a function of x, and x is a function of y. The chain rule gives {m:frac(dy, dy)=frac(dy, dx)*frac(dx, dy)}, and {m:frac(dy, dy)=1}.</li>
         <li>The answer is written in terms of y. To find the gradient at a point, put in the y-coordinate of the point.</li>
         <li>Where {m:frac(dx, dy)=0} the tangent is vertical, and {m:frac(dy, dx)} does not exist there.</li>
         <li>This is also how you differentiate an inverse function. The gradients of a function and its inverse at mirror-image points are reciprocals, as the figure shows.</li>
@@ -666,8 +666,8 @@
       <h3>Now you finish it</h3>
       <p>The curve {m:x=y^5+3y} passes through (4, 1). Find the gradient there.</p>
       <ol class="steps">
-        <li>Differentiate with respect to y: {m:frac(dx, dy)=}<span class="blank" data-answers="5y^4+3">___</span>.</li>
-        <li>Turn it upside down to get {m:frac(dy, dx)=}<span class="blank" data-answers="1/(5y^4+3)">___</span>.</li>
+        <li>Differentiate with respect to y: {m:frac(dx, dy)=}<span class="blank" data-answers="5y^4+3;3+5y^4">___</span>.</li>
+        <li>Turn it upside down to get {m:frac(dy, dx)=}<span class="blank" data-answers="1/(5y^4+3);1/(3+5y^4)">___</span>.</li>
         <li>At (4, 1) the value of y is 1. So the gradient is <span class="blank" data-answers="1/8;0.125">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dx, dy)=5y^4+3}, so {m:frac(dy, dx)=frac(1, 5y^4+3)}. At {m:y=1} this is {m:frac(1, 8)}.</p></details>
@@ -678,7 +678,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: the inverse rule</h2>
-    <div class="q" data-answers="1/(3y^2+2);1/(2+3y^2)" data-mode="exact">
+    <div class="q" data-answers="1/(3y^2+2);1/(2+3y^2);(3y^2+2)^-1;(3y^2+2)^(-1);(2+3y^2)^-1" data-mode="exact">
       <p class="qtext">The curve is {m:x=y^3+2y}. Find {m:frac(dy, dx)} in terms of y. Type it like 1/(5y^2+4).</p>
       <ol class="ladder"><li>Differentiate x with respect to y first.</li><li>The answer is 1 divided by that derivative.</li></ol>
       <ul class="wrong"><li data-if="3y^2+2;2+3y^2">That is {m:frac(dx, dy)}. The inverse rule turns it upside down: {m:frac(dy, dx)} is 1 divided by {m:frac(dx, dy)}.</li><li data-if="1/(3y^2)">You left out the derivative of the term {m:2y}. It is 2, so {m:frac(dx, dy)=3y^2+2}.</li></ul>
@@ -824,7 +824,7 @@
           <tr><th scope="row">a product {m:u*v}</th><td>{m:u*frac(dv, dx)+v*frac(du, dx)} <b>[Learn]</b></td><td>u and v differentiable</td></tr>
           <tr><th scope="row">a quotient {m:frac(u, v)}</th><td>{m:frac(v*frac(du, dx)-u*frac(dv, dx), v^2)} <b>[Given]</b></td><td>{m:v != 0}</td></tr>
           <tr><th scope="row">a function of a function</th><td>{m:frac(dy, du)*frac(du, dx)} <b>[Learn]</b></td><td>both derivatives exist</td></tr>
-          <tr><th scope="row">x given as a function of y</th><td>{m:frac(1, frac(dx, dy))} <b>[Rebuild]</b></td><td>{m:frac(dx, dy) != 0}</td></tr>
+          <tr><th scope="row">x given as a function of y</th><td>{m:frac(1, frac(dx, dy))} <b>[Learn]</b></td><td>{m:frac(dx, dy) != 0}</td></tr>
         </tbody>
       </table>
       <ul class="tick">
@@ -892,7 +892,7 @@
       <ol class="steps">
         <li>Let {m:u=x^2} and {m:v=sin(3x)}.</li>
         <li>Then {m:frac(du, dx)=}<span class="blank" data-answers="2x">___</span> and {m:frac(dv, dx)=}<span class="blank" data-answers="3cos(3x);3cos3x">___</span>.</li>
-        <li>Put the four pieces in the product rule: {m:frac(dy, dx)=}<span class="blank" data-answers="2xsin(3x)+3x^2cos(3x);3x^2cos(3x)+2xsin(3x);2xsin3x+3x^2cos3x;3x^2cos3x+2xsin3x">___</span>.</li>
+        <li>Put the four pieces in the product rule: {m:frac(dy, dx)=}<span class="blank" data-answers="2xsin(3x)+3x^2cos(3x);3x^2cos(3x)+2xsin(3x);2xsin3x+3x^2cos3x;3x^2cos3x+2xsin3x;2xsin3x+3x^2cos(3x);2xsin(3x)+3x^2cos3x;3x^2cos3x+2xsin(3x);3x^2cos(3x)+2xsin3x">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=x^2*3 cos(3x)+sin(3x)*2x=3x^2 cos(3x)+2x sin(3x)}.</p></details>
     </div>
@@ -958,26 +958,26 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="(x^2-3)^4;(x^2-3)^4+c" data-mode="exact">
-      <p class="qtext">A function has derivative {m:8x(x^2-3)^3}. Write down one such function. Type it like (x^2+2)^5. Leave out any + c.</p>
+      <p class="qtext">A function has derivative {m:8x(x^2-3)^3}. Write down the one such function that has no constant added. Type it like (x^2+2)^5.</p>
       <ol class="ladder"><li>Look for an expression whose derivative also appears in the question.</li><li>Differentiate your answer to check that it gives the derivative in the question.</li></ol>
       <ul class="wrong"><li data-if="(x^2-3)^3">The derivative of {m:(x^2-3)^3} is {m:6x(x^2-3)^2}. Your power is too low: the chain rule lowers the power by one.</li><li data-if="2(x^2-3)^4">You multiplied by 2, which doubles the derivative. The derivative of {m:2(x^2-3)^4} is {m:16x(x^2-3)^3}.</li></ul>
       <div class="solution"><p>The derivative of {m:(x^2-3)^4} is {m:4(x^2-3)^3*2x=8x(x^2-3)^3}. So {m:(x^2-3)^4} is one answer. Adding any constant also works.</p></div>
     </div>
     <div class="q" data-answers="e^(x^3);e^(x^3)+c" data-mode="exact">
-      <p class="qtext">A function has derivative {m:3x^2 e^(x^3)}. Write down one such function. Type it like e^(x^4). Leave out any + c.</p>
+      <p class="qtext">A function has derivative {m:3x^2 e^(x^3)}. Write down the one such function that has no constant added. Type it like e^(x^4).</p>
       <ol class="ladder"><li>The expression {m:3x^2} is the derivative of the power.</li><li>Differentiate your answer with the chain rule to check it.</li></ol>
       <ul class="wrong"><li data-if="x^3e^(x^3)">The derivative of {m:x^3 e^(x^3)} needs the product rule, and has two terms. It is not {m:3x^2 e^(x^3)}.</li></ul>
       <div class="solution"><p>The derivative of {m:e^(x^3)} is {m:e^(x^3)*3x^2}, which is what the question gives.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which function has the derivative {m:frac(2x, x^2+1)}?</p>
+      <p class="qtext">Which function has the derivative {m:frac(2x, x^2+5)}?</p>
       <ul class="options">
-        <li data-correct>ln(x^2 + 1)</li>
-        <li data-why="The derivative of 2 ln(x^2 + 1) is 4x/(x^2 + 1), which is twice what you want.">2 ln(x^2 + 1)</li>
-        <li data-why="The derivative of 1/(x^2 + 1) is -2x/(x^2 + 1)^2, which has a squared bottom and a minus sign.">1 / (x^2 + 1)</li>
+        <li data-correct>ln(x^2 + 5)</li>
+        <li data-why="The derivative of 2 ln(x^2 + 5) is 4x/(x^2 + 5), which is twice what you want.">2 ln(x^2 + 5)</li>
+        <li data-why="The derivative of 1/(x^2 + 5) is -2x/(x^2 + 5)^2, which has a squared bottom and a minus sign.">1 / (x^2 + 5)</li>
       </ul>
-      <ol class="ladder"><li>The top, {m:2x}, is the derivative of the bottom, {m:x^2+1}.</li><li>Which function has a derivative of the form {m:frac(du, dx)} divided by u?</li></ol>
-      <div class="solution"><p>The derivative of {m:ln u} is {m:frac(1, u)*frac(du, dx)}. With {m:u=x^2+1} this is {m:frac(2x, x^2+1)}.</p></div>
+      <ol class="ladder"><li>The top, {m:2x}, is the derivative of the bottom, {m:x^2+5}.</li><li>Which function has a derivative of the form {m:frac(du, dx)} divided by u?</li></ol>
+      <div class="solution"><p>The derivative of {m:ln u} is {m:frac(1, u)*frac(du, dx)}. With {m:u=x^2+5} this is {m:frac(2x, x^2+5)}.</p></div>
     </div>
   </div>
 </section>
@@ -997,14 +997,14 @@
       <div class="solution"><p>The inner function is {m:2x+3}, with derivative 2. So {m:frac(dy, dx)=4(2x+3)^3*2=8(2x+3)^3}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ben says:</b> &ldquo;{m:y=x^2 sin x}, so {m:frac(dy, dx)=2x cos x}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Ben says:</b> &ldquo;{m:y=x^3 cos x}, so {m:frac(dy, dx)=-3x^2 sin x}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>He multiplied the two derivatives. The product rule gives 2x sin x + x^2 cos x</li>
+        <li data-correct>He multiplied the two derivatives. The product rule gives 3x^2 cos x &minus; x^3 sin x</li>
         <li data-why="There is no division in this function. It is a product, so the quotient rule does not apply.">He should have used the quotient rule</li>
-        <li data-why="At x = pi the gradient is -pi squared, about -9.87. Ben's answer gives -2 pi, about -6.28.">Nothing: it is correct</li>
+        <li data-why="At x = pi the gradient is -3 pi squared, about -29.6. Ben's answer gives 0.">Nothing: it is correct</li>
       </ul>
       <ol class="ladder"><li>Write down the product rule with u and v.</li><li>It has two terms, and they are added.</li></ol>
-      <div class="solution"><p>{m:frac(dy, dx)=x^2 cos x+sin x*2x=x^2 cos x+2x sin x}.</p></div>
+      <div class="solution"><p>{m:frac(dy, dx)=x^3*(-sin x)+cos x*3x^2=3x^2 cos x-x^3 sin x}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cam says:</b> &ldquo;{m:y=frac(x, x+1)}, so {m:frac(dy, dx)=frac(x*1-(x+1)*1, (x+1)^2)=-frac(1, (x+1)^2)}.&rdquo; What went wrong?</p>
@@ -1017,24 +1017,24 @@
       <div class="solution"><p>{m:frac(dy, dx)=frac((x+1)*1-x*1, (x+1)^2)=frac(1, (x+1)^2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dee says:</b> &ldquo;{m:frac(d, dx)(ln(x^2+1))=frac(1, x^2+1)}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Dee says:</b> &ldquo;{m:frac(d, dx)(ln(x^3+2))=frac(1, x^3+2)}, for {m:x>0}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>She left out the derivative of the inside. The answer is 2x/(x^2+1)</li>
-        <li data-why="The derivative of ln u is the derivative of u divided by u. It is not 1 divided by the derivative of u.">It should be 1/(2x)</li>
-        <li data-why="At x = 1 the gradient is 2/2, which is 1. Dee's answer gives 1/2.">Nothing: it is correct</li>
+        <li data-correct>She left out the derivative of the inside. The answer is 3x^2/(x^3+2)</li>
+        <li data-why="The derivative of ln u is the derivative of u divided by u. It is not 1 divided by the derivative of u.">It should be 1/(3x^2)</li>
+        <li data-why="At x = 1 the gradient is 3/3, which is 1. Dee's answer gives 1/3.">Nothing: it is correct</li>
       </ul>
-      <ol class="ladder"><li>The derivative of {m:ln u} is {m:frac(1, u)} times what?</li><li>What is the derivative of the inside, {m:x^2+1}?</li></ol>
-      <div class="solution"><p>{m:frac(d, dx)(ln u)=frac(1, u)*frac(du, dx)}. With {m:u=x^2+1} this is {m:frac(2x, x^2+1)}.</p></div>
+      <ol class="ladder"><li>The derivative of {m:ln u} is {m:frac(1, u)} times what?</li><li>What is the derivative of the inside, {m:x^3+2}?</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(ln u)=frac(1, u)*frac(du, dx)}. With {m:u=x^3+2} this is {m:frac(3x^2, x^3+2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Fay says:</b> &ldquo;{m:x=y^3+y}, so {m:frac(dy, dx)=3y^2+1}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Fay says:</b> &ldquo;{m:x=y^4+2y}, so {m:frac(dy, dx)=4y^3+2}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>She found dx/dy. The inverse rule turns it upside down: dy/dx = 1/(3y^2 + 1)</li>
-        <li data-why="The inverse rule turns the derivative upside down. It does not change its sign.">She should have written dy/dx = -(3y^2 + 1)</li>
-        <li data-why="At the point (2, 1) the gradient is 1/4, as the figure in lesson 6 shows. Fay's answer gives 4.">Nothing: it is correct</li>
+        <li data-correct>She found dx/dy. The inverse rule turns it upside down: dy/dx = 1/(4y^3 + 2)</li>
+        <li data-why="The inverse rule turns the derivative upside down. It does not change its sign.">She should have written dy/dx = -(4y^3 + 2)</li>
+        <li data-why="At the point (3, 1) the gradient is 1/6. Fay's answer gives 6.">Nothing: it is correct</li>
       </ul>
       <ol class="ladder"><li>Which derivative did Fay find, {m:frac(dy, dx)} or {m:frac(dx, dy)}?</li><li>How are the two derivatives linked?</li></ol>
-      <div class="solution"><p>Fay&rsquo;s {m:3y^2+1} is {m:frac(dx, dy)}. The gradient is {m:frac(dy, dx)=frac(1, 3y^2+1)}.</p></div>
+      <div class="solution"><p>Fay&rsquo;s {m:4y^3+2} is {m:frac(dx, dy)}. The gradient is {m:frac(dy, dx)=frac(1, 4y^3+2)}, which is {m:frac(1, 6)} at the point (3, 1).</p></div>
     </div>
   </div>
 </section>
@@ -1060,11 +1060,11 @@
       <ul class="wrong"><li data-if="1/8;0.125">You used {m:frac(1, sqrt(x+1))} for the derivative of the bottom. It is {m:frac(1, 2sqrt(x+1))}: the power {m:frac(1, 2)} comes down.</li><li data-if="-1/4;-0.25">You used 1 for the derivative of the bottom. The derivative of {m:sqrt(x+1)} is {m:frac(1, 2sqrt(x+1))}, from the chain rule.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac(sqrt(x+1)*1-x*frac(1, 2sqrt(x+1)), x+1)}. At {m:x=3}: {m:frac(2-frac(3, 4), 4)=frac(5, 16)}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">The curve {m:y=frac(e^x, x^2)}, for {m:x>0}, has one stationary point. Find its x-coordinate. Type only the number.</p>
-      <ol class="ladder"><li>Use the quotient rule, and take out the common factor {m:e^x} from the top.</li><li>The bottom {m:x^4} is never 0 for {m:x>0}.</li></ol>
-      <ul class="wrong"><li data-if="1">You used x for the derivative of {m:x^2}. It is {m:2x}, so the top is {m:x^2 e^x-2x e^x}.</li><li data-if="0">The function does not exist at {m:x=0}, because the bottom {m:x^2} would be 0. Set the top of the gradient function equal to 0, with {m:x>0}.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=frac(x^2 e^x-e^x*2x, x^4)=frac(e^x(x-2), x^3)}. This is 0 when {m:x=2}.</p></div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(e^x, x^3)}, for {m:x>0}, has one stationary point. Find its x-coordinate. Type only the number.</p>
+      <ol class="ladder"><li>Use the quotient rule, and take out the common factor {m:e^x} from the top.</li><li>The bottom {m:x^6} is never 0 for {m:x>0}.</li></ol>
+      <ul class="wrong"><li data-if="1">You used {m:x^2} for the derivative of {m:x^3}. It is {m:3x^2}, so the top is {m:x^3 e^x-3x^2 e^x}.</li><li data-if="0">The function does not exist at {m:x=0}, because the bottom {m:x^3} would be 0. Set the top of the gradient function equal to 0, with {m:x>0}.</li></ul>
+      <div class="solution"><p>{m:frac(dy, dx)=frac(x^3 e^x-e^x*3x^2, x^6)=frac(e^x(x-3), x^4)}. This is 0 when {m:x=3}.</p></div>
     </div>
   </div>
 </section>
@@ -1080,19 +1080,19 @@
       <ul class="wrong"><li data-if="e^(2x)(sin(x)+cos(x));(sin(x)+cos(x))e^(2x);e^(2x)(cos(x)+sin(x));(cos(x)+sin(x))e^(2x);e^(2x)sin(x)+e^(2x)cos(x);e^(2x)cos(x)+e^(2x)sin(x);e^(2x)sin(x)+cos(x)e^(2x);cos(x)e^(2x)+e^(2x)sin(x);sin(x)e^(2x)+e^(2x)cos(x);e^(2x)cos(x)+sin(x)e^(2x);sin(x)e^(2x)+cos(x)e^(2x);cos(x)e^(2x)+sin(x)e^(2x);e^(2x)(sin(x)+cosx);(sin(x)+cosx)e^(2x);e^(2x)(cosx+sin(x));(cosx+sin(x))e^(2x);e^(2x)sin(x)+e^(2x)cosx;e^(2x)cosx+e^(2x)sin(x);e^(2x)sin(x)+cosxe^(2x);cosxe^(2x)+e^(2x)sin(x);sin(x)e^(2x)+e^(2x)cosx;e^(2x)cosx+sin(x)e^(2x);sin(x)e^(2x)+cosxe^(2x);cosxe^(2x)+sin(x)e^(2x);e^(2x)(sinx+cos(x));(sinx+cos(x))e^(2x);e^(2x)(cos(x)+sinx);(cos(x)+sinx)e^(2x);e^(2x)sinx+e^(2x)cos(x);e^(2x)cos(x)+e^(2x)sinx;e^(2x)sinx+cos(x)e^(2x);cos(x)e^(2x)+e^(2x)sinx;sinxe^(2x)+e^(2x)cos(x);e^(2x)cos(x)+sinxe^(2x);sinxe^(2x)+cos(x)e^(2x);cos(x)e^(2x)+sinxe^(2x);e^(2x)(sinx+cosx);(sinx+cosx)e^(2x);e^(2x)(cosx+sinx);(cosx+sinx)e^(2x);e^(2x)sinx+e^(2x)cosx;e^(2x)cosx+e^(2x)sinx;e^(2x)sinx+cosxe^(2x);cosxe^(2x)+e^(2x)sinx;sinxe^(2x)+e^(2x)cosx;e^(2x)cosx+sinxe^(2x);sinxe^(2x)+cosxe^(2x);cosxe^(2x)+sinxe^(2x)">You left out the factor k = 2 when you differentiated {m:e^(2x)}. Its derivative is {m:2e^(2x)}.</li><li data-if="2e^(2x)cos(x);2cos(x)e^(2x);2e^(2x)cosx;2cosxe^(2x)">You multiplied the two derivatives. The product rule adds two products: it does not multiply the derivatives.</li></ul>
       <div class="solution">
         <p>Let {m:u=e^(2x)} and {m:v=sin x}. Then {m:frac(du, dx)=2e^(2x)} and {m:frac(dv, dx)=cos x}. So {m:frac(dy, dx)=e^(2x) cos x+sin x*2e^(2x)=e^(2x)(2 sin x+cos x)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for one correct term, {m:2e^(2x) sin x} or {m:e^(2x) cos x}</li><li><b>A1</b> for {m:e^(2x)(2 sin x+cos x)}</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for one correct term, {m:2e^(2x) sin x} or {m:e^(2x) cos x}</li><li><b>A1</b> for {m:e^(2x)(2 sin x+cos x)} or an equivalent form</li></ul>
       </div>
     </div>
     <div class="q" data-answers="2.68" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] The curve C in part (a) has one highest point. Find its x-coordinate, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>Set your answer to part (a) equal to 0. The factor {m:e^(2x)} is never 0.</li><li>Work in radians. Check your answer is in the interval {m:0<=x<=pi}.</li></ol>
-      <ul class="wrong"><li data-if="-0.464">That is the calculator&rsquo;s value of {m:tan^(-1)(-frac(1, 2))}. It is outside the interval {m:0<=x<=pi}. The tangent repeats every {m:pi}, so add {m:pi}.</li><li data-if="0.464">You solved {m:tan x=frac(1, 2)}. The equation {m:2 sin x+cos x=0} gives {m:tan x=-frac(1, 2)}.</li><li data-if="153">Your calculator was in degree mode. The question asks for radians: switch so that RAD shows.</li></ul>
+      <ul class="wrong"><li data-if="-0.464">That is the calculator&rsquo;s value of {m:tan^(-1)(-frac(1, 2))}. It is outside the interval {m:0<=x<=pi}. {m:tan x} repeats every {m:pi}, so add {m:pi}.</li><li data-if="0.464">You solved {m:tan x=frac(1, 2)}. The equation {m:2 sin x+cos x=0} gives {m:tan x=-frac(1, 2)}.</li><li data-if="153">Your calculator was in degree mode. The question asks for radians: switch so that RAD shows.</li></ul>
       <div class="solution">
-        <p>{m:frac(dy, dx)=e^(2x)(2 sin x+cos x)=0}. Since {m:e^(2x)} is never 0, {m:2 sin x+cos x=0}, so {m:tan x=-frac(1, 2)}. The calculator gives {m:tan^(-1)(-frac(1, 2))=-0.4636}, which is outside the interval. The tangent repeats every {m:pi}, so {m:x=pi-0.4636=2.68} to 3 significant figures.</p>
-        <ul class="markscheme"><li><b>M1</b> for setting {m:2 sin x+cos x=0}, after removing the factor {m:e^(2x)}</li><li><b>M1</b> for {m:tan x=-frac(1, 2)}</li><li><b>A1</b> for 2.68</li></ul>
+        <p>{m:frac(dy, dx)=e^(2x)(2 sin x+cos x)=0}. Since {m:e^(2x)} is never 0, {m:2 sin x+cos x=0}, so {m:tan x=-frac(1, 2)}. The calculator gives {m:tan^(-1)(-frac(1, 2))=-0.4636}, which is outside the interval. {m:tan x} repeats every {m:pi}, so {m:x=pi-0.4636=2.68} to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:2 sin x+cos x=0}, after removing the factor {m:e^(2x)}</li><li><b>M1</b> for {m:tan x=-frac(1, 2)} and adding {m:pi} to the calculator&rsquo;s value</li><li><b>A1</b> for 2.68</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="(2-2x-x^2)/(x^2+2)^2;(2-2x-x^2)/(2+x^2)^2;(-x^2-2x+2)/(x^2+2)^2;(-x^2-2x+2)/(2+x^2)^2;(2-x^2-2x)/(x^2+2)^2;(2-x^2-2x)/(2+x^2)^2;(-2x-x^2+2)/(x^2+2)^2;(-2x-x^2+2)/(2+x^2)^2;(-2x+2-x^2)/(x^2+2)^2;(-2x+2-x^2)/(2+x^2)^2;(-x^2+2-2x)/(x^2+2)^2;(-x^2+2-2x)/(2+x^2)^2;(-(x^2+2x-2))/(x^2+2)^2;(-(x^2+2x-2))/(2+x^2)^2;(x^2+2-2x(x+1))/(x^2+2)^2;(x^2+2-2x(x+1))/(2+x^2)^2;((x^2+2)-2x(x+1))/(x^2+2)^2;((x^2+2)-2x(x+1))/(2+x^2)^2" data-mode="exact" data-marks="2">
+    <div class="q" data-answers="(2-2x-x^2)/(x^2+2)^2;(2-2x-x^2)/(2+x^2)^2;(-x^2-2x+2)/(x^2+2)^2;(-x^2-2x+2)/(2+x^2)^2;(2-x^2-2x)/(x^2+2)^2;(2-x^2-2x)/(2+x^2)^2;(-2x-x^2+2)/(x^2+2)^2;(-2x-x^2+2)/(2+x^2)^2;(-2x+2-x^2)/(x^2+2)^2;(-2x+2-x^2)/(2+x^2)^2;(-x^2+2-2x)/(x^2+2)^2;(-x^2+2-2x)/(2+x^2)^2;(-(x^2+2x-2))/(x^2+2)^2;(-(x^2+2x-2))/(2+x^2)^2" data-mode="exact" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=frac(x+1, x^2+2)}. The curve meets the y-axis at the point P. Find {m:frac(dy, dx)}. Type it like (3-x)/(x^2+1)^2.</p>
       <figure class="qfig-lg">{fig:differentiation-rules-q-fraction}</figure>
       <ol class="ladder"><li>Use the quotient rule with {m:u=x+1} and {m:v=x^2+2}.</li><li>Expand the top and collect the terms.</li></ol>
@@ -1117,7 +1117,7 @@
       <ul class="wrong"><li data-if="-x/2+1/2;1/2-x/2;-0.5x+0.5;0.5-0.5x;(1-x)/2;1/2(1-x);(1/2)(1-x)">You used the gradient {m:-frac(1, 2)}, which comes from swapping the two products in the top. Use the bottom first in the quotient rule.</li><li data-if="x+1/2;1/2+x;x+0.5;0.5+x">You used the gradient 1, which comes from not squaring the bottom. At P the bottom is {m:(0+2)^2=4}, not 2.</li></ul>
       <div class="solution">
         <p>At P, {m:x=0}, so {m:y=frac(1, 2)}. From part (a), the gradient at P is {m:frac(2, 4)=frac(1, 2)}. The tangent is {m:y-frac(1, 2)=frac(1, 2)x}, which is {m:y=frac(x, 2)+frac(1, 2)}.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:y=frac(1, 2)} at P</li><li><b>M1</b> for putting {m:x=0} into {m:frac(dy, dx)} to get {m:frac(1, 2)}</li><li><b>A1</b> for {m:y=frac(x, 2)+frac(1, 2)}</li></ul>
+        <ul class="markscheme"><li><b>B1</b> for {m:y=frac(1, 2)} and the gradient {m:frac(1, 2)} at P</li><li><b>M1</b> for {m:y-frac(1, 2)=m*(x-0)} with your gradient m</li><li><b>A1</b> for {m:y=frac(x, 2)+frac(1, 2)}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="1/(6e^(2y)-1);1/(-1+6e^(2y))" data-mode="exact" data-marks="2">
@@ -1161,14 +1161,14 @@
       <ol class="ladder"><li>The rate at which the volume increases is {m:frac(dV, dt)=20}. You want {m:frac(dh, dt)}.</li><li>Write the chain rule for {m:frac(dV, dt)}, then rearrange it.</li></ol>
       <ul class="wrong"><li data-if="1570;1571">You multiplied by {m:frac(dV, dh)}. To find {m:frac(dh, dt)} from {m:frac(dV, dt)}, divide by {m:frac(dV, dh)}.</li></ul>
       <div class="solution">
-        <p>The chain rule gives {m:frac(dV, dt)=frac(dV, dh)*frac(dh, dt)}. So {m:20=78.5*frac(dh, dt)}, and {m:frac(dh, dt)=frac(20, 78.5)=0.255} to 3 significant figures. The depth increases at 0.255 cm per second.</p>
-        <ul class="markscheme"><li><b>M1</b> for the chain rule {m:frac(dV, dt)=frac(dV, dh)*frac(dh, dt)}</li><li><b>M1</b> for {m:20=78.5*frac(dh, dt)}, using your answer to part (a)</li><li><b>A1</b> for 0.255</li></ul>
+        <p>The chain rule gives {m:frac(dV, dt)=frac(dV, dh)*frac(dh, dt)}. So {m:20=25 pi*frac(dh, dt)}, and {m:frac(dh, dt)=frac(20, 25 pi)=0.255} to 3 significant figures. The depth increases at 0.255 cm per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the chain rule {m:frac(dV, dt)=frac(dV, dh)*frac(dh, dt)}</li><li><b>M1</b> for {m:20=25 pi*frac(dh, dt)}, using {m:frac(dV, dh)=25 pi} from part (a)</li><li><b>A1</b> for 0.255</li></ul>
       </div>
     </div>
     <div class="q" data-answers="pi/6;&pi;/6;1/6pi;1/6&pi;;(1/6)pi;(1/6)&pi;" data-mode="value" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] The curve E has equation {m:y=2 sec x-tan x}, for {m:0<x<frac(pi, 2)}. Find the exact value of x at which the gradient of E is 0. Type it like pi/5.</p>
       <ol class="ladder"><li>Differentiate with the results for secant and tangent. Take out a common factor.</li><li>Write the equation in terms of sine and cosine.</li></ol>
-      <ul class="wrong"><li data-if="0.524;0.5236">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li><li data-if="5pi/6;5&pi;/6">That is outside the interval. The question says {m:0<x<frac(pi, 2)}, and {m:frac(5 pi, 6)} is bigger than {m:frac(pi, 2)}.</li></ul>
+      <ul class="wrong"><li data-if="0.524;0.5236">That is the decimal value. The question asks for an exact answer, so leave {m:pi} in it.</li><li data-if="30">That is in degrees. The question works in radians, and 30&deg; is {m:frac(pi, 6)}. Give the answer as a multiple of {m:pi}.</li><li data-if="5pi/6;5&pi;/6">That is outside the interval. The question says {m:0<x<frac(pi, 2)}, and {m:frac(5 pi, 6)} is bigger than {m:frac(pi, 2)}.</li></ul>
       <div class="solution">
         <p>{m:frac(dy, dx)=2 sec x tan x-sec^2 x=sec x(2 tan x-sec x)}. Since {m:sec x != 0}, set {m:2 tan x=sec x}. Then {m:frac(2 sin x, cos x)=frac(1, cos x)}, so {m:sin x=frac(1, 2)}. In the interval, {m:x=frac(pi, 6)}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:2 sec x tan x-sec^2 x}</li><li><b>M1</b> for reaching {m:sin x=frac(1, 2)}</li><li><b>A1</b> for {m:frac(pi, 6)}</li></ul>
@@ -1199,7 +1199,7 @@
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
-      <li>Differentiating the outside and forgetting to multiply by the derivative of the inside. The derivative of {m:(5x+2)^4} is {m:20(5x+2)^3}, not {m:4(5x+2)^3}.</li>
+      <li>Differentiating the outside and forgetting to multiply by the derivative of the inside. The derivative of {m:(6x+5)^3} is {m:18(6x+5)^2}, not {m:3(6x+5)^2}.</li>
       <li>Multiplying the derivatives of the two factors in a product. The product rule adds two products.</li>
       <li>Dividing the derivative of the top by the derivative of the bottom in a quotient. Use the quotient rule.</li>
       <li>Putting the two products in the top of the quotient rule in the wrong order. The bottom comes first.</li>
@@ -1209,7 +1209,7 @@
       <li>Leaving the inverse rule as {m:frac(dx, dy)}. {m:frac(dy, dx)} is 1 divided by {m:frac(dx, dy)}, and it is written in terms of y.</li>
       <li>Putting numbers into a formula before differentiating it. In a connected-rates question, differentiate first, then put in the values.</li>
       <li>Multiplying by {m:frac(dA, dr)} when the question gives {m:frac(dA, dt)} and asks for {m:frac(dr, dt)}. In that case divide.</li>
-      <li>Using degrees. Every rule for the trigonometric functions needs radians.</li>
+      <li>Using degrees. Every derivative of a trigonometric function on this page needs radians.</li>
     </ul>
   </div>
 </section>
