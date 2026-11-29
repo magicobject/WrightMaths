@@ -136,7 +136,7 @@ function questions(): Question[] {
 }
 
 // ---------- the key of every typed question ----------
-type Slip = { typed: string; calc: number | number[]; says: RegExp };
+type Slip = { typed: string; calc: number | number[]; says: RegExp; form?: boolean };
 type ESlip = { typed: string; g: (x: number) => number; says: RegExp };
 type NCheck = { find: string; answer: number | number[]; slips?: Slip[]; tol?: number };
 type ECheck = { find: string; f: (x: number) => number; xs?: number[]; slips?: ESlip[]; decimals?: string[] };
@@ -164,7 +164,7 @@ const ECHECKS: ECheck[] = [
   // going backwards: the typed function, differentiated, must give the derivative in the question
   { find: 'derivative 12e^(3x)', f: (x) => 4 * Math.exp(3 * x) + 0 * x, slips: [{ typed: '36e^(3x)', g: (x) => 108 * Math.exp(3 * x), says: /multiplied by 3/ }, { typed: '12e^(3x)', g: (x) => 36 * Math.exp(3 * x), says: /Differentiate your answer/ }] },
   { find: 'derivative cos(2x)', f: (x) => Math.sin(2 * x) / 2, slips: [{ typed: '2sin(2x)', g: (x) => 4 * Math.cos(2 * x), says: /multiplied by 2/ }, { typed: 'sin(2x)', g: (x) => 2 * Math.cos(2 * x), says: /twice what you want/ }, { typed: '-(1/2)sin(2x)', g: (x) => -Math.cos(2 * x), says: /no minus sign/ }] },
-  { find: 'derivative frac(5, x)', f: (x) => 5 * ln(x) },
+  { find: 'derivative frac(5, x)', f: (x) => 5 * ln(x), slips: [{ typed: 'ln(5x)', g: (x) => 1 / x, says: /5 is not carried over/ }] },
   { find: 'Find frac(dy, dx). Type it like 3e^(4x)', f: (x) => D((t) => Math.exp(2 * t) - 7 * Math.exp(t) + 12, x), slips: [{ typed: 'e^(2x)-7e^x', g: (x) => Math.exp(2 * x) - 7 * Math.exp(x), says: /left out the factor k = 2/ }, { typed: '2e^(2x)-7', g: (x) => 2 * Math.exp(2 * x) - 7, says: /does not change/ }] },
   { find: 'Find the equation of the tangent to the curve y=e^(2x)-7e^x+12', f: tanLine((t) => Math.exp(2 * t) - 7 * Math.exp(t) + 12, 0), slips: [{ typed: '5x+6', g: (x) => 5 * x + 6, says: /lost the minus sign/ }, { typed: '-5x+12', g: (x) => -5 * x + 12, says: /not 12/ }] },
   { find: 'y=3 sin x+4 cos x, for 0<=x<=2*pi. Find', f: (x) => D((t) => 3 * Math.sin(t) + 4 * Math.cos(t), x), slips: [{ typed: '3cos(x)+4sin(x)', g: (x) => 3 * Math.cos(x) + 4 * Math.sin(x), says: /lost a minus sign/ }, { typed: '3sin(x)-4cos(x)', g: (x) => 3 * Math.sin(x) - 4 * Math.cos(x), says: /swapped sine and cosine/ }] },
@@ -188,7 +188,7 @@ const NCHECKS: NCheck[] = [
   { find: 'Find the gradient of y=2^x at x=0, to 3', answer: sf(D((t) => 2 ** t, 0)), slips: [{ typed: '1', calc: 1, says: /height of the curve/ }, { typed: '0.301', calc: Math.log10(2), says: /log key \(base 10\)/ }] },
   { find: 'Find the gradient of y=4*5^x at x=1', answer: sf(D((t) => 4 * 5 ** t, 1)), slips: [{ typed: '20', calc: 20, says: /left out ln 5/ }, { typed: '8.05', calc: 5 * ln(5), says: /left out the multiplier 4/ }] },
   { find: 'Find the exact gradient of y=2^(3x) at x=0', answer: D((t) => 2 ** (3 * t), 0), slips: [{ typed: 'ln2', calc: ln(2), says: /left out the factor k = 3/ }, { typed: '3', calc: 3, says: /left out ln 2/ }] },
-  { find: 'Find the gradient of y=ln(x^5) at x=2', answer: D((t) => ln(t ** 5), 2), slips: [{ typed: '0.5', calc: 0.5, says: /gradient of ln x/ }] },
+  { find: 'Find the gradient of y=ln(x^5) at x=4', answer: D((t) => ln(t ** 5), 4), slips: [{ typed: '0.25', calc: 0.25, says: /gradient of ln x/ }] },
   { find: 'the gradient is 8 at one point', answer: sols((x) => D(ln, x) - 8, 0.01, 3), slips: [{ typed: '8', calc: 8, says: /set x equal to the gradient/ }] },
   { find: 'Find the exact gradient of y=cos(3x) at x=frac(pi, 9)', answer: D((t) => Math.cos(3 * t), PI / 9), slips: [{ typed: '3sqrt(3)/2', calc: (3 * Math.sqrt(3)) / 2, says: /left out the minus sign/ }, { typed: '-sqrt(3)/2', calc: -Math.sqrt(3) / 2, says: /did not multiply by k = 3/ }] },
   { find: 'Find the gradient of y=5 sin x at x=2.5', answer: sf(D((t) => 5 * Math.sin(t), 2.5)), slips: [{ typed: '5', calc: 5 * Math.cos(2.5 * RAD), says: /degree mode/ }, { typed: '4.01', calc: 5 * -Math.cos(2.5), says: /lost the sign/ }] },
@@ -198,11 +198,11 @@ const NCHECKS: NCheck[] = [
   { find: 'Find the exact gradient of y=tan(7x) at x=frac(pi, 28)', answer: D((t) => Math.tan(7 * t), PI / 28), slips: [{ typed: '7sqrt(2)', calc: 7 * Math.SQRT2, says: /did not square the secant/ }] },
   { find: 'Find the gradient of y=tan x at x=1', answer: sf(D(Math.tan, 1)), slips: [{ typed: '1.56', calc: Math.tan(1), says: /That is tan 1/ }, { typed: '1', calc: sec(1 * RAD) ** 2, says: /degree mode/ }] },
   { find: 'Find the exact gradient of y=3 tan x at x=frac(pi, 6)', answer: D((t) => 3 * Math.tan(t), PI / 6), slips: [{ typed: '9/4', calc: 2.25, says: /used cos\^2 instead of sec\^2/ }, { typed: '2sqrt(3)', calc: 2 * Math.sqrt(3), says: /did not square the secant/ }] },
-  { find: 'Find the exact value of x where the curve y=e^(2x)-8e^x', answer: sols((x) => D((t) => Math.exp(2 * t) - 8 * Math.exp(t), x), 0.1, 3), slips: [{ typed: 'ln8', calc: ln(8), says: /left out the factor k = 2/ }] },
+  { find: 'Find the exact value of x where the curve y=e^(2x)-8e^x', answer: sols((x) => D((t) => Math.exp(2 * t) - 8 * Math.exp(t), x), 0.1, 3), slips: [{ typed: '2ln2', calc: 2 * ln(2), says: /single logarithm/, form: true }, { typed: 'ln8', calc: ln(8), says: /left out the factor k = 2/ }] },
   { find: 'y=x^2-8 ln x, for x>0, has a point', answer: sols((x) => D(quadF, x), 0.2, 6), slips: [{ typed: '-2 or 2', calc: [-2, 2], says: /reject it/ }] },
   { find: 'Let f(x)=3 sin(2x)+4e^(x/2). Find', answer: D((t) => 3 * Math.sin(2 * t) + 4 * Math.exp(t / 2), 0), slips: [{ typed: '6', calc: 6, says: /sine term only/ }, { typed: '10', calc: 6 + 4, says: /left out the factor k = 1\/2/ }] },
   { find: 'Find the exact gradient of y=5^x at x=2', answer: D((t) => 5 ** t, 2), slips: [{ typed: '10', calc: 10, says: /power rule/ }, { typed: '25', calc: 25, says: /left out the factor ln 5/ }] },
-  { find: 'The curve y=5 ln x-2x, for x>0', answer: sols((x) => D((t) => 5 * ln(t) - 2 * t, x), 0.2, 8), slips: [{ typed: '2/5', calc: 0.4, says: /turned the equation over/ }] },
+  { find: 'The curve y=5 ln x-3x, for x>0', tol: 6e-4, answer: sols((x) => D((t) => 5 * ln(t) - 3 * t, x), 0.2, 8), slips: [{ typed: '3/5', calc: 0.6, says: /turned the equation over/ }] },
   { find: 'Find the gradient of y=e^(2x)+e^(-2x) at x=ln 2', answer: D((t) => Math.exp(2 * t) + Math.exp(-2 * t), ln(2)), slips: [{ typed: '8.5', calc: 2 * 4 + 2 / 4, says: /lost a minus sign/ }, { typed: '8', calc: 8, says: /first term only/ }] },
   { find: 'Solve f\'(x) = 0', answer: sols((x) => D((t) => Math.sin(t) + Math.cos(t), x), 0.01, 2 * PI - 0.01), slips: [{ typed: 'pi/4', calc: PI / 4, says: /one solution/ }, { typed: '3pi/4 or 7pi/4', calc: [(3 * PI) / 4, (7 * PI) / 4], says: /solves tan x=-1/ }] },
   { find: 'Find the exact x-coordinate of this point', answer: sols((x) => gradE2(x), 0.2, 3), slips: [{ typed: 'ln(2/7)', calc: ln(2 / 7), says: /upside down/ }, { typed: 'ln7', calc: ln(7), says: /left out the 2/ }] },
@@ -233,7 +233,7 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
       li.claimed = true;
       if (!s.says.test(plain(li.text))) problems.push(`${c.find}: the message for "${s.typed}" does not name the slip ${s.says}: ${plain(li.text).slice(0, 110)}`);
       if (matches(s.typed, q.answers, q.mode)) problems.push(`${c.find}: the slip "${s.typed}" is also a right answer`);
-      if (sameList(val(s.typed), want, 1e-3)) problems.push(`${c.find}: the slip "${s.typed}" has the same value as the key`);
+      if (!s.form && sameList(val(s.typed), want, 1e-3)) problems.push(`${c.find}: the slip "${s.typed}" has the same value as the key`);
       const calc = list(s.calc);
       if (!sameList(val(s.typed), calc, 0.006)) problems.push(`${c.find}: the slip "${s.typed}" is not what its working gives, ${calc}`);
       for (const v of li.values) if (!sameList(val(v), calc, 0.006)) problems.push(`${c.find}: "${v}" is listed with the slip but is not ${calc}`);
@@ -241,7 +241,7 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     for (const w of q.wrongs) {
       if (w.claimed || !/That is the decimal value/.test(plain(w.text))) continue;
       w.claimed = true;
-      if (q.mode !== 'exact' || !q.answers.some((a) => /pi|sqrt|radic|ln/.test(a))) problems.push(`${c.find}: a decimal slip on a question that does not ask for an exact answer`);
+      if (!q.answers.some((a) => /pi|sqrt|radic|ln/.test(a))) problems.push(`${c.find}: a decimal slip on a question that does not ask for an exact answer`);
       for (const v of w.values) if (!sameList(val(v), want, 0.006)) problems.push(`${c.find}: the decimal "${v}" is not the value ${want}`);
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
@@ -561,8 +561,10 @@ test('the answer checker accepts the usual typings and refuses the slips', async
   ok('Find the exact gradient of y=cos(3x)', ['-3sqrt(3)/2', '-3sqrt3/2', '-(3/2)sqrt(3)', '-3\u221a3/2'], ['3sqrt(3)/2', '-2.598']);
   ok('Find the exact gradient of y=2^(3x)', ['3ln2', '3 ln 2', 'ln8', '3*ln(2)'], ['ln2', '2.08']);
   ok('Find the exact x-coordinate of this point', ['ln(7/2)', 'ln(3.5)', 'x=ln(7/2)'], ['ln(2/7)', '1.253']);
+  ok('Find the equation of the tangent to the curve y=tan(frac(x, 4))', ['y=0.5x+1-pi/2', 'x/2+1-pi/2', '(1/2)x-pi/2+1', '1/2x+1-pi/2', 'x/2+1-&pi;/2'.replace('&pi;', '\u03c0')], ['x/2+1', 'x/2-pi/2', 'x/2-0.571']);
   ok('Find the equation of the tangent to the curve y=e^(2x)-7e^x+12', ['y=-5x+6', '-5x+6', '6-5x', 'y = -5x + 6'], ['y=5x+6', '-5x']);
-  ok('in the form R sin(x+alpha)', ['5 or 0.927', '5, 0.927', '0.927 and 5', '5 0.927'], ['5 or 0.644']);
+  ok('in the form R sin(x+alpha)', ['5 or 0.927', '5, 0.927', '0.927 and 5', '5 0.927', 'R=5 and alpha=0.9273'], ['5 or 0.644']);
+  ok('y=3 sin x+4 cos x, for 0<=x<=2*pi. Find', ['3cosx-4sin(x)', '-4sinx+3cos(x)', '3cos(x)-4sinx'], ['3cosx+4sinx']);
   ok('Let f(x)=sin x+cos x', ['pi/4 or 5pi/4', '\u03c0/4, 5\u03c0/4', 'pi/4 and 5pi/4', '5pi/4,pi/4'], ['pi/4', '3pi/4 or 7pi/4']);
   ok('Differentiate y=tan(5x)', ['5sec^2(5x)', '5/cos^2(5x)', '5sec\u00b2(5x)'], ['sec^2(5x)', '5sec(5x)']);
   ok('y=x^2-8 ln x, for x>0, has a point', ['2', 'x=2'], ['-2 or 2', '4']);
@@ -757,7 +759,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
 });
 
 // ---------- review fixes pinned ----------
-test('the checker reads ln as the letters l and n: no key of the page is itself a wrong log, and the forms it still accepts are recorded', async () => {
+test('a wrong logarithm is never accepted: the ln questions are checked as written, not as algebra', async () => {
   const { matches } = await import('../public/js/book-answer.mjs');
   const withLn = questions().filter((q) => q.answers.length > 0 && q.answers.some((a) => /ln/.test(a)) && q.answers.every((a) => !/[x+]|e\^/.test(a.replace(/ln/g, ''))));
   expect(withLn.length).toBeGreaterThanOrEqual(6);
@@ -779,9 +781,20 @@ test('the checker reads ln as the letters l and n: no key of the page is itself 
       if (matches(f, q.answers, q.mode)) { n += 1; if (['ln', 'ln1', 'ln0'].includes(f)) throw new Error(`${q.plain.slice(0, 50)}: "${f}" is accepted`); }
     }
     accepted[q.plain.slice(0, 40)] = n;
+    expect(q.mode, q.plain.slice(0, 50)).toBe('value');
+    expect(n, `${q.plain.slice(0, 50)}: wrong logs accepted`).toBe(0);
   }
+  // the questions whose keys have a letter in them: the letters-as-algebra forms are refused too
+  const flip = questions().find((q) => q.plain.includes('derivative frac(5, x)'))!;
+  for (const f of ['ln5x', 'xln5', '5ln', 'nl5', 'ln(5x)', 'ln5', 'x5ln']) expect(matches(f, flip.answers, flip.mode), f).toBe(false);
+  for (const f of ['5ln(x)', '5 ln x', 'ln(x^5)', '5ln(x) + c']) expect(matches(f, flip.answers, flip.mode), f).toBe(true);
+  const three = questions().find((q) => q.plain.includes('Differentiate y=3^x'))!;
+  for (const f of ['ln33^x', '3^xln9', 'xln3', 'ln3', '3^x', 'ln(3)3^x3']) expect(matches(f, three.answers, three.mode), f).toBe(false);
+  for (const f of ['3^x ln 3', '3^xln(3)', '3^x*ln(3)']) expect(matches(f, three.answers, three.mode), f).toBe(true);
+  const g = questions().find((q) => q.plain.includes('Find the exact gradient of y=2^(3x) at x=0'))!;
+  for (const f of ['2ln3', '3 ln 2', 'ln 8', '2 ln 2']) expect(matches(f, g.answers, g.mode), f).toBe(f !== '2ln3' && f !== '2 ln 2');
   // the proper fix is in the checker, in a separate change: the number of wrong forms it still accepts is recorded, so a change is noticed
-  test.info().annotations.push({ type: 'wrong ln forms the checker still accepts', description: JSON.stringify(accepted) });
+  expect(Object.values(accepted).every((n) => n === 0)).toBe(true);
 });
 
 test('no blank of a "Now you finish it" box is printed in its own step or the next one', () => {
@@ -814,7 +827,12 @@ test('no keyed number or function in a practice, review or exam question is a wo
   const qs = questions().filter((q) => SOURCE.indexOf(q.block.slice(0, 200)) > start && q.answers.length > 0);
   expect(qs.length).toBeGreaterThan(40);
   const problems: string[] = [];
+  const fadedBlanks = [...SOURCE.matchAll(/<div class="worked faded">([\s\S]*?)<\/div>/g)].flatMap((m) => [...m[1].matchAll(/class="blank" data-answers="([^"]*)"/g)].flatMap((b) => decode(b[1]).split(';')));
+  const fadedValues = fadedBlanks.map((b) => { try { return val(b)[0]; } catch { return NaN; } }).filter((v) => Number.isFinite(v) && !Number.isInteger(v));
   for (const q of qs) {
+    let kv = NaN;
+    try { kv = val(q.answers[0])[0]; } catch { /* a function key */ }
+    if (Number.isFinite(kv) && !Number.isInteger(kv) && fadedValues.some((v) => close(v, kv, 1e-3))) problems.push(`${q.plain.slice(0, 50)}: the key ${q.answers[0]} is a faded blank's value`);
     for (const k0 of q.answers) {
       const k = decode(k0).replace(/\s+/g, '');
       if (/^-?\d+(\.\d+)?$/.test(k)) {
