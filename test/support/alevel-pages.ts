@@ -44,6 +44,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/roots-change-of-sign.html', titleContains: 'Locating roots', heading: /^Locating roots$/ },
   { path: '/courses/a-level/sequences.html', titleContains: 'Sequences and recurrence relations', heading: /^Sequences and recurrence relations$/ },
   { path: '/courses/a-level/trig-compound.html', titleContains: 'Addition formulae, double angles and the R-form', heading: /^Addition formulae, double angles and the R-form$/ },
+  { path: '/courses/a-level/series-geometric.html', titleContains: 'Geometric sequences and series', heading: /^Geometric sequences and series$/ },
   { path: '/courses/a-level/binomial-general.html', titleContains: 'Binomial expansion', heading: /^Binomial expansion \(fractional and negative powers\)$/ },
 ];
 
