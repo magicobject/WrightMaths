@@ -15,6 +15,7 @@
 //   subjects: where else it turns up: [{ subject, note }]. Every claim must be checkable.
 //   puzzle:   { q, a } one optional thing to try, with a worked answer behind a button.
 //
+// No links to other websites: panels stay inside wrightmaths.uk (Greg, 29 Nov 2026).
 // Every panel goes through the maths accuracy gate (someone other than its author checks it).
 
 export const EXTENSIONS = {

@@ -1863,6 +1863,13 @@ test.describe('"I want to know more" panels (pilot: pythagoras, fractions, seque
     await expect(page.locator('.know-more-alevel li')).toHaveCount(2);
   });
 
+  test('panels link only inside this site (Greg, 29 Nov 2026)', async ({ page }) => {
+    for (const id of PILOT) {
+      await page.goto(`/courses/gcse/${id}.html`);
+      await expect(page.locator('.know-more a[href^="http"], .know-more a[href^="//"]'), id).toHaveCount(0);
+    }
+  });
+
   test('the panel is left out of printed worksheets', async ({ page }) => {
     await page.goto('/courses/gcse/pythagoras.html');
     await page.emulateMedia({ media: 'print' });
