@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Number puzzles to ten million",
   covers: "solve number and practical problems with large numbers and negatives",
   needs: ["y6-place-value","y6-negative"],
+  words: ["million","estimate","round","difference","inverse","negative-number"],
+  flip: "Run the problem backwards: if 1,200,000 plus 800,000 makes 2,000,000, then 2,000,000 take away 800,000 gets you back to 1,200,000.",
 };

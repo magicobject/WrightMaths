@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Long division",
   covers: "up to 4 digits ÷ 2 digits by long division, and by short division where appropriate; long multiplication revisited; remainders as whole numbers, fractions or by rounding",
   needs: ["y5-short-div","y5-long-mult"],
+  words: ["divide", "long-division", "short-division", "remainder", "long-multiplication", "inverse", "fraction"],
+  flip: "Undo a division by multiplying: 96 divided by 16 is 6, so 6 times 16 is 96.",
 };

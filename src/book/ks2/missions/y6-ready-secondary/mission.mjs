@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Ready for secondary",
   covers: "bridge to the GCSE book's base layer",
   needs: ["y6-sats-reasoning"],
+  words: ["place-value", "decimal", "round", "factor", "prime-number", "square-number", "cube-number", "fraction", "percent"],
+  flip: "Start with the answer and find the starting number: if 2n + 1 = 7, then n is 3, because 2 times 3 is 6 and 6 plus 1 is 7.",
 };

@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Volume of cuboids",
   covers: "calculate, estimate and compare volume of cubes and cuboids (cm³, m³, mm³, km³)",
   needs: ["y5-volume","y6-formulae"],
+  words: ["volume","cuboid","cube","cubic-centimetre","cubic-metre","estimate","litre"],
+  flip: "Start with the volume and work back to a length: 144 cubic centimetres in layers of 18 cubes makes 8 layers, so the height is 8 cm.",
 };

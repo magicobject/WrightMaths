@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Common factors, common multiples, primes",
   covers: "identify common factors, common multiples and prime numbers",
   needs: ["y5-factors-primes"],
+  words: ["factor", "multiple", "common-factor", "common-multiple", "prime-number", "composite-number"],
+  flip: "Start with the factors and find the number: the factors 1, 5, 7 and 35 belong to 35.",
 };

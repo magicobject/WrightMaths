@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Multiply and divide fractions",
   covers: "multiply simple pairs of proper fractions; divide proper fractions by whole numbers",
   needs: ["y6-fractions-simplify","y5-fractions-mult"],
+  words: ["fraction","numerator","denominator","simplify","unit-fraction","product"],
+  flip: "Multiplying and dividing undo each other: start with the answer and work backwards to find the starting fraction or the missing number.",
 };

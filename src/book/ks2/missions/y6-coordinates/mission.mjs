@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Four quadrants",
   covers: "full coordinate grid; draw and translate simple shapes; reflect in the axes",
   needs: ["y5-reflection-translation","y6-negative"],
+  words: ["coordinates","axis","origin","quadrant","negative-number","translation","reflection","mirror-line"],
+  flip: "Start with where the point landed and work back: a point that lands on (8, 7) after moving 6 squares right started at (2, 7).",
 };
