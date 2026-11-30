@@ -8,6 +8,7 @@ import { renderLivePrereqs, addStartButton } from '../scripts/book-build-lib.mjs
 import { loadUnits, loadGlossary, buildUnitGraph, graphForLivePrereqs, BLURB_MAX, STRANDS, YEARS } from '../src/book/ks3/load.mjs';
 import { loadMissions } from '../src/book/ks2/load.mjs';
 import { TOPICS } from '../src/book/topics.mjs';
+import { matches, splitList } from '../public/js/book-answer.mjs';
 
 const units = await loadUnits();
 const ks2 = await loadMissions();
@@ -130,14 +131,28 @@ test('every glossary term is unique, and every unit word is in the glossary', ()
   for (const u of units) for (const w of u.words) assert.ok(ids.has(w), `${u.id} word ${w}`);
 });
 
-// Rules for every live unit page (docs/ks3-plan.md sections 3 and 9). Data checks here, not in a browser.
+// Rules for every live unit page (docs/ks3-plan.md sections 3 and 9, docs/ks3-authoring.md). Data checks here, not in a browser.
+// A unit PR adds a folder and these tests pick it up: nothing here is a hand-kept list.
 const live = units.filter((u) => u.status === 'live');
 const questionsOf = (html) => html.split('<div class="q"').slice(1).map((chunk) => chunk.split(/<div class="q"|<\/section>/)[0]);
-const strip = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
+const ENTITIES = { minus: '-', times: '×', divide: '/', pound: '£', sup2: '^2', sup3: '^3', deg: '°', hellip: '...', amp: '&', quot: '"', lt: '<', gt: '>' };
+const decode = (s) => s.replace(/&([a-z0-9]+);/gi, (m, name) => ENTITIES[name] ?? ' ');
+const strip = (s) => decode(s.replace(/<[^>]+>/g, ' '));
+// What the checker and the author both mean by "the same text": no spaces, a real minus, ^2 for a square.
+const squash = (s) => decode(s).toLowerCase().replace(/²/g, '^2').replace(/\s+/g, '');
+const numbersIn = (s) => strip(s).match(/\d+(?:\.\d+)?/g) ?? [];
+const attrOf = (q, name) => decode(q.match(new RegExp(` ${name}="([^"]*)"`))?.[1] ?? '');
+const keysOf = (q) => splitList(attrOf(q, 'data-answers'));
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// The key as a whole token, not part of a longer number (so 6 is not found inside 16 or 0.6).
+const tokenIn = (key, text) => new RegExp(`(?<![0-9.])${escapeRe(squash(key))}(?![0-9]|\\.[0-9])`).test(squash(text));
+const ks2Live = new Set(ks2.filter((m) => m.status === 'live').map((m) => m.id));
 
 for (const u of live) {
   const html = readFileSync(u.pageFile, 'utf8');
   const qs = questionsOf(html);
+  const typed = qs.filter((q) => !q.includes('data-type="mc"'));
+  const numberedSections = [...html.matchAll(/<h2[^>]*>(\d)\./g)].length;
 
   test(`${u.id}: page shape (year class, topic id, a lead paragraph, a "1." section, {unlocks})`, () => {
     assert.match(html, new RegExp(`<main class="book ks3 ks3-y${u.year}" data-book-page="topic" data-topic="${u.id}">`));
@@ -146,22 +161,148 @@ for (const u of live) {
     assert.match(html, /\{unlocks\}/);
   });
 
+  test(`${u.id}: structure (28 to 36 questions, a warm-up, 4 or 5 taught sections each with a worked and a faded example and a check set, Flip it, Spot the mistake, Always/sometimes/never with Explain it, Challenge, I can, a calculator tag)`, () => {
+    assert.ok(qs.length >= 28 && qs.length <= 36, `${qs.length} questions`);
+    assert.ok(numberedSections >= 4 && numberedSections <= 5, `${numberedSections} numbered sections`);
+    assert.equal((html.match(/<div class="worked">/g) ?? []).length, numberedSections, 'one worked example per section');
+    assert.equal((html.match(/<div class="worked faded">/g) ?? []).length, numberedSections, 'one faded example per section');
+    assert.ok((html.match(/<details class="check-line">/g) ?? []).length >= numberedSections, 'a faded example hides its answer in "Check my answer"');
+    assert.ok((html.match(/<section class="ckw">/g) ?? []).length >= numberedSections + 4, 'a check set after each section, plus warm-up, Spot the mistake, Always/sometimes/never and Challenge');
+    assert.equal((html.match(/<section class="flip-section">/g) ?? []).length, 1);
+    assert.match(html, /<div class="flip-grid">/);
+    for (const heading of ['Warm-up', 'Spot the mistake', 'Always, sometimes or never\\?', 'Challenge']) assert.match(html, new RegExp(`<h2>${heading}`), heading);
+    assert.match(html, /Explain it:/);
+    assert.ok((html.match(/<ul class="ican"[^>]*>[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) ?? []).length >= 4, 'an I can list');
+    assert.match(html.match(/<ul class="ican"[^>]*>[\s\S]*?<\/ul>/)[0], /data-checklist="ican-[a-z0-9-]+"[\s\S]*type="checkbox"/, 'the I can items are tickable and saved');
+    assert.match(html, /qtag-calc">(Non-calculator|Calculator)</, 'at least one question carries a calculator tag');
+    const warmUp = html.split('<section class="ckw">')[1].split('</section>')[0];
+    assert.equal(questionsOf(warmUp).length, 3, 'the warm-up has 3 questions');
+    assert.doesNotMatch(html, /<h[456]/, 'headings stay h2 and h3');
+  });
+
   test(`${u.id}: every question has clues and a worked answer, and a typed answer appears in its own solution`, () => {
     qs.forEach((q, i) => {
       assert.match(q, /<ol class="ladder">/, `question ${i + 1} has no clues`);
       assert.match(q, /<div class="solution">/, `question ${i + 1} has no worked answer`);
       if (q.includes('data-type="mc"')) return;
-      const key = q.match(/data-answers="([^"]+)"/)?.[1];
-      assert.ok(key, `a typed question has no data-answers: ${strip(q).slice(0, 60)}`);
-      const solution = strip(q.split('<div class="solution">')[1]);
-      assert.ok(key.split(';').some((k) => new RegExp(`(^|[^0-9])${k.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^0-9]|$)`).test(solution)), `answer ${key} is not in its solution`);
-      for (const [, wrong] of q.matchAll(/data-if="([^"]+)"/g)) assert.notEqual(wrong, key, `a wrong answer equals the key ${key}`);
+      const keys = keysOf(q);
+      assert.ok(keys.length, `a typed question has no data-answers: ${strip(q).slice(0, 60)}`);
+      const solution = q.split('<div class="solution">')[1];
+      assert.ok(keys.some((k) => tokenIn(k, solution)), `answer ${keys} is not in its solution`);
+      assert.match(attrOf(q, 'data-mode'), /^(value|exact)$/, `question ${i + 1} needs data-mode value or exact`);
     });
   });
 
-  test(`${u.id}: no "just", "simply", "easy" or "obviously", and no mascot names`, () => {
-    assert.doesNotMatch(strip(html), /\b(just|simply|easy|obviously)\b/i);
-    assert.doesNotMatch(strip(html), /\b(Pip|Dot|Captain Count)\b/);
+  test(`${u.id}: every typed question has wrong-answer messages, and none of them is a right answer`, () => {
+    for (const q of typed) {
+      const keys = keysOf(q);
+      assert.match(q, /<ul class="wrong">/, `no wrong-answer messages for answer ${keys}`);
+      for (const [, list] of q.matchAll(/data-if="([^"]+)"/g)) for (const wrong of splitList(decode(list))) assert.ok(!keys.includes(wrong), `a wrong answer equals the key ${keys}`);
+    }
+  });
+
+  test(`${u.id}: multiple choice has 3 options, one right, each wrong one explained`, () => {
+    for (const q of qs.filter((x) => x.includes('data-type="mc"'))) {
+      const opts = q.split('<ul class="options">')[1].split('</ul>')[0].match(/<li[^>]*>/g);
+      assert.equal(opts.length, 3, strip(q).slice(0, 50));
+      assert.equal(opts.filter((o) => o.includes('data-correct')).length, 1);
+      assert.equal(opts.filter((o) => /data-why="[^"]{10,}"/.test(o)).length, 2, 'each wrong option needs a real data-why');
+    }
+  });
+
+  test(`${u.id}: the real answer checker accepts every listed answer (also typed as "x = ...") and rejects every wrong-answer value`, () => {
+    for (const q of typed) {
+      const keys = keysOf(q);
+      const mode = attrOf(q, 'data-mode');
+      for (const key of keys) {
+        assert.ok(matches(key, keys, mode), `${key} is not accepted for ${keys}`);
+        if (/^-?[0-9.]+$/.test(key)) assert.ok(matches(`x = ${key}`, keys, mode), `x = ${key} is not accepted`);
+      }
+      for (const [, list] of q.matchAll(/data-if="([^"]+)"/g)) for (const wrong of splitList(decode(list))) assert.ok(!matches(wrong, keys, mode), `the checker accepts the wrong answer ${wrong} for ${keys}`);
+    }
+  });
+
+  test(`${u.id}: no clue and no figure title or description gives the answer away (plan section 9, rule 2)`, () => {
+    for (const q of typed) {
+      const hints = q.match(/<ol class="ladder">[\s\S]*?<\/ol>/)[0];
+      const picture = (q.match(/<(?:title|desc)[^>]*>[\s\S]*?<\/(?:title|desc)>/g) ?? []).join(' ');
+      for (const key of keysOf(q)) {
+        assert.ok(!tokenIn(key, hints), `a clue contains the answer ${key}: ${strip(hints).slice(0, 80)}`);
+        assert.ok(!tokenIn(key, picture), `a figure title or description contains the answer ${key}`);
+      }
+    }
+  });
+
+  test(`${u.id}: a check question never repeats the numbers of the worked or faded example above it (rule 3)`, () => {
+    let exampleNumbers = [];
+    for (const part of html.split('<section')) {
+      if (part.includes('class="worked"')) {
+        exampleNumbers = [...part.matchAll(/<div class="worked[^"]*"><h3>[^<]*<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => numbersIn(m[1]).sort().join(' '));
+      } else if (part.startsWith(' class="ckw"') && exampleNumbers.length) {
+        for (const q of questionsOf(part)) {
+          const own = numbersIn(q.match(/<p class="qtext"[^>]*>([\s\S]*?)<\/p>/)[1]);
+          if (own.length >= 2) assert.ok(!exampleNumbers.includes(own.sort().join(' ')), `a check question reuses the example's numbers: ${strip(q).slice(0, 70)}`);
+        }
+        exampleNumbers = [];
+      }
+    }
+  });
+
+
+  // ---- Pilot review rules (30 Nov 2026) ----
+  const challenge = html.split('<h2>Challenge')[1]?.split('</section>')[0] ?? '';
+  const spot = html.split('<h2>Spot the mistake')[1]?.split('</section>')[0] ?? '';
+  const sometimes = html.split('<h2>Always, sometimes or never?')[1]?.split('</section>')[0] ?? '';
+  const textWithoutNb = (s2) => strip(s2.replace(/\{nb:(?:[^{}]|\{[^}]*\})*\}/g, ' '));
+
+  test(`${u.id}: short expressions in a question or a key are written {nb:...} so they never break across lines`, () => {
+    for (const [, inner] of html.matchAll(/<p class="qtext"[^>]*>([\s\S]*?)<\/p>/g)) assert.doesNotMatch(textWithoutNb(inner), /\S (\+|-|\u00d7|\/|=) \S/, `an expression is not wrapped: ${strip(inner).slice(0, 80)}`);
+    for (const [, inner] of html.matchAll(/<div class="key[^"]*">([\s\S]*?)<\/div>/g)) assert.doesNotMatch(textWithoutNb(inner), /\S (\+|-|\u00d7|\/|=) \S/, `an expression is not wrapped: ${strip(inner).slice(0, 80)}`);
+  });
+
+  test(`${u.id}: every worked example says "because"; a key idea is short (75 words or fewer)`, () => {
+    for (const [, block] of html.matchAll(/<div class="worked">([\s\S]*?)<\/ol><\/div>/g)) assert.match(block, /because/i, 'a worked example with no "because"');
+    for (const [, inner] of html.matchAll(/<div class="key">([\s\S]*?)<\/div>/g)) assert.ok(strip(inner).split(/\s+/).filter(Boolean).length <= 75, `a key is too long: ${strip(inner).slice(0, 60)}`);
+  });
+
+  test(`${u.id}: Spot the mistake options are about the same length, so the longest is not the answer`, () => {
+    for (const q of questionsOf(spot)) {
+      const lengths = [...q.split('<ul class="options">')[1].split('</ul>')[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => strip(m[1]).replace(/\s+/g, ' ').trim().length);
+      assert.equal(lengths.length, 3);
+      assert.ok((Math.max(...lengths) - Math.min(...lengths)) / Math.max(...lengths) <= 0.25, `option lengths ${lengths} in: ${strip(q).slice(0, 50)}`);
+    }
+  });
+
+  test(`${u.id}: Always/sometimes/never keeps its fixed order, and not every answer is "Sometimes"`, () => {
+    const answers = [];
+    for (const q of questionsOf(sometimes).filter((x) => x.includes('data-type="mc"'))) {
+      assert.match(q, /data-fixed-order/);
+      const items = [...q.split('<ul class="options">')[1].split('</ul>')[0].matchAll(/<li([^>]*)>([^<]*)<\/li>/g)];
+      assert.deepEqual(items.map((m) => m[2]), ['Always', 'Sometimes', 'Never']);
+      answers.push(items.find((m) => m[1].includes('data-correct'))[2]);
+    }
+    assert.ok(answers.some((a) => a !== 'Sometimes'), `every answer is Sometimes: ${answers}`);
+  });
+
+  test(`${u.id}: the Challenge set carries a Challenge or Problem badge on each question and at least one Problem; Explain it has a "Did you say" list`, () => {
+    for (const q of questionsOf(challenge)) assert.match(q, /<span class="qtag qtag-challenge">(Challenge|Problem)<\/span>/);
+    assert.match(challenge, /qtag-challenge">Problem</, 'no Problem in the Challenge set');
+    assert.match(html, /Write one or two sentences first\. Then open Check my answer\./);
+    assert.match(html, /Did you say&hellip;\?<\/p><ul class="say-list" data-checklist="say-/);
+  });
+
+  test(`${u.id}: links back to KS2 go to live KS2 missions, and every {term:...} word is defined`, () => {
+    for (const [, id] of html.matchAll(/href="\.\.\/ks2\/([a-z0-9-]+)\.html"/g)) assert.ok(ks2Live.has(id), `link to ${id}`);
+    const glossaryIds = new Set(glossary.map((g) => g.id));
+    for (const [, id] of html.matchAll(/\{term:([a-z0-9-]+)/g)) assert.ok(glossaryIds.has(id), `unknown term ${id}`);
+  });
+
+  test(`${u.id}: tone (no "just", "simply", "easy" or "obviously", no exclamation marks, no mascots, no cheering)`, () => {
+    const text = strip(html);
+    assert.doesNotMatch(text, /\b(just|simply|easy|obviously)\b/i);
+    assert.doesNotMatch(text, /\b(Pip|Dot|Captain Count)\b/);
+    assert.doesNotMatch(text, /!/, 'exclamation marks');
+    assert.doesNotMatch(text, /\b(awesome|amazing|fantastic|well done|yay|super)\b/i);
   });
 }
 
@@ -176,4 +317,24 @@ test('the hub lists every unit once, with its title and blurb', () => {
     assert.ok(html.includes(escape(u.blurb)), `${u.id} blurb`);
   }
   assert.equal((html.match(/class="ks3-tag"/g) ?? []).length, 2, 'two whole units carry the GCSE preview tag');
+});
+
+test('the glossary page lists every term, links back to the units that teach it, and is in the sitemap and the search index', () => {
+  const html = readFileSync(new URL('../public/courses/ks3/glossary.html', import.meta.url), 'utf8');
+  for (const g of glossary) assert.ok(html.includes(`id="${g.id}"`), `${g.id} is missing from the glossary page`);
+  assert.match(html, /Taught in:/);
+  assert.match(html, /<meta name="robots"|<h1>The language of KS3 maths<\/h1>/);
+  assert.doesNotMatch(html, /name="robots" content="noindex/);
+  assert.ok(readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8').includes('<loc>https://wrightmaths.uk/courses/ks3/glossary.html</loc>'));
+  // a term link in a unit points at an entry that exists
+  const unit = readFileSync(new URL('../public/courses/ks3/y7-ready.html', import.meta.url), 'utf8');
+  for (const [, id] of unit.matchAll(/href="glossary\.html#([a-z0-9-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `glossary entry ${id}`);
+});
+
+test('a unit page shows its place in the year ("Unit N of 32") and ends with the hub link and a next-unit link', () => {
+  const html = readFileSync(new URL('../public/courses/ks3/y7-ready.html', import.meta.url), 'utf8');
+  assert.match(html, /Year 7 &middot; Number &middot; Unit 1 of 32/);
+  assert.match(html, /<a href="index.html">Back to the KS3 hub<\/a>/);
+  assert.match(html, /Next unit: Algebra: the language/);
+  assert.match(html, /The Warm-up questions below check that base\./);
 });

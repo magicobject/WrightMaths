@@ -249,7 +249,7 @@ export function toSpoken(text) {
     .replace(/…|\.{3}/g, ', ')
     .replace(/\s+([,.;:?!])/g, '$1')
     .replace(/,(\s*,)+/g, ',') // "12, …" would otherwise be "twelve,,"
-    .replace(/\bone pounds\b/g, 'one pound') // £1
+    .replace(/(?<![\w-])one pounds\b/g, 'one pound') // £1, but not "twenty-one pounds"
     .replace(/ o'clock (?=[ap]\.m\.)/g, ' ') // "three p.m.", not "three o'clock p.m."
     .replace(/\s+/g, ' ')
     .trim();

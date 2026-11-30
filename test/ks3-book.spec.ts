@@ -1,6 +1,6 @@
 // The KS3 book (public from the start). Run on its own with `npx playwright test ks3`.
 // The page list is derived from the unit folders, so a unit PR never edits this file (docs/ks3-plan.md section 8).
-// Until a unit is live, the tools are tested on the private /courses/ks3/tools.html page.
+// The tools are tested on the private /courses/ks3/tools.html page, and in use on the live unit pages below.
 import AxeBuilder from '@axe-core/playwright';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,7 +12,7 @@ const ALL = readdirSync(UNITS);
 const LIVE = ALL.filter((id) => existsSync(join(UNITS, id, 'page.html')));
 const YEARS = [7, 8, 9];
 const MINUS = '\u2212';
-const PAGES = ['/courses/ks3/', '/courses/ks3/tools.html', ...LIVE.map((id) => `/courses/ks3/${id}.html`)];
+const PAGES = ['/courses/ks3/', '/courses/ks3/tools.html', '/courses/ks3/glossary.html', ...LIVE.map((id) => `/courses/ks3/${id}.html`)];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 const axe = async (page: import('@playwright/test').Page) =>
@@ -281,7 +281,7 @@ test('a right answer shows a green border and a tick badge, switches Check off, 
   await q.locator('.q-form input').fill('4');
   await q.getByRole('button', { name: 'Check' }).click();
   await expect(q).toHaveClass(/q-correct/);
-  await expect(q.locator('.q-feedback')).toHaveText('Well done. Here is why:');
+  await expect(q.locator('.q-feedback')).toHaveText('Right. Here is why:');
   await expect(q.locator('.btn-check')).toBeDisabled();
   expect(await badge('content')).toContain('Right');
   expect(await q.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('3px');
@@ -335,34 +335,57 @@ test('big screens (1200px and up): bigger text and a taller number line and bigg
   expect(big.tile).toBeGreaterThan(small.tile);
 });
 
-// ---- Unit pages: these run once a unit is live (none yet), mirroring the KS2 checks ----
+// ---- Unit pages: these run on every live unit (the folders with a page.html), mirroring the KS2 checks ----
 test('every live unit hero has a Start button that points at the first lesson section and moves focus there; phones fold the grown-up parts', async ({ page }) => {
-  test.skip(!LIVE.length, 'no live unit yet');
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto(`/courses/ks3/${LIVE[0]}.html`);
-  const start = page.locator('.hero a.ks3-start');
-  await expect(start).toHaveText(/Start the unit/);
-  const firstLesson = await page.locator('main h2').filter({ hasText: /^1\./ }).first().getAttribute('id');
-  await expect(start).toHaveAttribute('href', `#${firstLesson}`);
-  expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  await start.click();
-  await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe(firstLesson);
-  for (const fold of await page.locator('main.ks3 details.ks3-fold').all()) await expect(fold).not.toHaveAttribute('open', '');
-  expect(await axe(page)).toEqual([]);
+  for (const id of LIVE) {
+    await page.goto(`/courses/ks3/${id}.html`);
+    const start = page.locator('.hero a.ks3-start');
+    await expect(start, id).toHaveText(/Start the unit/);
+    const firstLesson = await page.locator('main h2').filter({ hasText: /^1./ }).first().getAttribute('id');
+    await expect(start).toHaveAttribute('href', `#${firstLesson}`);
+    expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await start.click();
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe(firstLesson);
+    for (const fold of await page.locator('main.ks3 details.ks3-fold').all()) await expect(fold).not.toHaveAttribute('open', '');
+    expect(await axe(page), id).toEqual([]);
+  }
 });
 
-test('Voice on/off: a live unit has the hero switch, and it agrees with Reading options', async ({ page }) => {
-  test.skip(!LIVE.length, 'no live unit yet');
-  await page.goto(`/courses/ks3/${LIVE[0]}.html`);
-  const voice = page.locator('.hero .voice-switch');
-  await expect(voice).toHaveText('Voice: on');
-  await voice.click();
-  await expect(voice).toHaveText('Voice: off');
-  await expect(page.locator('.listen').first()).toBeHidden();
+test('Voice on/off: every live unit has the hero switch, and it agrees with Reading options', async ({ page }) => {
+  for (const id of LIVE) {
+    await page.goto(`/courses/ks3/${id}.html`);
+    const voice = page.locator('.hero .voice-switch');
+    await expect(voice, id).toHaveText('Voice: on');
+    await voice.click();
+    await expect(voice).toHaveText('Voice: off');
+    await expect(page.locator('.listen').first()).toBeHidden();
+    await page.evaluate(() => localStorage.clear()); // the switch is remembered, so the next unit starts with the voice on
+  }
+});
+
+test('unit pages: a Calculator question has a calculator button and a Non-calculator question has none', async ({ page }) => {
+  await page.goto('/courses/ks3/y7-ready.html');
+  const tagged = (tag: string) => page.locator('.q').filter({ has: page.locator(`.qtag-calc:text-is("${tag}")`) });
+  expect(await tagged('Calculator').count()).toBeGreaterThan(0);
+  expect(await tagged('Non-calculator').count()).toBeGreaterThan(0);
+  await expect(tagged('Calculator').first().locator('.calc-toggle, button[aria-label*="alculator" i]')).not.toHaveCount(0);
+  await expect(tagged('Non-calculator').first().locator('.calc-toggle, button[aria-label*="alculator" i]')).toHaveCount(0);
+});
+
+test('unit pages: the algebra tiles in y7-algebra-notation show 4x + 1 = 9 with an instruction about counting, and a wrong-answer message shows for a named slip', async ({ page }) => {
+  await page.goto('/courses/ks3/y7-algebra-notation.html');
+  const tiles = page.locator('.manip[data-manip="algebra-tiles"]');
+  await expect(tiles.locator('.manip-help')).toContainText('Count the x tiles');
+  await expect(tiles.locator('.at-left .at-x')).toHaveCount(4);
+  await expect(tiles.locator('.at-left .at-one')).toHaveCount(1);
+  const question = page.locator('.q[data-answers="7n"]');
+  await question.locator('input.q-input').fill('n7');
+  await question.getByRole('button', { name: /check/i }).first().click();
+  await expect(question.locator('.q-feedback')).toContainText('in front of the letter');
 });
 
 test('every KS3 Listen sentence has a recording', async ({ page }) => {
-  test.skip(!LIVE.length, 'no live unit yet');
   const manifest = JSON.parse(readFileSync(join(ROOT, 'public/audio/book/manifest.json'), 'utf8')) as Record<string, string>;
   const missing: string[] = [];
   for (const id of LIVE) {
@@ -527,8 +550,9 @@ test('hub top: one-sentence lead, a legend for the chips, filter chips in strand
   expect((await legend.boundingBox())!.y).toBeLessThan((await page.locator('.ks3-tools-bar').boundingBox())!.y);
   expect(await page.locator('.ks3-filter').allTextContents()).toEqual(['All strands', 'Number', 'Algebra', 'Ratio', 'Geometry', 'Probability', 'Statistics']);
   const total = await page.locator('.ks3-y7 .ks3-card[data-strand="a"]').count();
+  const ready = await page.locator('.ks3-y7 .ks3-card.live[data-strand="a"]').count();
   await page.getByRole('button', { name: 'Algebra', exact: true }).click();
-  await expect(page.locator('#year-7 + .ks3-count')).toHaveText(`0 of ${total} Algebra units ready`);
+  await expect(page.locator('#year-7 + .ks3-count')).toHaveText(`${ready} of ${total} Algebra units ready`);
   await page.getByRole('button', { name: 'All strands' }).click();
   await expect(page.locator('#year-7 + .ks3-count')).toHaveText(/^\d+ of \d+ units ready$/);
 });
@@ -544,4 +568,100 @@ test('hub cards: a bold 20px title, a lighter blurb, and curriculum wording with
   await expect(page.locator('[data-unit="y7-factors-primes"] .ks3-covers')).not.toContainText('incl.');
   await page.getByRole('button', { name: 'Show curriculum wording' }).click();
   await expect(page.getByRole('button', { name: 'Hide curriculum wording' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+// ---- Pilot review fixes (30 Nov 2026) ----
+const wrongOption = async (page: import('@playwright/test').Page, question: string) => {
+  // Click "Always" (never the answer for the first Always/sometimes/never question) and wait for the wrong state.
+  const q = page.locator(question).first();
+  await q.getByRole('button', { name: 'Always', exact: true }).click();
+  await expect(q.locator('.mc-option.is-wrong')).toHaveCount(1);
+  return q;
+};
+
+test('a wrong multiple-choice option is readable in dark mode (no 1.2:1 pink), its label is on its own line, and axe is clean', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/courses/ks3/y7-ready.html');
+  const q = await wrongOption(page, '.q[data-fixed-order]:first-of-type, .q[data-fixed-order]');
+  const option = q.locator('.mc-option.is-wrong');
+  const fill = channels(await option.evaluate((el) => getComputedStyle(el).backgroundColor));
+  expect(contrast(channels(await option.evaluate((el) => getComputedStyle(el).color)), fill)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(channels(await option.evaluate((el) => getComputedStyle(el, '::after').color)), fill)).toBeGreaterThanOrEqual(4.5);
+  expect(await option.evaluate((el) => getComputedStyle(el, '::after').display)).toBe('block');
+  expect(await axe(page)).toEqual([]);
+});
+
+test('on a phone the floating Top button is gone, Start sits straight under the title, and the lead is two short sentences', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/courses/ks3/y7-ready.html');
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  await expect(page.locator('.to-top')).toBeHidden();
+  const h1 = (await page.locator('.hero h1').boundingBox())!;
+  const start = (await page.locator('.hero a.ks3-start').boundingBox())!;
+  const lead = (await page.locator('.hero p.lead').boundingBox())!;
+  expect(start.y).toBeGreaterThan(h1.y);
+  expect(start.y).toBeLessThan(lead.y);
+  expect((await page.locator('.hero p.lead').innerText()).split(/(?<=\.)\s/).length).toBeLessThanOrEqual(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test('short expressions do not break across lines: {nb:...} makes a nowrap span', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/courses/ks3/y7-algebra-notation.html');
+  const spans = page.locator('.qtext .m');
+  expect(await spans.count()).toBeGreaterThan(5);
+  expect(await spans.first().evaluate((el) => getComputedStyle(el).whiteSpace)).toBe('nowrap');
+});
+
+test('a right answer says "Right. Here is why:" on KS3 and the answer keys in the symbol row follow data-keys', async ({ page }) => {
+  await page.goto('/courses/ks3/y7-algebra-notation.html');
+  const q = page.locator('.q[data-answers="7n"]');
+  expect(await q.locator('.sym-btn').allTextContents()).toEqual(['n', 'x', 'y', '+', '-', '/', '^']);
+  await q.locator('input.q-input').fill('7n');
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q.locator('.q-feedback')).toHaveText('Right. Here is why:');
+});
+
+test('Always/sometimes/never keeps its order on every load', async ({ page }) => {
+  for (let i = 0; i < 3; i += 1) {
+    await page.goto('/courses/ks3/y7-ready.html');
+    expect(await page.locator('.q[data-fixed-order]').first().locator('.mc-option').allTextContents()).toEqual(['Always', 'Sometimes', 'Never']);
+  }
+});
+
+test('algebra tiles in count mode show the tiles with no buttons', async ({ page }) => {
+  await page.goto('/courses/ks3/y7-algebra-notation.html');
+  const tiles = page.locator('.manip[data-mode="count"]');
+  await expect(tiles.locator('.manip-help')).toHaveText('Count the x tiles. That number is the coefficient.');
+  await expect(tiles.locator('.at-left .at-x')).toHaveCount(4);
+  await expect(tiles.locator('.manip-btn')).toHaveCount(0);
+});
+
+test('the I can lists are tickable and remembered; "Your five areas" and "Unit complete" read saved answers', async ({ page }) => {
+  await page.goto('/courses/ks3/y7-ready.html');
+  const box = page.locator('.ican input[type="checkbox"]').first();
+  await box.check();
+  await page.reload();
+  await expect(page.locator('.ican input[type="checkbox"]').first()).toBeChecked();
+  const area = page.locator('[data-ks3-areas] li[data-section="1"]');
+  await expect(area.locator('.ks3-area-score')).toHaveText('0 of 4');
+  await expect(area.locator('.ks3-area-back')).toBeVisible();
+  const q = page.locator('.q[data-answers="2045"]');
+  await q.locator('input.q-input').fill('2045');
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(area.locator('.ks3-area-score')).toHaveText('1 of 4');
+  await expect(page.locator('[data-ks3-finish-state]')).toContainText('questions answered so far');
+  expect(await page.locator('.ks3-finish-links a').allTextContents()).toEqual(['Back to the KS3 hub', 'Next unit: Algebra: the language']);
+  await page.evaluate(() => localStorage.clear());
+});
+
+test('the glossary page works without JavaScript: every term link in a unit lands on an entry', async ({ page }) => {
+  await page.goto('/courses/ks3/glossary.html');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  expect(await page.locator('.g-entry').count()).toBeGreaterThanOrEqual(16);
+  await page.goto('/courses/ks3/y7-algebra-notation.html');
+  const target = await page.locator('a.term').first().getAttribute('href');
+  await page.goto(`/courses/ks3/${target}`);
+  await expect(page.locator(`#${target!.split('#')[1]}`)).toBeVisible();
+  expect(await axe(page)).toEqual([]);
 });

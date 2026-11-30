@@ -445,3 +445,24 @@ test('every summary on a phone is a 44px target, and grown-ups wording is plain'
     expect(covers, m).not.toMatch(/KS1|incl\./);
   }
 });
+
+test('a wrong multiple-choice option is readable in dark mode and its label sits on its own line', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/courses/ks2/y6-equations.html');
+  const q = page.locator('.q[data-type="mc"]').first();
+  const options = q.locator('.mc-option');
+  for (let i = 0; i < (await options.count()); i += 1) {
+    await options.nth(i).click();
+    if (await q.locator('.mc-option.is-wrong').count()) break;
+  }
+  const wrong = q.locator('.mc-option.is-wrong');
+  await expect(wrong).toHaveCount(1);
+  const rgb = (css: string) => (css.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+  const lum = ([r, g, b]: number[]) => { const l = (v: number) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * l(r) + 0.7152 * l(g) + 0.0722 * l(b); };
+  const ratio = (a: number[], b: number[]) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+  const fill = rgb(await wrong.evaluate((el) => getComputedStyle(el).backgroundColor));
+  expect(ratio(rgb(await wrong.evaluate((el) => getComputedStyle(el).color)), fill)).toBeGreaterThanOrEqual(4.5);
+  expect(ratio(rgb(await wrong.evaluate((el) => getComputedStyle(el, '::after').color)), fill)).toBeGreaterThanOrEqual(4.5);
+  expect(await wrong.evaluate((el) => getComputedStyle(el, '::after').display)).toBe('block');
+  expect(await axe(page)).toEqual([]);
+});

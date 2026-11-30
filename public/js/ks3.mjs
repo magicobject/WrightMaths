@@ -155,7 +155,8 @@ function algebraTiles(box) {
       button(`${MINUS}x`, 'Take x from both sides', () => both(-1, 0, 'Took an x tile away from both sides.'))),
     group('Divide both sides', ...divisors.map((n) => button(`\u00F7${n}`, `Divide both sides by ${n}`, () => share(n)))),
     button('Start again', 'Start again', () => { sides = structuredClone(start); render('Back to the start.'); }));
-  box.replaceChildren(picture, total, row, out);
+  const counting = box.dataset.mode === 'count';
+  box.replaceChildren(picture, total, ...(counting ? [] : [row]), out);
   render();
 }
 
@@ -321,4 +322,41 @@ if (hub) {
   });
   (hub.querySelector('.ks3-legend') ?? hub.querySelector('.ks3-years'))?.after(make('section', { class: 'ks3-tools-bar' }, filters, toggle));
   apply();
+}
+
+// ---------- unit pages: "Your five areas" and "Unit complete" ----------
+// Both read only this device's saved answers (wm-ks3-v1, written by book.mjs) and re-read them after each right answer.
+// Nothing is stored here and nothing is sent anywhere.
+const unitMain = document.querySelector('main.ks3[data-book-page="topic"]');
+if (unitMain) {
+  const savedDone = () => {
+    try {
+      const data = JSON.parse(window.localStorage.getItem('wm-ks3-v1') ?? 'null');
+      return data && typeof data.done === 'object' && data.done ? data.done : {};
+    } catch { return {}; }
+  };
+  const questionIds = (nodes) => nodes.map((q) => q.dataset.qid).filter(Boolean);
+  const update = () => {
+    const done = savedDone();
+    // "Your five areas": each item names a numbered section (data-section="1"); its check set is the next section on the page.
+    for (const item of unitMain.querySelectorAll('[data-ks3-areas] li[data-section]')) {
+      const heading = unitMain.querySelector(`h2[id^="s-${item.dataset.section}-"]`);
+      const checkSet = heading?.closest('section')?.nextElementSibling;
+      const ids = questionIds([...(checkSet?.querySelectorAll('.q') ?? [])]);
+      if (!ids.length) continue;
+      const right = ids.filter((id) => done[id]).length;
+      item.querySelector('.ks3-area-score').textContent = `${right} of ${ids.length}`;
+      const low = right < ids.length;
+      item.dataset.state = low ? 'low' : 'good';
+      const back = item.querySelector('.ks3-area-back');
+      if (back) back.hidden = !low;
+    }
+    // "Unit complete": every question on the page answered.
+    const all = questionIds([...unitMain.querySelectorAll('.q')]);
+    const answered = all.filter((id) => done[id]).length;
+    const state = unitMain.querySelector('[data-ks3-finish-state]');
+    if (state) state.textContent = answered === all.length && all.length > 0 ? 'Unit complete. You have answered every question.' : `${answered} of ${all.length} questions answered so far.`;
+  };
+  update();
+  unitMain.addEventListener('wm-solved', () => setTimeout(update, 0));
 }
