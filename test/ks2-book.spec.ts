@@ -9,7 +9,10 @@ const ROOT = join(__dirname, '..');
 const MISSIONS = join(ROOT, 'src/book/ks2/missions');
 const ALL = readdirSync(MISSIONS);
 const LIVE = ALL.filter((id) => existsSync(join(MISSIONS, id, 'page.html')));
-const PAGES = ['/courses/ks2/', ...LIVE.map((id) => `/courses/ks2/${id}.html`)];
+const YEARS = [3, 4, 5, 6];
+const ADULT_PAGES = ['parents', 'teachers'].map((name) => `/courses/ks2/${name}.html`);
+const KEY_PAGES = YEARS.map((year) => `/courses/ks2/key/y${year}.html`);
+const PAGES = ['/courses/ks2/', ...ADULT_PAGES, ...KEY_PAGES, ...LIVE.map((id) => `/courses/ks2/${id}.html`)];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 const axe = async (page: import('@playwright/test').Page) =>
@@ -43,6 +46,58 @@ for (const path of PAGES) {
     expect(await axe(page)).toEqual([]);
     await page.setViewportSize({ width: 320, height: 800 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+}
+
+test('the parents and teachers pages are public: in the sitemap, indexable, linked from the hub', async ({ page }) => {
+  const sitemap = readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8');
+  for (const path of ADULT_PAGES) {
+    expect(sitemap, path).toContain(`<loc>https://wrightmaths.uk${path}</loc>`);
+    await page.goto('/courses/ks2/');
+    await expect(page.locator(`a[href="${path.split('/').pop()}"]`).first()).toBeVisible();
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('h1')).toBeVisible();
+    const words = (await page.locator('main').innerText()).match(/(just|simply|easy|obviously)/gi);
+    expect(words, 'banned words').toBeNull();
+    expect(await page.locator('main').innerText(), 'stray entity or token text').not.toMatch(/(ldquo|rdquo|rsquo|&[a-z]+;|{[a-z-]+})/);
+  }
+});
+
+test('the parents page names the real storage keys, and the teachers page links every year key', async ({ page }) => {
+  await page.goto('/courses/ks2/parents.html');
+  const text = await page.locator('main').innerText();
+  for (const name of ['wm-ks2-v1', 'wm-ks2-read', 'online']) expect(text).toContain(name);
+  await page.goto('/courses/ks2/teachers.html');
+  for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}.html"]`)).toHaveCount(1);
+  expect(await page.locator('[data-mission]').count()).toBe(ALL.length);
+  expect(await page.locator('main').innerText()).not.toMatch(/audio-review|recordings/i);
+});
+
+for (const year of YEARS) {
+  test(`Year ${year} answer key: noindex, not in the sitemap, linked only from the teachers page, one row per question`, async ({ page, request }) => {
+    const path = `/courses/ks2/key/y${year}.html`;
+    expect(readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8')).not.toContain('/key/');
+    expect(readFileSync(join(ROOT, 'public/courses/ks2/search-index.json'), 'utf8')).not.toContain('/key/');
+    const yearMissions = LIVE.filter((id) => id.startsWith(`y${year}-`));
+    let expected = 0;
+    for (const id of yearMissions) {
+      await page.goto(`/courses/ks2/${id}.html`);
+      const count = await page.locator('.q').count();
+      expected += count;
+      await expect(page.locator(`a[href*="key/"]`), `${id} must not link to a key`).toHaveCount(0);
+    }
+    const foreign: string[] = [];
+    page.on('request', (r) => { if (!r.url().startsWith('http://localhost') && !r.url().startsWith('data:')) foreign.push(r.url()); });
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect(foreign).toEqual([]);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex, nofollow/);
+    await expect(page.locator('[data-key-mission]')).toHaveCount(yearMissions.length);
+    await expect(page.locator('tbody tr')).toHaveCount(expected);
+    expect(expected).toBeGreaterThan(yearMissions.length * 10);
+    for (const row of await page.locator('tbody tr').all()) expect((await row.locator('td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
+    expect((await request.get('/courses/ks2/teachers.html')).ok()).toBe(true);
   });
 }
 

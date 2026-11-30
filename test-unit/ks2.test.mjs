@@ -107,3 +107,12 @@ for (const m of live) {
     assert.doesNotMatch(strip(html), /\b(just|simply|easy|obviously)\b/i);
   });
 }
+
+test('the teachers page coverage tables list every mission once, each with its curriculum wording', () => {
+  const html = readFileSync(new URL('../public/courses/ks2/teachers.html', import.meta.url), 'utf8');
+  const rows = [...html.matchAll(/<tr data-mission="([^"]+)">/g)].map((m) => m[1]);
+  assert.equal(rows.length, missions.length);
+  assert.deepEqual([...rows].sort(), missions.map((m) => m.id).sort());
+  assert.equal(new Set(rows).size, rows.length, 'a mission is listed twice');
+  for (const m of missions) assert.ok(html.includes(m.covers.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')), `${m.id} covers wording`);
+});
