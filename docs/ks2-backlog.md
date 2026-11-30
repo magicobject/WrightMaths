@@ -13,7 +13,7 @@ Work top to bottom. Tick when merged. Plan: [ks2-plan.md](ks2-plan.md).
 6. [x] Manipulatives core in `public/js/ks2.mjs`: place-value blocks (with exchange), number line slider, counters, fraction bar, bar model. Buttons and keyboard only, said in words. Specs cover blocks and number line; counters and fraction bar get specs with their first mission.
 7. [x] Big number pad under every typed answer (drag answers: not yet, see 7a).
 7a. [ ] Drag-and-drop answer type (with a button alternative).
-8. [ ] Pilot: Year 3 Number. **y3-place-value is live** (maths-checked, UX-reviewed, dark mode fixed by flipping book.css tokens inside `.ks2`). Still to do: y3-counting, y3-compare-order, y3-npv-problems, y3-ready; audio recorded.
+8. [ ] Pilot: Year 3 Number. **All five missions live** (y3-ready, y3-place-value, y3-counting, y3-compare-order, y3-npv-problems; each maths-checked by a second agent). Still to do: audio recorded.
 8a. [ ] UX review leftovers (30 Nov 2026): put "Before you start", "Words you need" and the print/checklist buttons in collapsed `<details>` on phones, with a "Start" button in the hero; hide the prerequisite box when its mission is not live; Check on the same row as the answer and a bigger "Give me a clue"; 44px inline links and a whole-card link on the hub; child-friendly one-liners on hub cards (curriculum wording in a teacher view); a one-line instruction on each tool; "Big screen" sizes for classrooms (blocks 72px at ≥1200px); a visible success state on Check (reduced-motion safe).
 9. [ ] Fix pilot findings; write `docs/ks2-authoring.md`.
 10. [ ] Roll out Y3 remaining strands.
