@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 4,
+  strand: "npv",
+  title: "Roman numerals to 100",
+  covers: "read Roman numerals to 100 (I to C); how the system changed (zero, place value; non-statutory guidance)",
+  needs: ["y4-place-value"],
+};

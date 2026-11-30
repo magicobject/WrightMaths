@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 3,
+  strand: "as",
+  title: "Add or subtract? Word problems",
+  covers: "missing-number problems, number facts, place value, harder addition and subtraction",
+  needs: ["y3-estimate-check"],
+};

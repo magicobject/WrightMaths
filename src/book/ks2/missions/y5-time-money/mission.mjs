@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 5,
+  strand: "ms",
+  title: "Measure problems",
+  covers: "all four operations with measures and money, using decimal notation and scaling; converting between units of time",
+  needs: ["y5-decimals-add-sub","y5-convert-units","y4-time"],
+};

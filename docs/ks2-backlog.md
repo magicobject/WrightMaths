@@ -5,8 +5,10 @@ Work top to bottom. Tick when merged. Plan: [ks2-plan.md](ks2-plan.md).
 ## Todo
 2. [x] `docs/ks2-syllabus.md`: 115 missions with `needs`, checked by a second agent (30 Nov 2026).
 3. [ ] Design (draft in `docs/ks2-design.md`; ux-designer review once a mission page exists): characters, year colours (WCAG AA computed), mission page mock at 320px and desktop, light/dark; ux-designer review.
-4. [ ] Engine: `scripts/build-ks2.mjs`, mission folders with derived lists (no shared arrays), per-term glossary files, page shell, `public/css/ks2.css`, `wm-ks2-v1` progress, **public** hub at `/courses/ks2/` with every mission as a placeholder, in sitemap, linked from Books. Audio on/off switch.
-5. [ ] Tests from day one: Node unit tests for data (minimums, MC rules, answer-in-solution); `ks2` Playwright project with fast/full tiers, 4 workers locally, build-once; no third-party requests; axe all states; 320px fit.
+4. [x] Engine: `scripts/build-ks2.mjs`, `src/book/ks2/load.mjs` (missions and glossary derived from folders), 115 mission folders, `public/css/ks2.css`, `wm-ks2-v1` progress (via `data-book-id`), public hub at `/courses/ks2/` with every mission as a placeholder, in sitemap, linked from Courses.
+4a. [ ] Audio on/off switch in the header (with the first recorded mission, item 8). Pages are `data-audio="off"` until then.
+5. [x] First tests: `test-unit/ks2.test.mjs` (graph, years, strands, glossary) and `test/ks2-book.spec.ts` (public, every mission shown, no third-party requests, axe light and dark, 320px), page list derived from folders; local workers capped at 4.
+5b. [ ] With the first live mission: page minimums, MC rules and answer-in-solution as Node unit tests; axe in open states; build-once in `npm test`.
 5a. [ ] Recordings review page for KS2 (noindex), listing every clip with its text.
 6. [ ] Manipulatives core: counters, base-10 blocks, place-value chart, number line, fraction bar, bar model. Keyboard + screen-reader operable, each with a spec.
 7. [ ] Tap/drag answer types and big number pad.

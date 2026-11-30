@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 5,
+  strand: "gs",
+  title: "3D shapes and regular polygons",
+  covers: "identify 3D shapes from 2D representations; regular vs irregular polygons; rectangle properties",
+  needs: ["y4-shapes"],
+};

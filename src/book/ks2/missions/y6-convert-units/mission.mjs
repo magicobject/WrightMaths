@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 6,
+  strand: "ms",
+  title: "Converting measures",
+  covers: "convert between standard units to 3 dp; miles ↔ km",
+  needs: ["y5-convert-units","y6-decimals"],
+};
