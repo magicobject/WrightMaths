@@ -5,4 +5,6 @@ export const MISSION = {
   title: "The mean",
   covers: "calculate and interpret the mean as an average",
   needs: ["y6-mental"],
+  words: ["mean", "average", "data", "bar-chart", "divide"],
+  flip: "Start with the mean and work back to the total: a mean of 12 for 3 numbers means a total of 36.",
 };

@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Simplify, compare and order fractions",
   covers: "common factors to simplify; common multiples to express with the same denominator; compare and order including > 1",
   needs: ["y5-fractions-compare","y6-factors-multiples"],
+  words: ["fraction","numerator","denominator","equivalent-fraction","common-factor","multiple","simplify","common-denominator"],
+  flip: "Start with a simple fraction and build it up: multiply the top and bottom by the same number to make an equivalent fraction.",
 };

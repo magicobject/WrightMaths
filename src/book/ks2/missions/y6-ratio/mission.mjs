@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Ratio",
   covers: "relative sizes using integer multiplication and division facts; unequal sharing and grouping",
   needs: ["y6-fractions-simplify","y5-md-problems"],
+  words: ["ratio", "proportion", "common-factor", "multiple", "fraction"],
+  flip: "Start with one share and work back to the total: if the ratio is 2 : 3 and the smaller share is 14, the total is 35.",
 };

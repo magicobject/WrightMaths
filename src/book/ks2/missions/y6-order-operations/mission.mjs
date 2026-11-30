@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Order of operations",
   covers: "use knowledge of the order of operations, brackets",
   needs: ["y6-mental"],
+  words: ["order-of-operations", "brackets", "multiply", "divide"],
+  flip: "Start with the answer and find the missing piece: 12 minus 5 times 2 is 2, so the sign must be minus.",
 };

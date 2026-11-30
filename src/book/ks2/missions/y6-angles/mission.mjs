@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Missing angles",
   covers: "compare and classify shapes by properties and sizes; angles in triangles, quadrilaterals and regular polygons; vertically opposite angles",
   needs: ["y5-angle-facts","y5-shapes"],
+  words: ["angle","degree","right-angle","isosceles-triangle","quadrilateral","polygon","regular-polygon","vertically-opposite"],
+  flip: "Start with the total and work back to the shape: angles that add up to 720 make 4 triangles, so the shape has 6 sides.",
 };

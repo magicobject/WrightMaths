@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Measure problems",
   covers: "calculation, conversion of units of measure, decimals to 3 dp",
   needs: ["y6-convert-units"],
+  words: ["convert", "metric", "mile", "kilometre", "kilogram", "litre", "millilitre"],
+  flip: "Start with the total and split it up: 1.5 litres shared into 3 bottles is 0.5 litres each.",
 };

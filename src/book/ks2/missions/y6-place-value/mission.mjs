@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Up to ten million",
   covers: "read, write, order, compare to 10,000,000; round any whole number",
   needs: ["y5-rounding"],
+  words: ["digit","place-value","million","ten-million","partition","order","round"],
+  flip: "Start with the rounded number and ask what it could have been: a number that rounds to 5,000,000 to the nearest million is at least 4,500,000.",
 };

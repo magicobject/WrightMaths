@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Fractions, decimals and percentages",
   covers: "associate a fraction with division; decimal equivalents of fractions (e.g. 0.375 = ⅜); equivalence between FDP in different contexts",
   needs: ["y5-percentages","y6-fractions-simplify","y5-short-div"],
+  words: ["fraction","decimal","percent","equivalent-fraction","numerator","denominator","simplify","hundredth"],
+  flip: "Start with a decimal and write it as a fraction: read it as tenths or hundredths, then simplify.",
 };

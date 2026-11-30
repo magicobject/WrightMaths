@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Linear sequences",
   covers: "generate and describe linear number sequences",
   needs: ["y6-formulae"],
+  words: ["sequence","term","term-to-term-rule","position-to-term-rule","formula","negative-number"],
+  flip: "Work back from a later term: if a sequence goes up in 6s and its fourth term is 25, take away three 6s to get the first term, 7.",
 };

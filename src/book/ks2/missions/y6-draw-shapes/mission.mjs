@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Draw and build shapes",
   covers: "draw 2D shapes with given dimensions and angles; recognise, describe and build 3D shapes incl. nets",
   needs: ["y5-shapes","y5-angles-measure"],
+  words: ["protractor","parallelogram","face","edge","vertex","cube","prism","pyramid","net"],
+  flip: "Unfold a solid and say what its net is made of: a triangular prism opens out into 2 triangles and 3 rectangles.",
 };

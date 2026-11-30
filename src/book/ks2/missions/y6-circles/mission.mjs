@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Circles",
   covers: "parts of a circle: centre, radius, diameter, circumference; diameter = 2 × radius",
   needs: ["y5-shapes"],
+  words: ["circle","centre","radius","diameter","circumference"],
+  flip: "Start with the length of the row and work back to one circle: 2 touching circles in a row 16 cm long are 8 cm across each.",
 };
