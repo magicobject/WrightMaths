@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Multiply and divide problems",
   covers: "distributive law, integer scaling, harder correspondence problems",
   needs: ["y4-short-mult"],
+  words: ["multiply","divide","partition","product","inverse"],
+  flip: "Start with the answer and find the missing number: if 6 x ? = 84, split 84 into 60 and 24 and divide each by 6.",
 };

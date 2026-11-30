@@ -4,5 +4,7 @@ export const MISSION = {
   strand: "gs",
   title: "Triangles and quadrilaterals",
   covers: "compare and classify geometric shapes by properties and size",
-  needs: ["y4-angles","y3-lines"],
+  needs: ["y4-angles", "y3-lines"],
+  words: ["polygon", "parallel", "perimeter", "equilateral-triangle", "isosceles-triangle", "scalene-triangle", "quadrilateral", "parallelogram", "rhombus", "trapezium"],
+  flip: "Start with the clues and find the shape: 3 equal sides and a perimeter of 15 cm means each side is 5 cm.",
 };

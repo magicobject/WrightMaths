@@ -5,4 +5,6 @@ export const MISSION = {
   title: "All the times tables to 12 × 12",
   covers: "recall multiplication and division facts to 12 × 12",
   needs: ["y3-tables-3-4-8","y4-counting"],
+  words: ["multiply","divide","times-table","multiple","inverse"],
+  flip: "Start with the answer and find the missing number: if ? x 6 = 36, ask how many 6s make 36.",
 };

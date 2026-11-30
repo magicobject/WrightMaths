@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Coordinates",
   covers: "describe positions on a 2D grid (first quadrant); plot points and draw polygons",
   needs: ["y3-lines"],
+  words: ["coordinates", "origin", "axis", "horizontal", "vertical", "polygon", "vertex"],
+  flip: "Start with the coordinates and find the point: (8, 5) is 8 squares across and 5 up.",
 };

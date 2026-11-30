@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Column methods with 4 digits",
   covers: "add and subtract up to 4 digits; estimate and inverse; two-step problems",
   needs: ["y3-add-sub-problems","y4-place-value"],
+  words: ["column-method","digit","place-value","exchange","estimate","inverse"],
+  flip: "Start with the answer and find the missing number: if ? + 1368 = 3843, take 1368 away from 3843.",
 };
