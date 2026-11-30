@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Why the angles in a triangle add up to 180 degrees",
   needs: ["y7-angles-basic"],
   leadsTo: ["shapes-angles"],
-  words: [],
+  words: ["equilateral-triangle","isosceles-triangle","scalene-triangle","right-angled-triangle","quadrilateral","diagonal","parallelogram","rhombus","kite","trapezium"],
+  flip: "Start with the total and work back: if two angles of a triangle add up to 110 degrees, the third angle is what is left of 180, which is 70 degrees.",
 };

@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Add, subtract, multiply and divide below zero",
   needs: ["y7-place-value-decimals","y7-written-methods"],
   leadsTo: ["negative-numbers"],
-  words: [],
+  words: ["negative-number","integer"],
+  flip: "Start with the answer and find the number it came from: if a number times 4 gives minus 20, the number is minus 20 divided by 4, which is minus 5.",
 };

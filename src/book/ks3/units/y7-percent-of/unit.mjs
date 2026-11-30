@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Work out 15% of 80 with and without a calculator",
   needs: ["y7-fdp","y6-percentages"],
   leadsTo: ["percentages"],
-  words: [],
+  words: ["percent"],
+  flip: "Start with the part and find the whole: if 10% of an amount is 7, the whole amount is ten times 7, which is 70.",
 };

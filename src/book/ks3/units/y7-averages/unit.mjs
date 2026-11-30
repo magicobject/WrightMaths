@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Which average is fair to use, and what an outlier does",
   needs: ["y6-mean","y7-written-methods"],
   leadsTo: ["averages"],
-  words: [],
+  words: ["average","mean","median","mode","range","outlier"],
+  flip: "Start with the average and work back to a value: if the mean of three numbers is 9 and two of them are 7 and 8, the total is 27 and the third number is 12.",
 };

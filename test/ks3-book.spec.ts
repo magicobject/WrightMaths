@@ -336,9 +336,10 @@ test('big screens (1200px and up): bigger text and a taller number line and bigg
 });
 
 // ---- Unit pages: these run on every live unit (the folders with a page.html), mirroring the KS2 checks ----
-test('every live unit hero has a Start button that points at the first lesson section and moves focus there; phones fold the grown-up parts', async ({ page }) => {
+// One test per unit (not one loop over all of them), so the run time doesn't grow past the timeout as units go live.
+for (const id of LIVE) test(`${id}: the hero has a Start button that points at the first lesson section and moves focus there; phones fold the grown-up parts`, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  for (const id of LIVE) {
+  {
     await page.goto(`/courses/ks3/${id}.html`);
     const start = page.locator('.hero a.ks3-start');
     await expect(start, id).toHaveText(/Start the unit/);
@@ -352,8 +353,8 @@ test('every live unit hero has a Start button that points at the first lesson se
   }
 });
 
-test('Voice on/off: every live unit has the hero switch, and it agrees with Reading options', async ({ page }) => {
-  for (const id of LIVE) {
+for (const id of LIVE) test(`${id}: Voice on/off has the hero switch, and it agrees with Reading options`, async ({ page }) => {
+  {
     await page.goto(`/courses/ks3/${id}.html`);
     const voice = page.locator('.hero .voice-switch');
     await expect(voice, id).toHaveText('Voice: on');
@@ -651,7 +652,10 @@ test('the I can lists are tickable and remembered; "Your five areas" and "Unit c
   await q.getByRole('button', { name: 'Check' }).click();
   await expect(area.locator('.ks3-area-score')).toHaveText('1 of 4');
   await expect(page.locator('[data-ks3-finish-state]')).toContainText('questions answered so far');
-  expect(await page.locator('.ks3-finish-links a').allTextContents()).toEqual(['Back to the KS3 hub', 'Next unit: Algebra: the language']);
+  // The next unit depends on which units are live, so only its shape is fixed here (the unit test checks it names a live unit).
+  const finishLinks = await page.locator('.ks3-finish-links a').allTextContents();
+  expect(finishLinks[0]).toBe('Back to the KS3 hub');
+  expect(finishLinks[1]).toMatch(/^Next unit: .+/);
   await page.evaluate(() => localStorage.clear());
 });
 

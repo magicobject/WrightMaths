@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Describe any point on a grid, even with negative numbers",
   needs: ["y7-place-value-decimals","y6-coordinates"],
   leadsTo: ["coordinates-graphs"],
-  words: [],
+  words: ["coordinates","origin","quadrant","midpoint"],
+  flip: "Going forwards, a rule or two ends give you a point. Backwards, you start with the point and work out the rule or the other end: if the midpoint and one end are known, make the same move again to reach the other end.",
 };

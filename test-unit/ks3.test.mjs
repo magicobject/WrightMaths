@@ -115,7 +115,10 @@ test('a KS2 mission a unit needs shows in "Before you start" as a link into the 
   const graph = await buildUnitGraph(units);
   assert.equal(renderLivePrereqs(graph, 'y7-ready').includes('<a href="../ks2/y6-ready-secondary.html">'), true);
   assert.match(renderLivePrereqs(graph, 'y7-place-value-decimals'), /<a href="\.\.\/ks2\/y6-decimals\.html">/, 'its KS2 prerequisites are live, so they are listed');
-  assert.equal(renderLivePrereqs(graph, 'y7-rounding-estimating'), '', 'it needs only a KS3 unit that is not live yet, so the box is left out');
+  // A unit whose needs are all KS3 units that are not live yet shows no box. Derived, so it never goes stale as units go live.
+  const isLive = (id) => units.find((u) => u.id === id)?.status === 'live';
+  const waiting = units.find((u) => u.needs.length && u.needs.every((n) => /^y[789]-/.test(n) && !isLive(n)));
+  if (waiting) assert.equal(renderLivePrereqs(graph, waiting.id), '', `${waiting.id} needs only KS3 units that are not live yet, so the box is left out`);
 });
 
 test('the Start button goes after the lead paragraph and points at the first lesson section', () => {
@@ -210,6 +213,15 @@ for (const u of live) {
     }
   });
 
+  test(`${u.id}: a typed question about significant figures or decimal places is exact mode and rejects the answer with a zero added`, () => {
+    for (const q of typed) {
+      if (!/significant figure|decimal place/i.test(q.match(/<p class="qtext"[^>]*>([\s\S]*?)<\/p>/)[1])) continue;
+      const keys = keysOf(q);
+      assert.equal(attrOf(q, 'data-mode'), 'exact', `rounding question must use data-mode exact: ${strip(q).slice(0, 60)}`);
+      for (const key of keys.filter((k) => /^\d*\.?\d+$/.test(k))) assert.ok(!matches(`${key}0`, keys, 'exact'), `${key}0 is accepted for ${keys}`);
+    }
+  });
+
   test(`${u.id}: the real answer checker accepts every listed answer (also typed as "x = ...") and rejects every wrong-answer value`, () => {
     for (const q of typed) {
       const keys = keysOf(q);
@@ -219,6 +231,16 @@ for (const u of live) {
         if (/^-?[0-9.]+$/.test(key)) assert.ok(matches(`x = ${key}`, keys, mode), `x = ${key} is not accepted`);
       }
       for (const [, list] of q.matchAll(/data-if="([^"]+)"/g)) for (const wrong of splitList(decode(list))) assert.ok(!matches(wrong, keys, mode), `the checker accepts the wrong answer ${wrong} for ${keys}`);
+    }
+  });
+
+  test(`${u.id}: a question that says "as a percentage" or "as a decimal" rejects the form it shows`, () => {
+    for (const q of typed) {
+      const qtext = q.match(/<p class="qtext"[^>]*>([\s\S]*?)<\/p>/)[1];
+      const plain = decode(qtext.replace(/\{frac:([^}]*)\}/g, '$1').replace(/<[^>]+>/g, ' '));
+      const shown = /\bWrite (.+?) as an? (?:percentage|decimal)\b/.exec(plain)?.[1].trim();
+      if (!shown || /[a-z]/i.test(shown)) continue;
+      assert.ok(!matches(shown, keysOf(q), attrOf(q, 'data-mode')), `the question's own form ${shown} is accepted for ${keysOf(q)}`);
     }
   });
 
@@ -262,7 +284,7 @@ for (const u of live) {
 
   test(`${u.id}: every worked example says "because"; a key idea is short (75 words or fewer)`, () => {
     for (const [, block] of html.matchAll(/<div class="worked">([\s\S]*?)<\/ol><\/div>/g)) assert.match(block, /because/i, 'a worked example with no "because"');
-    for (const [, inner] of html.matchAll(/<div class="key">([\s\S]*?)<\/div>/g)) assert.ok(strip(inner).split(/\s+/).filter(Boolean).length <= 75, `a key is too long: ${strip(inner).slice(0, 60)}`);
+    for (const [, inner] of html.matchAll(/<div class="key"(?:\s[^>]*)?>([\s\S]*?)<\/div>/g)) assert.ok(strip(inner).split(/\s+/).filter(Boolean).length <= 75, `a key is too long: ${strip(inner).slice(0, 60)}`);
   });
 
   test(`${u.id}: Spot the mistake options are about the same length, so the longest is not the answer`, () => {
@@ -282,6 +304,10 @@ for (const u of live) {
       answers.push(items.find((m) => m[1].includes('data-correct'))[2]);
     }
     assert.ok(answers.some((a) => a !== 'Sometimes'), `every answer is Sometimes: ${answers}`);
+  });
+
+  test(`${u.id}: every list item is opened and closed once (equal counts of <li and </li>)`, () => {
+    assert.equal((html.match(/<li[\s>]/g) ?? []).length, (html.match(/<\/li>/g) ?? []).length);
   });
 
   test(`${u.id}: the Challenge set carries a Challenge or Problem badge on each question and at least one Problem; Explain it has a "Did you say" list`, () => {
@@ -335,6 +361,9 @@ test('a unit page shows its place in the year ("Unit N of 32") and ends with the
   const html = readFileSync(new URL('../public/courses/ks3/y7-ready.html', import.meta.url), 'utf8');
   assert.match(html, /Year 7 &middot; Number &middot; Unit 1 of 32/);
   assert.match(html, /<a href="index.html">Back to the KS3 hub<\/a>/);
-  assert.match(html, /Next unit: Algebra: the language/);
+  // The next unit is a live unit's title (derived from the folders, so it changes as units go live).
+  const next = html.match(/Next unit: ([^<]+)/);
+  assert.ok(next, 'a next-unit link');
+  assert.ok(units.some((u) => u.status === 'live' && u.id !== 'y7-ready' && next[1].trim() === u.title.replace(/&amp;/g, '&')), `"${next[1]}" is a live unit`);
   assert.match(html, /The Warm-up questions below check that base\./);
 });
