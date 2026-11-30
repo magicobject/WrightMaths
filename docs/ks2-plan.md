@@ -1,6 +1,6 @@
 # Key Stage 2 Maths Book: plan (draft 1, 30 Nov 2026)
 
-Status: **draft, waiting on Greg's answers** (section 12). Backlog: [ks2-backlog.md](ks2-backlog.md).
+Status: **agreed** (Greg's answers in section 12). Backlog: [ks2-backlog.md](ks2-backlog.md).
 
 ## 1. Aim
 A bright, playful, interactive online maths book for ages 7 to 11 (Years 3 to 6, National Curriculum KS2), ending ready for the Year 6 SATs and for the GCSE book's base layer. Same engine and rules as the GCSE book; friendlier on top.
@@ -37,8 +37,17 @@ Topic pyramid (`needs`, derived layers, build fails on cycles/unknowns) · singl
 ## 6. Coverage
 National Curriculum KS2 by year and strand: Number & place value, Addition & subtraction, Multiplication & division, Fractions (incl. decimals & percentages from Y4/Y5), Measurement (money, time, length, mass, capacity, area, perimeter, volume), Geometry: shape, Geometry: position & direction, Statistics, and Y6 Ratio & proportion and Algebra. Roughly 60–70 missions-topics. Detailed list goes in `docs/ks2-syllabus.md` (backlog item 2), checked against the DfE programme of study by a second agent.
 
-## 7. Lessons from the A-level testing (to fill in)
-Waiting on Greg's paste of the Book 1 review and progress notes. Already known from repo history and specs, built in from day one rather than retrofitted:
+## 7. Lessons from the A-level testing
+From the Book 1 review (Greg, 30 Nov 2026): the laptop was overloaded by the Stop hook running the whole suite after most replies, parallel suites across ~80 worktrees each with 8 browsers, `npm test` building twice, axe at 53% of test time, two brute-force modulus tests (~21 CPU-minutes), and timeouts tuned for an idle machine. Shared one-line lists (`FIGURES_CHECKED`, `alevel-pages.ts`, neighbouring `topics.mjs` rows) caused merge conflicts on every topic PR. So KS2 is built this way from the start:
+- **A topic PR touches no shared file.** Each mission is one folder (`src/book/ks2/missions/<id>/`: `mission.mjs` metadata + `page.html` + `figures.mjs`). The topic list, page list, figure list and "live" status are all **derived** by globbing those folders. No hand-kept arrays, no `status` edits in a shared file. Glossary terms too: one file per term (`src/book/ks2/glossary/<id>.mjs`).
+- **KS2 is its own Playwright project** (`--project=ks2`), with a fast and a full tier. Fast (default while working): structure lints + one smoke page per year, axe on a changed-pages sample. Full (before merge, in CI): every page, every axe state. Data-level checks (answers, ladders, counts) are plain Node unit tests on the source, not browser tests.
+- **Build once.** Tests reuse an existing build when sources are unchanged (hash check); no double build.
+- **Cap workers at 4 locally**, unlimited in CI. One suite at a time locally; agents don't run the full suite, CI does.
+- **No brute-force tests**; property checks use a fixed small sample.
+- **Timeouts with headroom** and expect-polling, not fixed waits; a test that only fails under load is treated as a test bug.
+- **Few worktrees**: at most 3 KS2 worktrees alive; removed after merge.
+
+Already known from repo history and specs, also built in from day one:
 - Lint at build time, not in review: `data-why` format, MC option counts, attribute-safe text, answers present in their own solution, figure `desc` not giving the answer.
 - Figures **generated** from data (like `figure-lib.mjs`) so a picture can't disagree with its question.
 - MC button text must be words (axe `label-content-name-mismatch`).
@@ -47,7 +56,7 @@ Waiting on Greg's paste of the Book 1 review and progress notes. Already known f
 - One topic per PR, maths check by a different agent each time, small PRs to avoid merge conflicts (no build numbers in committed files).
 
 ## 8. Architecture
-`src/book/ks2/topics.mjs`, `glossary.mjs`, `figures/`, `manipulatives/` (one hand-written ES module each, keyboard and screen-reader operable, tested); pages in `src/pages/courses/ks2/`; `public/css/ks2.css`; tests `test/ks2-*.spec.ts` with `test/support/ks2-pages.ts`. Reuses `book-answer.mjs`, clue ladder, glossary pop-up, search and Listen.
+`src/book/ks2/missions/<id>/` (one folder per mission, see §7), `src/book/ks2/glossary/<id>.mjs`, `src/book/ks2/manipulatives/` (one hand-written ES module each, keyboard and screen-reader operable, tested); pages in `src/pages/courses/ks2/`; `public/css/ks2.css`; tests `test/ks2-*.spec.ts` with `test/support/ks2-pages.ts`. Reuses `book-answer.mjs`, clue ladder, glossary pop-up, search and Listen.
 
 ## 9. Safeguarding and data
 Children under 13: nothing leaves the device. No accounts, analytics, embeds, fonts or CDN. Stickers and progress live in localStorage only. Any future feature that sends data goes through `security-architect` and `security-engineer` first.
@@ -63,4 +72,12 @@ Children under 13: nothing leaves the device. No accounts, analytics, embeds, fo
 Recommend **Opus 5.5 at high effort** for this session (design, engine, lints, reviews). Writing missions in parallel: **developer agents on Sonnet 5.5, medium effort**, each on a disjoint set of pages in its own worktree; maths checks by a **different** agent (Opus, high) every time.
 
 ## 12. Questions for Greg
-See the message in the session of 30 Nov 2026; answers get recorded here.
+Answered by Greg, 30 Nov 2026:
+1. A-level test problems: recorded in §7.
+2. Same repo and wrightmaths.uk domain: yes.
+3. Characters: Claude's choice for now.
+4. Recorded voice on everything, with an **audio on/off switch** (classrooms), same voice set-up and rules as GCSE, plus a **recordings review page** listing every clip for Greg's feedback (noindex).
+5. Scope is the whole of KS2; release in stages; can go live **with placeholders** from the start.
+6. Rewards as proposed (stickers, map, gentle confetti; no streaks, timers, leaderboards; optional timed times-tables mode, off by default).
+7. Audience: both children at home and teachers in class.
+8. **Public from the start** (indexable, in the sitemap, linked from Books). Answer keys and the recordings review stay noindex.
