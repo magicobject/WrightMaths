@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Times or divide? Word problems",
   covers: "missing numbers, integer scaling, correspondence (n objects connected to m)",
   needs: ["y3-divide"],
+  words: ["multiply", "divide", "inverse"],
+  flip: "Start with the total and work backwards to find how many groups, or how many in each group.",
 };

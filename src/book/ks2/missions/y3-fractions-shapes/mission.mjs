@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Fractions of a shape",
   covers: "unit and non-unit fractions as parts of a whole and as numbers on a number line; recognise and show",
   needs: ["y3-ready"],
+  words: ["fraction","whole","numerator","denominator","unit-fraction","non-unit-fraction"],
+  flip: "Start with the fraction and make the picture: 3/8 means cut the whole into 8 equal parts and shade 3.",
 };

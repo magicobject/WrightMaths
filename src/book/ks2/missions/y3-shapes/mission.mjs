@@ -5,4 +5,6 @@ export const MISSION = {
   title: "2D and 3D shapes",
   covers: "draw 2D shapes; make 3D shapes with modelling materials; recognise in different orientations",
   needs: ["y3-ready"],
+  words: ["polygon","vertex","edge","prism"],
+  flip: "Start with the parts and name the shape: a flat shape with 6 sides is a hexagon.",
 };
