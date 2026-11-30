@@ -2,7 +2,7 @@
 // Plain Node tests, no browser: data checks belong here, not in Playwright (docs/ks2-plan.md section 7).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadMissions, loadGlossary, STRANDS, YEARS } from '../src/book/ks2/load.mjs';
+import { loadMissions, loadGlossary, graphForLivePrereqs, KID_MAX, STRANDS, YEARS } from '../src/book/ks2/load.mjs';
 import { buildGraph } from '../scripts/book-lib.mjs';
 
 const missions = await loadMissions();
@@ -27,6 +27,27 @@ test('every mission says what it covers and uses a known strand', () => {
     assert.ok(m.covers && m.covers.length > 10, `${m.id} covers`);
     assert.ok(STRANDS[m.strand], `${m.id} strand`);
   }
+});
+
+test('every mission has a child-friendly hub line, short, and different from its curriculum wording', () => {
+  for (const m of missions) {
+    assert.ok(typeof m.kid === 'string' && m.kid.length >= 10 && m.kid.length <= KID_MAX, `${m.id} kid: ${m.kid}`);
+    assert.notEqual(m.kid, m.covers, `${m.id} kid repeats covers`);
+  }
+});
+
+test('the prerequisite box leaves out missions that are not live, and disappears when none is live', () => {
+  const topic = (id, needs, status) => ({ id, needs, status, unlocks: [], layer: 0 });
+  const graph = new Map([
+    ['base', topic('base', [], 'live')],
+    ['soon', topic('soon', [], 'planned')],
+    ['both', topic('both', ['base', 'soon'], 'live')],
+    ['none', topic('none', ['soon'], 'live')],
+  ]);
+  assert.deepEqual(graphForLivePrereqs(graph, 'both').get('both').needs, ['base']);
+  assert.equal(graphForLivePrereqs(graph, 'none'), null);
+  assert.deepEqual(graphForLivePrereqs(graph, 'base').get('base').needs, []);
+  assert.deepEqual(graph.get('both').needs, ['base', 'soon'], 'the real graph is not changed');
 });
 
 test('every glossary term is unique, and every mission word is in the glossary', () => {

@@ -4,6 +4,7 @@ export const MISSION = {
   strand: "md",
   title: "Short division",
   covers: "up to 4 digits ÷ 1 digit, remainders interpreted in context",
+  kid: "Learn to divide big numbers on paper",
   needs: ["y4-md-problems"],
   words: ["short-division", "remainder", "divide", "multiple", "inverse", "estimate"],
   flip: "Start with the answer and find the number you began with: multiply the answer by the divisor, then add the remainder.",

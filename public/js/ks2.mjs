@@ -85,12 +85,12 @@ function numberLine(box) {
   let value = Math.min(max, Math.max(min, num(box.dataset.value, min)));
   const W = 600, pad = 30, y = 50;
   const x = (v) => pad + ((v - min) / (max - min)) * (W - 2 * pad);
-  const pic = svg('svg', { viewBox: `0 0 ${W} 90`, class: 'nl-svg', 'aria-hidden': 'true' });
+  const pic = svg('svg', { viewBox: `0 0 ${W} 112`, class: 'nl-svg', 'aria-hidden': 'true' });
   pic.append(svg('line', { x1: pad, y1: y, x2: W - pad, y2: y, class: 'nl-axis' }));
   for (let v = min; v <= max + 1e-9; v += step) {
     const vv = Math.round(v * 1000) / 1000;
     pic.append(svg('line', { x1: x(vv), y1: y - 10, x2: x(vv), y2: y + 10, class: 'nl-tick' }));
-    const t = svg('text', { x: x(vv), y: y + 32, class: 'nl-label', 'text-anchor': 'middle' });
+    const t = svg('text', { x: x(vv), y: y + 50, class: 'nl-label', 'text-anchor': 'middle' });
     t.textContent = say(vv);
     pic.append(t);
   }
@@ -190,10 +190,21 @@ function barModel(box) {
 
 const TOOLS = { 'place-value': placeValue, 'number-line': numberLine, counters, 'fraction-bar': fractionBar, 'bar-model': barModel };
 
+// One plain line above each tool saying what to press. A page can say something more specific with data-help.
+const HELP = {
+  'place-value': 'Press + and − to add and take away blocks. Press Exchange to swap ten blocks for one bigger block.',
+  'number-line': 'Press the arrow buttons, or use the left and right arrow keys, to hop the marker along the line.',
+  counters: 'Press the buttons to change how many groups there are and how many counters are in each group.',
+  'fraction-bar': 'Press a part of the bar to shade it. Press it again to take the shading off.',
+  'bar-model': 'This picture is drawn to scale: a longer box means a bigger number.',
+};
+
 for (const box of document.querySelectorAll('.ks2 .manip[data-manip]')) {
   const tool = TOOLS[box.dataset.manip];
   if (!tool) continue;
   tool(box);
+  const help = box.dataset.help ?? HELP[box.dataset.manip];
+  if (help) box.prepend(make('p', { class: 'manip-help', text: help }));
   box.classList.add('manip-ready');
 }
 
@@ -229,3 +240,53 @@ const padAll = () => {
 padAll();
 // book.mjs builds the answer boxes too; catch the ones it adds after this script runs.
 new MutationObserver(padAll).observe(document.querySelector('main.ks2') ?? document.body, { childList: true, subtree: true });
+
+// ---------- phones: the grown-up parts fold away (UX review 30 Nov 2026) ----------
+// "Before you start", "Words you need" and the skip/print bar sit in closed <details> on a phone (600px or less),
+// so a child reaches the lesson without scrolling past them. On a bigger screen they stay open and the summary is
+// hidden by CSS. The headings stay outside the <details>, so the page outline does not change.
+const PHONE = window.matchMedia('(max-width: 600px)');
+const folds = [];
+function foldInto(box, summaryText, { keepHeading }) {
+  if (box.dataset.ks2Fold) return;
+  box.dataset.ks2Fold = '1';
+  const details = make('details', { class: 'ks2-fold' }, make('summary', { text: summaryText }));
+  const body = make('div', { class: 'ks2-fold-body' });
+  const heading = keepHeading ? box.querySelector(':scope > h2') : null;
+  for (const child of [...box.childNodes]) if (child !== heading) body.append(child);
+  details.append(body);
+  box.append(details);
+  details.open = !PHONE.matches;
+  folds.push(details);
+}
+function foldAll() {
+  for (const box of document.querySelectorAll('main.ks2 .bys:not(.unlocks)')) foldInto(box, 'What to know first', { keepHeading: true });
+  for (const box of document.querySelectorAll('main.ks2 .words-strip')) foldInto(box, `Words you need (${box.querySelectorAll('dt').length})`, { keepHeading: true });
+  for (const box of document.querySelectorAll('main.ks2 .fast-route')) foldInto(box, 'Skip ahead or print', { keepHeading: false });
+}
+PHONE.addEventListener('change', () => { for (const details of folds) details.open = !PHONE.matches; });
+foldAll();
+new MutationObserver(foldAll).observe(document.querySelector('main.ks2') ?? document.body, { childList: true, subtree: true });
+
+// "Start the mission" (built into the hero): a normal in-page link, and focus moves to the first lesson heading so
+// a keyboard or screen-reader user carries on from there instead of from the top of the page.
+document.addEventListener('click', (event) => {
+  const link = event.target instanceof Element ? event.target.closest('a.ks2-start') : null;
+  const target = link ? document.getElementById(link.hash.slice(1)) : null;
+  if (!target) return;
+  target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+});
+
+// ---------- the hub: one switch shows the curriculum wording on every card (for grown-ups) ----------
+const hub = document.querySelector('main.ks2[data-book-page="hub"]');
+if (hub) {
+  hub.classList.add('ks2-hub-js');
+  const toggle = make('button', { type: 'button', class: 'ks2-grownups-toggle', 'aria-pressed': 'false', text: 'Grown-ups: show curriculum wording' });
+  toggle.addEventListener('click', () => {
+    const on = hub.classList.toggle('show-covers');
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = on ? 'Grown-ups: hide curriculum wording' : 'Grown-ups: show curriculum wording';
+  });
+  hub.querySelector('.ks2-years')?.after(make('section', { class: 'ks2-grownups' }, toggle));
+}

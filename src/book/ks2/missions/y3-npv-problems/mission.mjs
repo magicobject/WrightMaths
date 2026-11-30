@@ -4,6 +4,7 @@ export const MISSION = {
   strand: "npv",
   title: "Number puzzles to 1000",
   covers: "solve number problems and practical problems using these ideas",
+  kid: "Learn to solve number puzzles up to 1000",
   needs: ["y3-compare-order","y3-counting"],
   words: ["place-value", "hundreds", "tens", "ones", "compare", "order"],
   flip: "Start with the answer and work back: if 100 more than a number is 445, the number is 345.",

@@ -4,6 +4,7 @@ export const MISSION = {
   strand: "al",
   title: "Formulae",
   covers: "use simple formulae; express missing-number problems algebraically",
+  kid: "Learn to use simple formulae and letters for numbers",
   needs: ["y6-order-operations"],
   words: ["formula","unknown","inverse","perimeter","area"],
   flip: "Start with the answer and find the letter: if 2n + 3 is 11, undo the + 3 and then the multiplying by 2 to get n = 4.",

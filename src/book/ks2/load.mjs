@@ -26,6 +26,9 @@ export const STRANDS = {
   mix: { name: 'Mixed practice', short: 'Mixed', icon: '🎯' },
 };
 
+// The hub card's child-friendly line ("Learn to ..."); `covers` stays the curriculum wording for grown-ups.
+export const KID_MAX = 60;
+
 const ID = /^y[3-6]-[a-z0-9-]+$/;
 
 export async function loadMissions() {
@@ -40,6 +43,7 @@ export async function loadMissions() {
     if (m.year !== Number(id[1])) throw new Error(`ks2: ${id} has year ${m.year} but its id says ${id[1]}`);
     if (!STRANDS[m.strand]) throw new Error(`ks2: ${id} has unknown strand "${m.strand}"`);
     if (!Array.isArray(m.needs)) throw new Error(`ks2: ${id} needs must be a list`);
+    if (m.kid !== undefined && (typeof m.kid !== 'string' || m.kid.length > KID_MAX)) throw new Error(`ks2: ${id} kid must be a line of at most ${KID_MAX} characters`);
     const pageFile = join(dir, id, 'page.html');
     missions.push({
       id,
@@ -64,4 +68,16 @@ export async function loadGlossary() {
     terms.push({ id, strand: 'npv', ...t });
   }
   return terms;
+}
+
+/**
+ * The prerequisite box lists only missions that are live: a link to a page that does not exist helps nobody.
+ * Returns the graph to hand to renderPrereqs, or null when the mission has prerequisites but none is live yet
+ * (the box is then left out). A mission with no prerequisites at all keeps the "base of the pyramid" box.
+ */
+export function graphForLivePrereqs(graph, id) {
+  const topic = graph.get(id);
+  const liveNeeds = topic.needs.filter((need) => graph.get(need).status === 'live');
+  if (topic.needs.length > 0 && liveNeeds.length === 0) return null;
+  return new Map(graph).set(id, { ...topic, needs: liveNeeds });
 }
