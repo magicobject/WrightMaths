@@ -13,7 +13,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  reporter: 'list',
+  // list for people; timing-reporter keeps a history of run times in test-timings/ (not committed) to find slow specs.
+  reporter: [['list'], ['./test/support/timing-reporter.ts']],
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',

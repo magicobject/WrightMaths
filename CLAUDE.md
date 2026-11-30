@@ -6,6 +6,8 @@ These apply to every change here, not just when explicitly asked for.
 - Run `npm test` (Playwright suite) and `npm audit --omit=dev`. Fix real findings — don't suppress, downgrade, or skip them to get a push out.
 - Whenever the whole suite (`npm test`) is run, report the number of tests run and the time taken, prefixed with this repo's name (e.g. "WrightMaths: 28 tests passed in 8.7s") — the count and duration are in Playwright's own summary line, the name prefix makes it scannable when work spans multiple sites in one session — a quick way to notice a regression in either coverage or speed, in the right project.
 
+- After each reply the Stop hook runs `npm run test:changed` (`scripts/test-changed.mjs`): nothing for docs-only changes, the KS2 tests for KS2-only changes, and the full suite otherwise. That is a quick gate, not a substitute: the full `npm test` still runs before any push. Don't start a second full run while one is going: they share a port and overload the laptop.
+
 ## Accessibility
 - This repo doesn't have an axe-core accessibility suite yet (unlike its sibling sites — see kington-parishes, kingtonfoodbank, MediaWright for the pattern: `@axe-core/playwright` in `test/accessibility.spec.ts`, driven by `test/support/pages.ts`). If accessibility work comes up here, set that up first rather than fixing issues ad hoc, so there's a regression test afterwards.
 - Any new heading needs to fit the existing outline (no skipped levels — h1 → h2 → h3, not h1 → h3).

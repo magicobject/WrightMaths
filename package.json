@@ -12,6 +12,8 @@
     "book:pdf-check": "node scripts/pdf-check.mjs",
     "test": "npm run build && npm run test:unit && playwright test",
     "test:unit": "node --test test-unit/*.test.mjs",
+    "test:changed": "node scripts/test-changed.mjs",
+    "test:timings": "node scripts/test-timings.mjs",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "serve": "tsx test/support/static-server.ts",
