@@ -81,6 +81,16 @@ export const PAGES = [
     extraModuleScripts: ['js/audio-review.mjs'],
   },
   {
+    slug: 'courses/ks2/audio-review',
+    title: 'KS2 Recordings Review | Wright Maths Tuition',
+    description: 'Private working page for listening to the KS2 Maths Missions recordings and flagging any that sound wrong. Not linked from anywhere.',
+    active: null,
+    base: '../../',
+    robots: 'noindex, nofollow',
+    extraCss: ['css/audio-review.css'],
+    extraModuleScripts: ['js/audio-review.mjs'],
+  },
+  {
     slug: 'courses/gcse/glossary',
     searchWords: 'dictionary words definitions terms vocabulary',
     book: 'glossary',

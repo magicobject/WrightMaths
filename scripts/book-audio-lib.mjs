@@ -28,7 +28,7 @@ export function orphanClips(units, manifest) {
 /** A numbered reading script: "001  <text>". The number is what a recording is named after when imported. */
 export function scriptSheet(units) {
   const width = Math.max(3, String(units.length).length);
-  return units.map((u, i) => ({ number: String(i + 1).padStart(width, '0'), hash: u.hash, text: u.text }));
+  return units.map((u, i) => ({ number: String(i + 1).padStart(width, '0'), hash: u.hash, text: u.text, ...(u.books ? { books: u.books } : {}) }));
 }
 
 /** Which unit a recording file name such as "012.mp3" belongs to, given the sheet. */

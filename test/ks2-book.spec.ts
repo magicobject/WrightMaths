@@ -74,6 +74,53 @@ test('number line: arrow keys move the marker and it reports its value', async (
   await expect(slider).toHaveAttribute('aria-valuenow', await slider.getAttribute('aria-valuemin') ?? '0');
 });
 
+test('Voice on/off: the hero switch hides every Listen button, stays off on the next page, and agrees with Reading options', async ({ page }) => {
+  test.skip(LIVE.length < 2, 'needs two live missions');
+  await page.goto(`/courses/ks2/${LIVE[0]}.html`);
+  const voice = page.locator('.hero .voice-switch');
+  await expect(voice).toHaveText('Voice: on');
+  await expect(voice).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.listen').first()).toBeVisible();
+  await voice.click();
+  await expect(voice).toHaveText('Voice: off');
+  await expect(voice).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.listen').first()).toBeHidden();
+  await page.locator('details.read-tools > summary').click();
+  await expect(page.getByRole('button', { name: 'Hide the Listen buttons' })).toHaveAttribute('aria-pressed', 'true');
+  await page.goto(`/courses/ks2/${LIVE[1]}.html`);
+  await expect(page.locator('.hero .voice-switch')).toHaveText('Voice: off');
+  await page.locator('details.read-tools > summary').click();
+  await page.locator('.read-reset').click();
+  await expect(page.locator('.hero .voice-switch')).toHaveText('Voice: on');
+  await expect(page.locator('.hero .voice-switch')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.hero .voice-switch').click();
+  await expect(page.locator('.listen').first()).toBeHidden();
+  expect(await axe(page)).toEqual([]);
+});
+
+test('every KS2 Listen sentence has a recording', async ({ page }) => {
+  const manifest = JSON.parse(readFileSync(join(ROOT, 'public/audio/book/manifest.json'), 'utf8')) as Record<string, string>;
+  const missing: string[] = [];
+  for (const id of LIVE) {
+    await page.goto(`/courses/ks2/${id}.html`);
+    const units = await page.evaluate(async () => (await import('/js/book-audio.mjs')).speechUnits(document) as { hash: string; text: string }[]);
+    for (const u of units) if (!manifest[u.hash]) missing.push(`${id}: ${u.text}`);
+  }
+  expect(missing, 'run npm run book:audio -- todo, then scripts/piper-batch.py (docs/book-authoring.md)').toEqual([]);
+});
+
+test('the KS2 recordings review page is private and lists only KS2 clips', async ({ page }) => {
+  const sitemap = readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8');
+  expect(sitemap).not.toContain('ks2/audio-review');
+  await page.goto('/courses/ks2/audio-review.html');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('#ar-count')).not.toContainText('Loading');
+  const review = JSON.parse(readFileSync(join(ROOT, 'public/audio/book/review.json'), 'utf8')) as { b?: string[] }[];
+  const ks2Count = review.filter((r) => r.b?.includes('ks2')).length;
+  expect(ks2Count).toBeGreaterThan(0);
+  await expect(page.locator('#ar-count')).toContainText(`of ${ks2Count} reviewed`);
+});
+
 test('Tinted page (reading options) tints a KS2 mission, and it still passes axe', async ({ page }) => {
   test.skip(!LIVE.length, 'no live mission yet');
   await page.emulateMedia({ colorScheme: 'light' });
