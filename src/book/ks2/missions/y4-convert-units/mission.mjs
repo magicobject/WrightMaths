@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Changing units",
   covers: "convert km↔m, cm↔mm, kg↔g, l↔ml; hours↔minutes, minutes↔seconds, years↔months, weeks↔days",
   needs: ["y4-hundredths","y4-tables-to-12","y3-measure","y3-time-units"],
+  words: ["convert","kilometre","millimetre","kilogram","litre","millilitre"],
+  flip: "Go the other way: 3 kg is 3000 g, so 3000 g is 3 kg.",
 };

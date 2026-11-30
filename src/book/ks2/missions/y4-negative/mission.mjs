@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Below zero",
   covers: "count backwards through zero to include negative numbers",
   needs: ["y4-counting"],
+  words: ["negative-number", "greater-than", "less-than"],
+  flip: "Run it backwards: if a temperature falls 5 degrees to -2, it started at 3.",
 };

@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Money with decimals",
   covers: "estimate, compare and calculate with £ and p",
   needs: ["y4-decimals"],
+  words: ["pound","pence","decimal-point","change","estimate"],
+  flip: "Start with the total and find the price: 4 pens cost 480p in all, so one pen costs 120p.",
 };

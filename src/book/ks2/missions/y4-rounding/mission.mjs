@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Rounding",
   covers: "round to the nearest 10, 100 or 1000",
   needs: ["y4-place-value"],
+  words: ["round", "digit", "place-value", "estimate"],
+  flip: "Work backwards: a number that rounds to 400 to the nearest 100 is somewhere from 350 to 449.",
 };

@@ -150,6 +150,8 @@ html.read-tint .ks2 { --ks2-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 .ks2 .ks2-pv-table { width: 100%; max-width: 30rem; table-layout: fixed; }
 @media (max-width: 400px) { .ks2 .ks2-pv-table th, .ks2 .ks2-pv-table td { padding: .4rem .3rem; font-size: 1rem; } }
 .ks2 .bm-part { min-width: 2.2rem; overflow-wrap: anywhere; }
+/* Long column names ("Hundredths", "Thousands") in a 5-column place-value table must still fit 320px. */
+@media (max-width: 400px) { .ks2 .ks2-pv-table th { font-size: .8rem; overflow-wrap: anywhere; hyphens: auto; } }
 /* Many small parts (ten tenths) must still fit a 320px screen: on phones parts may shrink and lose side padding. */
 @media (max-width: 480px) { .ks2 .bm-part { min-width: 0; padding-left: 0; padding-right: 0; } }
 .ks2 .nl-label { font-size: 24px; }

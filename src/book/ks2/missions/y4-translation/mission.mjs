@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Moving shapes",
   covers: "describe movements as translations left/right, up/down",
   needs: ["y4-coordinates"],
+  words: ["translation", "coordinates", "axis", "vertex"],
+  flip: "Start with where it ended and work back: after 3 right it landed at (7, 3), so it started at (4, 3).",
 };
