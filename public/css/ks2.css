@@ -164,3 +164,119 @@ body:has(main.ks2) .to-top { bottom: 14px; }
   color: var(--ks2-ink); background: var(--ks2-paper); border: 3px solid var(--acc); border-radius: 999px; cursor: pointer; }
 .ks2 .voice-switch[aria-pressed="true"] { background: var(--acc); color: var(--ks2-paper); }
 .ks2 .voice-switch:focus-visible { outline: 3px solid var(--ks2-ink); outline-offset: 3px; }
+
+/* ---- Backlog 8a: phone folds, Start button, answer row, whole-card hub links, big screens, success state (30 Nov 2026).
+   New colour pairings, all computed in docs/ks2-design.md: the Start button and hub toggle are ink on paper (16.82 / 16.59);
+   the right-answer badge is --white on --c-right (6.19 light, 10.54 dark) and its border --c-right on the card (6.19, 5.95 tinted, 10.54 dark). ---- */
+
+/* The Start button in a mission's hero. The fill is paper, so it stands out from the hero in both modes; the focus ring is
+   paper too (an ink ring would vanish on the navy hero). */
+.ks2 .ks2-start-wrap { margin: 1.25rem 0 0; }
+.ks2 .ks2-start-wrap a.ks2-start:not(.btn):not(.term) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: .5rem 2rem;
+  font-size: 1.4rem; font-weight: 800; text-decoration: none; color: var(--ks2-ink); background: var(--ks2-paper);
+  border: 4px solid var(--acc); border-radius: 999px;
+}
+.ks2 .ks2-start-wrap a.ks2-start::after { content: "\2192"; content: "\2192" / ""; margin-left: .6rem; }
+.ks2 .ks2-start-wrap a.ks2-start:not(.btn):not(.term):hover { background: var(--acc); color: var(--ks2-paper); }
+.ks2 h2:target, .ks2 h2:focus { scroll-margin-top: 4.5rem; }
+.ks2 h2:focus { outline: none; }
+
+/* Phones: grown-up parts fold into <details> (ks2.mjs). The summary is a bordered control with the heading's words and a chevron.
+   The real h2 stays in the page (visually hidden on phones) so the outline is unchanged. On a bigger screen the part stays open,
+   the summary is hidden and the h2 shows as before. */
+.ks2 .ks2-fold > summary { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .4rem .9rem; font-weight: 700; color: var(--ks2-ink);
+  background: var(--ks2-paper); border: 3px solid var(--ks2-ink); border-radius: .9rem; cursor: pointer; list-style: none; }
+.ks2 .ks2-fold > summary::-webkit-details-marker { display: none; }
+.ks2 .ks2-fold > summary::before { content: "\25B8"; content: "\25B8" / ""; }
+.ks2 .ks2-fold[open] > summary::before { content: "\25BE"; content: "\25BE" / ""; }
+.ks2 .ks2-fold > summary:focus-visible { outline: 4px solid var(--ks2-ink); outline-offset: 3px; }
+.ks2 .ks2-fold-body { margin-top: .75rem; }
+@media (min-width: 601px) { .ks2 .ks2-fold > summary { display: none; } .ks2 .ks2-fold-body { margin-top: 0; } }
+@media (max-width: 600px) {
+  .ks2 .bys:not(.unlocks) > h2, .ks2 .words-strip > h2 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .ks2 .bys:not(.unlocks), .ks2 .words-strip { padding-top: 14px; position: relative; }
+}
+.ks2 .fast-route > .ks2-fold { flex: 1 1 100%; }
+.ks2 .fast-route .ks2-fold-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Check sits beside the answer box when it fits; on a phone the symbol keys take their own row underneath, so nothing is
+   squeezed or pushed off the screen. The sticky bar (phones) takes the card's colour. */
+.ks2 .q-form { flex-wrap: wrap; align-items: stretch; background: var(--white); }
+.ks2 .q-form .q-input { flex: 1 1 9rem; min-width: 9rem; min-height: 52px; }
+.ks2 .q-form .btn-check { flex: 0 0 auto; min-height: 52px; padding: 9px 1.25rem; }
+.ks2 .q-form .sym-row { flex: 1 1 100%; order: 3; }
+@media (min-width: 641px) { .ks2 .q-form { flex-wrap: nowrap; } .ks2 .q-form .sym-row { flex: 0 1 auto; order: 0; width: auto; } }
+.ks2 .btn-stuck { min-height: 48px; padding: .5rem 1.4rem; font-size: 1.1rem; }
+.ks2 .q-feedback:empty { min-height: 0; margin: 0; }
+.ks2 .q-help { margin-top: 12px; }
+
+/* Inline links are easy to hit: crumbs and prerequisite lists are 44px tall boxes; links in sentences get extra padding. */
+.ks2 .crumbs a, .ks2 .needs a { display: inline-block; min-height: 44px; padding: .5rem .35rem; }
+.ks2 .wrap p a, .ks2 .wrap li a { padding: .5rem .15rem; }
+
+/* One line above each tool saying what to press (ks2.mjs). */
+.ks2 .manip-help { margin: 0 0 .75rem; font-size: 1.1rem; font-weight: 600; color: var(--ks2-ink); }
+
+/* Hub: the whole card is one link (the title link stretches over the card; nothing else in the card is interactive). */
+.ks2-card { position: relative; }
+.ks2-card h3 a { display: inline-block; padding: .25rem 0; }
+.ks2-card.live h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 1.25rem; }
+.ks2-card.live:hover { box-shadow: 0 0 0 4px var(--acc); }
+.ks2-card h3 a:focus-visible { outline: none; }
+.ks2-card h3 a:focus-visible::after { outline: 4px solid var(--ks2-ink); outline-offset: 3px; }
+.ks2-kid { font-size: 1.1rem; font-weight: 600; }
+.ks2-covers-label { font-weight: 700; }
+.ks2-hub-js:not(.show-covers) .ks2-covers { display: none; }
+.ks2 .ks2-grownups { padding-top: 0; padding-bottom: 0; }
+.ks2 .ks2-grownups-toggle { min-height: 48px; padding: .4rem 1.1rem; font: inherit; font-size: 1rem; font-weight: 700; color: var(--ks2-ink); background: var(--ks2-paper);
+  border: 3px solid var(--ks2-ink); border-radius: 999px; cursor: pointer; }
+.ks2 .ks2-grownups-toggle[aria-pressed="true"]::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
+.ks2 .ks2-grownups-toggle[aria-pressed="true"] { border-style: double; border-width: 6px; padding: .2rem .9rem; }
+.ks2 .ks2-grownups-toggle:focus-visible { outline: 4px solid var(--ks2-ink); outline-offset: 3px; }
+
+/* A right answer: a green border and a tick badge on the question (words and a tick, never colour alone). The text is also
+   spoken by the question's own live region (book.mjs), so the badge's text is hidden from screen readers. */
+.ks2 .q { position: relative; }
+.ks2 .q.q-correct { border-width: 4px; border-left-width: 10px; padding-top: 2.1rem; }
+.ks2 .btn-check:disabled { background: var(--paper-dim); color: var(--ink-soft); border-color: var(--line); cursor: default; }
+.ks2 .q.q-correct::after {
+  content: "\2713  Right!"; content: "\2713  Right!" / ""; position: absolute; top: -16px; right: 14px; padding: .2rem .9rem;
+  border-radius: 999px; background: var(--c-right); color: var(--white); font-weight: 800; font-size: 1.1rem; line-height: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ks2 .q.q-correct::after { animation: ks2-pop .45s ease-out; }
+}
+@keyframes ks2-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+
+/* Big screens (classroom boards): bigger text, blocks 72px, a taller number line, bigger pad keys. */
+@media (min-width: 1200px) {
+  .ks2 { font-size: 1.5rem; }
+  .ks2 .wrap.narrow { max-width: 62rem; }
+  .ks2 .manip-btn, .ks2 .ks2-pad-toggle { min-height: 56px; font-size: 1.3rem; }
+  .ks2 .pv-blocks { min-height: 76px; gap: 4px; }
+  .ks2 .pv-block-o { width: 14px; height: 14px; }
+  .ks2 .pv-block-t { width: 14px; height: 72px; }
+  .ks2 .pv-block-h, .ks2 .pv-block-th { width: 72px; height: 72px; }
+  .ks2 .nl-svg { aspect-ratio: 600 / 140; }
+  .ks2 .q-input { max-width: 24rem; }
+  .ks2 .nl-label { font-size: 30px; }
+  .ks2 .nl-marker { r: 22px; }
+  .ks2 .ks2-pad { grid-template-columns: repeat(3, 88px); gap: .6rem; }
+  .ks2 .ks2-key { min-height: 76px; font-size: 2rem; }
+  .ks2 .fb-part { min-height: 80px; }
+  .ks2 .ct-dot { width: 28px; height: 28px; }
+}
+
+/* UX review round 2 (30 Nov 2026). Hero: Start first, then Voice, then the progress line on its own row; every control in the
+   hero has a ring that shows on the navy (light) and on the pale hero (dark): --white is white in light mode, dark ink in dark mode. */
+.ks2 .ks2-mission-hero :focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.ks2 .ks2-mission-hero .progress-line { margin-top: 12px; }
+.ks2 .hero .bar { box-sizing: border-box; height: 16px; background: transparent; border: 2px solid var(--white); }
+.ks2 .hero .bar-fill { background: var(--white); }
+@media (max-width: 600px) { .ks2 .book-hero { padding: 24px 0 28px; } .ks2 .ks2-start-wrap { margin-top: .75rem; } }
+
+/* Touch targets: summaries, gap boxes and dotted-underline words. */
+.ks2 :is(.know-more, .know-more-answer, details.recap, details.check-line) > summary { min-height: 44px; padding-block: .5rem; box-sizing: border-box; }
+.ks2 .blank-input { min-width: 3rem; }
+.ks2 .term { padding: .5rem .15rem; }

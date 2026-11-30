@@ -4,6 +4,7 @@ export const MISSION = {
   strand: "ms",
   title: "Area by counting squares",
   covers: "area of rectilinear shapes by counting squares",
+  kid: "Learn to find area by counting squares",
   needs: ["y3-perimeter"],
   words: ["area","square-centimetre","rectilinear","perimeter"],
   flip: "Start with the area and find the shape: 15 squares in 3 equal rows means 5 squares in each row.",

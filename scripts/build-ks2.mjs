@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
-import { STRANDS, YEARS, loadMissions, loadGlossary } from '../src/book/ks2/load.mjs';
+import { STRANDS, YEARS, loadMissions, loadGlossary, graphForLivePrereqs } from '../src/book/ks2/load.mjs';
 import { buildGraph, expandInline, addQuestionIds, renderPrereqs, renderUnlocks, renderWords, addHeadingIds, plainText } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
@@ -34,7 +34,8 @@ function renderYear(year) {
     return `<li class="ks2-card ${m.status}" data-mission="${m.id}">
           ${head}
           <p>${strandChip(m)} ${state}</p>
-          <p class="ks2-covers">${esc(m.covers)}</p>
+          <p class="ks2-kid">${esc(m.kid ?? m.covers)}</p>
+          <p class="ks2-covers"><span class="ks2-covers-label">For grown-ups:</span> ${esc(m.covers)}</p>
         </li>`;
   }).join('\n        ');
   const count = missions.filter((m) => m.year === year).length;
@@ -63,13 +64,30 @@ function renderHub() {
 </main>`;
 }
 
+// The "Before you start" box only names missions that are live; with none live yet it is left out (graphForLivePrereqs).
+function renderLivePrereqs(id) {
+  const liveGraph = graphForLivePrereqs(graph, id);
+  return liveGraph ? renderPrereqs(id, liveGraph) : '';
+}
+
+// A big button in the hero that jumps to the first lesson section ("1. ..."), skipping the warm-up, so a child on a
+// phone does not have to scroll past the grown-up parts. It is a plain in-page link; ks2.mjs moves focus to the heading.
+function addStartButton(html, id) {
+  const lesson = html.match(/<h2 id="(s-1-[^"]*)"/);
+  if (!lesson) throw new Error(`ks2 ${id}: no "1." lesson section for the Start button`);
+  const hook = html.match(/<p class="lead">[\s\S]*?<\/p>/);
+  if (!hook) throw new Error(`ks2 ${id}: no lead paragraph in the hero to put the Start button after`);
+  return html.replace(hook[0], () => `${hook[0]}\n      <p class="ks2-start-wrap"><a class="ks2-start" href="#${lesson[1]}">Start the mission</a></p>`);
+}
+
 function renderMission(m) {
   let html = readFileSync(m.pageFile, 'utf8').trimEnd();
   html = addQuestionIds(html, m.id)
-    .replaceAll('{prereqs}', () => renderPrereqs(m.id, graph))
+    .replaceAll('{prereqs}', () => renderLivePrereqs(m.id))
     .replaceAll('{unlocks}', () => renderUnlocks(m.id, graph))
     .replaceAll('{words}', () => renderWords(m.id, graph, glossaryById));
   html = addHeadingIds(html);
+  html = addStartButton(html, m.id);
   html = expandInline(html, { glossaryById, page: m.id });
   const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|m|md)[:}]/);
   if (leftover) throw new Error(`ks2 ${m.id}: unexpanded shorthand ${leftover[0]}`);

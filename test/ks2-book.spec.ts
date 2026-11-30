@@ -147,3 +147,246 @@ for (const id of LIVE) {
     expect(await axe(page)).toEqual([]);
   });
 }
+
+// ---- Backlog 8a: phone folds, Start button, hub cards, tool help, big screens, success state (docs/ks2-backlog.md) ----
+const hasTypedAnswer = (html: string) => /<div class="q" data-answers="\d+" data-mode="value">/.test(html);
+
+test('every mission hero has a Start button that points at the first lesson section and moves focus there', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live mission yet');
+  await page.goto(`/courses/ks2/${LIVE[0]}.html`);
+  const start = page.locator('.hero a.ks2-start');
+  await expect(start).toHaveText(/Start the mission/);
+  const firstLesson = await page.locator('main h2').filter({ hasText: /^1\./ }).first().getAttribute('id');
+  await expect(start).toHaveAttribute('href', `#${firstLesson}`);
+  expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await start.click();
+  await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe(firstLesson);
+  expect(await axe(page)).toEqual([]);
+});
+
+test('on a phone, Before you start, Words you need and the skip/print bar are closed; on a big screen they are open', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live mission yet');
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(`/courses/ks2/${LIVE[0]}.html`);
+  const folds = page.locator('main.ks2 details.ks2-fold');
+  await expect(folds).toHaveCount(3);
+  for (const fold of await folds.all()) {
+    await expect(fold).not.toHaveAttribute('open', '');
+    await expect(fold.locator('> summary')).toBeVisible();
+  }
+  await expect(page.locator('.bys:not(.unlocks) summary')).toHaveText('What to know first');
+  await expect(page.locator('.words-strip summary')).toHaveText(/^Words you need \(\d+\)$/);
+  // The real headings stay in the page for the outline, visually hidden on a phone.
+  await expect(page.locator('.words-strip > h2')).toHaveText('Words you need');
+  expect((await page.locator('.words-strip > h2').boundingBox())!.width).toBeLessThanOrEqual(1);
+  await page.locator('.words-strip summary').click();
+  await expect(page.locator('.words-strip details')).toHaveAttribute('open', '');
+  expect(await axe(page)).toEqual([]);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const fold of await folds.all()) await expect(fold).toHaveAttribute('open', '');
+  await expect(page.locator('.words-strip summary')).toBeHidden();
+});
+
+test('answer row: Check sits beside the answer box, Give me a clue is 44px tall or more, and inline links are easy to hit', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live mission yet');
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/courses/ks2/${LIVE[0]}.html`);
+    const form = page.locator('.q-form').first();
+    const input = (await form.locator('input').boundingBox())!;
+    const check = (await form.getByRole('button', { name: 'Check' }).boundingBox())!;
+    expect(Math.abs((input.y + input.height / 2) - (check.y + check.height / 2)), `${width}px: Check beside the box`).toBeLessThan(8);
+    expect((await page.getByRole('button', { name: 'Give me a clue' }).first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    for (const link of await page.locator('.crumbs a, .needs a').all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('hub: every live card is one whole-card link with a child-friendly line; the curriculum wording is behind one switch', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live mission yet');
+  await page.goto('/courses/ks2/');
+  const cards = page.locator('.ks2-card.live');
+  await expect(cards).toHaveCount(LIVE.length);
+  for (const card of await cards.all()) {
+    await expect(card.locator('a')).toHaveCount(1);
+    await expect(card.locator('button, input, summary, select, textarea')).toHaveCount(0);
+    await expect(card.locator('.ks2-kid')).toContainText(/\S/);
+  }
+  const first = cards.first();
+  await expect(first.locator('.ks2-covers')).toBeHidden();
+  const toggle = page.getByRole('button', { name: /curriculum wording/ });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(toggle).toHaveText('Grown-ups: hide curriculum wording');
+  await expect(first.locator('.ks2-covers')).toBeVisible();
+  await expect(first.locator('.ks2-covers')).toContainText('For grown-ups:');
+  expect(await axe(page)).toEqual([]);
+  // A click anywhere on the card, not just on the title, opens the mission.
+  const id = await first.getAttribute('data-mission');
+  await first.click({ position: { x: 8, y: 8 } });
+  await expect(page).toHaveURL(new RegExp(`${id}\\.html$`));
+});
+
+test('every hands-on tool has a one-line instruction above it', async ({ page }) => {
+  for (const tool of ['place-value', 'number-line', 'counters', 'fraction-bar', 'bar-model']) {
+    const id = firstWith(tool);
+    if (!id) continue;
+    await page.goto(`/courses/ks2/${id}.html`);
+    const box = page.locator(`.manip[data-manip="${tool}"]`).first();
+    const help = box.locator('> .manip-help').first();
+    await expect(help, tool).toBeVisible();
+    await expect(help).toContainText(/\w{3,} .*\w{3,}/);
+    expect(await box.evaluate((el) => el.firstElementChild?.classList.contains('manip-help'))).toBe(true);
+  }
+});
+
+test('a right answer shows a green border and a tick badge, announced in the live region, and animates only if motion is allowed', async ({ page }) => {
+  const id = LIVE.find((m) => hasTypedAnswer(readFileSync(join(MISSIONS, m, 'page.html'), 'utf8')));
+  test.skip(!id, 'no live mission with a typed warm-up question');
+  await page.goto(`/courses/ks2/${id}.html`);
+  const q = page.locator('.q[data-mode="value"]').filter({ has: page.locator('.q-form') }).first();
+  const answer = (await q.getAttribute('data-answers'))!.split(';')[0].trim();
+  const feedback = q.locator('.q-feedback');
+  await expect(feedback).toHaveAttribute('role', 'status');
+  const badge = (name: string) => q.evaluate((el, prop) => getComputedStyle(el, '::after').getPropertyValue(prop), name);
+  expect(await badge('content')).not.toContain('Right');
+  await q.locator('.q-form input').fill(answer);
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q).toHaveClass(/q-correct/);
+  await expect(feedback).toHaveClass(/ok/);
+  await expect(feedback).toContainText(/\S/);
+  expect(await badge('content')).toContain('Right!');
+  expect(await q.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('4px');
+  expect(await badge('animation-name')).toBe('ks2-pop');
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+  expect(await badge('animation-name')).toBe('none');
+  expect(await axe(page)).toEqual([]);
+});
+
+test('big screens (1200px and up): bigger text, 72px place-value blocks, a taller number line, bigger number pad keys', async ({ page }) => {
+  const pv = firstWith('place-value');
+  const nl = firstWith('number-line');
+  test.skip(!pv || !nl, 'needs a live place-value and a live number-line mission');
+  const measure = async (width: number) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/courses/ks2/${pv}.html`);
+    const tool = page.locator('.manip[data-manip="place-value"]').first();
+    await tool.getByRole('button', { name: 'Add one hundred' }).click();
+    const block = (await tool.locator('.pv-block-h').first().boundingBox())!;
+    const q = page.locator('.q').filter({ has: page.locator('.ks2-pad-toggle') }).first();
+    await q.locator('.ks2-pad-toggle').click();
+    const padKey = (await q.locator('.ks2-key').first().boundingBox())!;
+    const fontSize = await page.locator('main.ks2').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    await page.goto(`/courses/ks2/${nl}.html`);
+    const line = (await page.locator('.nl-svg').first().boundingBox())!;
+    return { block: block.height, padKey: padKey.height, fontSize, line: line.height };
+  };
+  const small = await measure(1000);
+  const big = await measure(1280);
+  expect(big.block).toBe(72);
+  expect(small.block).toBeLessThan(72);
+  expect(big.padKey).toBeGreaterThan(small.padKey);
+  expect(big.fontSize).toBeGreaterThan(small.fontSize);
+  expect(big.line).toBeGreaterThan(small.line);
+});
+
+// ---- UX review round 2 (30 Nov 2026) ----
+test('phone answer row: the box stays 9rem or wider, the symbol keys sit under it, and the page never scrolls sideways', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live mission yet');
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`/courses/ks2/${LIVE[0]}.html`);
+    const form = page.locator('.q-form').first();
+    await form.locator('input').focus();
+    await page.waitForTimeout(700); // the page scrolls the box into view
+    const symbols = form.locator('.sym-row');
+    await expect(symbols).toBeVisible();
+    const input = (await form.locator('input').boundingBox())!;
+    const keys = (await symbols.boundingBox())!;
+    expect(input.width, `${width}px: answer box`).toBeGreaterThanOrEqual(144);
+    expect(keys.x + keys.width, `${width}px: symbol keys inside the screen`).toBeLessThanOrEqual(width);
+    expect(keys.y, 'symbol keys under the box').toBeGreaterThan(input.y + input.height - 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const barBackground = await form.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const cardBackground = await form.locator('xpath=ancestor::*[contains(@class,"q ")][1]').evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(barBackground).toBe(cardBackground);
+  }
+});
+
+test('hero on a phone: Start comes first and is on the first screen, then Voice, then the progress line on its own row with a visible track', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live mission yet');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto(`/courses/ks2/${LIVE[0]}.html`);
+  const start = (await page.locator('.hero .ks2-start').boundingBox())!;
+  const voice = (await page.locator('.hero .voice-switch').boundingBox())!;
+  const progress = (await page.locator('.hero .progress-line').boundingBox())!;
+  expect(start.y + start.height, 'Start inside 375x740').toBeLessThanOrEqual(740);
+  expect(voice.y).toBeGreaterThanOrEqual(start.y + start.height);
+  expect(progress.y).toBeGreaterThanOrEqual(voice.y + voice.height + 11);
+  expect(await page.locator('.hero .bar').evaluate((el) => getComputedStyle(el).borderTopColor)).toBe('rgb(255, 255, 255)');
+  // The ring on the hero's controls shows against the navy.
+  await page.locator('.hero .voice-switch').focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  expect(await page.locator('.hero .voice-switch').evaluate((el) => `${getComputedStyle(el).outlineWidth} ${getComputedStyle(el).outlineColor}`)).toBe('3px rgb(255, 255, 255)');
+  await page.keyboard.press('Shift+Tab');
+  expect(await page.locator('.hero .ks2-start').evaluate((el) => `${getComputedStyle(el).outlineWidth} ${getComputedStyle(el).outlineColor}`)).toBe('3px rgb(255, 255, 255)');
+});
+
+test('a right answer says "Well done. Here is why:", switches Check off and leaves room for the badge', async ({ page }) => {
+  const id = LIVE.find((m) => hasTypedAnswer(readFileSync(join(MISSIONS, m, 'page.html'), 'utf8')));
+  test.skip(!id, 'no live mission with a typed warm-up question');
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(`/courses/ks2/${id}.html`);
+  const q = page.locator('.q[data-mode="value"]').filter({ has: page.locator('.q-form') }).first();
+  await q.locator('.q-form input').fill((await q.getAttribute('data-answers'))!.split(';')[0].trim());
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q.locator('.q-feedback')).toHaveText('Well done. Here is why:');
+  await expect(q.locator('.btn-check')).toBeDisabled();
+  expect(await q.evaluate((el) => parseFloat(getComputedStyle(el).paddingTop))).toBeGreaterThanOrEqual(32);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('tool instructions are readable and not repeated by the page; the number line marker never covers a label', async ({ page }) => {
+  const angles = LIVE.find((m) => m === 'y5-angles-measure');
+  if (angles) {
+    await page.goto(`/courses/ks2/${angles}.html`);
+    const help = (await page.locator('.manip-help').first().textContent())!;
+    const sentences = (await page.locator('.manip').first().evaluate((el) => el.previousElementSibling?.textContent ?? ''))!;
+    expect(sentences).toContain('Hop the marker along.');
+    expect(help).not.toContain('Hop the marker');
+  }
+  const nl = firstWith('number-line');
+  test.skip(!nl, 'no live number line');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/courses/ks2/${nl}.html`);
+  const help = page.locator('.manip-help').first();
+  expect(await help.evaluate((el) => parseFloat(getComputedStyle(el).fontSize) / parseFloat(getComputedStyle(document.documentElement).fontSize))).toBeGreaterThanOrEqual(1.05);
+  expect(await help.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(29, 27, 46)');
+  const tool = page.locator('.manip[data-manip="number-line"]').first();
+  await tool.getByRole('slider').focus();
+  await page.keyboard.press('Home');
+  // In the picture's own units: the marker's bottom edge is above the top of the label's letters (about 0.72 of its font size above the baseline).
+  const gap = await tool.evaluate((el) => {
+    const marker = el.querySelector('.nl-marker')!;
+    const label = el.querySelector('.nl-label')!;
+    const markerBottom = Number(marker.getAttribute('cy')) + parseFloat(getComputedStyle(marker).r);
+    const lettersTop = Number(label.getAttribute('y')) - 0.72 * parseFloat(getComputedStyle(label).fontSize);
+    return lettersTop - markerBottom;
+  });
+  expect(gap, 'label letters start below the marker').toBeGreaterThanOrEqual(4);
+});
+
+test('every summary on a phone is a 44px target, and grown-ups wording is plain', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live mission yet');
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(`/courses/ks2/${LIVE[0]}.html`);
+  for (const summary of await page.locator('main.ks2 summary:visible').all()) expect((await summary.boundingBox())!.height, await summary.textContent() ?? '').toBeGreaterThanOrEqual(44);
+  for (const m of ALL) {
+    const source = readFileSync(join(MISSIONS, m, 'mission.mjs'), 'utf8');
+    const covers = source.match(/covers: "([^"]*)"/)![1];
+    expect(covers, m).not.toMatch(/KS1|incl\./);
+  }
+});

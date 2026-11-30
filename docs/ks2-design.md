@@ -22,6 +22,18 @@ Body ink `#1d1b2e` on paper `#ffffff`: 16.82:1. Dark mode ink `#f4f2ff` on `#151
 
 All pairings clear 4.5:1 (normal text). Strands are shown by **icon and label**, never colour alone. Any new pairing is computed and added here before use.
 
+### Added with backlog 8a (30 Nov 2026)
+| Pairing | Where | Light | Dark |
+|---|---|---|---|
+| ink on paper | Start button, hub "grown-ups" switch, fold summaries | 16.82 | 16.59 |
+| paper on ink | hub switch when pressed | 16.82 | 16.59 |
+| ink on tint | hub card child line and curriculum line (worst year: Y3) | 13.71 | 13.62 |
+| ink on card/bys background | fold summaries | 16.82 on #ffffff | 15.38 on #1d1a2b |
+| tick text `--white` on `--c-right` | "Right!" badge on a correct question | 6.19 (#ffffff on #15702f) | 10.54 (#1d1a2b on #7be0a0) |
+| `--c-right` on the question card | green border of a correct question | 6.19 on #ffffff, 5.95 on the tinted page #fffaf0 | 10.54 on #1d1a2b |
+
+Hero controls (Start, Voice) and the progress track use `--white` for their ring, border and fill: white on the navy hero in light mode, dark ink `#1d1a2b` on the pale hero in dark mode, both far above 3:1 (about 15:1). An ink ring would vanish on the navy hero. The fold summaries and the hub switch are ink on paper (16.82 / 16.59) with an ink border. The badge animation runs only under `prefers-reduced-motion: no-preference`.
+
 ## Mission page (top to bottom)
 1. Hook with Captain Count, one tap-to-try question.
 2. **Remember?** 3 warm-up questions from earlier missions.
