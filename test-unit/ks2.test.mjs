@@ -34,3 +34,55 @@ test('every glossary term is unique, and every mission word is in the glossary',
   assert.equal(ids.size, glossary.length);
   for (const m of missions) for (const w of m.words) assert.ok(ids.has(w), `${m.id} word ${w}`);
 });
+
+// Rules for every live mission page (docs/ks2-plan.md section 3). Data checks here, not in a browser.
+const live = missions.filter((m) => m.status === 'live');
+const { readFileSync } = await import('node:fs');
+const questionsOf = (html) => html.split('<div class="q"').slice(1).map((chunk) => chunk.split(/<div class="q"|<\/section>/)[0]);
+const strip = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
+
+for (const m of live) {
+  const html = readFileSync(m.pageFile, 'utf8');
+  const qs = questionsOf(html);
+
+  test(`${m.id}: page shape (year class, ≥20 questions, ≥4 check sets, one Flip it, Dot's mistake, I can)`, () => {
+    assert.match(html, new RegExp(`<main class="book ks2 ks2-y${m.year}" data-book-page="topic" data-topic="${m.id}">`));
+    assert.ok(qs.length >= 20, `${qs.length} questions`);
+    assert.ok((html.match(/<section class="ckw">/g) ?? []).length >= 4);
+    assert.equal((html.match(/<section class="flip-section">/g) ?? []).length, 1);
+    assert.match(html, /Spot Dot/);
+    assert.match(html, /<ul class="ican">/);
+    assert.match(html, /\{unlocks\}/);
+  });
+
+  test(`${m.id}: every question has clues and a worked answer`, () => {
+    qs.forEach((q, i) => {
+      assert.match(q, /<ol class="ladder">/, `question ${i + 1} has no clues`);
+      assert.match(q, /<div class="solution">/, `question ${i + 1} has no worked answer`);
+    });
+  });
+
+  test(`${m.id}: typed answers appear in their own worked answer, and have wrong-answer messages`, () => {
+    qs.filter((q) => !q.includes('data-type="mc"')).forEach((q) => {
+      const key = q.match(/data-answers="([^"]+)"/)?.[1];
+      assert.ok(key, `a typed question has no data-answers: ${strip(q).slice(0, 60)}`);
+      const sol = strip(q.split('<div class="solution">')[1]);
+      assert.ok(key.split(';').some((k) => new RegExp(`(^|[^0-9])${k.trim()}([^0-9]|$)`).test(sol)), `answer ${key} is not in its solution`);
+      assert.match(q, /<ul class="wrong">/, `no wrong-answer messages for answer ${key}`);
+      for (const [, wrong] of q.matchAll(/data-if="([^"]+)"/g)) assert.notEqual(wrong, key, `a wrong answer equals the key ${key}`);
+    });
+  });
+
+  test(`${m.id}: multiple choice has 3 options, one right, each wrong one explained`, () => {
+    qs.filter((q) => q.includes('data-type="mc"')).forEach((q) => {
+      const opts = q.split('<ul class="options">')[1].split('</ul>')[0].match(/<li[^>]*>/g);
+      assert.equal(opts.length, 3);
+      assert.equal(opts.filter((o) => o.includes('data-correct')).length, 1);
+      assert.equal(opts.filter((o) => o.includes('data-why="')).length, 2);
+    });
+  });
+
+  test(`${m.id}: no "just", "simply", "easy" or "obviously"`, () => {
+    assert.doesNotMatch(strip(html), /\b(just|simply|easy|obviously)\b/i);
+  });
+}
