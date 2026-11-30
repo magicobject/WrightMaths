@@ -37,7 +37,7 @@ if (existsSync(reviewFile)) {
 // Only clips whose text is still current are listed (a clip checked before its sentence changed would mislead).
 const rows = all.filter((r) => manifest[r.hash]).map((r) => {
   const c = checks.get(r.hash);
-  return { n: r.number, h: r.hash, t: r.text, f: manifest[r.hash], heard: c?.heard ?? null, ratio: c?.ratio ?? null, extra: c?.extra ?? [], missing: c?.missing ?? [], sec: c?.seconds ?? null };
+  return { n: r.number, h: r.hash, t: r.text, b: r.books ?? ['gcse'], f: manifest[r.hash], heard: c?.heard ?? null, ratio: c?.ratio ?? null, extra: c?.extra ?? [], missing: c?.missing ?? [], sec: c?.seconds ?? null };
 });
 writeFileSync(join(CLIPS, 'review.json'), `${JSON.stringify(rows)}\n`);
 console.log(`public/audio/book/review.json written: ${rows.length} clips, ${rows.filter((r) => r.heard !== null).length} with a transcription check.`);

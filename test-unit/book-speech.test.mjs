@@ -138,3 +138,18 @@ test('a ratio is said with "to", but a sentence colon and a clock time are left 
   assert.doesNotMatch(toSpoken('5 less than 8 is 3: 8 − 5'), / to /);
   assert.doesNotMatch(toSpoken('It starts at 10:20.'), / to /);
 });
+
+test('counting in 4s, 10s, 50s says the plural of the number, and "12, …" has one comma (KS2, 30 Nov 2026)', () => {
+  assert.equal(toSpoken('Count in 10s: 70, 80, 90, … What comes next?'), 'Count in tens: seventy, eighty, ninety, What comes next?');
+  assert.match(toSpoken('Count in 4s, 8s, 50s, 6s and 100s.'), /fours, eights, fifties, sixes and hundreds/);
+});
+
+test('a number then s in algebra is still a number times s', () => {
+  assert.match(toSpoken('It lasts 4s + 3 minutes.'), /four s plus three/);
+  assert.match(toSpoken('f = 75s + 50 grams'), /seventy-five s plus fifty/);
+});
+
+test('algebra after "in" or "and" is not read as counting in steps', () => {
+  assert.match(toSpoken('x and 5s + c = 48'), /five s plus c/);
+  assert.match(toSpoken('Find x in 3s + 4.'), /three s plus four/);
+});

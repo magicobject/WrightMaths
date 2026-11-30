@@ -151,7 +151,9 @@ $('ar-export').addEventListener('click', () => {
 try {
   const res = await fetch(new URL('review.json', base));
   if (!res.ok) throw new Error(String(res.status));
-  rows = await res.json();
+  // A book's own review page (data-review-book="ks2") lists only that book's clips; the GCSE page lists the GCSE ones.
+  const book = $('ar-list').dataset.reviewBook || 'gcse';
+  rows = (await res.json()).filter((r) => (r.b ?? ['gcse']).includes(book));
   build();
 } catch {
   $('ar-count').textContent = 'The recordings list could not be loaded. Run npm run book:review and rebuild.';

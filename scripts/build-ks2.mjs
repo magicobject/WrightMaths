@@ -105,7 +105,7 @@ const searchPages = [];
 for (const page of pages) {
   const merged = { ...pageDefaults, ...page };
   // Recorded audio and the on/off switch come with the first recorded mission (backlog item 8); until then no voice.
-  const content = merged.content.replace('<main class="book', `<main data-book-id="${BOOK}" data-audio="off" class="book`);
+  const content = merged.content.replace('<main class="book', `<main data-book-id="${BOOK}" data-voice-switch class="book`);
   searchPages.push({
     href: `${merged.slug.replace(`courses/${BOOK}/`, '')}.html`,
     title: plainText(merged.title.split(' | ')[0]),

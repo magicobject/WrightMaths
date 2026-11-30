@@ -7,8 +7,8 @@
 import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket } from './book-answer.mjs?m=45';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
-import { splitSentences } from './book-speech.mjs?m=44';
-import { unitText, playClip, stopClip } from './book-audio.mjs?m=46';
+import { splitSentences } from './book-speech.mjs?m=48';
+import { unitText, playClip, stopClip } from './book-audio.mjs?m=48';
 import { enhanceFaded } from './book-blanks.mjs?m=48';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=40';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
@@ -665,6 +665,26 @@ function initReadingTools() {
     const hideListen = toggle('nolisten', 'Hide the Listen buttons');
     hideListen.addEventListener('click', () => { if (prefs.nolisten) stopListening(); });
     row.append(hideListen);
+    // A big Voice on/off switch in the hero (KS2: pages with data-voice-switch), for classrooms. It is the same
+    // setting as "Hide the Listen buttons", so the two always agree.
+    const slot = main.dataset.voiceSwitch !== undefined ? main.querySelector('.hero .lead') : null;
+    if (slot) {
+      // A toggle: aria-pressed says whether voice is on, and the visible name says it in words too.
+      const voiceSwitch = el('button', { type: 'button', class: 'voice-switch', 'aria-pressed': String(!prefs.nolisten) });
+      const label = () => { voiceSwitch.textContent = prefs.nolisten ? 'Voice: off' : 'Voice: on'; };
+      voiceSwitch.addEventListener('wm-sync', () => { voiceSwitch.setAttribute('aria-pressed', String(!prefs.nolisten)); label(); });
+      label();
+      voiceSwitch.addEventListener('click', () => {
+        prefs.nolisten = !prefs.nolisten;
+        if (prefs.nolisten) stopListening();
+        voiceSwitch.setAttribute('aria-pressed', String(!prefs.nolisten));
+        hideListen.setAttribute('aria-pressed', String(prefs.nolisten));
+        label();
+        persist();
+      });
+      hideListen.addEventListener('click', () => { voiceSwitch.setAttribute('aria-pressed', String(!prefs.nolisten)); label(); });
+      slot.after(voiceSwitch);
+    }
   }
   const sizeLabel = el('span', { class: 'read-size', 'aria-live': 'polite', text: `Text size ${prefs.size + 1} of 4` });
   const reset = el('button', { type: 'button', class: 'read-btn read-reset', text: 'Reset' });
@@ -672,6 +692,7 @@ function initReadingTools() {
     Object.assign(prefs, { size: 0, easy: false, tint: false, ruler: false, nolisten: false, voice: '', rate: 0.92 });
     row.querySelectorAll('[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     persist();
+    main.querySelector('.voice-switch')?.dispatchEvent(new Event('wm-sync')); // the hero switch is outside this row
   });
   if (!NO_AUDIO && 'speechSynthesis' in window) {
     const voiceField = el('label', { class: 'read-select', text: 'Voice ' });

@@ -155,3 +155,8 @@ html.read-tint .ks2 { --ks2-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 /* The symbol keys (- / . %) are for the GCSE book; KS2 has its own number pad. */
 .ks2 .sym-row { display: none; }
 body:has(main.ks2) .to-top { bottom: 14px; }
+/* The Voice on/off switch in a mission's hero (book.mjs adds it). Ink on paper, accent border: 3:1+ as a UI component. */
+.ks2 .voice-switch { display: inline-block; margin-top: .75rem; min-height: 48px; padding: .4rem 1.1rem; font: inherit; font-weight: 700;
+  color: var(--ks2-ink); background: var(--ks2-paper); border: 3px solid var(--acc); border-radius: 999px; cursor: pointer; }
+.ks2 .voice-switch[aria-pressed="true"] { background: var(--acc); color: var(--ks2-paper); }
+.ks2 .voice-switch:focus-visible { outline: 3px solid var(--ks2-ink); outline-offset: 3px; }

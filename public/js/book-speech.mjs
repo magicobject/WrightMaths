@@ -210,6 +210,15 @@ export function toSpoken(text) {
     .replace(/\)\(/g, ') times (') // (x + 2)(x + 3): brackets side by side multiply
     .replace(/(\d|\b[a-z])\(/g, '$1 times (') // 3(x + 4), n(n + 1)
     .replace(/\)([a-z])\b/g, ') times $1'); // (3 + 2)a
+  // Counting in 10s, 4s, 50s: the plural of the number word ("tens", "fours", "fifties", "sixes"), not "ten s".
+  // Only after "in", "and", "or" or a comma ("count in 4s, 8s and 50s"), so algebra such as "4s + 3" stays "four s".
+  // Not when an operator follows (symbols are words by now): "x and 5s plus c" is algebra.
+  out = out.replace(/(?<=\b(?:in|and|or) |, )(\d{1,4})s\b(?!\s*(?:plus|minus|times|equals|divided|over|[-+=×÷*/−]))/g, (match, digits) => {
+    const word = numberToWords(digits).replace(/^one (hundred|thousand)$/, '$1'); // "100s" is "hundreds"
+    if (/y$/.test(word)) return `${word.slice(0, -1)}ies`;
+    if (/x$/.test(word)) return `${word}es`;
+    return `${word}s`;
+  });
   out = sayLetterA(numbersToWords(out));
   return out
     .replace(/[“”]/g, '') // quotation marks are not spoken
@@ -218,6 +227,7 @@ export function toSpoken(text) {
     .replace(/\s+\)/g, ')')
     .replace(/…|\.{3}/g, ', ')
     .replace(/\s+([,.;:?!])/g, '$1')
+    .replace(/,(\s*,)+/g, ',') // "12, …" would otherwise be "twelve,,"
     .replace(/\s+/g, ' ')
     .trim();
 }

@@ -168,6 +168,10 @@ When the automatic version is not good enough, give the sentence its own spoken 
 
 Function notation is spoken as a teacher says it: `f(x)` is "f of x", `fg(x)` is "f of g of x", `f<sup>&minus;1</sup>(x)` is "f inverse of x", and `P(red)` is "the probability of red". Only a lone f, g or h (or a pair) straight before a bracket counts, so `h (cm)` and `6h(` are untouched.
 
+### The KS2 book shares this (30 Nov 2026)
+
+`npm run book:audio` reads the KS2 mission pages (`/courses/ks2/`) as well as the GCSE ones, so the steps below record, prune and review both books. Clips share `public/audio/book/` (a sentence in both books has one clip), and each remembers which book uses it: the GCSE review page lists GCSE clips and `/courses/ks2/audio-review.html` lists KS2 ones. KS2 missions have a big **Voice: on / off** switch in the hero for classrooms; it is the same saved setting as Reading options → Hide the Listen buttons. `test/ks2-book.spec.ts` fails if any KS2 sentence has no recording. "Count in 4s" is said "count in fours" (a number then "s" after "in", "and", "or" or a comma; algebra such as "4s + 3" stays "four s").
+
 ### Recorded audio (whole book, 24 Nov 2026)
 
 Voice chosen by Greg: Piper `en_GB-alba-medium` (dataset licence CC BY 4.0, credited on the book hub page). Every Listen sentence has a recording in `public/audio/book/` (Ogg Vorbis, about 40 kbps, named by a hash of the spoken text, listed in `manifest.json`).
