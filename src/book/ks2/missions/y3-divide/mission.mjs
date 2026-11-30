@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Sharing and grouping",
   covers: "division of 2-digit by 1-digit using known facts",
   needs: ["y3-mult-2-by-1"],
+  words: ["divide", "inverse", "times-table"],
+  flip: "Start with the answer and find what was divided: if ? divided by 3 = 8, then 3 x 8 gives the start.",
 };

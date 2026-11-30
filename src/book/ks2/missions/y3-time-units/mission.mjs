@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Seconds, minutes, days and years",
   covers: "seconds in a minute, days in each month/year/leap year; compare durations",
   needs: ["y3-clocks"],
+  words: ["duration","leap-year","calendar"],
+  flip: "Start with how long something lasts and find the end time: starts 3:15, lasts 30 minutes, ends 3:45.",
 };

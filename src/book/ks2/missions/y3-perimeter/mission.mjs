@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Perimeter",
   covers: "measure the perimeter of simple 2D shapes",
   needs: ["y3-measure"],
+  words: ["perimeter","length"],
+  flip: "Start with the perimeter and find a side: a square with perimeter 28 cm has sides of 7 cm.",
 };

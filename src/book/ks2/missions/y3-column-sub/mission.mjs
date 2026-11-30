@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Column subtraction",
   covers: "subtract numbers with up to 3 digits, formal written method",
   needs: ["y3-column-add"],
+  words: ["digit","place-value","hundreds","tens","ones","exchange"],
+  flip: "Start with the answer and add the part back: if 642 - 217 = 425, then 425 + 217 = 642.",
 };

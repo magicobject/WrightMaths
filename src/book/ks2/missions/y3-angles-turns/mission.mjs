@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Turns and right angles",
   covers: "angles as a property of shape or a turn; right angles; 2 right angles = half turn; greater/less than a right angle",
   needs: ["y3-shapes"],
+  words: ["angle","right-angle","clockwise","anticlockwise"],
+  flip: "Start with the turn and find where you finish: 3 right angles clockwise from the 12 is the 9.",
 };

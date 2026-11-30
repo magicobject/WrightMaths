@@ -153,3 +153,27 @@ test('algebra after "in" or "and" is not read as counting in steps', () => {
   assert.match(toSpoken('x and 5s + c = 48'), /five s plus c/);
   assert.match(toSpoken('Find x in 3s + 4.'), /three s plus four/);
 });
+
+test('KS2: a missing number "?" is said "what", clock times are said as times, "how many 4s" is "fours"', () => {
+  assert.match(toSpoken('Find the missing number: ? + 238 = 500.'), /missing number: what plus two hundred and thirty-eight equals five hundred/);
+  assert.match(toSpoken('400 − ? = 175'), /minus what equals/);
+  assert.match(toSpoken('What is 3 + 4?'), /four\?$/);
+  assert.match(toSpoken('School starts at 9:00 a.m.'), /nine a\.m\./);
+  assert.match(toSpoken('It is 2:20.'), /two twenty/);
+  assert.match(toSpoken('It is 9:05.'), /nine oh five/);
+  assert.match(toSpoken('Write 15:00 and 00:30.'), /fifteen hundred and zero zero thirty/);
+  assert.match(toSpoken('How many 4s make 24?'), /How many fours make twenty-four/);
+});
+
+test('KS2: "?/8" is "what over eight" and 45p is "forty-five pence"', () => {
+  assert.match(toSpoken('5/8 + ?/8 = 1'), /what over eight/);
+  assert.match(toSpoken('1/2 is the same as ?/8.'), /what over eight/);
+  assert.match(toSpoken('A pen costs 65p and a sweet costs 1p.'), /sixty-five pence and a sweet costs one penny/);
+  assert.doesNotMatch(toSpoken('Find 3p + 4 when p = 2.'), /pence/);
+});
+
+test('KS2 money and times: "85p + 45p", "£1", "3:00 p.m."', () => {
+  assert.match(toSpoken('85p + 45p = 130p'), /eighty-five pence plus forty-five pence equals one hundred and thirty pence/);
+  assert.match(toSpoken('100p = £1'), /one pound\b/);
+  assert.match(toSpoken('The film starts at 3:00 p.m.'), /three p\.m\./);
+});

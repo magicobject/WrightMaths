@@ -197,7 +197,28 @@ export function sayLetterA(text) {
  * pitch for it, and saying the words "question mark" is never wanted.
  */
 export function toSpoken(text) {
-  let out = ratiosToWords(coordinatesToWords(text));
+  // A "?" standing for a missing number beside a sign ("? + 238 = 500", "400 − ? = 175") is said "what".
+  // A "?" ending a question is left alone.
+  let out = String(text)
+    .replace(/(?<![\w)?])\?\/(\d+)/g, 'what over $1') // "?/8" is "what over eight"
+    .replace(/(?<![\w)?])\?(?=\s*[+\-−×÷=])/g, 'what')
+    .replace(/(?<=\d)\/\?(?![\w])/g, ' over what') // "4/8 = 1/?"
+    // Money: "85p + 45p" is pence; algebra "3p + 4" is not (an operator follows that is not followed by more money).
+    .replace(/(?<=\d)p\b(?!\s*[+\-−×÷=^²³(](?!\s*£?\d+(?:\.\d+)?p\b))/g, (match, offset, all) => (/(?<![\d.])1$/.test(all.slice(0, offset)) ? ' penny' : ' pence')) // 45p, 1p
+    .replace(/(?<=[+\-−×÷=]\s*)\?(?=\s*(?:[+\-−×÷=.,]|$))/g, 'what');
+  // Clock times: 9:00 is "nine o'clock", 2:20 is "two twenty", 9:05 is "nine oh five"; a 24-hour time with a leading
+  // zero or an hour over 12 keeps its digits in pairs, "fifteen hundred", "zero zero thirty". A ratio has spaces round its colon.
+  out = out.replace(/(?<![\d:])(\d{1,2}):(\d{2})(?![\d:])/g, (match, hours, minutes) => {
+    const h = Number(hours);
+    const m = Number(minutes);
+    if (h > 23 || m > 59) return match;
+    const twentyFour = hours.length === 2 && (hours.startsWith('0') || h > 12);
+    const hourWords = hours === '00' ? 'zero zero' : hours.startsWith('0') ? `zero ${numberToWords(String(h))}` : numberToWords(String(h));
+    if (twentyFour) return m === 0 ? `${hourWords} hundred` : `${hourWords} ${m < 10 ? `oh ${numberToWords(String(m))}` : numberToWords(String(m))}`;
+    if (m === 0) return `${hourWords} o'clock`;
+    return `${hourWords} ${m < 10 ? `oh ${numberToWords(String(m))}` : numberToWords(String(m))}`;
+  });
+  out = ratiosToWords(coordinatesToWords(out));
   // The pronunciation table runs twice so a function inside a function, f(g(x)), is reached from the inside out.
   for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...SYMBOLS, ...UNITS]) out = out.replace(pattern, say);
   out = out.replace(/(?<=[A-Za-z)])-(?=\d)/g, ' minus '); // "3k-7", "x^2-4" and "(x+1)^2-5" are subtractions, not hyphens
@@ -213,7 +234,7 @@ export function toSpoken(text) {
   // Counting in 10s, 4s, 50s: the plural of the number word ("tens", "fours", "fifties", "sixes"), not "ten s".
   // Only after "in", "and", "or" or a comma ("count in 4s, 8s and 50s"), so algebra such as "4s + 3" stays "four s".
   // Not when an operator follows (symbols are words by now): "x and 5s plus c" is algebra.
-  out = out.replace(/(?<=\b(?:in|and|or) |, )(\d{1,4})s\b(?!\s*(?:plus|minus|times|equals|divided|over|[-+=×÷*/−]))/g, (match, digits) => {
+  out = out.replace(/(?<=\b(?:in|and|or|many) |, )(\d{1,4})s\b(?!\s*(?:plus|minus|times|equals|divided|over|[-+=×÷*/−]))/g, (match, digits) => {
     const word = numberToWords(digits).replace(/^one (hundred|thousand)$/, '$1'); // "100s" is "hundreds"
     if (/y$/.test(word)) return `${word.slice(0, -1)}ies`;
     if (/x$/.test(word)) return `${word}es`;
@@ -228,6 +249,8 @@ export function toSpoken(text) {
     .replace(/…|\.{3}/g, ', ')
     .replace(/\s+([,.;:?!])/g, '$1')
     .replace(/,(\s*,)+/g, ',') // "12, …" would otherwise be "twelve,,"
+    .replace(/\bone pounds\b/g, 'one pound') // £1
+    .replace(/ o'clock (?=[ap]\.m\.)/g, ' ') // "three p.m.", not "three o'clock p.m."
     .replace(/\s+/g, ' ')
     .trim();
 }

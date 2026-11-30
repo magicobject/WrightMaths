@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Fractions that are the same size",
   covers: "recognise and show equivalent fractions with small denominators",
   needs: ["y3-fractions-shapes"],
+  words: ["equivalent-fraction","fraction","numerator","denominator","whole"],
+  flip: "Join the pieces back together: 2/4 is the same size as 1/2 because pairs of quarters make halves.",
 };

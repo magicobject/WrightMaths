@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Which fraction is bigger?",
   covers: "compare and order unit fractions, and fractions with the same denominator; solve problems",
   needs: ["y3-fractions-equivalent"],
+  words: ["compare","order","greater-than","less-than","unit-fraction","numerator","denominator"],
+  flip: "Find a fraction that is smaller than 1/4: use a bigger denominator, such as 1/8.",
 };
