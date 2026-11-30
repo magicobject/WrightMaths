@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Ready for Year 3?",
   covers: "KS1 recap: bonds to 20, 2/5/10 tables, place value to 100",
   needs: [],
+  words: ["number-bond", "times-table", "digit", "tens", "ones", "place-value"],
+  flip: "Run it backwards: if 6 + 4 = 10, then 10 − 6 = 4. If 3 fives are 15, then 15 is 3 lots of 5.",
 };
