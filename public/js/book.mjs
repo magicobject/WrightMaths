@@ -7,8 +7,8 @@
 import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket } from './book-answer.mjs?m=45';
 import { review, isDue, sanitize } from './book-queue.mjs?m=39';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
-import { splitSentences } from './book-speech.mjs?m=51';
-import { unitText, playClip, stopClip } from './book-audio.mjs?m=51';
+import { splitSentences } from './book-speech.mjs?m=52';
+import { unitText, playClip, stopClip } from './book-audio.mjs?m=52';
 import { enhanceFaded } from './book-blanks.mjs?m=48';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=40';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
@@ -266,7 +266,7 @@ export function enhanceQuestion(q, index) {
     q.classList.add('q-correct');
     q.dispatchEvent(new CustomEvent('wm-solved', { bubbles: true }));
     const isKs2 = Boolean(q.closest('main.ks2, main.ks3')); // the small books: shorter success message, Check switched off
-    say('q-feedback ok', isKs2 ? 'Well done. Here is why:' : `${CHEERS[hashOf(qid) % CHEERS.length]} The worked solution is below.`);
+    say('q-feedback ok', q.closest('main.ks3') ? 'Right. Here is why:' : isKs2 ? 'Well done. Here is why:' : `${CHEERS[hashOf(qid) % CHEERS.length]} The worked solution is below.`);
     if (isKs2) q.querySelector('.btn-check')?.setAttribute('disabled', '');
     showSolution();
     markDone(qid, wrongCount === 0 && rungsShown === 0);
@@ -294,7 +294,7 @@ export function enhanceQuestion(q, index) {
 
   if (q.dataset.type === 'mc' && optionList) {
     const source = [...optionList.children];
-    const items = shuffle([...source]);
+    const items = q.hasAttribute('data-fixed-order') ? [...source] : shuffle([...source]); // Always / Sometimes / Never keeps its order
     const group = el('div', { class: 'mc', role: 'group', 'aria-label': `Choose one answer for question ${index + 1}` });
     for (const li of items) {
       const correct = li.hasAttribute('data-correct');
@@ -362,6 +362,10 @@ export function enhanceQuestion(q, index) {
     const symbolList = [['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['%', 'percent']];
     if (answers.some((a) => a.includes('^'))) symbolList.push(['^', 'power']);
     if (answers.some((a) => a.includes(':'))) symbolList.push([':', 'colon']);
+    // data-keys="n x y + - / ^": a question names its own symbol keys (algebra answers need letters and signs). Single characters only.
+    const KEY_NAMES = { '-': 'minus', '+': 'plus', '/': 'fraction bar', '.': 'decimal point', '%': 'percent', '^': 'power', ':': 'colon', '=': 'equals', '(': 'open bracket', ')': 'close bracket', '*': 'times' };
+    const ownKeys = (q.dataset.keys ?? '').split(/\s+/).filter((k) => k.length === 1).slice(0, 12);
+    if (ownKeys.length) symbolList.splice(0, symbolList.length, ...ownKeys.map((k) => [k, KEY_NAMES[k] ?? `letter ${k}`]));
     for (const [ch, name] of symbolList) {
       const b = el('button', { type: 'button', class: 'sym-btn', text: ch, 'aria-label': `Type ${name}`, tabindex: '-1' });
       b.addEventListener('mousedown', (e) => e.preventDefault());

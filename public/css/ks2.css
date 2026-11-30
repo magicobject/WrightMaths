@@ -20,7 +20,7 @@ html.read-tint .ks2 { --ks2-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
   /* book.css has no dark mode; on KS2 pages its own tokens flip too, so shared parts (question cards, hero, clues) follow. */
   --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1d1a2b; --paper: #15131f; --paper-dim: #24203a;
   --ink: #f4f2ff; --ink-soft: #c9c5dc; --line: #4a4566;
-  --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0;
+  --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
   --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
     --ks2-ink: #f4f2ff; --ks2-paper: #15131f;
     --y3: #ff9a5c; --y3-tint: #3a2010;
@@ -33,7 +33,7 @@ html.read-tint .ks2 { --ks2-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
   /* book.css has no dark mode; on KS2 pages its own tokens flip too, so shared parts (question cards, hero, clues) follow. */
   --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1d1a2b; --paper: #15131f; --paper-dim: #24203a;
   --ink: #f4f2ff; --ink-soft: #c9c5dc; --line: #4a4566;
-  --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0;
+  --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
   --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
   --ks2-ink: #f4f2ff; --ks2-paper: #15131f;
   --y3: #ff9a5c; --y3-tint: #3a2010;
@@ -295,3 +295,7 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 }
 /* The site hero's decorative circle sits over the Start button on phones; it must never catch taps. */
 .ks2 .hero::after { pointer-events: none; }
+
+/* A wrong multiple-choice option: its label sits on its own line, never running on after the option's words. */
+.ks2 .mc-option.is-wrong::after { display: block; content: "Not this one"; margin-top: .25rem; }
+.ks2 .mc-option.is-right::after { display: block; margin-top: .25rem; }

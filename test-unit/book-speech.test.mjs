@@ -182,3 +182,8 @@ test('KS2: "count in 10,000s" is "ten thousands"', () => {
   assert.match(toSpoken('Count on in 10,000s: 270,000, 280,000'), /Count on in ten thousands:/);
   assert.match(toSpoken('Count in 1000s and 100,000s.'), /thousands and one hundred thousands/);
 });
+
+test('£21 is "twenty-one pounds", £1 is "one pound"', () => {
+  assert.match(toSpoken('It costs £21.'), /twenty-one pounds/);
+  assert.match(toSpoken('It costs £1.'), /one pound\b/);
+});

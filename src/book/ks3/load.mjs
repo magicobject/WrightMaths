@@ -3,7 +3,7 @@
 // never edits a shared one (the lesson from the A-level book's merge conflicts, 30 Nov 2026).
 // Used by scripts/build-ks3.mjs and by test-unit/ks3.test.mjs. Plan: docs/ks3-plan.md; unit list: docs/ks3-syllabus.md.
 
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadGlossaryFolder, graphForLivePrereqs } from '../../../scripts/book-build-lib.mjs';
@@ -28,6 +28,12 @@ export const STRANDS = {
 export const BLURB_MAX = 70;
 
 const ID = /^y[789]-[a-z0-9-]+$/;
+
+/** The unit ids in the order docs/ks3-syllabus.md lists them (the teaching order inside each year). */
+export function syllabusOrder() {
+  const text = readFileSync(join(KS3_DIR, '..', '..', '..', 'docs', 'ks3-syllabus.md'), 'utf8');
+  return [...text.matchAll(/^\| (y[789]-[a-z0-9-]+) \|/gm)].map((m) => m[1]);
+}
 
 export async function loadUnits() {
   const dir = join(KS3_DIR, 'units');
@@ -54,6 +60,13 @@ export async function loadUnits() {
       pageFile,
       flip: u.flip ?? u.covers,
     });
+  }
+  // The place of each unit in its year, from the syllabus order ("Unit 15 of 32").
+  const order = syllabusOrder();
+  for (const u of units) {
+    const sameYear = order.filter((id) => id[1] === String(u.year));
+    u.number = sameYear.indexOf(u.id) + 1;
+    u.yearCount = sameYear.length;
   }
   return units;
 }

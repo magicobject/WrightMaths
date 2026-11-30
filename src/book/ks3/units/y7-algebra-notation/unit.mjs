@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Letters for numbers: the language of algebra",
   needs: ["y7-order-ops","y6-formulae"],
   leadsTo: ["algebra-basics"],
-  words: [],
+  words: ["variable","expression","term","coefficient","equation","formula","substitute"],
+  flip: "Start with the answer and find the number under the letter: if 3n + 1 = 13, take 1 away and share what is left into 3 equal groups, so n is 4.",
 };

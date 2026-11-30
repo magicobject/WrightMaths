@@ -23,7 +23,7 @@ html.read-tint .ks3 { --ks3-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
     /* book.css has no dark mode; on KS3 pages its own tokens flip too, so shared parts (question cards, hero, clues) follow. */
     --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1a1f2b; --paper: #12151c; --paper-dim: #1f2531;
     --ink: #eef1f6; --ink-soft: #c3cad8; --line: #3d4658;
-    --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0;
+    --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
     --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
     --ks3-ink: #eef1f6; --ks3-paper: #12151c; --ks3-grid: #3d4658;
     --y7: #6cd0d6; --y7-tint: #10282b;
@@ -34,7 +34,7 @@ html.read-tint .ks3 { --ks3-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 :root[data-theme="dark"] .ks3 {
   --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1a1f2b; --paper: #12151c; --paper-dim: #1f2531;
   --ink: #eef1f6; --ink-soft: #c3cad8; --line: #3d4658;
-  --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0;
+  --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
   --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
   --ks3-ink: #eef1f6; --ks3-paper: #12151c; --ks3-grid: #3d4658;
   --y7: #6cd0d6; --y7-tint: #10282b;
@@ -302,3 +302,57 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 .ks3 .btn-check:disabled { background: var(--paper-dim); color: var(--ink-soft); border: 2px solid var(--ink-soft); cursor: default; }
 .ks3 .btn-stuck { background: var(--ks3-paper); color: var(--ks3-ink); border: 2px dashed var(--ks3-ink); border-radius: .6rem; }
 .ks3 .qicon { display: none; }
+
+/* ---- Pilot review fixes (30 Nov 2026). Contrast pairings are recorded in docs/ks3-design.md. ---- */
+/* A wrong multiple-choice option: dark fill in dark mode (ink 12.35:1, label 7.97:1), label on its own line. */
+.ks3 .mc-option.is-wrong::after { display: block; content: "Not this one"; margin-top: .25rem; }
+.ks3 .mc-option.is-right::after { display: block; margin-top: .25rem; }
+/* The floating Top button covered the Check button and the text on a phone. */
+@media (max-width: 600px) { body:has(main.ks3) .to-top { display: none; } }
+/* Short expressions never break across lines: write them with {nb:n + 3} (docs/ks3-authoring.md). */
+.ks3 .m { white-space: nowrap; }
+/* Questions read at 1.2rem or more; Listen and clue buttons at 15px or more. */
+.ks3 .qtext { font-size: 1.2rem; }
+.ks3 .listen, .ks3 .btn-stuck, .ks3 .help-btn, .ks3 .q .btn-stuck { font-size: max(15px, .95rem); }
+.ks3 .worked > p, .ks3 .worked.faded > p { color: var(--ks3-ink); }
+/* A key idea reads in short lines. */
+.ks3 .key p, .ks3 .steps li, .ks3 .key li { max-width: 68ch; }
+.ks3 .key ul { margin: .25rem 0 .5rem; padding-left: 1.25rem; }
+.ks3 .key p + p, .ks3 .key p + ul { margin-top: .5rem; }
+/* Less side padding on a small screen. */
+@media (max-width: 400px) {
+  .ks3 .wrap, .ks3 > section, .ks3 > nav { padding-left: .75rem; padding-right: .75rem; }
+}
+/* Phone first screen: the Start button sits straight under the title, before the lead. */
+@media (max-width: 600px) {
+  .ks3 .ks3-unit-hero .wrap > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .ks3 .ks3-unit-hero .eyebrow { order: 0; }
+  .ks3 .ks3-unit-hero h1 { order: 1; }
+  .ks3 .ks3-unit-hero .ks3-start-wrap { order: 2; margin: .5rem 0 .75rem; }
+  .ks3 .ks3-unit-hero .lead { order: 3; }
+  .ks3 .ks3-unit-hero .progress-line { order: 4; }
+  .ks3 .ks3-unit-hero .voice-switch { order: 5; }
+}
+/* Challenge and Problem badges, and the tickable "I can" and "Did you say" lists. */
+.ks3 .qtag-challenge { background: var(--ks3-ink); color: var(--ks3-paper); border-color: var(--ks3-ink); }
+.ks3 .ican, .ks3 .say-list { list-style: none; padding-left: 0; }
+.ks3 .ican li, .ks3 .say-list li { margin: .35rem 0; }
+.ks3 .ican label, .ks3 .say-list label { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; align-items: center; cursor: pointer; }
+.ks3 .ican input, .ks3 .say-list input { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--acc); }
+/* "Your five areas" and "Unit complete". */
+.ks3 .ks3-areas ul { list-style: none; padding: 0; margin: .5rem 0; }
+.ks3 .ks3-areas li { margin: .5rem 0; padding: .6rem .9rem; border: 2px solid var(--line); border-left: 6px solid var(--acc); border-radius: .5rem; background: var(--ks3-paper); }
+.ks3 .ks3-areas li[data-state="low"] { border-left-style: dashed; }
+.ks3 .ks3-finish { margin-top: 1.5rem; padding: 1rem; border: 2px solid var(--acc); border-radius: .75rem; background: var(--tint); }
+.ks3 .ks3-finish h2 { margin-top: 0; }
+.ks3 .ks3-finish .ks3-finish-links { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; margin: .75rem 0 0; }
+.ks3 .ks3-finish .ks3-finish-links a { display: inline-block; min-height: 44px; padding: .55rem 1.1rem; border: 2px solid var(--ks3-ink); border-radius: 999px; color: var(--ks3-ink); background: var(--ks3-paper); font-weight: 700; text-decoration: none; }
+.ks3 .ks3-finish .ks3-finish-links a:hover { background: var(--acc); border-color: var(--acc); color: var(--ks3-paper); }
+/* Tiles in count mode have no buttons. */
+.ks3 .manip[data-mode="count"] .manip-total { margin-bottom: 0; }
+/* Reading options, "On this page" and the skip bar line up with the content column. */
+.ks3 > .toc, .ks3 > .fast-route, .ks3 > .read-tools { max-width: 800px; margin-left: auto; margin-right: auto; }
+/* The glossary page: entries in KS3's own ink and paper, light and dark. */
+.ks3 .g-entry { background: var(--ks3-paper); color: var(--ks3-ink); border-color: var(--line); }
+.ks3 .g-entry h3, .ks3 .g-letter-h { color: var(--ks3-ink); }
+.ks3 .sym-row { display: flex; flex-wrap: wrap; gap: .35rem; }
