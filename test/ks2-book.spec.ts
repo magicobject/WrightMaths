@@ -74,6 +74,17 @@ test('number line: arrow keys move the marker and it reports its value', async (
   await expect(slider).toHaveAttribute('aria-valuenow', await slider.getAttribute('aria-valuemin') ?? '0');
 });
 
+test('Tinted page (reading options) tints a KS2 mission, and it still passes axe', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live mission yet');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(`/courses/ks2/${LIVE[0]}.html`);
+  await page.evaluate(() => document.documentElement.classList.add('read-tint'));
+  const bg = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(await bg('main.ks2')).toBe('rgb(253, 241, 214)');
+  expect(await bg('main.ks2 .q')).toBe('rgb(255, 250, 240)');
+  expect(await axe(page)).toEqual([]);
+});
+
 for (const id of LIVE) {
   test(`${id}: the number pad types into the answer box, and the page passes axe with tools in use and the pad open`, async ({ page }) => {
     await page.goto(`/courses/ks2/${id}.html`);
