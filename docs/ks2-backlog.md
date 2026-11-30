@@ -3,8 +3,8 @@
 Work top to bottom. Tick when merged. Plan: [ks2-plan.md](ks2-plan.md).
 
 ## Todo
-2. [ ] `docs/ks2-syllabus.md`: every KS2 statement by year/strand → missions with `needs`; second-agent check against the DfE programme of study.
-3. [ ] Design: characters, year colours (WCAG AA computed), mission page mock at 320px and desktop, light/dark; ux-designer review.
+2. [x] `docs/ks2-syllabus.md`: 115 missions with `needs`, checked by a second agent (30 Nov 2026).
+3. [ ] Design (draft in `docs/ks2-design.md`; ux-designer review once a mission page exists): characters, year colours (WCAG AA computed), mission page mock at 320px and desktop, light/dark; ux-designer review.
 4. [ ] Engine: `scripts/build-ks2.mjs`, mission folders with derived lists (no shared arrays), per-term glossary files, page shell, `public/css/ks2.css`, `wm-ks2-v1` progress, **public** hub at `/courses/ks2/` with every mission as a placeholder, in sitemap, linked from Books. Audio on/off switch.
 5. [ ] Tests from day one: Node unit tests for data (minimums, MC rules, answer-in-solution); `ks2` Playwright project with fast/full tiers, 4 workers locally, build-once; no third-party requests; axe all states; 320px fit.
 5a. [ ] Recordings review page for KS2 (noindex), listing every clip with its text.
