@@ -26,7 +26,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const strandChip = (m) => `<span class="ks2-strand"><span aria-hidden="true">${STRANDS[m.strand].icon}</span> ${STRANDS[m.strand].short}</span>`;
 
 function renderYear(year) {
-  const cards = missions.filter((m) => m.year === year).sort((a, b) => graph.get(a.id).layer - graph.get(b.id).layer || a.id.localeCompare(b.id)).map((m) => {
+  const cards = missions.filter((m) => m.year === year).sort((a, b) => (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1) || graph.get(a.id).layer - graph.get(b.id).layer || a.id.localeCompare(b.id)).map((m) => {
     const head = m.status === 'live'
       ? `<h3><a href="${m.id}.html">${esc(m.title)}</a></h3>`
       : `<h3>${esc(m.title)}</h3>`;
@@ -81,7 +81,7 @@ const pageDefaults = {
   active: null,
   extraCss: ['css/book.css', 'css/ks2.css'],
   extraBootScripts: ['js/book-boot.js'],
-  extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs'],
+  extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs', 'js/ks2.mjs'],
 };
 
 const pages = [

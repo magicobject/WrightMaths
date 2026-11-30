@@ -10,9 +10,11 @@ Work top to bottom. Tick when merged. Plan: [ks2-plan.md](ks2-plan.md).
 5. [x] First tests: `test-unit/ks2.test.mjs` (graph, years, strands, glossary) and `test/ks2-book.spec.ts` (public, every mission shown, no third-party requests, axe light and dark, 320px), page list derived from folders. (A 4-worker local cap was tried and dropped: the full suite then outruns the Stop hook's 9-minute limit. Greg's call; see the PR.)
 5b. [ ] With the first live mission: page minimums, MC rules and answer-in-solution as Node unit tests; axe in open states; build-once in `npm test`.
 5a. [ ] Recordings review page for KS2 (noindex), listing every clip with its text.
-6. [ ] Manipulatives core: counters, base-10 blocks, place-value chart, number line, fraction bar, bar model. Keyboard + screen-reader operable, each with a spec.
-7. [ ] Tap/drag answer types and big number pad.
-8. [ ] Pilot: Year 3 Number & place value (4–5 missions), audio recorded, maths check, tester + ux review.
+6. [x] Manipulatives core in `public/js/ks2.mjs`: place-value blocks (with exchange), number line slider, counters, fraction bar, bar model. Buttons and keyboard only, said in words. Specs cover blocks and number line; counters and fraction bar get specs with their first mission.
+7. [x] Big number pad under every typed answer (drag answers: not yet, see 7a).
+7a. [ ] Drag-and-drop answer type (with a button alternative).
+8. [ ] Pilot: Year 3 Number. **y3-place-value is live** (maths-checked, UX-reviewed, dark mode fixed by flipping book.css tokens inside `.ks2`). Still to do: y3-counting, y3-compare-order, y3-npv-problems, y3-ready; audio recorded.
+8a. [ ] UX review leftovers (30 Nov 2026): put "Before you start", "Words you need" and the print/checklist buttons in collapsed `<details>` on phones, with a "Start" button in the hero; hide the prerequisite box when its mission is not live; Check on the same row as the answer and a bigger "Give me a clue"; 44px inline links and a whole-card link on the hub; child-friendly one-liners on hub cards (curriculum wording in a teacher view); a one-line instruction on each tool; "Big screen" sizes for classrooms (blocks 72px at ≥1200px); a visible success state on Check (reduced-motion safe).
 9. [ ] Fix pilot findings; write `docs/ks2-authoring.md`.
 10. [ ] Roll out Y3 remaining strands.
 11. [ ] Y4 (incl. times-tables gym).

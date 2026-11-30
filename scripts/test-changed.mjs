@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 
 const files = (process.env.MW_CHANGED_FILES ?? '').split('\n').map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
 const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
-const isKs2 = (f) => /^(src\/book\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|test\/ks2-|test-unit\/ks2)/.test(f);
+const isKs2 = (f) => /^(src\/book\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|public\/js\/ks2\.mjs$|test\/ks2-|test-unit\/ks2)/.test(f);
 
 const sh = (cmd) => {
   console.log(`> ${cmd}`);

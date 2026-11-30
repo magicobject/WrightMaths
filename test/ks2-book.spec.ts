@@ -45,3 +45,47 @@ for (const path of PAGES) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
 }
+
+// The hands-on tools (public/js/ks2.mjs), on the first live mission that has each one.
+const firstWith = (tool: string) => LIVE.find((id) => readFileSync(join(MISSIONS, id, 'page.html'), 'utf8').includes(`data-manip="${tool}"`));
+
+test('place-value blocks: + adds, exchange keeps the number, and it is said in words', async ({ page }) => {
+  const id = firstWith('place-value');
+  test.skip(!id, 'no live mission uses it yet');
+  await page.goto(`/courses/ks2/${id}.html`);
+  const tool = page.locator('.manip[data-manip="place-value"]').first();
+  const before = Number((await tool.locator('.manip-total').textContent())!.match(/make ([\d,]+)/)![1].replace(/,/g, ''));
+  for (let i = 0; i < 10; i += 1) await tool.getByRole('button', { name: 'Add one one' }).click();
+  await expect(tool.locator('.manip-total')).toContainText(`make ${(before + 10).toLocaleString('en-GB')}`);
+  await tool.getByRole('button', { name: 'Exchange ten ones for one ten' }).click();
+  await expect(tool.locator('.manip-say')).toContainText(`still ${(before + 10).toLocaleString('en-GB')}`);
+});
+
+test('number line: arrow keys move the marker and it reports its value', async ({ page }) => {
+  const id = firstWith('number-line');
+  test.skip(!id, 'no live mission uses it yet');
+  await page.goto(`/courses/ks2/${id}.html`);
+  const slider = page.getByRole('slider').first();
+  const start = Number(await slider.getAttribute('aria-valuenow'));
+  await slider.focus();
+  await page.keyboard.press('ArrowRight');
+  expect(Number(await slider.getAttribute('aria-valuenow'))).toBeGreaterThan(start);
+  await page.keyboard.press('Home');
+  await expect(slider).toHaveAttribute('aria-valuenow', await slider.getAttribute('aria-valuemin') ?? '0');
+});
+
+for (const id of LIVE) {
+  test(`${id}: the number pad types into the answer box, and the page passes axe with tools in use and the pad open`, async ({ page }) => {
+    await page.goto(`/courses/ks2/${id}.html`);
+    const q = page.locator('.q').filter({ has: page.locator('.ks2-pad-toggle') }).first();
+    await q.locator('.ks2-pad-toggle').click();
+    await q.locator('.ks2-key', { hasText: '7' }).click();
+    await expect(q.locator('.q-form input')).toHaveValue('7');
+    await q.getByRole('button', { name: 'Check' }).click();
+    const plus = page.locator('.manip .manip-btn').first();
+    if (await plus.count()) await plus.click();
+    expect(await axe(page)).toEqual([]);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await axe(page)).toEqual([]);
+  });
+}
