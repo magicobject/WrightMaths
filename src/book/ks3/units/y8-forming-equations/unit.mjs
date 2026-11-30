@@ -1,0 +1,11 @@
+// One KS3 unit. The unit is live when page.html exists next to this file.
+export const UNIT = {
+  year: 8,
+  strand: "a",
+  title: "Forming and solving equations",
+  covers: "translate a situation into an equation (perimeters, ages, number puzzles, angles); solve and interpret",
+  blurb: "Turn a problem into an equation, then solve it",
+  needs: ["y8-equations-both-sides"],
+  leadsTo: ["solving-equations"],
+  words: [],
+};

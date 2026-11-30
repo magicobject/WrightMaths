@@ -265,7 +265,7 @@ export function enhanceQuestion(q, index) {
     solved = true;
     q.classList.add('q-correct');
     q.dispatchEvent(new CustomEvent('wm-solved', { bubbles: true }));
-    const isKs2 = Boolean(q.closest('main.ks2'));
+    const isKs2 = Boolean(q.closest('main.ks2, main.ks3')); // the small books: shorter success message, Check switched off
     say('q-feedback ok', isKs2 ? 'Well done. Here is why:' : `${CHEERS[hashOf(qid) % CHEERS.length]} The worked solution is below.`);
     if (isKs2) q.querySelector('.btn-check')?.setAttribute('disabled', '');
     showSolution();
@@ -669,7 +669,7 @@ function initReadingTools() {
     row.append(hideListen);
     // A big Voice on/off switch in the hero (KS2: pages with data-voice-switch), for classrooms. It is the same
     // setting as "Hide the Listen buttons", so the two always agree.
-    const slot = main.dataset.voiceSwitch !== undefined ? main.querySelector('.hero .ks2-start-wrap') ?? main.querySelector('.hero .lead') : null;
+    const slot = main.dataset.voiceSwitch !== undefined ? main.querySelector('.hero .ks2-start-wrap, .hero .ks3-start-wrap') ?? main.querySelector('.hero .lead') : null;
     if (slot) {
       // A toggle: aria-pressed says whether voice is on, and the visible name says it in words too.
       const voiceSwitch = el('button', { type: 'button', class: 'voice-switch', 'aria-pressed': String(!prefs.nolisten) });

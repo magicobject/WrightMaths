@@ -1,0 +1,11 @@
+// One KS3 unit. The unit is live when page.html exists next to this file.
+export const UNIT = {
+  year: 9,
+  strand: "n",
+  title: "Problem-solving projects",
+  covers: "open problems and short investigations that mix strands: pattern spotting, conjecture and proof-lite, modelling with a formula or graph; written explanation",
+  blurb: "Open problems that mix everything together",
+  needs: ["y9-algebra-proof","y9-geometric-proof","y9-proportion-problems"],
+  leadsTo: [],
+  words: [],
+};

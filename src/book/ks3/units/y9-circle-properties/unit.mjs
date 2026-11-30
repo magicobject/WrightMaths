@@ -1,0 +1,11 @@
+// One KS3 unit. The unit is live when page.html exists next to this file.
+export const UNIT = {
+  year: 9,
+  strand: "g",
+  title: "Properties of circles",
+  covers: "radius, diameter, chord, tangent, arc, sector, segment; the radius meets a tangent at a right angle; the perpendicular from the centre bisects a chord; isosceles triangles in circles; noticing, not theorems",
+  blurb: "Chords, tangents, arcs and sectors",
+  needs: ["y8-angle-reasoning","y8-area-circles"],
+  leadsTo: ["circle-theorems","circles"],
+  words: [],
+};

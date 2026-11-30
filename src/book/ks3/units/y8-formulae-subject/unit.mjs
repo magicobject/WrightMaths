@@ -1,0 +1,11 @@
+// One KS3 unit. The unit is live when page.html exists next to this file.
+export const UNIT = {
+  year: 8,
+  strand: "a",
+  title: "Changing the subject",
+  covers: "rearrange a formula to make another letter the subject; one- and two-step; use in science and money contexts",
+  blurb: "Rearrange a formula to get the letter you want",
+  needs: ["y8-equations-both-sides","y7-formulae"],
+  leadsTo: ["rearranging-formulae"],
+  words: [],
+};

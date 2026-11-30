@@ -293,3 +293,5 @@ body:has(main.ks2) .to-top { bottom: 14px; }
   .ks2 .ks2-key-mission:first-of-type { break-before: auto; }
   .ks2 .ks2-key-jump, .ks2 .ks2-key-links { display: none; }
 }
+/* The site hero's decorative circle sits over the Start button on phones; it must never catch taps. */
+.ks2 .hero::after { pointer-events: none; }
