@@ -1,0 +1,54 @@
+/* KS2 maths missions. Loaded after book.css. Every colour pairing below is computed against WCAG AA in
+   docs/ks2-design.md: add a pairing there before using it here. */
+.ks2 {
+  --ks2-ink: #1d1b2e;
+  --ks2-paper: #ffffff;
+  --y3: #a3400a; --y3-tint: #ffe3cc;
+  --y4: #1f7a3a; --y4-tint: #d6f5df;
+  --y5: #1a5fb4; --y5-tint: #d8e8ff;
+  --y6: #7a2db3; --y6-tint: #efdfff;
+  color: var(--ks2-ink);
+  background: var(--ks2-paper);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ks2 {
+    --ks2-ink: #f4f2ff; --ks2-paper: #15131f;
+    --y3: #ff9a5c; --y3-tint: #3a2010;
+    --y4: #5fd68a; --y4-tint: #11301c;
+    --y5: #7fb4ff; --y5-tint: #0f2440;
+    --y6: #c79bff; --y6-tint: #2a1640;
+  }
+}
+:root[data-theme="dark"] .ks2 {
+  --ks2-ink: #f4f2ff; --ks2-paper: #15131f;
+  --y3: #ff9a5c; --y3-tint: #3a2010;
+  --y4: #5fd68a; --y4-tint: #11301c;
+  --y5: #7fb4ff; --y5-tint: #0f2440;
+  --y6: #c79bff; --y6-tint: #2a1640;
+}
+.ks2 .ks2-y3 { --acc: var(--y3); --tint: var(--y3-tint); }
+.ks2 .ks2-y4 { --acc: var(--y4); --tint: var(--y4-tint); }
+.ks2 .ks2-y5 { --acc: var(--y5); --tint: var(--y5-tint); }
+.ks2 .ks2-y6 { --acc: var(--y6); --tint: var(--y6-tint); }
+
+.ks2 p, .ks2 li, .ks2 h1, .ks2 h3 { color: var(--ks2-ink); }
+.ks2 > section, .ks2 > nav { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem; }
+.ks2-hero h1 { color: var(--ks2-ink); font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 .5rem; }
+.ks2-lead { font-size: 1.4rem; max-width: 60ch; }
+.ks2-note { font-weight: 700; }
+.ks2-years ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.ks2-years a { display: inline-block; min-height: 44px; padding: .5rem 1.25rem; border-radius: 999px; border: 3px solid currentColor; font-weight: 700; color: inherit; }
+.ks2-year h2 { color: var(--acc); font-size: 2rem; margin: 0; }
+.ks2-count { margin: .25rem 0 1rem; }
+.ks2-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.ks2-card { background: var(--tint); color: var(--ks2-ink); border-radius: 1.25rem; padding: 1rem 1.25rem; border: 3px solid var(--acc); }
+.ks2-card.planned { border-style: dashed; }
+.ks2-card h3 { font-size: 1.25rem; margin: 0 0 .25rem; }
+.ks2-card h3 a { color: var(--ks2-ink); }
+.ks2-card p { margin: .25rem 0; }
+.ks2-covers { font-size: 1rem; }
+.ks2-strand { font-weight: 700; }
+.ks2-soon { display: inline-block; margin-left: .5rem; padding: 0 .6rem; border-radius: 999px; border: 2px solid var(--ks2-ink); font-size: .95rem; }
+@media (max-width: 400px) { .ks2 { font-size: 1.125rem; } }

@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 4,
+  strand: "npv",
+  title: "Counting in 6s, 7s, 9s, 25s and 1000s",
+  covers: "count in multiples; find 1000 more or less",
+  needs: ["y3-counting"],
+};

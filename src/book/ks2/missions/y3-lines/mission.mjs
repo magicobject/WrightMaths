@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 3,
+  strand: "gs",
+  title: "Lines: horizontal, vertical, parallel, perpendicular",
+  covers: "identify these pairs of lines",
+  needs: ["y3-angles-turns"],
+};

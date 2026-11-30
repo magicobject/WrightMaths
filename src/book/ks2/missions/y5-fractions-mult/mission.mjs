@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 5,
+  strand: "fr",
+  title: "Multiply a fraction by a whole number",
+  covers: "proper fractions and mixed numbers × whole numbers, with diagrams",
+  needs: ["y5-mixed-improper"],
+};

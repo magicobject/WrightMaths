@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 5,
+  strand: "as",
+  title: "Adding and subtracting big numbers",
+  covers: "more than 4 digits, formal methods and mental; rounding to check; multi-step problems",
+  needs: ["y4-column-add-sub","y5-place-value"],
+};

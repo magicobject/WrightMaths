@@ -1,0 +1,8 @@
+// One KS2 mission. The mission is live when page.html exists next to this file.
+export const MISSION = {
+  year: 4,
+  strand: "md",
+  title: "Short multiplication",
+  covers: "multiply 2- and 3-digit by 1-digit, formal written layout",
+  needs: ["y4-mental-mult"],
+};
