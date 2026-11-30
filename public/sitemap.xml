@@ -41,6 +41,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://wrightmaths.uk/courses/ks2/parents.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wrightmaths.uk/courses/ks2/teachers.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wrightmaths.uk/courses/gcse/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, loadMissions, loadGlossary, graphForLivePrereqs } from '../src/book/ks2/load.mjs';
-import { buildGraph, expandInline, addQuestionIds, renderPrereqs, renderUnlocks, renderWords, addHeadingIds, plainText } from './book-lib.mjs';
+import { buildGraph, expandInline, addQuestionIds, renderPrereqs, renderUnlocks, renderWords, addHeadingIds, plainText, extractKey } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
 
@@ -57,6 +57,9 @@ function renderHub() {
     <p>Every mission takes about five minutes a chunk. Your progress stays on this device. Nothing is sent anywhere.</p>
     <p class="ks2-note">We are writing the missions now. The ones marked "Coming soon" are on their way.</p>
   </section>
+  <nav class="ks2-years ks2-adults" aria-label="For grown-ups">
+    <ul><li><a href="parents.html">For parents and carers</a></li><li><a href="teachers.html">For teachers</a></li></ul>
+  </nav>
   <nav class="ks2-years" aria-label="Jump to a year">
     <ul>${YEARS.map((y) => `<li><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul>
   </nav>
@@ -94,6 +97,83 @@ function renderMission(m) {
   return html;
 }
 
+// ---------- pages for grown-ups: parents, teachers and the answer keys ----------
+
+const questionCountOf = (m) => (readFileSync(m.pageFile, 'utf8').match(/<div class="q"/g) ?? []).length;
+
+// One table per year, generated from the mission data, so it can never disagree with the hub or the pages.
+function renderCoverageTables() {
+  return YEARS.map((year) => {
+    const rows = missions.filter((m) => m.year === year)
+      .sort((a, b) => Object.keys(STRANDS).indexOf(a.strand) - Object.keys(STRANDS).indexOf(b.strand) || a.title.localeCompare(b.title))
+      .map((m) => {
+        const isLive = m.status === 'live';
+        const title = isLive ? `<a href="${m.id}.html">${esc(m.title)}</a>` : `${esc(m.title)} (coming soon)`;
+        return `<tr data-mission="${m.id}"><th scope="row">${title}</th><td>${esc(STRANDS[m.strand].short)}</td><td>${esc(m.covers)}</td><td>${isLive ? questionCountOf(m) : '–'}</td></tr>`;
+      }).join('');
+    return `<h3 id="coverage-y${year}">Year ${year}</h3>
+    <div class="qtable-wide" tabindex="0" role="region" aria-label="Year ${year} missions (scroll sideways if it does not fit)"><table class="key-table"><caption>Year ${year} missions and what they cover</caption><thead><tr><th scope="col">Mission</th><th scope="col">Strand</th><th scope="col">Covers</th><th scope="col">Questions</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }).join('\n    ');
+}
+
+const renderKeyLinks = () => `<ul class="ks2-key-links">${YEARS.map((y) => `<li><a href="key/y${y}.html">Year ${y} answer key</a></li>`).join('')}</ul>`;
+
+function renderGrownUpPage(file) {
+  return readFileSync(join(root, `src/pages/courses/${BOOK}/${file}.html`), 'utf8').trimEnd()
+    .replaceAll('{coverage-tables}', () => renderCoverageTables())
+    .replaceAll('{key-links}', () => renderKeyLinks())
+    .replaceAll('{live-count}', () => String(live.length))
+    .replaceAll('{mission-count}', () => String(missions.length));
+}
+
+// A printable answer key for one year: every question of every live mission, in page order, with the answer
+// (the first typed answer, or the right multiple-choice option) and the worked solution. Never in the sitemap or search.
+function renderYearKey(year) {
+  const yearMissions = live.filter((m) => m.year === year);
+  const sections = yearMissions.map((m) => {
+    const rows = extractKey(readFileSync(m.pageFile, 'utf8')).map((r) => {
+      const also = r.also.length ? ` <span class="muted">(also accept: ${esc(r.also.join(', '))})</span>` : '';
+      const working = r.working ? `<div class="key-working"><b>Working:</b> ${esc(r.working)}</div>` : '';
+      const question = r.text + (r.figure ? ` [Figure: ${r.figure}]` : '');
+      return `<tr id="${m.id}-q${r.n}"><th scope="row">${r.n}</th><td>${esc(question)}</td><td><b>${esc(r.answer)}</b>${also}${working}</td></tr>`;
+    }).join('\n');
+    return `<section class="ks2-key-mission" data-key-mission="${m.id}">
+    <h2 id="${m.id}">${esc(m.title)}</h2>
+    <p><a href="../${m.id}.html">Open the mission</a></p>
+    <div class="qtable-wide" tabindex="0" role="region" aria-label="Answers for ${esc(m.title)} (scroll sideways if it does not fit)">
+    <table class="key-table">
+      <caption>Answers for ${esc(m.title)}</caption>
+      <thead><tr><th scope="col">No.</th><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+    </div>
+  </section>`;
+  }).join('\n  ');
+  const total = yearMissions.reduce((n, m) => n + questionCountOf(m), 0);
+  return `<main class="book ks2 ks2-y${year}" data-book-page="key" data-audio="off">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Teacher answer key</span>
+      <h1>Year ${year}: answers</h1>
+      <p class="lead">${total} questions in ${yearMissions.length} missions. Question numbers match the mission pages. Use your browser's Print for a copy.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="../teachers.html">Back to the teacher page</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+  <nav aria-label="Missions in this key"><ul class="ks2-key-jump">${yearMissions.map((m) => `<li><a href="#${m.id}">${esc(m.title)}</a></li>`).join('')}</ul></nav>
+  </div>
+</section>
+  ${sections}
+</main>`;
+}
+
 const pageDefaults = {
   base: '../../',
   active: null,
@@ -110,6 +190,27 @@ const pages = [
     description: 'Free, colourful maths missions for Key Stage 2 (Years 3 to 6): play, practise and get help whenever you are stuck.',
     content: renderHub(),
   },
+  {
+    slug: `courses/${BOOK}/parents`,
+    title: 'For parents and carers | KS2 Maths Missions | Wright Maths Tuition',
+    description: 'How the KS2 maths missions work, how to help your child without giving the answers, and what is kept on your device.',
+    content: renderGrownUpPage('parents'),
+  },
+  {
+    slug: `courses/${BOOK}/teachers`,
+    title: 'For teachers | KS2 Maths Missions | Wright Maths Tuition',
+    description: 'Using the KS2 maths missions in a classroom: what each mission covers, big-screen use, SATs practice and printable answer keys.',
+    content: renderGrownUpPage('teachers'),
+  },
+  ...YEARS.map((year) => ({
+    slug: `courses/${BOOK}/key/y${year}`,
+    base: '../../../',
+    robots: 'noindex, nofollow', // the answers stay out of search results
+    isKey: true,
+    title: `Year ${year} teacher answer key | KS2 Maths Missions | Wright Maths Tuition`,
+    description: `Answers and worked solutions for every question in the Year ${year} missions.`,
+    content: renderYearKey(year),
+  })),
   ...live.map((m) => ({
     slug: `courses/${BOOK}/${m.id}`,
     title: `${m.title} | Year ${m.year} | KS2 Maths Missions`,
@@ -124,7 +225,7 @@ for (const page of pages) {
   const merged = { ...pageDefaults, ...page };
   // Recorded audio and the on/off switch come with the first recorded mission (backlog item 8); until then no voice.
   const content = merged.content.replace('<main class="book', `<main data-book-id="${BOOK}" data-voice-switch class="book`);
-  searchPages.push({
+  if (!page.isKey) searchPages.push({
     href: `${merged.slug.replace(`courses/${BOOK}/`, '')}.html`,
     title: plainText(merged.title.split(' | ')[0]),
     kind: page.mission ? 'Mission' : 'Page',

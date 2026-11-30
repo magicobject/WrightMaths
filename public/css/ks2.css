@@ -280,3 +280,16 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 .ks2 :is(.know-more, .know-more-answer, details.recap, details.check-line) > summary { min-height: 44px; padding-block: .5rem; box-sizing: border-box; }
 .ks2 .blank-input { min-width: 3rem; }
 .ks2 .term { padding: .5rem .15rem; }
+
+/* Backlog 14: pages for grown-ups and the per-year answer keys (1 Dec 2026). Tables reuse .key-table from book.css. */
+.ks2.ks2-adult-page { --acc: var(--y6); --tint: var(--y6-tint); }
+.ks2 .ks2-adults { margin-top: 1rem; }
+.ks2 .ks2-key-links, .ks2 .ks2-key-jump { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 1rem 0; }
+.ks2 .ks2-key-links a, .ks2 .ks2-key-jump a { display: inline-block; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 2px solid currentColor; font-weight: 700; }
+.ks2 .key-working { margin-top: .35rem; }
+.ks2 .ks2-key-mission h2 { margin-top: 2rem; }
+@media print {
+  .ks2 .ks2-key-mission { break-before: page; }
+  .ks2 .ks2-key-mission:first-of-type { break-before: auto; }
+  .ks2 .ks2-key-jump, .ks2 .ks2-key-links { display: none; }
+}
