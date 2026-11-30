@@ -118,7 +118,7 @@ export function countQuestions(html) {
 const link = (t, graph) => {
   const topic = graph.get(t);
   return topic.status === 'live'
-    ? `<a href="${topic.id}.html">${topic.title}</a>`
+    ? `<a href="${topic.href ?? `${topic.id}.html`}">${topic.title}</a>`
     : `${topic.title} <span class="soon">coming soon</span>`;
 };
 

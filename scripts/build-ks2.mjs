@@ -7,10 +7,10 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
-import { STRANDS, YEARS, loadMissions, loadGlossary, graphForLivePrereqs } from '../src/book/ks2/load.mjs';
-import { buildGraph, expandInline, addQuestionIds, renderPrereqs, renderUnlocks, renderWords, addHeadingIds, plainText, extractKey } from './book-lib.mjs';
-import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
-import { loadShell, renderShell } from './page-shell.mjs';
+import { STRANDS, YEARS, loadMissions, loadGlossary } from '../src/book/ks2/load.mjs';
+import { buildGraph, expandInline, addQuestionIds, renderUnlocks, renderWords, addHeadingIds, extractKey } from './book-lib.mjs';
+import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
+import { loadShell } from './page-shell.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOOK = 'ks2';
@@ -67,30 +67,14 @@ function renderHub() {
 </main>`;
 }
 
-// The "Before you start" box only names missions that are live; with none live yet it is left out (graphForLivePrereqs).
-function renderLivePrereqs(id) {
-  const liveGraph = graphForLivePrereqs(graph, id);
-  return liveGraph ? renderPrereqs(id, liveGraph) : '';
-}
-
-// A big button in the hero that jumps to the first lesson section ("1. ..."), skipping the warm-up, so a child on a
-// phone does not have to scroll past the grown-up parts. It is a plain in-page link; ks2.mjs moves focus to the heading.
-function addStartButton(html, id) {
-  const lesson = html.match(/<h2 id="(s-1-[^"]*)"/);
-  if (!lesson) throw new Error(`ks2 ${id}: no "1." lesson section for the Start button`);
-  const hook = html.match(/<p class="lead">[\s\S]*?<\/p>/);
-  if (!hook) throw new Error(`ks2 ${id}: no lead paragraph in the hero to put the Start button after`);
-  return html.replace(hook[0], () => `${hook[0]}\n      <p class="ks2-start-wrap"><a class="ks2-start" href="#${lesson[1]}">Start the mission</a></p>`);
-}
-
 function renderMission(m) {
   let html = readFileSync(m.pageFile, 'utf8').trimEnd();
   html = addQuestionIds(html, m.id)
-    .replaceAll('{prereqs}', () => renderLivePrereqs(m.id))
+    .replaceAll('{prereqs}', () => renderLivePrereqs(graph, m.id))
     .replaceAll('{unlocks}', () => renderUnlocks(m.id, graph))
     .replaceAll('{words}', () => renderWords(m.id, graph, glossaryById));
   html = addHeadingIds(html);
-  html = addStartButton(html, m.id);
+  html = addStartButton(html, m.id, { book: BOOK, cls: 'ks2-start', label: 'Start the mission' });
   html = expandInline(html, { glossaryById, page: m.id });
   const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|m|md)[:}]/);
   if (leftover) throw new Error(`ks2 ${m.id}: unexpanded shorthand ${leftover[0]}`);
@@ -216,31 +200,11 @@ const pages = [
     title: `${m.title} | Year ${m.year} | KS2 Maths Missions`,
     description: m.covers,
     content: renderMission(m),
-    mission: m,
+    unit: m,
   })),
 ];
 
-const searchPages = [];
-for (const page of pages) {
-  const merged = { ...pageDefaults, ...page };
-  // Recorded audio and the on/off switch come with the first recorded mission (backlog item 8); until then no voice.
-  const content = merged.content.replace('<main class="book', `<main data-book-id="${BOOK}" data-voice-switch class="book`);
-  if (!page.isKey) searchPages.push({
-    href: `${merged.slug.replace(`courses/${BOOK}/`, '')}.html`,
-    title: plainText(merged.title.split(' | ')[0]),
-    kind: page.mission ? 'Mission' : 'Page',
-    sub: page.mission ? `Year ${page.mission.year}` : 'Book',
-    snippet: merged.description,
-    sections: page.mission ? undefined : false,
-    html: content,
-  });
-  const html = renderShell({ shell, nav: NAV, merged, content, isBook: true, searchBox: renderSearchBox(merged.base, `courses/${BOOK}`) });
-  const out = join(root, 'public', `${merged.slug}.html`);
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, html);
-  console.log(`built public/${merged.slug}.html`);
-}
-
-const index = buildSearchIndex({ pages: searchPages, glossary, strands: STRANDS, glossaryHref: 'index.html', synonyms: {} });
-writeFileSync(join(root, `public/courses/${BOOK}/search-index.json`), JSON.stringify(index));
-console.log(`built public/courses/${BOOK}/search-index.json (${index.length} entries; ${live.length} of ${missions.length} missions live)`);
+const searchPages = writeBookPages({
+  root, shell, nav: NAV, bookId: BOOK, pages, pageDefaults, unitKind: 'Mission', unitSub: (m) => `Year ${m.year}`,
+});
+writeSearchIndex({ root, bookId: BOOK, searchPages, glossary, strands: STRANDS, liveCount: live.length, totalCount: missions.length, unitWord: 'missions' });

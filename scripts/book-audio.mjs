@@ -32,7 +32,7 @@ const pageFilter = (process.argv.find((a) => a.startsWith('--pages=')) ?? '').sl
 
 // The books whose Listen sentences are recorded. Their clips share public/audio/book/ (named by a hash of the
 // text, so a sentence in both books has one clip); each unit remembers which books use it, for the review pages.
-const BOOKS = ['gcse', 'ks2'];
+const BOOKS = ['gcse', 'ks2', 'ks3'];
 function bookPages() {
   const pages = BOOKS.flatMap((book) => readdirSync(join(PUBLIC, 'courses', book))
     .filter((f) => f.endsWith('.html') && (!pageFilter.length || pageFilter.includes(f.replace(/\.html$/, ''))))

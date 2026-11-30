@@ -6,6 +6,7 @@
 import { readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadGlossaryFolder, graphForLivePrereqs } from '../../../scripts/book-build-lib.mjs';
 
 export const KS2_DIR = dirname(fileURLToPath(import.meta.url));
 
@@ -58,26 +59,7 @@ export async function loadMissions() {
   return missions;
 }
 
-export async function loadGlossary() {
-  const dir = join(KS2_DIR, 'glossary');
-  const terms = [];
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.mjs')).sort()) {
-    const { TERM: t } = await import(pathToFileURL(join(dir, file)).href);
-    const id = file.replace(/\.mjs$/, '');
-    if (!t || !t.term || !t.def) throw new Error(`ks2 glossary: ${file} needs term and def`);
-    terms.push({ id, strand: 'npv', ...t });
-  }
-  return terms;
-}
+export const loadGlossary = () => loadGlossaryFolder(join(KS2_DIR, 'glossary'), 'ks2', 'npv');
 
-/**
- * The prerequisite box lists only missions that are live: a link to a page that does not exist helps nobody.
- * Returns the graph to hand to renderPrereqs, or null when the mission has prerequisites but none is live yet
- * (the box is then left out). A mission with no prerequisites at all keeps the "base of the pyramid" box.
- */
-export function graphForLivePrereqs(graph, id) {
-  const topic = graph.get(id);
-  const liveNeeds = topic.needs.filter((need) => graph.get(need).status === 'live');
-  if (topic.needs.length > 0 && liveNeeds.length === 0) return null;
-  return new Map(graph).set(id, { ...topic, needs: liveNeeds });
-}
+// The prerequisite rule is shared with KS3 (scripts/book-build-lib.mjs); re-exported so KS2 callers keep their import.
+export { graphForLivePrereqs };

@@ -234,3 +234,4 @@ console.log(`built public/courses/gcse/search-index.json (${searchIndex.length} 
 // The A-level book is built from its own script (it shares the helpers above).
 await import('./build-alevel.mjs');
 await import('./build-ks2.mjs');
+await import('./build-ks3.mjs');

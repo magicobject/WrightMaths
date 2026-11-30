@@ -1,0 +1,547 @@
+// The KS3 book (public from the start). Run on its own with `npx playwright test ks3`.
+// The page list is derived from the unit folders, so a unit PR never edits this file (docs/ks3-plan.md section 8).
+// Until a unit is live, the tools are tested on the private /courses/ks3/tools.html page.
+import AxeBuilder from '@axe-core/playwright';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test, expect } from './support/fixtures';
+
+const ROOT = join(__dirname, '..');
+const UNITS = join(ROOT, 'src/book/ks3/units');
+const ALL = readdirSync(UNITS);
+const LIVE = ALL.filter((id) => existsSync(join(UNITS, id, 'page.html')));
+const YEARS = [7, 8, 9];
+const MINUS = '\u2212';
+const PAGES = ['/courses/ks3/', '/courses/ks3/tools.html', ...LIVE.map((id) => `/courses/ks3/${id}.html`)];
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+
+const axe = async (page: import('@playwright/test').Page) =>
+  (await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations.map((v) => `${v.id}: ${v.help} ${v.nodes[0]?.target.join(' ')}`);
+const sitemap = () => readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8');
+
+test('the KS3 hub is public: in the sitemap, linked from Courses, indexable', async ({ page }) => {
+  expect(sitemap()).toContain('<loc>https://wrightmaths.uk/courses/ks3/</loc>');
+  await page.goto('/courses/');
+  await expect(page.locator('a[href="ks3/"]')).toHaveCount(1);
+  await page.goto('/courses/ks3/');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('h1')).toHaveText(/Years 7 to 9/);
+});
+
+test('the hub shows every unit under its year; unwritten ones say "Coming soon"; two whole units are tagged GCSE preview', async ({ page }) => {
+  await page.goto('/courses/ks3/');
+  await expect(page.locator('[data-unit]')).toHaveCount(ALL.length);
+  await expect(page.locator('.ks3-card.planned .ks3-soon')).toHaveCount(ALL.length - LIVE.length);
+  for (const year of YEARS) {
+    await expect(page.locator(`#year-${year}`)).toHaveText(`Year ${year}`);
+    await expect(page.locator(`.ks3-y${year} .ks3-card`)).toHaveCount(ALL.filter((id) => id.startsWith(`y${year}-`)).length);
+  }
+  await expect(page.locator('.ks3-tag')).toHaveCount(2);
+  await expect(page.locator('[data-unit="y9-bearings"] .ks3-tag')).toHaveText('GCSE preview');
+  await expect(page.locator('[data-unit="y9-fractional-indices"] .ks3-tag')).toHaveText('GCSE preview');
+  await expect(page.locator('[data-unit="y7-ready"] .ks3-tag')).toHaveCount(0);
+  for (const card of await page.locator('.ks3-card').all()) {
+    await expect(card.locator('h3')).toContainText(/\S/);
+    await expect(card.locator('.ks3-strand')).toContainText(/\S/);
+    await expect(card.locator('.ks3-blurb')).toContainText(/\S/);
+  }
+});
+
+for (const path of PAGES) {
+  test(`${path}: no third-party requests and no axe violations, light, dark and at 320px`, async ({ page }) => {
+    const foreign: string[] = [];
+    page.on('request', (r) => { if (!r.url().startsWith('http://localhost') && !r.url().startsWith('data:')) foreign.push(r.url()); });
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect(foreign).toEqual([]);
+    expect(await axe(page)).toEqual([]);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await axe(page)).toEqual([]);
+    await page.setViewportSize({ width: 320, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+}
+
+test('the hub: a strand filter and one switch for the curriculum wording, both by keyboard', async ({ page }) => {
+  await page.goto('/courses/ks3/');
+  const status = page.locator('.ks3-filter-status');
+  await expect(status).toHaveText(`Showing all ${ALL.length} units.`);
+  const algebra = page.getByRole('button', { name: 'Algebra', exact: true });
+  await expect(algebra).toHaveAttribute('aria-pressed', 'false');
+  await algebra.focus();
+  await page.keyboard.press('Enter');
+  await expect(algebra).toHaveAttribute('aria-pressed', 'true');
+  const algebraCount = await page.locator('.ks3-card[data-strand="a"]').count();
+  expect(algebraCount).toBeGreaterThan(20);
+  await expect(page.locator('.ks3-card:visible')).toHaveCount(algebraCount);
+  await expect(status).toHaveText(`Showing ${algebraCount} Algebra units.`);
+  await page.getByRole('button', { name: 'All strands' }).click();
+  await expect(page.locator('.ks3-card:visible')).toHaveCount(ALL.length);
+  const first = page.locator('.ks3-card').first();
+  await expect(first.locator('.ks3-covers')).toBeHidden();
+  const toggle = page.getByRole('button', { name: /curriculum wording/ });
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(toggle).toHaveText('Hide curriculum wording');
+  await expect(first.locator('.ks3-covers')).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await axe(page)).toEqual([]);
+});
+
+test('the private pages (tools preview, recordings review) are noindex, out of the sitemap and out of the search index', async ({ page }) => {
+  const searchIndex = readFileSync(join(ROOT, 'public/courses/ks3/search-index.json'), 'utf8');
+  for (const name of ['tools', 'audio-review']) {
+    expect(sitemap()).not.toContain(`ks3/${name}`);
+    expect(searchIndex).not.toContain(`${name}.html`);
+    await page.goto(`/courses/ks3/${name}.html`);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  }
+});
+
+test('KS3 pages have no mascots and no baby talk', async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto(path);
+    const text = await page.locator('main').innerText();
+    expect(text, path).not.toMatch(/\b(Pip|Captain Count)\b/);
+  }
+});
+
+// ---- The hands-on tools (public/js/ks3.mjs), on the private tools page ----
+const TOOLS_PAGE = '/courses/ks3/tools.html';
+
+test('every tool has a one-line instruction above it, and is built by the script', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const boxes = page.locator('.manip[data-manip]');
+  expect(await boxes.count()).toBeGreaterThanOrEqual(4);
+  for (const box of await boxes.all()) {
+    await expect(box).toHaveClass(/manip-ready/);
+    const help = box.locator('> .manip-help');
+    await expect(help).toBeVisible();
+    await expect(help).toContainText(/\w{3,} .*\w{3,}/);
+  }
+});
+
+test('number line: arrow keys cross zero into the negatives, and the value is said in words', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="number-line"]').first();
+  const slider = tool.getByRole('slider');
+  await expect(slider).toHaveAttribute('aria-valuenow', '-3');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'minus 3');
+  await slider.focus();
+  await page.keyboard.press('Home');
+  await expect(slider).toHaveAttribute('aria-valuenow', '-5');
+  await page.keyboard.press('ArrowRight');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'minus 4');
+  await expect(tool.locator('.manip-say')).toHaveText('The marker is on minus 4, 4 to the left of zero.');
+  await tool.getByRole('button', { name: 'Go to 0' }).click();
+  await expect(slider).toHaveAttribute('aria-valuenow', '0');
+  await expect(tool.locator('.manip-say')).toContainText('exactly on zero');
+  await slider.focus();
+  await page.keyboard.press('End');
+  await page.keyboard.press('ArrowRight');
+  await expect(slider).toHaveAttribute('aria-valuenow', '5');
+  await expect(tool.locator('.nl-label').first()).toHaveText(`${MINUS}5`);
+});
+
+test('number line: decimal hops add up exactly (three tenths, not 0.30000000000000004)', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="number-line"]').nth(1);
+  const slider = tool.getByRole('slider');
+  await slider.focus();
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('ArrowRight');
+  await expect(slider).toHaveAttribute('aria-valuenow', '0.3');
+  await tool.getByRole('button', { name: 'Hop back 0.5' }).click();
+  await expect(slider).toHaveAttribute('aria-valuetext', 'minus 0.2');
+  await expect(tool.locator('.manip-say')).toContainText('minus 0.2, 0.2 to the left of zero');
+  await tool.getByRole('button', { name: 'Hop on 0.1' }).click();
+  await expect(slider).toHaveAttribute('aria-valuenow', '-0.1');
+});
+
+test('algebra tiles: the same step on both sides solves 2x + 3 = 11, by keyboard, said in words', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="algebra-tiles"]');
+  const total = tool.locator('.manip-total');
+  await expect(total).toContainText('2x + 3 = 11');
+  await expect(tool.locator('.at-left .at-x')).toHaveCount(2);
+  await expect(tool.locator('.at-left .at-one')).toHaveCount(3);
+  await expect(tool.locator('.at-right .at-one')).toHaveCount(11);
+  await expect(tool.locator('.at-left')).toHaveAttribute('aria-label', 'Left side: 2 x tiles and 3 one tiles');
+  await tool.getByRole('button', { name: 'Divide both sides by 3' }).click();
+  await expect(tool.locator('.manip-say')).toContainText('cannot divide both sides by 3');
+  await expect(total).toContainText('2x + 3 = 11');
+  const takeOne = tool.getByRole('button', { name: 'Take 1 from both sides' });
+  await takeOne.focus();
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Enter');
+  await expect(total).toContainText('2x = 8');
+  await expect(tool.locator('.manip-say')).toContainText('Both sides stay balanced');
+  await tool.getByRole('button', { name: 'Divide both sides by 2' }).click();
+  await expect(total).toContainText('x = 4');
+  await expect(tool.locator('.manip-say')).toContainText('x equals 4. The equation is solved.');
+  await tool.getByRole('button', { name: 'Start again' }).click();
+  await expect(total).toContainText('2x + 3 = 11');
+});
+
+test('algebra tiles: negative counts are drawn as dashed tiles with a minus sign, never by colour alone', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="algebra-tiles"]');
+  for (let i = 0; i < 4; i += 1) await tool.getByRole('button', { name: 'Take 1 from both sides' }).click();
+  await expect(tool.locator('.at-left .at-neg')).toHaveCount(1);
+  await expect(tool.locator('.at-left .at-one.at-neg')).toHaveText(`${MINUS}1`);
+  await expect(tool.locator('.at-left')).toHaveAttribute('aria-label', 'Left side: 2 x tiles and minus 1 one tile');
+  expect(await tool.locator('.at-left .at-neg').evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe('dashed');
+});
+
+test('graph plotter: m and c draw the line, the line is described in words, and the trace reads off points', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="graph-plotter"]');
+  await expect(tool.locator('.gp-equation')).toHaveText('y = 2x + 1');
+  await expect(tool.locator('.manip-total')).toContainText('goes up 2 for every 1 along');
+  await expect(tool.locator('.manip-points')).toContainText(`(${MINUS}2, ${MINUS}3), (${MINUS}1, ${MINUS}1), (0, 1), (1, 3), (2, 5)`);
+  await tool.getByLabel('m (gradient)').fill('-1');
+  await tool.getByLabel('c (y-intercept)').fill('3');
+  await expect(tool.locator('.gp-equation')).toHaveText(`y = ${MINUS}x + 3`);
+  await expect(tool.locator('.manip-total')).toContainText('goes down 1 for every 1 along');
+  await expect(tool.locator('.manip-total')).toContainText('crosses the y-axis at 3');
+  await expect(tool.locator('.manip-total')).toContainText('crosses the x-axis at 3');
+  await expect(tool.locator('.manip-say')).toContainText('goes down 1 for every 1 along');
+  const trace = tool.getByLabel('Trace along the line: x');
+  await trace.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(tool.locator('.manip-say')).toHaveText('On the line, x is 2 and y is 1: the point (2, 1).');
+  await trace.fill('-5');
+  await expect(tool.locator('.manip-say')).toContainText('x is minus 5 and y is 8, but that point is off the graph.');
+  await expect(tool.locator('.gp-dot')).toHaveAttribute('visibility', 'hidden');
+  await tool.getByLabel('m (gradient)').fill('0');
+  await expect(tool.locator('.gp-equation')).toHaveText('y = 3');
+  await expect(tool.locator('.manip-total')).toContainText('never crosses the x-axis');
+  await tool.getByLabel('m (gradient)').fill('');
+  await expect(tool.locator('.manip-say')).toHaveText('Type a number for m.');
+});
+
+test('graph plotter: the line is drawn between the right points, and values are kept inside the axes', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="graph-plotter"]');
+  await tool.getByLabel('m (gradient)').fill('1');
+  await tool.getByLabel('c (y-intercept)').fill('0');
+  // y = x passes through the middle of the picture: the line's two ends are on opposite corners of the plot area.
+  const [x1, y1, x2, y2] = await tool.locator('.gp-line').evaluate((el) => ['x1', 'y1', 'x2', 'y2'].map((a) => Number(el.getAttribute(a))));
+  expect(x1 + x2).toBeCloseTo(400, 5);
+  expect(y1 + y2).toBeCloseTo(400, 5);
+  expect(y1).toBeGreaterThan(y2);
+  await tool.getByLabel('c (y-intercept)').fill('50');
+  await expect(tool.getByLabel('c (y-intercept)')).toHaveValue('6');
+  await expect(tool.locator('.manip-total')).toContainText('y-intercept 6');
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('each tool shows its plain sentence instead', async ({ page }) => {
+    await page.goto(TOOLS_PAGE);
+    expect(await page.locator('.manip[data-manip]').count()).toBeGreaterThanOrEqual(4);
+    for (const box of await page.locator('.manip[data-manip]').all()) {
+      await expect(box.locator('p')).toHaveCount(1);
+      await expect(box.locator('p')).toContainText(/\w{3,} .*\w{3,}/);
+    }
+  });
+});
+
+test('the tools pass axe in use (light and dark), and never push the page wider than 320px', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  await page.locator('.manip[data-manip="number-line"]').first().getByRole('button', { name: 'Hop on 1' }).click();
+  await page.locator('.manip[data-manip="algebra-tiles"]').getByRole('button', { name: 'Take 1 from both sides' }).click();
+  await page.locator('.manip[data-manip="graph-plotter"]').getByLabel('m (gradient)').fill('-2.5');
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await axe(page)).toEqual([]);
+  await page.setViewportSize({ width: 320, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  for (const box of await page.locator('.manip').all()) {
+    const rect = (await box.boundingBox())!;
+    expect(rect.x + rect.width, 'a tool stays inside a 320px screen').toBeLessThanOrEqual(320);
+  }
+});
+
+test('every tool control is a 44px target', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  for (const control of await page.locator('.manip button, .manip input[type="number"]').all()) {
+    expect((await control.boundingBox())!.height, (await control.getAttribute('aria-label')) ?? 'control').toBeGreaterThanOrEqual(44);
+  }
+});
+
+// ---- Success state, design and big screens (the question card on the tools page stands in for a unit until one is live) ----
+test('a right answer shows a green border and a tick badge, switches Check off, and animates only if motion is allowed', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(TOOLS_PAGE);
+  const q = page.locator('.q[data-mode="value"]').first();
+  const badge = (name: string) => q.evaluate((el, prop) => getComputedStyle(el, '::after').getPropertyValue(prop), name);
+  expect(await badge('content')).not.toContain('Right');
+  await q.locator('.q-form input').fill('4');
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q).toHaveClass(/q-correct/);
+  await expect(q.locator('.q-feedback')).toHaveText('Well done. Here is why:');
+  await expect(q.locator('.btn-check')).toBeDisabled();
+  expect(await badge('content')).toContain('Right');
+  expect(await q.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('3px');
+  expect(await q.evaluate((el) => parseFloat(getComputedStyle(el).paddingTop))).toBeGreaterThanOrEqual(30);
+  expect(await badge('animation-name')).toBe('ks3-pop');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+  expect(await badge('animation-name')).toBe('none');
+  expect(await axe(page)).toEqual([]);
+});
+
+test('the symbol keys stay on KS3 question cards (negatives and fractions are typed), and a wrong answer gets its own message', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const q = page.locator('.q[data-mode="value"]').first();
+  await q.locator('.q-form input').fill('7');
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q.locator('.q-feedback')).toContainText('Take the 3 away instead');
+  await q.locator('.q-form input').focus();
+  await expect(q.locator('.sym-row')).toBeVisible();
+});
+
+test('year colours: each year has its own accent, calmer than KS2, and the dark tokens flip', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/courses/ks3/');
+  const accent = (year: number) => page.locator(`#year-${year}`).evaluate((el) => getComputedStyle(el).color);
+  expect(await accent(7)).toBe('rgb(11, 103, 112)');
+  expect(await accent(8)).toBe('rgb(47, 79, 162)');
+  expect(await accent(9)).toBe('rgb(138, 58, 122)');
+  expect(await page.locator('main.ks3').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await accent(7)).toBe('rgb(108, 208, 214)');
+  expect(await page.locator('main.ks3').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(18, 21, 28)');
+  const font = await page.locator('main.ks3').evaluate((el) => getComputedStyle(el).fontFamily);
+  expect(font, 'KS3 uses the plain system font').not.toMatch(/Fraunces|Source Sans/);
+});
+
+test('big screens (1200px and up): bigger text and a taller number line and bigger tiles', async ({ page }) => {
+  const measure = async (width: number) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(TOOLS_PAGE);
+    const fontSize = await page.locator('main.ks3').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const line = (await page.locator('.nl-svg').first().boundingBox())!;
+    const tile = (await page.locator('.at-x').first().boundingBox())!;
+    return { fontSize, line: line.height, tile: tile.width };
+  };
+  const small = await measure(1000);
+  const big = await measure(1280);
+  expect(big.fontSize).toBeGreaterThan(small.fontSize);
+  expect(big.line).toBeGreaterThan(small.line);
+  expect(big.tile).toBeGreaterThan(small.tile);
+});
+
+// ---- Unit pages: these run once a unit is live (none yet), mirroring the KS2 checks ----
+test('every live unit hero has a Start button that points at the first lesson section and moves focus there; phones fold the grown-up parts', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live unit yet');
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(`/courses/ks3/${LIVE[0]}.html`);
+  const start = page.locator('.hero a.ks3-start');
+  await expect(start).toHaveText(/Start the unit/);
+  const firstLesson = await page.locator('main h2').filter({ hasText: /^1\./ }).first().getAttribute('id');
+  await expect(start).toHaveAttribute('href', `#${firstLesson}`);
+  expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await start.click();
+  await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe(firstLesson);
+  for (const fold of await page.locator('main.ks3 details.ks3-fold').all()) await expect(fold).not.toHaveAttribute('open', '');
+  expect(await axe(page)).toEqual([]);
+});
+
+test('Voice on/off: a live unit has the hero switch, and it agrees with Reading options', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live unit yet');
+  await page.goto(`/courses/ks3/${LIVE[0]}.html`);
+  const voice = page.locator('.hero .voice-switch');
+  await expect(voice).toHaveText('Voice: on');
+  await voice.click();
+  await expect(voice).toHaveText('Voice: off');
+  await expect(page.locator('.listen').first()).toBeHidden();
+});
+
+test('every KS3 Listen sentence has a recording', async ({ page }) => {
+  test.skip(!LIVE.length, 'no live unit yet');
+  const manifest = JSON.parse(readFileSync(join(ROOT, 'public/audio/book/manifest.json'), 'utf8')) as Record<string, string>;
+  const missing: string[] = [];
+  for (const id of LIVE) {
+    await page.goto(`/courses/ks3/${id}.html`);
+    const units = await page.evaluate(async () => (await import('/js/book-audio.mjs')).speechUnits(document) as { hash: string; text: string }[]);
+    for (const u of units) if (!manifest[u.hash]) missing.push(`${id}: ${u.text}`);
+  }
+  expect(missing, 'run npm run book:audio -- todo, then scripts/piper-batch.py (docs/book-authoring.md)').toEqual([]);
+});
+
+// ---- UX review fixes (30 Nov 2026) ----
+const channels = (css: string) => (css.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+const luminance = ([r, g, b]: number[]) => {
+  const lin = (v: number) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+};
+const contrast = (a: number[], b: number[]) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+
+test('the unit hero is readable in light and in dark: the lead, the title and the eyebrow all clear 4.5:1', async ({ page }) => {
+  for (const scheme of ['dark', 'light'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(TOOLS_PAGE);
+    const hero = page.locator('.hero');
+    const background = scheme === 'dark' ? channels(await hero.evaluate((el) => getComputedStyle(el).backgroundColor)) : [15, 36, 64];
+    if (scheme === 'dark') expect(background, 'dark hero is a solid dark panel, not the pale book.css navy').toEqual([31, 37, 49]);
+    for (const selector of ['h1', 'p.lead', '.eyebrow']) {
+      const colour = channels(await hero.locator(selector).first().evaluate((el) => getComputedStyle(el).color));
+      expect(contrast(colour, background), `${scheme}: ${selector}`).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(await axe(page)).toEqual([]);
+  }
+});
+
+test('number line: a click or tap on the line moves the marker to the nearest hop', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="number-line"]').first();
+  const slider = tool.getByRole('slider');
+  await slider.scrollIntoViewIfNeeded();
+  const box = (await slider.boundingBox())!;
+  await page.mouse.click(box.x + box.width * 0.9, box.y + box.height / 2);
+  expect(Number(await slider.getAttribute('aria-valuenow'))).toBeGreaterThanOrEqual(4);
+  await expect(tool.locator('.manip-say')).toContainText('Moved to');
+  await page.mouse.click(box.x + box.width * 0.5, box.y + box.height / 2);
+  await expect(slider).toHaveAttribute('aria-valuenow', '0');
+  await page.mouse.click(box.x + box.width * 0.04, box.y + box.height / 2);
+  await expect(slider).toHaveAttribute('aria-valuenow', '-5');
+  await expect(slider).toBeFocused();
+  const decimals = page.locator('.manip[data-manip="number-line"]').nth(1);
+  await decimals.getByRole('slider').scrollIntoViewIfNeeded();
+  const decimalBox = (await decimals.getByRole('slider').boundingBox())!;
+  await page.mouse.click(decimalBox.x + decimalBox.width * 0.75, decimalBox.y + decimalBox.height / 2);
+  expect(Math.abs(Number(await decimals.getByRole('slider').getAttribute('aria-valuenow')) - 0.5)).toBeLessThanOrEqual(0.1);
+});
+
+test('number line buttons show -1 and +1, and keep their spoken names', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="number-line"]').first();
+  await expect(tool.getByRole('button', { name: 'Hop back 1' })).toHaveText(`${MINUS}1`);
+  await expect(tool.getByRole('button', { name: 'Hop on 1' })).toHaveText('+1');
+});
+
+test('graph plotter: a value outside the axes is clamped out loud, by the field and in the live region', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="graph-plotter"]');
+  await tool.getByLabel('m (gradient)').fill('9');
+  const note = tool.locator('.gp-note').first();
+  await expect(note).toHaveText(`The plotter goes from ${MINUS}6 to 6, so m is set to 6.`);
+  await expect(note).toBeVisible();
+  await expect(tool.getByLabel('m (gradient)')).toHaveValue('6');
+  await expect(tool.locator('.manip-say')).toContainText('so m is set to 6.');
+  await expect(tool.locator('.gp-equation')).toHaveText('y = 6x + 1');
+  await tool.getByLabel('m (gradient)').fill('3');
+  await expect(note).toBeHidden();
+  await tool.getByLabel('c (y-intercept)').fill('-9');
+  await expect(tool.locator('.gp-note').nth(1)).toHaveText(`The plotter goes from ${MINUS}6 to 6, so c is set to ${MINUS}6.`);
+  await tool.getByLabel('m (gradient)').fill('-2');
+  await tool.getByLabel('c (y-intercept)').fill('-3');
+  expect(await tool.locator('.manip-total').textContent()).not.toMatch(/ {2}/);
+  expect(await tool.locator('.manip-say').textContent()).not.toMatch(/ {2}/);
+});
+
+test('graph plotter: the trace label shows x, and the points line sits directly under the trace', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="graph-plotter"]');
+  await expect(tool.locator('label[for^="gp-x-"]')).toHaveText('Trace along the line: x = 0');
+  await tool.getByLabel('Trace along the line').fill('-3');
+  await expect(tool.locator('label[for^="gp-x-"]')).toHaveText(`Trace along the line: x = ${MINUS}3`);
+  await expect(tool.locator('.gp-field-wide + .manip-points')).toHaveCount(1);
+});
+
+test('on a phone, tool labels render at 14px or more (number line and graph), and the graph labels every second number', async ({ page }) => {
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(TOOLS_PAGE);
+    const rendered = (selector: string) => page.locator(selector).first().evaluate((el) => {
+      const svg = el.closest('svg')!;
+      const viewBoxWidth = svg.viewBox.baseVal.width;
+      return parseFloat(getComputedStyle(el).fontSize) * (svg.getBoundingClientRect().width / viewBoxWidth);
+    });
+    expect(await rendered('.nl-label:not(.nl-label-minor)'), `${width}px number line label`).toBeGreaterThanOrEqual(14);
+    expect(await rendered('.gp-label:not(.gp-label-minor)'), `${width}px graph label`).toBeGreaterThanOrEqual(14);
+    expect(await page.locator('.gp-label-minor').first().evaluate((el) => getComputedStyle(el).display)).toBe('none');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('algebra tiles: short labelled buttons, a full spoken name for each, and the sides stack on a phone with the equals sign between', async ({ page }) => {
+  await page.goto(TOOLS_PAGE);
+  const tool = page.locator('.manip[data-manip="algebra-tiles"]');
+  const pairs: [string, string][] = [['+1', 'Add 1 to both sides'], [`${MINUS}1`, 'Take 1 from both sides'], ['+x', 'Add x to both sides'], [`${MINUS}x`, 'Take x from both sides'], ['\u00f72', 'Divide both sides by 2'], ['\u00f73', 'Divide both sides by 3']];
+  for (const [text, name] of pairs) await expect(tool.getByRole('button', { name, exact: true })).toHaveText(text);
+  await tool.getByRole('button', { name: 'Take 1 from both sides' }).click();
+  await tool.getByRole('button', { name: 'Take 1 from both sides' }).click();
+  await tool.getByRole('button', { name: 'Take 1 from both sides' }).click();
+  await tool.getByRole('button', { name: 'Divide both sides by 2' }).click();
+  await expect(tool.locator('.manip-say')).toContainText('Divided both sides by 2.');
+  for (const width of [320, 375, 480]) {
+    await page.setViewportSize({ width, height: 800 });
+    const left = (await tool.locator('.at-left').boundingBox())!;
+    const equals = (await tool.locator('.at-equals').boundingBox())!;
+    const right = (await tool.locator('.at-right').boundingBox())!;
+    expect(equals.y, `${width}px: = under the left side`).toBeGreaterThanOrEqual(left.y + left.height - 1);
+    expect(right.y, `${width}px: right under the =`).toBeGreaterThanOrEqual(equals.y + equals.height - 1);
+    expect(Math.abs(equals.x + equals.width / 2 - (left.x + left.width / 2)), `${width}px: = is centred`).toBeLessThan(left.width / 2);
+    for (const tile of await tool.locator('.at-tile').all()) {
+      const rect = (await tile.boundingBox())!;
+      const side = (await tile.locator('xpath=..').boundingBox())!;
+      expect(rect.x + rect.width, 'a tile stays inside its side').toBeLessThanOrEqual(side.x + side.width + 1);
+    }
+  }
+  await page.setViewportSize({ width: 1000, height: 800 });
+  const left = (await tool.locator('.at-left').boundingBox())!;
+  const right = (await tool.locator('.at-right').boundingBox())!;
+  expect(Math.abs(left.y - right.y), 'side by side on a wide screen').toBeLessThan(8);
+});
+
+test('the question card: Check is ink on paper (no cream pill), and a disabled Check is clearly different, with a visible border', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(TOOLS_PAGE);
+  const q = page.locator('.q[data-mode="value"]').first();
+  const check = q.getByRole('button', { name: 'Check' });
+  expect(channels(await check.evaluate((el) => getComputedStyle(el).backgroundColor))).toEqual([27, 35, 48]);
+  expect(await check.evaluate((el) => getComputedStyle(el).borderRadius)).not.toBe('999px');
+  await expect(page.locator('.ks3 .qicon')).toHaveCount(0);
+  await q.locator('.q-form input').fill('4');
+  await check.click();
+  await expect(check).toBeDisabled();
+  const colours = await check.evaluate((el) => { const s = getComputedStyle(el); return { text: s.color, fill: s.backgroundColor, border: s.borderTopColor, width: s.borderTopWidth }; });
+  expect(contrast(channels(colours.text), channels(colours.fill))).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(channels(colours.border), channels(colours.fill)), 'visible border').toBeGreaterThanOrEqual(3);
+  expect(colours.width).toBe('2px');
+});
+
+test('hub top: one-sentence lead, a legend for the chips, filter chips in strand order, and filtered counts per year', async ({ page }) => {
+  await page.goto('/courses/ks3/');
+  const lead = (await page.locator('.ks3-lead').innerText()).trim();
+  expect(lead.match(/\./g)?.length, 'one sentence').toBe(1);
+  await expect(page.locator('.ks3-note')).toHaveText('Your progress stays on this device. Nothing is sent anywhere.');
+  const legend = page.locator('.ks3-legend');
+  await expect(legend).toContainText('Coming soon');
+  await expect(legend).toContainText('GCSE preview');
+  expect((await legend.boundingBox())!.y).toBeLessThan((await page.locator('.ks3-tools-bar').boundingBox())!.y);
+  expect(await page.locator('.ks3-filter').allTextContents()).toEqual(['All strands', 'Number', 'Algebra', 'Ratio', 'Geometry', 'Probability', 'Statistics']);
+  const total = await page.locator('.ks3-y7 .ks3-card[data-strand="a"]').count();
+  await page.getByRole('button', { name: 'Algebra', exact: true }).click();
+  await expect(page.locator('#year-7 + .ks3-count')).toHaveText(`0 of ${total} Algebra units ready`);
+  await page.getByRole('button', { name: 'All strands' }).click();
+  await expect(page.locator('#year-7 + .ks3-count')).toHaveText(/^\d+ of \d+ units ready$/);
+});
+
+test('hub cards: a bold 20px title, a lighter blurb, and curriculum wording with raised powers and no abbreviations', async ({ page }) => {
+  await page.goto('/courses/ks3/');
+  const card = page.locator('[data-unit="y8-standard-form"]');
+  expect(await card.locator('h3').evaluate((el) => `${getComputedStyle(el).fontSize} ${getComputedStyle(el).fontWeight}`)).toBe('20px 700');
+  expect(await card.locator('.ks3-blurb').evaluate((el) => `${getComputedStyle(el).fontSize} ${getComputedStyle(el).fontWeight}`)).toBe('15.2px 400');
+  await expect(card.locator('.ks3-covers sup')).toHaveCount(1);
+  const html = await page.locator('main').innerHTML();
+  expect(html).not.toMatch(/incl\.|\^|&lt;=/);
+  await expect(page.locator('[data-unit="y7-factors-primes"] .ks3-covers')).not.toContainText('incl.');
+  await page.getByRole('button', { name: 'Show curriculum wording' }).click();
+  await expect(page.getByRole('button', { name: 'Hide curriculum wording' })).toHaveAttribute('aria-pressed', 'true');
+});
