@@ -5,4 +5,6 @@ export const MISSION = {
   title: "× and ÷ by 10, 100 and 1000",
   covers: "whole numbers and decimals; multiply and divide mentally drawing on known facts",
   needs: ["y5-place-value","y4-hundredths"],
+  words: ["place-value", "digit", "decimal", "tenth", "hundredth", "inverse"],
+  flip: "Start with the answer and find the number you began with: if a number multiplied by 100 is 450, divide by 100 to get back.",
 };

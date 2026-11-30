@@ -18,7 +18,7 @@ Work top to bottom. Tick when merged. Plan: [ks2-plan.md](ks2-plan.md).
 9. [ ] Fix pilot findings; write `docs/ks2-authoring.md`.
 10. [x] Roll out Y3 remaining strands: all 29 Year 3 missions live (1 Dec 2026), each maths-checked by a separate agent, all recorded.
 11. [x] Y4 (incl. times-tables gym): all 28 missions live (1 Dec 2026), maths-checked by separate agents, recorded.
-12. [ ] Y5.
+12. [x] Y5: all 27 missions live (1 Dec 2026), maths-checked by separate agents, recorded.
 13. [ ] Y6 incl. ratio, algebra, SATs-style arithmetic and reasoning practice.
 14. [ ] Parent/teacher pages and noindex answer keys per year.
 15. [ ] Stickers / map / gentle celebrations polish; reduced-motion check.

@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Mixed numbers and improper fractions",
   covers: "convert both ways; write sums greater than 1 as mixed numbers",
   needs: ["y4-fractions-add-sub"],
+  words: ["fraction", "numerator", "denominator", "mixed-number", "improper-fraction", "whole"],
+  flip: "Start with the mixed number and build the improper fraction: multiply the whole number by the bottom, then add the top.",
 };
