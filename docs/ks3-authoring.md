@@ -155,3 +155,6 @@ Each term is a file `src/book/ks3/glossary/<id>.mjs`: `term`, `def` (plain text,
 - [ ] `data-say` on anything the voice misreads; spoken text read through.
 - [ ] Tool (if any) has a fallback `<p>` and the unit still works without it.
 - [ ] Build, unit tests and `npx playwright test ks3` pass (apart from the missing recordings), with the totals reported as "WrightMaths: N tests passed in Xs".
+
+## Chart and figure descriptions (Greg's accessibility decision, applied since KS2)
+A figure's `desc` carries what a screen-reader user needs to answer: chart values (on gridlines), positions, which line goes through the centre. It never names the answer word or states the answer itself, and the question asks for a derived value (a difference, a total, a comparison) rather than a single reading where possible. Hiding the data would make the question impossible for a blind pupil.

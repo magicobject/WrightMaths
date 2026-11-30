@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Draw exact bisectors and perpendiculars",
   needs: ["y7-angles-basic"],
   leadsTo: ["constructions-loci"],
-  words: [],
+  words: ["perpendicular","bisect","perpendicular-bisector","angle-bisector","compasses","arc"],
+  flip: "Start with a half and find the whole: if a perpendicular bisector cuts a line into halves of 6.5 centimetres, the whole line is 13 centimetres.",
 };

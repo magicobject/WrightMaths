@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Turn 5 squared into 25, and 25 back into 5",
   needs: ["y7-order-ops","y5-squares-cubes"],
   leadsTo: ["squares-roots","indices"],
-  words: [],
+  words: ["square-number","square-root","cube-number","cube-root","power"],
+  flip: "Start with the answer and find the number that was squared: if a square has an area of 100 square centimetres, its side is the square root of 100, which is 10 centimetres.",
 };

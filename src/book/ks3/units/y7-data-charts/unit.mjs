@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Pick the chart that tells the story, and read it properly",
   needs: ["y6-pie-charts","y7-fdp"],
   leadsTo: ["averages"],
-  words: [],
+  words: ["frequency","tally-chart","bar-chart","pictogram","pie-chart","line-graph"],
+  flip: "Start with the chart and work back to the data: if one pupil is 10 degrees on a pie chart and a sector is 80 degrees, that sector stands for 8 pupils.",
 };

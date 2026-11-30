@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Spot a pattern and describe it with a rule",
   needs: ["y7-algebra-notation","y6-sequences"],
   leadsTo: ["sequences"],
-  words: [],
+  words: ["sequence","term","term-to-term-rule","position-to-term-rule","arithmetic-sequence"],
+  flip: "Going forwards, a start and a rule make the terms. Backwards, you are given the terms and find the rule: work out the gap between neighbouring terms, and check it is the same every time.",
 };

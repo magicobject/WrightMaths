@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Spot Z, F and C shapes to find missing angles",
   needs: ["y7-angles-basic"],
   leadsTo: ["shapes-angles"],
-  words: [],
+  words: ["parallel","transversal","corresponding-angles","alternate-angles","co-interior-angles","vertically-opposite"],
+  flip: "Start with the angles and decide about the lines: if co-interior angles add up to 180 degrees, the two lines are parallel.",
 };

@@ -8,4 +8,5 @@ export const UNIT = {
   needs: ["y7-place-value-decimals","y6-convert-units"],
   leadsTo: ["compound-measures"],
   words: [],
+  flip: "Start with the answer and work out what it came from: if a mass in grams comes out as 9000, undo the multiplying by 1000 and divide, so the mass was 9 kilograms.",
 };
