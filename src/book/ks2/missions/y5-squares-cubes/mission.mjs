@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Square and cube numbers",
   covers: "recognise and use square and cube numbers and notation ² ³",
   needs: ["y5-factors-primes"],
+  words: ["square-number", "cube-number", "multiply", "product", "factor"],
+  flip: "Start with the answer and find the number: if the square is 25, find the number that multiplies by itself to make 25.",
 };

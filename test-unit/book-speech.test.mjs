@@ -177,3 +177,8 @@ test('KS2 money and times: "85p + 45p", "£1", "3:00 p.m."', () => {
   assert.match(toSpoken('100p = £1'), /one pound\b/);
   assert.match(toSpoken('The film starts at 3:00 p.m.'), /three p\.m\./);
 });
+
+test('KS2: "count in 10,000s" is "ten thousands"', () => {
+  assert.match(toSpoken('Count on in 10,000s: 270,000, 280,000'), /Count on in ten thousands:/);
+  assert.match(toSpoken('Count in 1000s and 100,000s.'), /thousands and one hundred thousands/);
+});

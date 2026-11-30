@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Multiply a fraction by a whole number",
   covers: "proper fractions and mixed numbers × whole numbers, with diagrams",
   needs: ["y5-mixed-improper"],
+  words: ["fraction", "numerator", "denominator", "mixed-number", "improper-fraction", "multiply", "whole"],
+  flip: "Start with the total and work out how many lots of the fraction make it.",
 };

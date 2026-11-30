@@ -234,8 +234,8 @@ export function toSpoken(text) {
   // Counting in 10s, 4s, 50s: the plural of the number word ("tens", "fours", "fifties", "sixes"), not "ten s".
   // Only after "in", "and", "or" or a comma ("count in 4s, 8s and 50s"), so algebra such as "4s + 3" stays "four s".
   // Not when an operator follows (symbols are words by now): "x and 5s plus c" is algebra.
-  out = out.replace(/(?<=\b(?:in|and|or|many) |, )(\d{1,4})s\b(?!\s*(?:plus|minus|times|equals|divided|over|[-+=×÷*/−]))/g, (match, digits) => {
-    const word = numberToWords(digits).replace(/^one (hundred|thousand)$/, '$1'); // "100s" is "hundreds"
+  out = out.replace(/(?<=\b(?:in|and|or|many) |, )(\d{1,3}(?:,\d{3})+|\d{1,6})s\b(?!\s*(?:plus|minus|times|equals|divided|over|[-+=×÷*/−]))/g, (match, digits) => {
+    const word = numberToWords(digits.replace(/,/g, '')).replace(/^one (hundred|thousand)$/, '$1'); // "100s" is "hundreds"
     if (/y$/.test(word)) return `${word.slice(0, -1)}ies`;
     if (/x$/.test(word)) return `${word}es`;
     return `${word}s`;

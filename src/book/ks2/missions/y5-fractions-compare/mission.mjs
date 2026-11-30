@@ -5,4 +5,6 @@ export const MISSION = {
   title: "Compare and order fractions",
   covers: "denominators that are multiples of the same number; equivalent fractions incl. tenths and hundredths",
   needs: ["y4-equivalent"],
+  words: ["fraction", "numerator", "denominator", "equivalent-fraction", "compare", "order", "tenth", "hundredth"],
+  flip: "Find the missing bottom number as well as the missing top: if 1/9 = 6/54, the top and bottom were both multiplied by 6.",
 };
