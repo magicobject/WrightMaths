@@ -4,7 +4,7 @@
 // says what changed in words (aria-live), so nothing depends on seeing it or dragging. Without JavaScript the
 // markup's own text (a sentence inside the div) is shown instead. Nothing is stored or sent anywhere.
 
-import './ks2-rewards.mjs?m=2'; // stickers, the hub's filled-in map and "Start again" (backlog 15)
+import './ks2-rewards.mjs?m=3'; // stickers, the hub's filled-in map and "Start again" (backlog 15)
 import { initOrder } from './ks2-order.mjs?m=2'; // the drag-or-buttons "put in order" answer (backlog 7a)
 
 const make = (tag, attrs = {}, ...kids) => {

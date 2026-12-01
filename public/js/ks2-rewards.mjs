@@ -60,7 +60,7 @@ function missionSticker(page) {
         panel.focus();
       });
       banner.append(stickerSvg({ missionId, year, title, named: false }), make('p', { text: 'Mission done! You won a sticker. The Challenge is extra, if you want it.' }), link);
-      banner.scrollIntoView({ block: 'center' });
+      banner.scrollIntoView({ block: 'center', behavior: 'instant' }); // instant: the page's smooth scrolling would leave it off-screen for a moment
     }, 60);
     confetti(page);
   };
