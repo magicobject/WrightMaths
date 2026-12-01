@@ -21,7 +21,7 @@ Work top to bottom. Tick when merged. Plan: [ks2-plan.md](ks2-plan.md).
 12. [x] Y5: all 27 missions live (1 Dec 2026), maths-checked by separate agents, recorded.
 13. [x] (all 31 missions live 1 Dec 2026, maths-checked by separate agents, recorded) Y6 incl. ratio, algebra, SATs-style arithmetic and reasoning practice.
 14. [x] (1 Dec 2026) Parent/teacher pages and noindex answer keys per year: `/courses/ks2/parents.html` and `teachers.html` (indexable, in the sitemap, linked from the hub; the teachers page has a coverage table per year generated from the mission data), and `/courses/ks2/key/y3.html` to `y6.html` (noindex, nofollow, not in the sitemap or search, linked only from the teachers page), all built by `scripts/build-ks2.mjs`. The sitemap entries for the two pages are hand-kept in `public/sitemap.xml`.
-15. [x] (1 Dec 2026) Stickers / map / gentle celebrations polish; reduced-motion check: a finished mission wins one original sticker (`wm-ks2-stickers-v1`), My stickers and Start again on the hub, finished cards fill with colour with a tick and the word, confetti only when motion is allowed.
+15. [x] (1 Dec 2026) Stickers / map / gentle celebrations polish; reduced-motion check: a finished mission wins one original sticker (`wm-ks2-stickers-v1`), My stickers and a two-step "Clear my stickers and answers" on the hub, finished cards fill with colour with a tick and the word, confetti only when motion is allowed.
 16. [x] (KS2 y6-ready-secondary now links to KS3, which links on to GCSE; #186) Link KS2 → GCSE base layer ("ready for secondary").
 
 ## Done

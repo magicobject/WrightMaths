@@ -37,7 +37,7 @@ function missionSticker(page) {
         make('p', {}, make('a', { href: 'index.html#my-stickers', text: 'See all my stickers' })),
       );
     } else {
-      parts.push(make('p', { text: `Finish every question, except the Challenge, to win this mission's sticker. ${plural(remaining(), 'question', 'questions')} to go.` }));
+      parts.push(make('p', { text: `Finish every question except the Challenge to win this sticker. ${remaining()} left.` }));
     }
     panel.classList.toggle('is-earned', owned);
     panel.replaceChildren(...parts);
@@ -47,18 +47,20 @@ function missionSticker(page) {
     if (!awardSticker(missionId)) return;
     draw();
     if (!afterQuestion) return;
-    // A message right under the last question (so it is where the child is looking), with confetti when motion is allowed.
-    // Reduced motion: no confetti, the same message. It is filled a moment after it is added so a screen reader announces it.
+    // A message directly under the "Well done" line, before the worked answer (so it is where the child is looking), with
+    // confetti when motion is allowed. Reduced motion: no confetti, the same message. It is filled a moment after it is added
+    // so a screen reader announces it.
     const banner = make('div', { class: 'ks2-earned', role: 'status' });
-    afterQuestion.after(banner);
+    (afterQuestion.querySelector(':scope > .q-feedback') ?? afterQuestion).after(banner);
     window.setTimeout(() => {
-      const link = make('a', { href: '#', text: 'Go to my sticker' });
+      const link = make('a', { href: '#', text: 'See my sticker' });
       link.addEventListener('click', (event) => {
         event.preventDefault();
         panel.setAttribute('tabindex', '-1');
         panel.focus();
       });
-      banner.append(stickerSvg({ missionId, year, title, named: false }), make('p', { text: 'Mission complete! You won a sticker.' }), link);
+      banner.append(stickerSvg({ missionId, year, title, named: false }), make('p', { text: 'Mission done! You won a sticker. The Challenge is extra, if you want it.' }), link);
+      banner.scrollIntoView({ block: 'center' });
     }, 60);
     confetti(page);
   };
@@ -99,20 +101,26 @@ function hubStickers(hub) {
   const summary = mine.length
     ? `You have ${plural(mine.length, 'sticker', 'stickers')}. Finish a mission to win another.`
     : 'You have no stickers yet. Finish a mission to win your first one.';
-  const reset = make('button', { type: 'button', class: 'ks2-reset', text: 'Start again' });
-  reset.addEventListener('click', () => {
-    if (window.confirm('Clear all your stickers and saved answers on this device?')) {
-      clearEverything();
-      window.location.reload();
-    }
-  });
+  // "Start again" is a two-step inside the page (no pop-up): the button, then a question with Yes and No, focus on No.
+  const resetButton = make('button', { type: 'button', class: 'ks2-reset', text: 'Clear my stickers and answers' });
+  const sure = make('div', { class: 'ks2-reset-sure', role: 'group', 'aria-labelledby': 'ks2-reset-question', hidden: '' });
+  const yes = make('button', { type: 'button', class: 'ks2-reset ks2-reset-yes', text: 'Yes, delete them' });
+  const no = make('button', { type: 'button', class: 'ks2-reset ks2-reset-no', text: 'No, keep them' });
+  sure.append(make('p', { id: 'ks2-reset-question', text: 'Delete all your stickers and answers on this device? You cannot get them back.' }), make('div', { class: 'ks2-reset-row' }, yes, no));
+  resetButton.addEventListener('click', () => { resetButton.hidden = true; sure.hidden = false; no.focus(); });
+  no.addEventListener('click', () => { sure.hidden = true; resetButton.hidden = false; resetButton.focus(); });
+  yes.addEventListener('click', () => { clearEverything(); window.location.reload(); });
   const section = make('section', { class: 'ks2-stickers', id: 'my-stickers', 'aria-labelledby': 'my-stickers-title' },
     make('h2', { id: 'my-stickers-title', text: 'My stickers' }),
     make('p', { class: 'ks2-sticker-count', text: summary }),
     mine.length ? list : null,
-    make('p', { class: 'ks2-reset-note', text: 'Stickers and answers stay on this device only.' }),
-    reset);
-  (hub.querySelector('nav[aria-label="Jump to a year"]') ?? hub.querySelector('.ks2-years')).after(section);
+    make('p', { class: 'ks2-reset-note', text: 'This only changes this device. A grown-up may want to do this.' }),
+    resetButton, sure);
+  // The collection sits under the last year, and the year jump list gets a link to it.
+  const years = [...hub.querySelectorAll('.ks2-year')];
+  years.at(-1)?.after(section);
+  hub.querySelector('nav[aria-label="Jump to a year"] ul')?.append(make('li', {}, make('a', { href: '#my-stickers', text: 'My stickers' })));
+  years[0]?.before(make('section', { class: 'ks2-map-hint' }, make('p', { text: 'Finish a mission to colour in its card.' })));
 }
 
 const topicPage = document.querySelector('main.ks2[data-book-page="topic"]');

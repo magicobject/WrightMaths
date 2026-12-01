@@ -7,7 +7,7 @@
 //   1. drag it (pointer or touch) to a new place,
 //   2. press its Up or Down button (44px targets),
 //   3. focus it and press the arrow keys (Home and End go to the ends).
-// Every move is said in words (aria-live). If this script does not run, the typed answer box stays, and the list is visible.
+// Every move is said in words (aria-live). A line above the column says which end is which ("Top = smallest. Bottom = greatest."). If this script does not run, the typed answer box stays, and the list is visible.
 // Nothing is stored or sent anywhere.
 import { make, live } from './ks-ui.mjs?m=1';
 
@@ -31,16 +31,23 @@ export function initOrder(question) {
   let locked = false;
 
   const announce = live();
-  const help = make('p', { class: 'manip-help', id: `${id}-help`, text: 'Drag a number to a new place, or press its Up and Down buttons. With a keyboard, focus a number and press the up or down arrow.' });
-  const column = make('ol', { class: 'ord-list', 'aria-label': 'Your order' });
+  const rule = `Top = ${startName}. Bottom = ${endName}.`;
+  const help = make('p', { class: 'manip-help ord-help', id: `${id}-help`, text: 'Drag a number to a new place, or use its Up and Down buttons. On a keyboard, tab to a number and press the up or down arrow key.' });
+  const ruleLine = make('p', { class: 'ord-rule', text: rule });
+  const column = make('ol', { class: 'ord-list', 'aria-label': `Your order. ${rule}` });
+  // Cleared and set again a moment later, so the same message twice is still announced.
+  let announceTimer = 0;
+  const say = (text) => {
+    announce.textContent = '';
+    window.clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => { announce.textContent = text; }, 60);
+  };
 
   const render = () => {
     const count = order.length;
     order.forEach((item, index) => {
       item.pos.textContent = String(index + 1);
-      const end = index === 0 ? startName : index === count - 1 ? endName : '';
-      item.end.textContent = end ?? '';
-      item.grab.setAttribute('aria-label', `${item.value}, position ${index + 1} of ${count}${end ? `, ${end}` : ''}`);
+      item.grab.setAttribute('aria-label', `${item.value}, place ${index + 1} of ${count}`);
       item.up.setAttribute('aria-disabled', String(index === 0));
       item.down.setAttribute('aria-disabled', String(index === count - 1));
     });
@@ -53,25 +60,25 @@ export function initOrder(question) {
     const from = order.indexOf(item);
     const target = Math.max(0, Math.min(order.length - 1, to));
     if (target === from) {
-      announce.textContent = `${item.value} stays in position ${from + 1} of ${order.length}.`;
+      say(`${item.value} stays in position ${from + 1} of ${order.length}.`);
       return;
     }
     order.splice(from, 1);
     order.splice(target, 0, item);
     render();
     refocus?.focus();
-    announce.textContent = `${item.value} moved to position ${target + 1} of ${order.length}. The order is now ${sayList(order.map((o) => o.value))}.`;
+    say(`${item.value} moved to position ${target + 1} of ${order.length}. The order is now ${sayList(order.map((o) => o.value))}.`);
   };
 
   for (const item of items) {
     item.pos = make('span', { class: 'ord-pos', 'aria-hidden': 'true' });
-    item.end = make('span', { class: 'ord-end', 'aria-hidden': 'true' });
     item.grab = make('button', { type: 'button', class: 'ord-grab', 'aria-describedby': `${id}-help`, text: item.value });
     item.up = make('button', { type: 'button', class: 'manip-btn ord-up', 'aria-label': `Move ${item.value} up`, text: 'Up' });
     item.down = make('button', { type: 'button', class: 'manip-btn ord-down', 'aria-label': `Move ${item.value} down`, text: 'Down' });
     // aria-disabled (not disabled) keeps the button in the tab order, so focus is never lost at the ends.
-    item.up.addEventListener('click', () => { if (item.up.getAttribute('aria-disabled') !== 'true') move(item, order.indexOf(item) - 1, { refocus: item.up }); });
-    item.down.addEventListener('click', () => { if (item.down.getAttribute('aria-disabled') !== 'true') move(item, order.indexOf(item) + 1, { refocus: item.down }); });
+    // At an end the move is refused out loud ("stays in position"), the same as the arrow keys.
+    item.up.addEventListener('click', () => move(item, order.indexOf(item) - 1, { refocus: item.up }));
+    item.down.addEventListener('click', () => move(item, order.indexOf(item) + 1, { refocus: item.down }));
     item.grab.addEventListener('keydown', (event) => {
       const at = order.indexOf(item);
       const target = { ArrowUp: at - 1, ArrowLeft: at - 1, ArrowDown: at + 1, ArrowRight: at + 1, Home: 0, End: order.length - 1 }[event.key];
@@ -84,6 +91,8 @@ export function initOrder(question) {
       const startY = event.clientY;
       // The other rows stay still while this one is dragged, so their middles can be measured once, now.
       const middles = order.filter((o) => o !== item).map((o) => { const r = o.row.getBoundingClientRect(); return r.top + r.height / 2; });
+      const others = order.filter((o) => o !== item);
+      const clearMarker = () => { for (const o of others) o.row.classList.remove('ord-drop-before', 'ord-drop-after'); };
       let dragging = false;
       item.grab.setPointerCapture(event.pointerId);
       const onMove = (e) => {
@@ -92,11 +101,17 @@ export function initOrder(question) {
         dragging = true;
         item.row.classList.add('is-dragging');
         item.row.style.transform = `translateY(${dy}px)`;
+        // A thin line shows where it would land: above the row it would go before, or under the last row.
+        const place = middles.filter((m) => m < e.clientY).length;
+        clearMarker();
+        if (place < others.length) others[place].row.classList.add('ord-drop-before');
+        else others.at(-1)?.row.classList.add('ord-drop-after');
       };
       const onEnd = (e) => {
         item.grab.removeEventListener('pointermove', onMove);
         item.grab.removeEventListener('pointerup', onEnd);
         item.grab.removeEventListener('pointercancel', onEnd);
+        clearMarker();
         if (!dragging) return;
         item.row.classList.remove('is-dragging');
         item.row.style.transform = '';
@@ -107,7 +122,7 @@ export function initOrder(question) {
       item.grab.addEventListener('pointerup', onEnd);
       item.grab.addEventListener('pointercancel', onEnd);
     });
-    item.row.append(item.pos, item.grab, item.end, item.up, item.down);
+    item.row.append(item.pos, item.grab, item.up, item.down);
   }
 
   // Once the question is answered right, the column is fixed in place.
@@ -118,7 +133,7 @@ export function initOrder(question) {
   });
 
   list.remove();
-  form.before(help, column, announce);
+  form.before(help, ruleLine, column, announce);
   question.classList.add('q-order-ready');
   render();
 }

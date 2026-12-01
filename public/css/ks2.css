@@ -325,7 +325,8 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 .ks2-hub-js .ks2-card:not(.is-finished) { background: var(--ks2-paper); }
 .ks2-card.is-finished { background: var(--tint); border-style: double; border-width: 7px; }
 .ks2 .ks2-finished { font-weight: 800; font-size: 1.1rem; }
-.ks2 .ks2-card-sticker { float: right; margin: 0 0 .25rem .5rem; }
+.ks2 .ks2-card-sticker { position: absolute; top: .6rem; right: .75rem; }
+.ks2-card.is-finished h3 { padding-right: 4.5rem; }
 .ks2 .ks2-card-sticker .ks2-sticker { width: 3.5rem; height: 3.5rem; }
 .ks2 .ks2-stickers .ks2-sticker-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1rem 0; }
 .ks2 .ks2-sticker-list li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .25rem; }
@@ -361,7 +362,11 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 .ks2 .ord-grab { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: .25rem .6rem; font: inherit; font-size: 1.4rem; font-weight: 800; text-align: left;
   color: var(--ks2-ink); background: transparent; border: 0; border-radius: .6rem; cursor: grab; touch-action: none; overflow-wrap: anywhere; }
 .ks2 .ord-grab:focus-visible, .ks2 .ord-up:focus-visible, .ks2 .ord-down:focus-visible { outline: 4px solid var(--ks2-ink); outline-offset: 2px; }
-.ks2 .ord-end { font-size: .95rem; font-weight: 700; }
+.ks2 .ord-help { font-weight: 400; }
+.ks2 .ord-rule { margin: 0 0 .5rem; font-weight: 700; font-size: 1.1rem; }
+.ks2 .ord-item.ord-drop-before { box-shadow: 0 -5px 0 0 var(--ks2-ink); }
+.ks2 .ord-item.ord-drop-after { box-shadow: 0 5px 0 0 var(--ks2-ink); }
+.ks2 .q-order-ready .manip-say { scroll-margin-bottom: 7rem; }
 .ks2 .ord-up, .ks2 .ord-down { flex: none; min-width: 44px; padding: .25rem .5rem; }
 .ks2 .ord-up[aria-disabled="true"], .ks2 .ord-down[aria-disabled="true"] { border-style: dashed; cursor: default; }
 .ks2 .ord-item.is-dragging { z-index: 5; background: var(--tint); box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .5); cursor: grabbing; }
@@ -372,8 +377,23 @@ body:has(main.ks2) .to-top { bottom: 14px; }
   /* Narrow screens: the number and its position on one line, the Up and Down buttons on a second line under it. */
   .ks2 .ord-item { flex-wrap: wrap; gap: .3rem .5rem; padding: .3rem .4rem; }
   .ks2 .ord-grab { flex: 1 1 calc(100% - 3rem); }
-  .ks2 .ord-end { display: none; }
   .ks2 .ord-up, .ks2 .ord-down { margin-left: 0; }
   .ks2 .ord-up { margin-left: 2.5rem; }
 }
 .ks2 .q-order-ready .q-form .sym-row { display: none; }
+
+/* Review changes (1 Dec 2026): the map hint, the in-page two-step reset, tighter phone layout. */
+.ks2 .ks2-map-hint { padding-top: 0; padding-bottom: 0; }
+.ks2 .ks2-map-hint p { margin: 0; font-weight: 700; }
+.ks2 .ks2-reset-sure { margin-top: .5rem; padding: .75rem 1rem; border: 3px solid var(--ks2-ink); border-radius: 1rem; max-width: 32rem; }
+.ks2 .ks2-reset-sure[hidden] { display: none; }
+.ks2 .ks2-reset-sure p { margin: 0 0 .5rem; font-weight: 700; }
+.ks2 .ks2-reset-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ks2 .ks2-reset-no { border-style: double; border-width: 6px; padding-block: .2rem; }
+@media (max-width: 480px) {
+  .ks2 .ks2-stickers .ks2-sticker-list { grid-template-columns: repeat(3, minmax(6rem, 1fr)); gap: .5rem; }
+  .ks2 .ks2-sticker-list .ks2-sticker { width: 5rem; height: 5rem; }
+  .ks2 .ks2-sticker-panel, .ks2 .ks2-earned { padding: .75rem; margin: .75rem 0; }
+  .ks2 .ks2-earned { gap: .5rem; font-size: 1.1rem; }
+  .ks2 .ks2-earned p, .ks2 .ks2-sticker-panel p { margin: .1rem 0; }
+}

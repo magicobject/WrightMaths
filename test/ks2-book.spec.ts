@@ -493,12 +493,16 @@ test('finishing a mission earns its sticker: a message, confetti when motion is 
   const ids = await openAlmostFinished(page);
   expect(ids.length).toBeGreaterThan(15);
   const panel = page.locator('.ks2-sticker-panel');
-  await expect(panel).toContainText('1 question to go');
+  await expect(panel).toContainText('Finish every question except the Challenge to win this sticker. 1 left.');
   await expect(panel.getByRole('img')).toHaveCount(0);
   await answerLastQuestion(page);
   const banner = page.locator('.ks2-earned');
-  await expect(banner).toContainText('Mission complete! You won a sticker.');
+  await expect(banner).toContainText('Mission done! You won a sticker. The Challenge is extra, if you want it.');
   await expect(banner).toHaveAttribute('role', 'status');
+  // Directly under the "Well done" line, before the worked answer, and scrolled into view.
+  expect(await banner.evaluate((el) => [el.previousElementSibling?.classList.contains('q-feedback'), Boolean(el.compareDocumentPosition(el.closest('.q')!.querySelector('.solution')!) & Node.DOCUMENT_POSITION_FOLLOWING)])).toEqual([true, true]);
+  await expect(banner.getByRole('link', { name: 'See my sticker' })).toBeVisible();
+  expect(await banner.evaluate((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; })).toBe(true);
   await expect(panel.getByRole('img', { name: new RegExp(`^Sticker: ${STICKER_TITLE}, with `) })).toHaveCount(1);
   await expect(panel).toContainText('won its sticker');
   const confetti = page.locator('.ks2-confetti');
@@ -528,7 +532,7 @@ test('with reduced motion there is no confetti at all, only the static message',
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openAlmostFinished(page);
   await answerLastQuestion(page);
-  await expect(page.locator('.ks2-earned')).toContainText('Mission complete! You won a sticker.');
+  await expect(page.locator('.ks2-earned')).toContainText('Mission done! You won a sticker.');
   await expect(page.locator('.ks2-confetti')).toHaveCount(0);
   const animated = await page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName).filter((n) => n.includes('confetti')));
   expect(animated).toEqual([]);
@@ -555,13 +559,22 @@ test('the hub fills finished missions with colour and shows the sticker collecti
   expect(plain.style).toBe('solid');
   expect(finished.bg).not.toBe(plain.bg);
   expect(plain.bg).toBe('rgb(255, 255, 255)');
-  // Start again: Cancel keeps everything, OK clears the stickers and the saved answers.
+  // The collection sits under the last year and is in the jump list; the map has its one-line hint.
+  expect(await section.evaluate((el) => el.previousElementSibling?.querySelector('h2')?.id)).toBe('year-6');
+  await expect(page.locator('nav[aria-label="Jump to a year"] a[href="#my-stickers"]')).toHaveText('My stickers');
+  await expect(page.locator('.ks2-map-hint')).toHaveText('Finish a mission to colour in its card.');
+  // Clear my stickers and answers: a two-step in the page (no pop-up). "No" keeps everything; "Yes" clears both keys.
   await page.evaluate(() => window.localStorage.setItem('wm-ks2-v1', JSON.stringify({ done: { 'y3-compare-order-1': 1 } })));
-  page.once('dialog', (dialog) => dialog.dismiss());
-  await section.getByRole('button', { name: 'Start again' }).click();
+  page.on('dialog', (dialog) => { throw new Error(`unexpected pop-up: ${dialog.message()}`); });
+  await expect(section).toContainText('This only changes this device. A grown-up may want to do this.');
+  await section.getByRole('button', { name: 'Clear my stickers and answers' }).click();
+  await expect(section.getByRole('group')).toContainText('Delete all your stickers and answers on this device? You cannot get them back.');
+  await expect(section.getByRole('button', { name: 'No, keep them' })).toBeFocused();
+  await section.getByRole('button', { name: 'No, keep them' }).click();
   await expect(page.locator('.is-finished')).toHaveCount(1);
-  page.once('dialog', (dialog) => dialog.accept());
-  await Promise.all([page.waitForNavigation(), section.getByRole('button', { name: 'Start again' }).click()]);
+  await expect(section.getByRole('button', { name: 'Clear my stickers and answers' })).toBeFocused();
+  await section.getByRole('button', { name: 'Clear my stickers and answers' }).click();
+  await Promise.all([page.waitForNavigation(), section.getByRole('button', { name: 'Yes, delete them' }).click()]);
   expect(await page.evaluate(() => [window.localStorage.getItem('wm-ks2-stickers-v1'), window.localStorage.getItem('wm-ks2-v1')])).toEqual([null, null]);
   await expect(page.locator('.is-finished')).toHaveCount(0);
   await expect(page.locator('.ks2-sticker-count')).toHaveText('You have no stickers yet. Finish a mission to win your first one.');
@@ -572,7 +585,7 @@ test('stickers shown on the hub and on a finished mission: no third-party reques
   page.on('request', (r) => { if (!r.url().startsWith('http://localhost') && !r.url().startsWith('data:')) foreign.push(r.url()); });
   await openAlmostFinished(page);
   await answerLastQuestion(page);
-  await expect(page.locator('.ks2-earned')).toContainText('Mission complete');
+  await expect(page.locator('.ks2-earned')).toContainText('Mission done');
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     expect(await axe(page), `mission ${scheme}`).toEqual([]);
@@ -585,7 +598,10 @@ test('stickers shown on the hub and on a finished mission: no third-party reques
   }
   await page.setViewportSize({ width: 320, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  expect(await page.locator('.ks2-reset').evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  expect(await page.locator('.ks2-reset').first().evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  // Three stickers to a row on a phone.
+  await page.setViewportSize({ width: 390, height: 800 });
+  expect(await page.locator('.ks2-sticker-list').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(3);
   expect(foreign).toEqual([]);
 });
 
@@ -614,10 +630,21 @@ test('order answer: drag with the pointer, then Check; right answers lock it', a
   await page.goto(ORDER_PAGE);
   const q = page.locator(SMALLEST_FIRST);
   await q.scrollIntoViewIfNeeded();
-  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['803', '380', '308', '83']);
-  await dragRow(page, SMALLEST_FIRST, '83', 0);
-  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['83', '803', '380', '308']);
-  await expect(q.locator('.manip-say')).toContainText('83 moved to position 1 of 4. The order is now 83, 803, 380 and 308.');
+  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['380', '83', '803', '308']);
+  await expect(q.locator('.ord-rule')).toHaveText('Top = smallest. Bottom = greatest.');
+  await expect(q.locator('.ord-list')).toHaveAttribute('aria-label', 'Your order. Top = smallest. Bottom = greatest.');
+  // While dragging, a thin line marks where it would land.
+  const grab = q.locator('.ord-grab', { hasText: /^83$/ });
+  const from = (await grab.boundingBox())!;
+  const top = (await q.locator('.ord-item').first().boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 20, top.y + 2, { steps: 8 });
+  await expect(q.locator('.ord-drop-before')).toHaveCount(1);
+  await page.mouse.up();
+  await expect(q.locator('.ord-drop-before, .ord-drop-after')).toHaveCount(0);
+  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['83', '380', '803', '308']);
+  await expect(q.locator('.manip-say')).toContainText('83 moved to position 1 of 4. The order is now 83, 380, 803 and 308.');
   await dragRow(page, SMALLEST_FIRST, '803', 3);
   expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['83', '380', '308', '803']);
   // A wrong arrangement is a normal wrong answer, with its own message from the page.
@@ -641,7 +668,7 @@ test('order answer: with the keyboard alone (arrow keys and the Up and Down butt
   expect(await orderOf(page, GREATEST_FIRST)).toEqual(['126', '612', '216', '261']);
   // Tab reaches the first number; its name says where it is and what to do.
   await page.locator(`${GREATEST_FIRST} .ord-grab`).first().focus();
-  await expect(page.locator(`${GREATEST_FIRST} .ord-grab`).first()).toHaveAttribute('aria-label', '126, position 1 of 4, greatest');
+  await expect(page.locator(`${GREATEST_FIRST} .ord-grab`).first()).toHaveAttribute('aria-label', '126, place 1 of 4');
   await page.keyboard.press('End');
   await expect(say).toHaveText('126 moved to position 4 of 4. The order is now 612, 216, 261 and 126.');
   await expect(page.locator(`${GREATEST_FIRST} .ord-grab`).last()).toBeFocused(); // focus follows the moved number
@@ -660,6 +687,9 @@ test('order answer: with the keyboard alone (arrow keys and the Up and Down butt
   await expect(page.locator(`${GREATEST_FIRST} .ord-item`).first().locator('.ord-up')).toHaveAttribute('aria-disabled', 'true');
   await page.keyboard.press('Enter');
   expect(await orderOf(page, GREATEST_FIRST)).toEqual(['612', '261', '216', '126']);
+  await expect(say).toHaveText('612 stays in position 1 of 4.');
+  await page.keyboard.press('Enter'); // the same message twice is announced again
+  await expect(say).toHaveText('612 stays in position 1 of 4.');
   // Check by keyboard.
   await q.getByRole('button', { name: 'Check' }).focus();
   await page.keyboard.press('Enter');
@@ -723,6 +753,6 @@ test('order answer: touch (tap the Up and Down buttons) works on a tablet-sized 
   const q = page.locator(SMALLEST_FIRST);
   await q.scrollIntoViewIfNeeded();
   await q.locator('.ord-item').last().locator('.ord-up').tap();
-  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['803', '380', '83', '308']);
+  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['380', '83', '308', '803']);
   await context.close();
 });
