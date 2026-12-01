@@ -912,3 +912,23 @@ test('a counted noun the question uses, or millilitres, is just the number', () 
   assert.ok(matches('250 millilitres', ['250'], 'value', 'How many millilitres of juice are left?'));
   assert.ok(!matches('21 cats', ['21'], 'value', 'How many beads are in the bag?'), 'a noun the question does not use');
 });
+
+test('the simplified option (KS3) refuses half-factorised answers and non-prime factors', () => {
+  const ks3 = { simplified: true };
+  assert.ok(!matches('2(2x^2+3x)', ['2x(2x+3)'], 'exact', '', ks3), 'the bracket still has a common factor x');
+  assert.ok(!matches('x(4x+6)', ['2x(2x+3)'], 'exact', '', ks3), 'the bracket still has a common factor 2');
+  assert.ok(matches('2x(2x+3)', ['2x(2x+3)'], 'exact', '', ks3));
+  assert.ok(matches('5(2x-5)', ['5(2x-5)'], 'exact', '', ks3));
+  assert.ok(!matches('2x9x5', ['2x3^2x5'], 'exact', '', ks3), '9 is not prime');
+  assert.ok(!matches('2x3x15', ['2x3^2x5'], 'exact', '', ks3), '15 is not prime');
+  assert.ok(!matches('2x3x3x5', ['2x3^2x5'], 'exact', '', ks3), 'a repeated prime goes as a power');
+  assert.ok(matches('2x3^2x5', ['2x3^2x5'], 'exact', '', ks3));
+  assert.ok(matches('5x3^2x2', ['2x3^2x5'], 'exact', '', ks3), 'any order of the same primes');
+});
+
+test('a typed name is judged against every key, even where a bare key is listed too', () => {
+  assert.ok(!matches('x=2x+5', ['y=2x+5', '2x+5'], 'exact'));
+  assert.ok(matches('y=2x+5', ['y=2x+5', '2x+5'], 'exact'));
+  assert.ok(matches('2x+5', ['y=2x+5', '2x+5'], 'exact'));
+  assert.ok(matches('x=7', ['7'], 'value'), 'a short name is still fine where no key has a name');
+});

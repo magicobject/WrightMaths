@@ -110,7 +110,7 @@ function allowedName(input, list, context) {
   const typedName = nameOf(input);
   if (typedName === '') return true;
   const keyNames = list.map(nameOf).filter(Boolean);
-  if (keyNames.length > 0) return keyNames.includes(typedName);
+  if (keyNames.length > 0) return keyNames.some((name) => typedName === name || typedName.endsWith(name)); // "y = f^-1(x) =" ends with the key's f^-1(x)
   return SHORT_NAME.test(lower(input)) || (context !== '' && questionUses(context, typedName));
 }
 
@@ -425,8 +425,10 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   const typedPairs = namedValues(typed);
   if (!typedPairs) {
     // A key that names what it gives ("sin x = 0.8", "S_10 = 8", "ln y = 2x+1") is right with that name or none, never another.
+    // The name is judged against every key, so "x = 2x+5" is wrong for "y=2x+5;2x+5" even though the bare key has no name.
+    const everyKey = list;
     list = list.filter((a) => sameName(typed, a));
-    if (list.length === 0 || !allowedName(typed, list, context)) return false;
+    if (list.length === 0 || !allowedName(typed, everyKey, context)) return false;
   } else {
     const distinct = (pairs) => new Set(pairs.map(([name]) => name)).size === pairs.length; // not "x=1 or x=5"
     const namedKeys = list.map(namedValues).filter((pairs) => pairs && distinct(pairs));
@@ -517,8 +519,47 @@ export function notFullySimplified(input, key) {
   const a = signs(input);
   const b = signs(key);
   const numberTimesNumber = /(?<![a-zA-Z\d.^])\d+(?:\.\d+)?\s*\*\s*\d/;
+  const primeForm = primePowers(b);
+  if (primeForm) {
+    // A product of primes: every typed factor must be a prime, each prime once, with the key's powers (2x9x5 is not 2x3^2x5).
+    const typedForm = primePowers(a);
+    return !typedForm || typedForm.join() !== primeForm.join();
+  }
   if (numberTimesNumber.test(a) && !numberTimesNumber.test(b)) return true;
-  return b.includes('(') && !b.includes('/') && !b.includes('.') && /\([^()]*\d\.\d/.test(a);
+  if (b.includes('(') && !b.includes('/') && !b.includes('.') && /\([^()]*\d\.\d/.test(a)) return true;
+  // A bracket whose terms still share a factor (2(2x^2+3x) for 2x(2x+3)) is not fully factorised.
+  return bracketHasCommonFactor(a) && !bracketHasCommonFactor(b);
+}
+
+/** "2x3^2x5" as ["2^1","3^2","5^1"] sorted, when every factor is a number (optionally ^power); otherwise null. Repeated or non-prime bases are kept, so they never equal a key. */
+function primePowers(text) {
+  const parts = String(text).replace(/\s+/g, '').split(/[x*×·]/i);
+  if (parts.length < 2) return null;
+  const out = [];
+  for (const part of parts) {
+    const m = /^(\d+)(?:\^(\d+))?$/.exec(part);
+    if (!m) return null;
+    const base = Number(m[1]);
+    const isPrime = base > 1 && [...Array(Math.floor(Math.sqrt(base)) + 1).keys()].slice(2).every((d) => base % d !== 0);
+    out.push(`${isPrime ? '' : '!'}${base}^${m[2] ?? 1}`);
+  }
+  const bases = out.map((f) => f.split('^')[0]);
+  if (new Set(bases).size !== bases.length) out.push('!repeated');
+  return out.sort();
+}
+
+/** True when some bracket's terms (two or more) all share a number factor above 1 or the same letter: (2x^2+3x), (4x+6). */
+function bracketHasCommonFactor(text) {
+  for (const inner of String(text).replace(/\s+/g, '').matchAll(/\(([^()]+)\)/g)) {
+    const terms = inner[1].split(/(?<!^)(?=[+-])/).map((t) => t.replace(/^[+-]/, ''));
+    if (terms.length < 2 || terms.some((t) => t === '')) continue;
+    const coefficient = (t) => Number(/^\d+/.exec(t)?.[0] ?? 1);
+    const gcd = (p, q) => (q ? gcd(q, p % q) : p);
+    if (terms.map(coefficient).reduce(gcd) > 1) return true;
+    const letters = terms.map((t) => new Set(t.replace(/\^\d+/g, '').replace(/[^a-z]/g, '')));
+    if ([...letters[0]].some((ch) => letters.every((set) => set.has(ch)))) return true;
+  }
+  return false;
 }
 
 /** The two sides of a typed equation such as "x^2+y^2=25" (after any name such as "y =" is dropped), or null. */
