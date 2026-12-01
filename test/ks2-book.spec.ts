@@ -495,7 +495,7 @@ test('finishing a mission earns its sticker: a message, confetti when motion is 
   expect(ids.length).toBeGreaterThan(15);
   const panel = page.locator('.ks2-sticker-panel');
   // Year 3: the panel counts down the next part, not the whole mission.
-  await expect(panel).toContainText(/Next part: .+, 1 question to go\./);
+  await expect(panel).toContainText(/Next: ".+", 1 question to go\./);
   await expect(panel.getByRole('img')).toHaveCount(0);
   await answerLastQuestion(page);
   const banner = page.locator('.ks2-earned');
@@ -520,7 +520,7 @@ test('finishing a mission earns its sticker: a message, confetti when motion is 
 
 test('a mission that is not finished earns nothing, and the Challenge is not required', async ({ page }) => {
   await page.goto(`/courses/ks2/${STICKER_MISSION}.html`);
-  await expect(page.locator('.ks2-sticker-panel')).toContainText(/except the Challenge|the Challenge is extra/);
+  await expect(page.locator('.ks2-sticker-panel')).toContainText(/except the Challenge|the Challenge is extra/i);
   await expect(page.locator('.ks2-sticker-panel')).not.toContainText('won its sticker');
   expect(await page.evaluate(() => window.localStorage.getItem('wm-ks2-stickers-v1'))).toBeNull();
   await openAlmostFinished(page);
@@ -788,9 +788,15 @@ test('Year 3 and 4 missions open in a child’s words; Years 5 and 6 keep the fu
     await expect(top).not.toContainText('Get this secure');
     await expect(top).not.toContainText('"Last time"');
     await expect(page.locator('#bys-title')).toHaveText('Before you start');
-    await expect(page.locator('.ks2-sticker-panel')).toContainText(/Next part: .+ to go\./);
+    await expect(page.locator('.ks2-sticker-panel')).toContainText(/Next: ".+", \d+ questions? to go\./);
+    await expect(page.locator('.words-strip')).toContainText('Tap a teal word to see what it means.');
     await expect(page.locator('.ks2-sticker-panel')).not.toContainText('Finish every question');
   }
+  await page.goto('/courses/ks2/y3-compare-order.html');
+  await expect(page.locator('.bys.unlocks')).toContainText('When you are good at this, you can try:');
+  await page.goto('/courses/ks2/y3-ready.html'); // the very first mission: nothing underneath it
+  await expect(page.locator('.bys:not(.unlocks)')).toContainText('you can start straight away');
+  await expect(page.locator('main')).not.toContainText('pyramid');
   await page.goto('/courses/ks2/y5-percentages.html');
   await expect(page.locator('#bys-title')).toHaveText('Before you start: what this stands on');
   await expect(page.locator('.ks2-sticker-panel')).toContainText('Finish every question except the Challenge to win this sticker.');

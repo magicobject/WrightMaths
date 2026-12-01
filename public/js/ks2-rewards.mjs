@@ -34,12 +34,12 @@ function missionSticker(page) {
     const finished = loadFinishedQuestions();
     const required = new Set(requiredIds());
     for (const section of page.querySelectorAll('section')) {
-      const left = [...section.querySelectorAll(':scope .q[data-qid]')].filter((q) => required.has(q.dataset.qid) && !finished[q.dataset.qid]).length;
+      const left = [...section.querySelectorAll('.q[data-qid]')].filter((q) => required.has(q.dataset.qid) && !finished[q.dataset.qid]).length;
       if (left === 0) continue;
       const partName = section.querySelector('h2')?.textContent.trim() ?? 'this part';
-      return `Win this sticker by finishing the mission (the Challenge is extra). Next part: ${partName}, ${plural(left, 'question', 'questions')} to go.`;
+      return `Finish the mission to win this sticker. The Challenge is extra. Next: "${partName}", ${plural(left, 'question', 'questions')} to go.`;
     }
-    return 'Win this sticker by finishing the mission. The Challenge is extra.';
+    return 'You have finished every part. Answer any question again to collect your sticker.'; // finished before stickers existed
   };
 
   const draw = () => {
