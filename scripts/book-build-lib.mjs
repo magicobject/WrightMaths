@@ -35,9 +35,10 @@ export function graphForLivePrereqs(graph, id) {
   return new Map(graph).set(id, { ...topic, needs: liveNeeds });
 }
 
-export function renderLivePrereqs(graph, id) {
+/** @param {'standard' | 'young'} [wording] see renderPrereqs */
+export function renderLivePrereqs(graph, id, wording = 'standard') {
   const liveGraph = graphForLivePrereqs(graph, id);
-  return liveGraph ? renderPrereqs(id, liveGraph) : '';
+  return liveGraph ? renderPrereqs(id, liveGraph, wording) : '';
 }
 
 /**
