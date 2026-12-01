@@ -28,6 +28,20 @@ function missionSticker(page) {
     return requiredIds().filter((id) => !finished[id]).length;
   };
 
+  // Years 3 and 4 (ages 7 to 9): count down one part at a time, not the whole mission (Greg, 1 Dec 2026, after the
+  // tester saw "33 left" on a fresh page). A part is a section with its own heading; the Challenge never counts.
+  const youngProgress = () => {
+    const finished = loadFinishedQuestions();
+    const required = new Set(requiredIds());
+    for (const section of page.querySelectorAll('section')) {
+      const left = [...section.querySelectorAll(':scope .q[data-qid]')].filter((q) => required.has(q.dataset.qid) && !finished[q.dataset.qid]).length;
+      if (left === 0) continue;
+      const partName = section.querySelector('h2')?.textContent.trim() ?? 'this part';
+      return `Win this sticker by finishing the mission (the Challenge is extra). Next part: ${partName}, ${plural(left, 'question', 'questions')} to go.`;
+    }
+    return 'Win this sticker by finishing the mission. The Challenge is extra.';
+  };
+
   const draw = () => {
     const owned = loadStickers().includes(missionId);
     const parts = [make('h3', { text: 'Your sticker' })];
@@ -37,7 +51,7 @@ function missionSticker(page) {
         make('p', {}, make('a', { href: 'index.html#my-stickers', text: 'See all my stickers' })),
       );
     } else {
-      parts.push(make('p', { text: `Finish every question except the Challenge to win this sticker. ${remaining()} left.` }));
+      parts.push(make('p', { text: year <= 4 ? youngProgress() : `Finish every question except the Challenge to win this sticker. ${remaining()} left.` }));
     }
     panel.classList.toggle('is-earned', owned);
     panel.replaceChildren(...parts);

@@ -494,7 +494,8 @@ test('finishing a mission earns its sticker: a message, confetti when motion is 
   const ids = await openAlmostFinished(page);
   expect(ids.length).toBeGreaterThan(15);
   const panel = page.locator('.ks2-sticker-panel');
-  await expect(panel).toContainText('Finish every question except the Challenge to win this sticker. 1 left.');
+  // Year 3: the panel counts down the next part, not the whole mission.
+  await expect(panel).toContainText(/Next part: .+, 1 question to go\./);
   await expect(panel.getByRole('img')).toHaveCount(0);
   await answerLastQuestion(page);
   const banner = page.locator('.ks2-earned');
@@ -519,7 +520,7 @@ test('finishing a mission earns its sticker: a message, confetti when motion is 
 
 test('a mission that is not finished earns nothing, and the Challenge is not required', async ({ page }) => {
   await page.goto(`/courses/ks2/${STICKER_MISSION}.html`);
-  await expect(page.locator('.ks2-sticker-panel')).toContainText('except the Challenge');
+  await expect(page.locator('.ks2-sticker-panel')).toContainText(/except the Challenge|the Challenge is extra/);
   await expect(page.locator('.ks2-sticker-panel')).not.toContainText('won its sticker');
   expect(await page.evaluate(() => window.localStorage.getItem('wm-ks2-stickers-v1'))).toBeNull();
   await openAlmostFinished(page);
@@ -776,4 +777,21 @@ test('Escape closes an open number pad and puts focus back on its button', async
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await expect(toggle).toBeFocused();
   await expect(page.locator('.ks2-pad:not([hidden])')).toHaveCount(0);
+});
+
+// ---------- Years 3 and 4 read like they are for children (Greg, 1 Dec 2026) ----------
+test('Year 3 and 4 missions open in a child’s words; Years 5 and 6 keep the fuller wording', async ({ page }) => {
+  for (const mission of ['y3-compare-order', 'y4-negative']) {
+    await page.goto(`/courses/ks2/${mission}.html`);
+    const top = page.locator('main');
+    await expect(top).not.toContainText('pyramid');
+    await expect(top).not.toContainText('Get this secure');
+    await expect(top).not.toContainText('"Last time"');
+    await expect(page.locator('#bys-title')).toHaveText('Before you start');
+    await expect(page.locator('.ks2-sticker-panel')).toContainText(/Next part: .+ to go\./);
+    await expect(page.locator('.ks2-sticker-panel')).not.toContainText('Finish every question');
+  }
+  await page.goto('/courses/ks2/y5-percentages.html');
+  await expect(page.locator('#bys-title')).toHaveText('Before you start: what this stands on');
+  await expect(page.locator('.ks2-sticker-panel')).toContainText('Finish every question except the Challenge to win this sticker.');
 });
