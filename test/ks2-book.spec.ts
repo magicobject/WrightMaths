@@ -757,3 +757,23 @@ test('order answer: touch (tap the Up and Down buttons) works on a tablet-sized 
   expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['380', '83', '308', '803']);
   await context.close();
 });
+
+// ---------- tester review, 1 Dec 2026 ----------
+test('the hub says "Coming soon" only while a mission is still coming soon', async ({ page }) => {
+  await page.goto('/courses/ks2/');
+  const comingSoonCards = await page.locator('.ks2-card', { hasText: 'Coming soon' }).count();
+  await expect(page.locator('.ks2-note', { hasText: 'Coming soon' })).toHaveCount(comingSoonCards > 0 ? 1 : 0);
+});
+
+test('Escape closes an open number pad and puts focus back on its button', async ({ page }) => {
+  await page.goto('/courses/ks2/y4-negative.html');
+  const toggle = page.locator('.ks2-pad-toggle').first();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const firstKey = page.locator('.ks2-pad:not([hidden]) .ks2-key').first();
+  await firstKey.focus();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+  await expect(page.locator('.ks2-pad:not([hidden])')).toHaveCount(0);
+});

@@ -231,6 +231,13 @@ function addPad(input) {
     pad.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
   });
+  // Escape closes an open pad and puts focus back on its button, as a child (or a keyboard user) would expect.
+  pad.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || pad.hidden) return;
+    pad.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
   const where = input.closest('.q-form') ?? input;
   where.after(make('div', { class: 'ks2-pad-wrap' }, toggle, pad));
 }
