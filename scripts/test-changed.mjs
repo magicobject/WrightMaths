@@ -37,6 +37,7 @@ const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/bui
 
 const sh = (cmd) => {
   console.log(`> ${cmd}`);
+  if (cmd === 'node scripts/build.mjs') process.env.WM_ALREADY_BUILT = '1'; // the Playwright server then skips its own build
   const r = spawnSync(cmd, { shell: true, stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
