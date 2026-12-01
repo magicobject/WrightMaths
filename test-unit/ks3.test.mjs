@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { renderLivePrereqs, addStartButton } from '../scripts/book-build-lib.mjs';
-import { loadUnits, loadGlossary, buildUnitGraph, graphForLivePrereqs, BLURB_MAX, STRANDS, YEARS } from '../src/book/ks3/load.mjs';
+import { loadUnits, loadGlossary, buildUnitGraph, graphForLivePrereqs, splitIntoTerms, syllabusOrder, TERMS, BLURB_MAX, STRANDS, YEARS } from '../src/book/ks3/load.mjs';
 import { loadMissions } from '../src/book/ks2/load.mjs';
 import { TOPICS } from '../src/book/topics.mjs';
 import { matches, splitList } from '../public/js/book-answer.mjs';
@@ -366,4 +366,61 @@ test('a unit page shows its place in the year ("Unit N of 32") and ends with the
   assert.ok(next, 'a next-unit link');
   assert.ok(units.some((u) => u.status === 'live' && u.id !== 'y7-ready' && next[1].trim() === u.title.replace(/&amp;/g, '&')), `"${next[1]}" is a live unit`);
   assert.match(html, /The Warm-up questions below check that base\./);
+});
+
+test('a year is split into three terms of near-equal length, the longer ones first, in order', () => {
+  const ids = (n) => Array.from({ length: n }, (_, i) => `u${i}`);
+  assert.deepEqual(TERMS, ['Autumn term', 'Spring term', 'Summer term']);
+  assert.deepEqual(splitIntoTerms(ids(32)).map((run) => run.length), [11, 11, 10]);
+  assert.deepEqual(splitIntoTerms(ids(30)).map((run) => run.length), [10, 10, 10]);
+  assert.deepEqual(splitIntoTerms(ids(31)).map((run) => run.length), [11, 10, 10]);
+  assert.deepEqual(splitIntoTerms(ids(32)).flat(), ids(32), 'nothing lost, nothing reordered');
+});
+
+const built = (path) => readFileSync(new URL(`../public/courses/ks3/${path}`, import.meta.url), 'utf8');
+const questionsOnPage = (id) => (readFileSync(new URL(`../src/book/ks3/units/${id}/page.html`, import.meta.url), 'utf8').match(/<div class="q"/g) ?? []).length;
+
+test('the scheme of work has every unit once, in syllabus order, each year in three terms, and is in the sitemap and the search index', () => {
+  const html = built('scheme.html');
+  const rows = [...html.matchAll(/<tr data-unit="([^"]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(rows, syllabusOrder());
+  for (const year of YEARS) for (const term of TERMS) assert.ok(html.includes(`${term}: units `), `${term} heading`);
+  assert.equal((html.match(/<h3 id="y\d-term-\d">/g) ?? []).length, 9);
+  assert.match(html, /suggestion/);
+  assert.doesNotMatch(html, /name="robots" content="noindex/);
+  assert.ok(readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8').includes('<loc>https://wrightmaths.uk/courses/ks3/scheme.html</loc>'));
+  assert.ok(built('search-index.json').includes('scheme.html'));
+});
+
+test('the answer keys hold every question of every live unit, are noindex and are not in the sitemap or the search index', () => {
+  const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  assert.ok(!sitemap.includes('/key/'));
+  assert.ok(!built('search-index.json').includes('key/y'));
+  for (const year of YEARS) {
+    const html = built(`key/y${year}.html`);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+    const yearUnits = units.filter((u) => u.year === year && u.status === 'live');
+    for (const u of yearUnits) {
+      const rows = [...html.matchAll(new RegExp(`<tr id="${u.id}-q(\\d+)">`, 'g'))];
+      assert.equal(rows.length, questionsOnPage(u.id), `${u.id}: one row per question`);
+    }
+    assert.equal((html.match(/<tr id="/g) ?? []).length, yearUnits.reduce((n, u) => n + questionsOnPage(u.id), 0));
+    assert.doesNotMatch(html, /<td><b><\/b>/, 'no empty answer');
+  }
+});
+
+test('the parents and teachers pages fill in every count and link the keys; the hub links both and the scheme', () => {
+  const liveCount = units.filter((u) => u.status === 'live').length;
+  for (const name of ['parents', 'teachers']) {
+    const html = built(`${name}.html`);
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    assert.doesNotMatch(main, /\{[a-z-]+\}/, `${name}: an unfilled placeholder`);
+    assert.doesNotMatch(main, /\bDBS\b/, 'the page points to Safeguarding instead of naming the check');
+    assert.match(html, new RegExp(`${liveCount} of (the )?${units.length}`));
+  }
+  const teachers = built('teachers.html');
+  for (const year of YEARS) assert.ok(teachers.includes(`href="key/y${year}.html"`), `key link for Year ${year}`);
+  const hub = built('index.html');
+  for (const name of ['parents', 'teachers', 'scheme']) assert.ok(hub.includes(`href="${name}.html"`), `hub links ${name}`);
+  assert.ok(hub.includes('href="../gcse/index.html"'), 'the hub points on to the GCSE book');
 });

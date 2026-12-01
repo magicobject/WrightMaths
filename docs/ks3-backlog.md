@@ -36,4 +36,4 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 23. [x] Year 7 (number, algebra, then ratio / geometry / probability / statistics).
 24. [x] Year 8 (#182).
 25. [x] Year 9.
-26. [ ] Teacher and parent pages, noindex answer keys per year, scheme-of-work view, `y9-ready-gcse` links, "Ready for KS3?" link from `y6-ready-secondary` and KS3 to GCSE.
+26. [x] Teacher and parent pages, noindex answer keys per year, scheme-of-work view, `y9-ready-gcse` links, "Ready for KS3?" link from `y6-ready-secondary` and KS3 to GCSE (1 Dec 2026: `parents.html`, `teachers.html`, `scheme.html` and `key/y7..y9.html`, built by `scripts/build-ks3.mjs`; the term split is `splitIntoTerms` in `src/book/ks3/load.mjs`).

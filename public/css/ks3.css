@@ -356,3 +356,22 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 .ks3 .g-entry { background: var(--ks3-paper); color: var(--ks3-ink); border-color: var(--line); }
 .ks3 .g-entry h3, .ks3 .g-letter-h { color: var(--ks3-ink); }
 .ks3 .sym-row { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+/* Buttons inside the KS3 hero (grown-up pages and answer keys): hero text colour on the hero background, outlined.
+   Contrast, computed: #ffffff on #0f2440 is 15.6:1 (light); #eef1f6 on #1f2531 is 13.6:1 (dark). Both clear 4.5:1 for text and 3:1 for the border. */
+.ks3 .hero .btn { background: transparent; color: var(--hero-fg); border: 2px solid var(--hero-fg); }
+.ks3 .hero .btn:hover { background: transparent; color: var(--hero-fg); text-decoration: underline; }
+.ks3 .hero .btn[aria-pressed="true"]::before { content: "¹3 a0"; content: "¹3 a0" / ""; }
+/* Pages for grown-ups (1 Dec 2026): the scheme of work and the answer keys. Tables reuse .key-table from book.css.
+   No new colour pairings: links keep the year accent, borders use currentColor. */
+.ks3 .ks3-key-links, .ks3 .ks3-key-jump { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 1rem 0; }
+.ks3 .ks3-key-links a, .ks3 .ks3-key-jump a { display: inline-block; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 2px solid currentColor; font-weight: 700; }
+.ks3 .key-working { margin-top: .35rem; }
+.ks3 .ks3-key-unit h2 { margin-top: 2rem; }
+.ks3[data-book-page="scheme"] h3 { margin-top: 1.5rem; }
+.ks3 .ks3-onward { padding-top: 1rem; }
+@media print {
+  .ks3 .ks3-key-unit { break-before: page; }
+  .ks3 .ks3-key-unit:first-of-type { break-before: auto; }
+  .ks3 .ks3-key-jump, .ks3 .ks3-key-links { display: none; }
+}
