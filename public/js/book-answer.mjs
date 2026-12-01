@@ -11,7 +11,7 @@ const UNITS = /\s*(cm³|cm\^3|cm3|m³|m\^3|m3|mm³|mm\^3|mm3|mm²|mm\^2|mm2|km²
 
 // Spoken and compound units. They are only stripped from a plain number ("1.98 seconds", "7.5 hours",
 // "8.83 m/s", "84 pounds"), so an algebra answer such as 3h or 2s is never cut short.
-const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm\u00b3|kg\/m\^?3|kg\/m\u00b3|m\/s\^?2|m\/s\u00b2|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:\u00b2|\^2)?|\s+u\u00b2|\s+u\^2|newtons?|m\s?s\^-1|ms\u207b\u00b9|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|years?|yrs?|months?|weeks?|wks?|days?|metres?|meters?|centimetres?|millimetres?|millilitres?|milliliters?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
+const SPOKEN_UNITS = /\s*([a-z]+\s+per\s+[a-z]+|g\/cm\^?3|g\/cm\u00b3|kg\/m\^?3|kg\/m\u00b3|m\/s\^?2|m\/s\u00b2|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:\u00b2|\^2)?|\s+u\u00b2|\s+u\^2|newtons?|m\s?s\^-1|ms\u207b\u00b9|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|years?|yrs?|months?|weeks?|wks?|days?|metres?|meters?|centimetres?|millimetres?|millilitres?|milliliters?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
 const PLAIN_NUMBER = /^-?[\d.,\s/]+%?$/;
 
 // "9th", "13th year", "year 13", "week 16": the number of a term, a year or a week.
@@ -128,9 +128,17 @@ function sameNamedValues(typed, key) {
   return typed.every(([name, value]) => key.some(([n, v]) => n === name && close(v, value)));
 }
 
+const LENGTH_WORDS = { millimet: 'mm', centimet: 'cm', kilomet: 'km', met: 'm' };
+/** "square metres" as m2 and "cubic centimetres" as cm3, in typed answers and in question text alike. */
+function spellUnits(text) {
+  return String(text)
+    .replace(/\b(?:square|sq\.?)\s+(millimet|centimet|kilomet|met)(?:re|er)s?\b/g, (_, unit) => `${LENGTH_WORDS[unit]}2`)
+    .replace(/\bcubic\s+(millimet|centimet|kilomet|met)(?:re|er)s?\b/g, (_, unit) => `${LENGTH_WORDS[unit]}3`);
+}
+
 /** The cleaned text of a typed answer and the unit that was stripped from its end ('' when none). */
 function cleanParts(raw) {
-  const lowered = lower(raw);
+  const lowered = spellUnits(lower(raw));
   // "x = 5", "AB = b - a", "g(x) = 3x", "h(t-3) = x^2", "f^(-1)(x) = 2x+3", "S_10 = 1060", "dy/dx = 6x", "sin t = 0.8"
   const text = dropSeriesEnd(dropPrefix(dropPrefix(lowered))) // twice: "y = f^-1(x) = 2x+3"
     .replace(/^\+\s*(?=[\d.])/, '') // "+0.2"; "+-7" keeps its sign
@@ -291,7 +299,7 @@ const UNIT_TABLE = [
   };
 });
 
-const squash = (text) => String(text).toLowerCase().replaceAll('²', '2').replaceAll('³', '3').replaceAll('^', '');
+const squash = (text) => spellUnits(String(text).toLowerCase()).replaceAll('²', '2').replaceAll('³', '3').replaceAll('^', '');
 
 function unitNamed(typedUnit) {
   const t = squash(typedUnit).replace(/\s+/g, '');
@@ -305,6 +313,9 @@ export function unitMismatch(input, context) {
   const typed = unitNamed(typedUnit);
   if (!typed) return false; // "units", "degrees", pounds and the like are never wrong
   const text = squash(context);
+  // The unit the question asks for ("in square metres", "give your answer in cm3"): a different kind is wrong (200 metres for an area).
+  const askedFor = /\bin\s+(m2|cm2|mm2|km2|m3|cm3|mm3)\b/.exec(text);
+  if (askedFor && unitNamed(askedFor[1]) && unitNamed(askedFor[1]).kind !== typed.kind) return true;
   const mentioned = UNIT_TABLE.filter((u) => text.search(u.inText) !== -1);
   const sameKind = mentioned.filter((u) => u.kind === typed.kind);
   if (sameKind.length > 0 && !sameKind.includes(typed)) return true;
@@ -418,7 +429,7 @@ function intervalAsInequality(text, list) {
 export function matches(input, answers, mode = 'value', context = '', options = {}) {
   if (String(input).length > 200) return false;
   if (options.complete === 'linear' && hasNonLinearBracket(input)) return false;
-  let typed = String(input);
+  let typed = String(input).replace(/^(\s*-?)\.(?=\d)/, (_, sign) => `${sign}0.`); // ".985" is 0.985
   if (typed.trim() === '') return false;
   let list = Array.isArray(answers) ? answers : [answers];
   // A labelled list ("R=5, alpha=0.927") is right only with each value against its own name: "R=0.927, alpha=5" is wrong.
