@@ -55,8 +55,7 @@ function renderHub() {
     <h1>Maths missions for Years 3 to 6</h1>
     <p class="ks2-lead">Short, fun maths missions for Key Stage 2. Play with blocks and number lines, help Dot fix mistakes, and fill your map with colour.</p>
     <p>Every mission takes about five minutes a chunk. Your progress stays on this device. Nothing is sent anywhere.</p>
-    <p class="ks2-note">We are writing the missions now. The ones marked "Coming soon" are on their way.</p>
-  </section>
+${missions.some((m) => m.status !== 'live') ? '    <p class="ks2-note">We are writing the missions now. The ones marked "Coming soon" are on their way.</p>\n' : ''}  </section>
   <nav class="ks2-years ks2-adults" aria-label="For grown-ups">
     <ul><li><a href="parents.html">For parents and carers</a></li><li><a href="teachers.html">For teachers</a></li></ul>
   </nav>
