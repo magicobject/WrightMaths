@@ -81,7 +81,7 @@
 <div class="q" data-answers="27" data-mode="value">
 <p class="qtext" data-say="Pattern 1 has 3 tiles, pattern 2 has 6, pattern 3 has 11 and pattern 4 has 18. How many tiles does pattern 5 have?">Pattern 1 has 3 tiles, pattern 2 has 6, pattern 3 has 11 and pattern 4 has 18. How many tiles does pattern 5 have?</p>
 <ol class="ladder"><li>Find how much the number of tiles goes up each time.</li><li>Look at how those amounts change.</li></ol>
-<ul class="wrong"><li data-if="25">You added 7 again. The amounts added are 3, 5, 7, going up by 2 each time, so the next is 9.</li><li data-if="24">You added 6. The amounts added are 3, 5, 7, going up by 2 each time, so the next is 9.</li></ul>
+<ul class="wrong"><li data-if="25">You added 7 again. The amounts added are 3, 5, 7, going up by 2 each time, so the next is 9.</li><li data-if="23">You added 5. The amounts added are 3, 5, 7, going up by 2 each time, so the next is 9.</li></ul>
 <div class="solution"><p>The amounts added are {nb:6 &minus; 3 = 3}, {nb:11 &minus; 6 = 5} and {nb:18 &minus; 11 = 7}. They go up by 2, so the next is 9: {nb:18 + 9 = 27}.</p></div>
 </div>
 </div>
@@ -94,7 +94,7 @@
 <p>A {term:conjecture} is a statement you think is always true. Examples that work do not prove it. One {term:counter-example} shows it is false.</p>
 <p>To show a conjecture is true for every number, you need a proof that uses letters.</p>
 </div>
-<p class="muted">Not sure? Go back to <a href="y7-factors-primes.html">Factors and primes</a>.</p>
+<p class="muted">Not sure? Go back to <a href="y7-factors-primes.html">Factors, multiples and primes</a>.</p>
 <div class="worked"><h3>Worked example</h3><p>A student says: &ldquo;{nb:n&sup2; + n + 11} is always a prime number.&rdquo; Test it, then decide if it is true.</p><ol class="steps"><li>Try {nb:n = 1}: {nb:1 + 1 + 11 = 13}. Try {nb:n = 2}: {nb:4 + 2 + 11 = 17}. Then 23, 31, 41, 53, 67, 83 and 101 for {nb:n = 3} to 9. All are prime.</li><li>Many examples work, but that does not prove it. Keep testing: for {nb:n = 10}, {nb:100 + 10 + 11 = 121}.</li><li>{nb:121 = 11 &times; 11}, so it is not prime. That one counter-example is enough to show the statement is false, because the statement said &ldquo;always&rdquo;.</li></ol></div>
 <div class="worked faded"><h3>Now you finish it</h3><p>A student says: &ldquo;When you multiply a number by itself, the answer is always bigger than the number.&rdquo; Find a counter-example.</p><ol class="steps"><li>Try some whole numbers first: 2, 3, 4.</li><li>Then think about which numbers do not behave like the others: 0, 1, and numbers between 0 and 1.</li></ol><details class="check-line"><summary>Check my answer</summary><p>Try {nb:n = 1}: {nb:1 &times; 1 = 1}, which is not bigger than 1. That is a counter-example. Another is {nb:n = 0.5}: {nb:0.5 &times; 0.5 = 0.25}, which is smaller than 0.5.</p></details></div>
 </div>
@@ -122,10 +122,10 @@
 <div class="solution"><p>13, 23 and 43 are prime. {nb:33 = 3 &times; 11}, so 33 ends in 3 and is not prime. It is the counter-example.</p></div>
 </div>
 <div class="q" data-type="mc">
-<p class="qtext" data-say="Which of these shows that the sum of two odd numbers is always even?">Which of these shows that the sum of two odd numbers is always even?</p>
-<ul class="options"><li data-why="Many examples that work are evidence, but they are not a proof.">I added 20 different pairs of odd numbers and every sum was even</li><li data-correct>Odd numbers are {nb:2k + 1}, so two of them add to {nb:2k + 2m + 2}, which is even</li><li data-why="Agreement is not proof. A proof must work for every pair of odd numbers.">I asked everyone in my class and they all agreed it is true</li></ul>
-<ol class="ladder"><li>A proof must work for every odd number, not only the ones you tried.</li><li>Which option uses letters to stand for any odd number?</li></ol>
-<div class="solution"><p>Writing odd numbers with letters covers every case. {nb:2k + 1 + 2m + 1 = 2k + 2m + 2 = 2(k + m + 1)}, a multiple of 2, so it is even.</p></div>
+<p class="qtext" data-say="A student says that when you multiply two numbers, the answer is always bigger than both of them. Which pair of numbers shows this is false?">A student says that when you multiply two numbers, the answer is always bigger than both of them. Which pair of numbers shows this is false?</p>
+<ul class="options"><li data-why="The product 12 is bigger than both 3 and 4, so this pair fits the statement.">3 and 4, which multiply to make 12</li><li data-correct>0.5 and 4, which multiply to make 2</li><li data-why="The product 10 is bigger than both 5 and 2, so this pair fits the statement.">5 and 2, which multiply to make 10</li></ul>
+<ol class="ladder"><li>A counter-example is a pair where the product is not bigger than both numbers.</li><li>Compare each product with the larger number in its pair.</li></ol>
+<div class="solution"><p>{nb:0.5 &times; 4 = 2}, and 2 is smaller than 4. So this pair is a counter-example. The other pairs give products that are bigger than both numbers.</p></div>
 </div>
 </div>
 </section>
@@ -197,7 +197,7 @@
 <div class="q" data-answers="6" data-mode="value">
 <p class="qtext" data-say="How many different 3-digit numbers can be made from the digits 4, 5 and 6, using each digit once?">How many different 3-digit numbers can be made from the digits 4, 5 and 6, using each digit once?</p>
 <ol class="ladder"><li>Fix the first digit and list the ways to arrange the other two.</li><li>Then fix a different first digit.</li></ol>
-<ul class="wrong"><li data-if="3">That is how many choices there are for the first digit. For each one there are 2 ways to arrange the other two digits.</li><li data-if="9">You allowed a digit to be used twice. Each digit is used once.</li></ul>
+<ul class="wrong"><li data-if="3">That is how many choices there are for the first digit. For each one there are 2 ways to arrange the other two digits.</li><li data-if="9">You counted 3 choices for the first digit and 3 for the second. Once a digit is used it cannot be used again, so the second digit has only 2 choices.</li></ul>
 <div class="solution"><p>Starting with 4: 456 and 465. Starting with 5: 546 and 564. Starting with 6: 645 and 654. That is {nb:2 + 2 + 2 = 6} numbers.</p></div>
 </div>
 <div class="q" data-answers="9" data-mode="value">

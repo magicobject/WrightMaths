@@ -35,5 +35,5 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 ## Stages 4 to 6
 23. [x] Year 7 (number, algebra, then ratio / geometry / probability / statistics).
 24. [x] Year 8 (#182).
-25. [ ] Year 9.
+25. [x] Year 9.
 26. [ ] Teacher and parent pages, noindex answer keys per year, scheme-of-work view, `y9-ready-gcse` links, "Ready for KS3?" link from `y6-ready-secondary` and KS3 to GCSE.
