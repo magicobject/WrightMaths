@@ -35,6 +35,21 @@ export function syllabusOrder() {
   return [...text.matchAll(/^\| (y[789]-[a-z0-9-]+) \|/gm)].map((m) => m[1]);
 }
 
+export const TERMS = ['Autumn term', 'Spring term', 'Summer term'];
+
+/** One year's unit ids (in teaching order) cut into runs of near-equal length, the longer ones first: 32 units give 11, 11 and 10. */
+export function splitIntoTerms(ids, termCount = TERMS.length) {
+  const base = Math.floor(ids.length / termCount);
+  const longerRuns = ids.length % termCount;
+  let start = 0;
+  return Array.from({ length: termCount }, (_, term) => {
+    const size = base + (term < longerRuns ? 1 : 0);
+    const run = ids.slice(start, start + size);
+    start += size;
+    return run;
+  });
+}
+
 export async function loadUnits() {
   const dir = join(KS3_DIR, 'units');
   const units = [];

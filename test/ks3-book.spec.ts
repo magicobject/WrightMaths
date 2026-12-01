@@ -12,7 +12,9 @@ const ALL = readdirSync(UNITS);
 const LIVE = ALL.filter((id) => existsSync(join(UNITS, id, 'page.html')));
 const YEARS = [7, 8, 9];
 const MINUS = '\u2212';
-const PAGES = ['/courses/ks3/', '/courses/ks3/tools.html', '/courses/ks3/glossary.html', ...LIVE.map((id) => `/courses/ks3/${id}.html`)];
+const ADULT_PAGES = ['parents', 'teachers', 'scheme'].map((name) => `/courses/ks3/${name}.html`);
+const KEY_PAGES = YEARS.map((year) => `/courses/ks3/key/y${year}.html`);
+const PAGES = ['/courses/ks3/', '/courses/ks3/tools.html', '/courses/ks3/glossary.html', ...ADULT_PAGES, ...KEY_PAGES, ...LIVE.map((id) => `/courses/ks3/${id}.html`)];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 const axe = async (page: import('@playwright/test').Page) =>
@@ -100,6 +102,115 @@ test('the private pages (tools preview, recordings review) are noindex, out of t
   }
 });
 
+test('the parents, teachers and scheme pages are public: in the sitemap, indexable, linked from the hub', async ({ page }) => {
+  for (const path of ADULT_PAGES) {
+    expect(sitemap(), path).toContain(`<loc>https://wrightmaths.uk${path}</loc>`);
+    await page.goto('/courses/ks3/');
+    await expect(page.locator(`a[href="${path.split('/').pop()}"]`).first()).toBeVisible();
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('h1')).toBeVisible();
+    const text = await page.locator('main').innerText();
+    expect(text.match(/(just|simply|easy|obviously)/gi), 'banned words').toBeNull();
+    expect(text, 'stray entity or token text').not.toMatch(/(ldquo|rdquo|rsquo|&[a-z]+;|{[a-z-]+})/);
+    expect(text, 'no prices or DBS wording').not.toMatch(/(\u00a3\s?\d|\bDBS\b)/);
+  }
+});
+
+test('the parents page names the real storage keys and links Safeguarding; the teachers page links every year key and the scheme', async ({ page }) => {
+  await page.goto('/courses/ks3/parents.html');
+  const text = (await page.locator('main').textContent()) ?? '';
+  for (const name of ['wm-ks3-v1', 'wm-ks3-read', 'online', 'Greg Wright']) expect(text).toContain(name);
+  await expect(page.locator('main a[href="../../safeguarding.html"]')).toHaveCount(1);
+  await expect(page.locator('main a[href="../../about.html"]')).toHaveCount(1);
+  // the storage names it states are the ones the book really writes
+  const code = readFileSync(join(ROOT, 'public/js/book.mjs'), 'utf8');
+  expect(code).toContain('`wm-${BOOK_ID}-v1`');
+  expect(code).toContain('`wm-${BOOK_ID}-read`');
+  await page.goto('/courses/ks3/teachers.html');
+  for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}.html"]`)).toHaveCount(1);
+  await expect(page.locator('a[href="scheme.html"]').first()).toBeVisible();
+  await expect(page.locator('a[href="y7-ready.html"]')).not.toHaveCount(0);
+  expect(await page.locator('main').innerText()).not.toMatch(/audio-review|recordings/i);
+});
+
+for (const year of YEARS) {
+  test(`Year ${year} answer key: noindex, not in the sitemap, linked only from the teachers page, one row per question`, async ({ page, request }) => {
+    const path = `/courses/ks3/key/y${year}.html`;
+    expect(sitemap()).not.toContain('/key/');
+    expect(readFileSync(join(ROOT, 'public/courses/ks3/search-index.json'), 'utf8')).not.toContain('/key/');
+    const yearUnits = LIVE.filter((id) => id.startsWith(`y${year}-`));
+    let expected = 0;
+    for (const id of yearUnits) {
+      expected += (readFileSync(join(UNITS, id, 'page.html'), 'utf8').match(/<div class="q"/g) ?? []).length;
+      expect(readFileSync(join(ROOT, `public/courses/ks3/${id}.html`), 'utf8'), `${id} must not link to a key`).not.toContain('key/y');
+    }
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex, nofollow/);
+    await expect(page.locator('[data-key-unit]')).toHaveCount(yearUnits.length);
+    await expect(page.locator('tbody tr')).toHaveCount(expected);
+    expect(expected).toBeGreaterThan(yearUnits.length * 10);
+    for (const row of await page.locator('tbody tr').all()) expect((await row.locator('td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
+    // the first unit's first question: answer and working are in the page, and the button shows the working
+    const first = page.locator(`#${yearUnits[0]}-q1`);
+    await expect(first.locator('.key-working')).toBeHidden();
+    await page.getByRole('button', { name: 'Show worked solutions' }).click();
+    await expect(first.locator('.key-working')).toBeVisible();
+    // every link on the key page resolves
+    for (const href of new Set(await page.locator('main a[href]').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? '')))) {
+      if (href.startsWith('#')) await expect(page.locator(href), href).toHaveCount(1);
+      else expect((await request.get(new URL(href, `http://localhost${path}`).pathname)).ok(), href).toBe(true);
+    }
+  });
+}
+
+test('on a phone the title and lead come before the buttons on the parents, teachers, scheme and key pages', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of [...ADULT_PAGES, '/courses/ks3/key/y7.html']) {
+    await page.goto(path);
+    const titleTop = (await page.locator('main h1').boundingBox())!.y;
+    const leadTop = (await page.locator('main .lead').boundingBox())!.y;
+    const buttonsTop = (await page.locator('main .hero-actions').first().boundingBox())!.y;
+    expect(titleTop, `${path}: title above buttons`).toBeLessThan(buttonsTop);
+    expect(leadTop, `${path}: lead above buttons`).toBeLessThan(buttonsTop);
+  }
+});
+
+test('the scheme of work lists every unit once, in syllabus order, in three terms a year; every link resolves', async ({ page, request }) => {
+  await page.goto('/courses/ks3/scheme.html');
+  await expect(page.locator('[data-unit]')).toHaveCount(ALL.length);
+  const syllabusIds = [...readFileSync(join(ROOT, 'docs/ks3-syllabus.md'), 'utf8').matchAll(/^\| (y[789]-[a-z0-9-]+) \|/gm)].map((m) => m[1]);
+  expect(await page.locator('[data-unit]').evaluateAll((rows) => rows.map((row) => row.getAttribute('data-unit')))).toEqual(syllabusIds);
+  for (const year of YEARS) {
+    await expect(page.locator(`#year-${year}`)).toHaveText(`Year ${year}`);
+    const sizes = await page.locator(`h3[id^="y${year}-term-"]`).evaluateAll((heads) => heads.map((h) => h.nextElementSibling?.querySelectorAll('tbody tr').length ?? 0));
+    expect(sizes).toHaveLength(3);
+    expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1);
+  }
+  await expect(page.locator('main')).toContainText('suggestion');
+  await expect(page.locator('main')).toContainText('Block 1 (autumn)');
+  await expect(page.locator('main')).toContainText('Block 3 (summer)');
+  await expect(page.locator('.ks3-tag')).toHaveCount(2);
+  const hrefs = await page.locator('main a[href$=".html"]').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
+  expect(hrefs.length).toBeGreaterThan(ALL.length);
+  for (const href of new Set(hrefs)) expect((await request.get(`/courses/ks3/${href}`)).ok(), href).toBe(true);
+});
+
+test('the course points onward and back: KS2 to KS3, KS3 to GCSE, and Ready for GCSE? back to the new Year 9 units', async ({ page, request }) => {
+  await page.goto('/courses/ks2/y6-ready-secondary.html');
+  await expect(page.locator('a[href="../ks3/index.html"]')).toHaveCount(1);
+  await expect(page.locator('a[href="../ks3/y7-ready.html"]')).toHaveCount(1);
+  await page.goto('/courses/ks3/');
+  await expect(page.locator('a[href="../gcse/index.html"]')).toHaveCount(1);
+  await expect(page.locator('a[href="../ks2/index.html"]')).toHaveCount(1);
+  await page.goto('/courses/ks3/y9-ready-gcse.html');
+  await expect(page.locator('a[href="../gcse/index.html"]')).not.toHaveCount(0);
+  for (const id of ['y9-simultaneous', 'y9-trig-angles', 'y9-statistics-compare']) {
+    expect(await page.locator(`a[href="${id}.html"]`).count(), `${id} is linked from its area`).toBeGreaterThanOrEqual(2);
+    expect((await request.get(`/courses/ks3/${id}.html`)).ok(), id).toBe(true);
+  }
+  for (const href of ['/courses/gcse/index.html', '/courses/ks2/index.html']) expect((await request.get(href)).ok(), href).toBe(true);
+});
 test('KS3 pages have no mascots and no baby talk', async ({ page }) => {
   for (const path of PAGES) {
     await page.goto(path);

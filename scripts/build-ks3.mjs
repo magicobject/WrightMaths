@@ -8,8 +8,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
-import { STRANDS, YEARS, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder } from '../src/book/ks3/load.mjs';
-import { expandInline, addQuestionIds, renderUnlocks, renderWords, addHeadingIds, renderGlossaryPage } from './book-lib.mjs';
+import { STRANDS, YEARS, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms } from '../src/book/ks3/load.mjs';
+import { expandInline, addQuestionIds, renderUnlocks, renderWords, addHeadingIds, renderGlossaryPage, extractKey } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { loadShell } from './page-shell.mjs';
 
@@ -63,10 +63,16 @@ function renderHub() {
   <nav class="ks3-years" aria-label="Jump to a year">
     <ul>${YEARS.map((y) => `<li><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul>
   </nav>
+  <p class="ks3-adults" id="grown-ups">Parent, carer or teacher? <a href="parents.html">Guide for parents and carers</a> &middot; <a href="teachers.html">Guide for teachers</a> &middot; <a href="scheme.html">Scheme of work</a></p>
   <section class="ks3-legend" aria-label="What the labels mean">
     <p><span class="ks3-key">Coming soon</span> units are being written. <span class="ks3-key ks3-key-tag">GCSE preview</span> units go beyond the Key Stage 3 programme and are optional.</p>
   </section>
   ${YEARS.map(renderYear).join('\n  ')}
+  <section class="ks3-onward" aria-labelledby="onward-title">
+    <h2 id="onward-title">After Year 9</h2>
+    <p>The next step is the <a href="../gcse/index.html">GCSE Maths Course</a>. <a href="y9-ready-gcse.html">Ready for GCSE?</a> is a short check. It shows which topics are secure and which to revise, and links each area to the GCSE topics that follow.</p>
+    <p>Coming from primary school? Finish the <a href="../ks2/index.html">KS2 maths missions</a>, then try <a href="y7-ready.html">Ready for Year 7?</a>.</p>
+  </section>
 </main>`;
 }
 
@@ -97,6 +103,119 @@ function renderUnit(u) {
   const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|m|md|nb)[:}]/);
   if (leftover) throw new Error(`ks3 ${u.id}: unexpanded shorthand ${leftover[0]}`);
   return html;
+}
+
+// ---------- pages for grown-ups: parents, teachers, the scheme of work and the answer keys ----------
+
+const questionCountOf = (u) => (readFileSync(u.pageFile, 'utf8').match(/<div class="q"/g) ?? []).length;
+const unitById = new Map(units.map((u) => [u.id, u]));
+
+const BLOCK_NAMES = ['Block 1 (autumn)', 'Block 2 (spring)', 'Block 3 (summer)'];
+
+function renderSchemeYear(year) {
+  const ids = teachingOrder.filter((id) => unitById.get(id)?.year === year);
+  const terms = splitIntoTerms(ids).map((run, termIndex) => {
+    const firstNumber = unitById.get(run[0]).number;
+    const lastNumber = unitById.get(run.at(-1)).number;
+    const rows = run.map((id) => {
+      const u = unitById.get(id);
+      const title = u.status === 'live' ? `<a href="${u.id}.html">${esc(u.title)}</a>` : `${esc(u.title)} (coming soon)`;
+      const tag = u.preview ? ' <span class="ks3-tag">GCSE preview</span>' : '';
+      return `<tr data-unit="${u.id}"><th scope="row">${u.number}</th><td>${title}${tag}</td><td>${esc(STRANDS[u.strand].short)}</td><td>${covers(u.covers)}</td></tr>`;
+    }).join('');
+    const termName = BLOCK_NAMES[termIndex];
+    return `<h3 id="y${year}-term-${termIndex + 1}">${termName}: units ${firstNumber} to ${lastNumber}</h3>
+    <div class="qtable-wide" tabindex="0" role="region" aria-label="Year ${year}, ${termName} units (scroll sideways if it does not fit)"><table class="key-table"><caption>Year ${year}, ${termName}: ${run.length} units</caption><thead><tr><th scope="col">No.</th><th scope="col">Unit</th><th scope="col">Strand</th><th scope="col">Covers</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }).join('\n    ');
+  return `<h2 id="year-${year}">Year ${year}</h2>
+    <p>${ids.length} units.</p>
+    ${terms}`;
+}
+
+function renderScheme() {
+  return `<main class="book ks3 ks3-adult-page" data-book-page="scheme" data-audio="off">
+<section class="hero book-hero ks3-unit-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">For teachers</span>
+      <h1>Scheme of work, Years 7 to 9</h1>
+      <p class="lead">Every unit in a suggested teaching order, in three equal blocks of units, not weeks.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="teachers.html">Back to the teacher page</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">KS3 Maths</a> <span aria-hidden="true">/</span> <span>Scheme of work</span></nav>
+    <nav aria-label="Jump to a year"><ul class="ks3-key-jump">${YEARS.map((y) => `<li><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul></nav>
+    <h2>Suggested order, in three equal blocks of units</h2>
+    <p>This is a suggestion, not a requirement. Within each year the units are in the order in which they build on each other, and each year is split into three equal blocks of units, not weeks. Schools plan their terms differently, and units differ in length, so move the breaks to suit your school. The National Curriculum does not say which year each idea belongs to at Key Stage 3, so the year each unit sits in is our choice.</p>
+    <p>The <b>Covers</b> column uses shortened wording from the National Curriculum programme of study for Key Stage 3. Check it against your own scheme before you rely on it. Units marked <b>GCSE preview</b> go beyond that programme and are optional.</p>
+    ${YEARS.map(renderSchemeYear).join('\n    ')}
+    <p>Answer keys, tools and classroom tips are on <a href="teachers.html">the page for teachers</a>.</p>
+  </div>
+</section>
+</main>`;
+}
+
+const renderKeyLinks = () => `<ul class="ks3-key-links">${YEARS.map((y) => `<li><a href="key/y${y}.html">Year ${y} answer key</a></li>`).join('')}</ul>`;
+
+function renderGrownUpPage(file) {
+  return readFileSync(join(root, `src/pages/courses/${BOOK}/${file}.html`), 'utf8').trimEnd()
+    .replaceAll('{key-links}', () => renderKeyLinks())
+    .replaceAll('{live-count}', () => String(live.length))
+    .replaceAll('{unit-count}', () => String(units.length))
+    .replaceAll('{question-count}', () => String(live.reduce((total, u) => total + questionCountOf(u), 0)));
+}
+
+// A printable answer key for one year: every question of every live unit, in page order, with the answer (the first typed
+// answer, or the right multiple-choice option) and the worked solution. Never in the sitemap or search.
+function renderYearKey(year) {
+  const yearUnits = teachingOrder.map((id) => unitById.get(id)).filter((u) => u.year === year && u.status === 'live');
+  const sections = yearUnits.map((u) => {
+    const rows = extractKey(readFileSync(u.pageFile, 'utf8')).map((r) => {
+      const also = r.also.length ? ` <span class="muted">(also accept: ${esc(r.also.join(', '))})</span>` : '';
+      const working = r.working ? `<div class="key-working"><b>Working:</b> ${esc(r.working)}</div>` : '';
+      const question = r.text + (r.figure ? ` [Figure: ${r.figure}]` : '');
+      return `<tr id="${u.id}-q${r.n}"><th scope="row">${r.n}</th><td>${esc(question)}</td><td><b>${esc(r.answer)}</b>${also}${working}</td></tr>`;
+    }).join('\n');
+    return `<section class="ks3-key-unit" data-key-unit="${u.id}">
+    <h2 id="${u.id}">${esc(u.title)}</h2>
+    <p><a href="../${u.id}.html">Open the unit: ${esc(u.title)}</a></p>
+    <div class="qtable-wide" tabindex="0" role="region" aria-label="Answers for ${esc(u.title)} (scroll sideways if it does not fit)">
+    <table class="key-table">
+      <caption>Answers for ${esc(u.title)}</caption>
+      <thead><tr><th scope="col">No.</th><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+    </div>
+  </section>`;
+  }).join('\n  ');
+  const total = yearUnits.reduce((n, u) => n + questionCountOf(u), 0);
+  return `<main class="book ks3 ks3-y${year}" data-book-page="key" data-audio="off">
+<section class="hero book-hero ks3-unit-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Teacher answer key</span>
+      <h1>Year ${year}: answers</h1>
+      <p class="lead">${total} questions in ${yearUnits.length} units. Question numbers match the unit pages. Use your browser's Print for a copy. Printing includes the worked solutions only if you have turned them on.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="../teachers.html">Back to the teacher page</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+  <nav aria-label="Units in this key"><ul class="ks3-key-jump">${yearUnits.map((u) => `<li><a href="#${u.id}">${esc(u.title)}</a></li>`).join('')}</ul></nav>
+  </div>
+</section>
+  ${sections}
+</main>`;
 }
 
 // A private page that shows every tool on its own (not in the sitemap or search). The tools are tested here until a live unit uses them.
@@ -152,6 +271,33 @@ const pages = [
     description: 'Private page that shows the KS3 hands-on tools on their own. Not linked from anywhere.',
     content: renderToolsPage(),
   },
+  {
+    slug: `courses/${BOOK}/parents`,
+    title: 'For parents and carers | KS3 Maths | Wright Maths Tuition',
+    description: 'How the KS3 maths units work, how to help your child without giving the answers, and what is kept on your device.',
+    content: renderGrownUpPage('parents'),
+  },
+  {
+    slug: `courses/${BOOK}/teachers`,
+    title: 'For teachers | KS3 Maths | Wright Maths Tuition',
+    description: 'Using the KS3 maths units in a classroom: big-screen use, the hands-on tools, printing and printable answer keys.',
+    content: renderGrownUpPage('teachers'),
+  },
+  {
+    slug: `courses/${BOOK}/scheme`,
+    title: 'Scheme of work, Years 7 to 9 | KS3 Maths | Wright Maths Tuition',
+    description: 'A suggested scheme of work for Key Stage 3 maths: every unit of Years 7, 8 and 9 in teaching order, split into autumn, spring and summer terms.',
+    content: renderScheme(),
+  },
+  ...YEARS.map((year) => ({
+    slug: `courses/${BOOK}/key/y${year}`,
+    base: '../../../',
+    robots: 'noindex, nofollow', // the answers stay out of search results
+    isKey: true,
+    title: `Year ${year} teacher answer key | KS3 Maths | Wright Maths Tuition`,
+    description: `Answers and worked solutions for every question in the Year ${year} units.`,
+    content: renderYearKey(year),
+  })),
   ...live.map((u) => ({
     slug: `courses/${BOOK}/${u.id}`,
     title: `${u.title} | Year ${u.year} | KS3 Maths`,

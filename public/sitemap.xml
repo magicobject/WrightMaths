@@ -56,6 +56,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://wrightmaths.uk/courses/ks3/parents.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wrightmaths.uk/courses/ks3/teachers.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wrightmaths.uk/courses/ks3/scheme.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://wrightmaths.uk/courses/ks3/glossary.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
