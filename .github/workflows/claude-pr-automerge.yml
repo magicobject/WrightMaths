@@ -51,10 +51,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  gate:
+  # The browser tests, split four ways so they run at the same time (the whole suite outgrew one 20-minute job
+  # in Dec 2026). Each shard builds the site, then runs its quarter; Playwright splits by test file.
+  tests:
     if: startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -77,15 +83,65 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
 
-      - name: Run this repo's test gate
+      - run: node scripts/build.mjs
+
+      - name: Browser tests, shard ${{ matrix.shard }} of 4
+        env:
+          WM_ALREADY_BUILT: '1'
+        run: npx playwright test --shard=${{ matrix.shard }}/4
+
+  # The unit tests (they read the built pages) and the security audit.
+  unit-and-audit:
+    if: startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          cache: npm
+
+      - run: npm ci
+
+      - run: node scripts/build.mjs
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Security audit
+        run: npm audit --omit=dev
+
+  # The merge decision. It runs after every shard and the unit tests, even when one failed, so a failure is held
+  # (with a note) rather than silently skipped. Its name stays "gate", the check every PR shows.
+  gate:
+    needs: [tests, unit-and-audit]
+    if: always() && (startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Fail the gate if any test job did not pass
         id: tests
         continue-on-error: true
-        run: npm test
+        env:
+          TESTS_RESULT: ${{ needs.tests.result }}
+          UNIT_RESULT: ${{ needs.unit-and-audit.result }}
+        run: |
+          echo "browser tests: $TESTS_RESULT, unit tests and audit: $UNIT_RESULT"
+          [[ "$TESTS_RESULT" == "success" && "$UNIT_RESULT" == "success" ]]
 
-      - name: Run this repo's security audit
+      # The audit runs in unit-and-audit; its result is part of the step above.
+      - name: Security audit result
         id: audit
         continue-on-error: true
-        run: npm audit --omit=dev
+        env:
+          UNIT_RESULT: ${{ needs.unit-and-audit.result }}
+        run: '[[ "$UNIT_RESULT" == "success" ]]'
 
       - name: Work out this repo's auto-merge level
         id: level
