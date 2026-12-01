@@ -13,6 +13,7 @@
 import { spawnSync, execSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { testScopeFor } from './test-scope.mjs';
 
 const gitCommonDir = execSync('git rev-parse --git-common-dir', { encoding: 'utf8' }).trim();
 const lockDir = join(gitCommonDir, 'wm-test-lock');
@@ -31,47 +32,24 @@ process.on('exit', releaseLock);
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130));
 
 const files = (process.env.MW_CHANGED_FILES ?? '').split('\n').map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
-const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
-const isKs2 = (f) => /^(src\/book\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|public\/js\/ks2\.mjs$|test\/ks2-|test-unit\/ks2)/.test(f);
-const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/build-ks3\.mjs$|public\/css\/ks3\.css$|public\/js\/ks3\.mjs$|test\/ks3-|test-unit\/ks3)/.test(f);
-
 const sh = (cmd) => {
   console.log(`> ${cmd}`);
   const r = spawnSync(cmd, { shell: true, stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
 
-const alevelTopicOf = (f) => f.match(/^(?:src\/pages\/courses\/a-level\/|test\/alevel-)([a-z0-9-]+)\.(?:html|spec\.ts)$/)?.[1];
-const sharedAlevelSpecs = ['alevel-book', 'alevel-structure', 'alevel-layout', 'alevel-language', 'alevel-mc', 'alevel-key', 'alevel-math-fit'];
-const isGcsePage = (f) => /^src\/pages\/courses\/gcse\/[a-z0-9-]+\.html$/.test(f);
-
-const code = files.filter((f) => !isDoc(f));
-if (files.length && code.length === 0) {
+const scope = testScopeFor(files);
+const filters = Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : [];
+if (!files.length) {
+  console.log('test:changed: no list of changed files, running the full suite.');
+  sh('npm test');
+} else if (scope.course === 'docs') {
   console.log('test:changed: only docs changed, no tests to run.');
-} else if (code.length && code.every(isKs2)) {
-  console.log('test:changed: only KS2 files changed, running the KS2 tests.');
+} else if (scope.course !== 'all') {
+  console.log(`test:changed: only ${scope.course} files changed, running ${filters.join(' ')}.`);
   sh('node scripts/build.mjs');
-  sh('node --test test-unit/ks2.test.mjs');
-  sh('npx playwright test ks2');
-} else if (code.length && code.every(isKs3)) {
-  console.log('test:changed: only KS3 files changed, running the KS3 tests.');
-  sh('node scripts/build.mjs');
-  sh('node --test test-unit/ks3.test.mjs');
-  sh('npx playwright test ks3');
-} else if (code.length && code.every((f) => alevelTopicOf(f))) {
-  const topicSpecs = [...new Set(code.map(alevelTopicOf))]
-    .map((topic) => `alevel-${topic}`)
-    .filter((spec) => existsSync(`test/${spec}.spec.ts`));
-  const specs = [...new Set([...topicSpecs, ...sharedAlevelSpecs])];
-  console.log(`test:changed: only A-level topic pages changed, running ${specs.join(', ')}.`);
-  sh('node scripts/build.mjs');
-  sh('node --test test-unit/*.test.mjs');
-  sh(`npx playwright test ${specs.map((spec) => `test/${spec}.spec.ts`).join(' ')}`);
-} else if (code.length && code.every(isGcsePage)) {
-  console.log('test:changed: only GCSE book pages changed, running the GCSE book specs.');
-  sh('node scripts/build.mjs');
-  sh('node --test test-unit/*.test.mjs');
-  sh('npx playwright test test/book.spec.ts test/book-search.spec.ts');
+  sh(`node --test ${scope.unitTests}`);
+  sh(`npx playwright test ${filters.join(' ')}`);
 } else {
   console.log('test:changed: running the full suite.');
   sh('npm test');
