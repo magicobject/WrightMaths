@@ -126,8 +126,22 @@ function chip(topic) {
   return `<span class="chip chip-${strandClass(topic.strand)}">${topic.strandName}</span>`;
 }
 
-export function renderPrereqs(id, graph) {
+/**
+ * Wording for the boxes at the top of a page. 'young' is for Years 3 and 4 (ages 7 to 9): short sentences, no pyramid,
+ * no "secure" (Greg, 1 Dec 2026, after the KS2 tester review). Every other book and year uses 'standard'.
+ * @typedef {'standard' | 'young'} Wording
+ */
+
+/** @param {Wording} [wording] */
+export function renderPrereqs(id, graph, wording = 'standard') {
   const t = graph.get(id);
+  const isYoung = wording === 'young';
+  if (t.needs.length === 0 && isYoung) {
+    return `<aside class="bys" aria-labelledby="bys-title">
+    <h2 id="bys-title">Before you start</h2>
+    <p>This is one of the very first missions, so you can start straight away.</p>
+  </aside>`;
+  }
   if (t.needs.length === 0) {
     return `<aside class="bys" aria-labelledby="bys-title">
     <h2 id="bys-title">Before you start: the base of the pyramid</h2>
@@ -138,6 +152,16 @@ export function renderPrereqs(id, graph) {
     const need = graph.get(n);
     return `<li class="${need.status}">${link(n, graph)} ${chip(need)}</li>`;
   }).join('\n      ');
+  if (isYoung) {
+    return `<aside class="bys" aria-labelledby="bys-title">
+    <h2 id="bys-title">Before you start</h2>
+    <p>This mission uses what you learned in:</p>
+    <ul class="needs">
+      ${items}
+    </ul>
+    <p>The warm-up questions below help you remember. If they feel tricky, have another go at those missions first.</p>
+  </aside>`;
+  }
   return `<aside class="bys" aria-labelledby="bys-title">
     <h2 id="bys-title">Before you start: what this stands on</h2>
     <p>Maths is built like a pyramid, each topic standing on the ones below. This topic needs:</p>
@@ -148,7 +172,8 @@ export function renderPrereqs(id, graph) {
   </aside>`;
 }
 
-export function renderUnlocks(id, graph) {
+/** @param {Wording} [wording] */
+export function renderUnlocks(id, graph, wording = 'standard') {
   const t = graph.get(id);
   if (t.unlocks.length === 0) return '';
   const items = t.unlocks.map((u) => {
@@ -157,7 +182,7 @@ export function renderUnlocks(id, graph) {
   }).join('\n      ');
   return `<aside class="bys unlocks" aria-labelledby="unlocks-title">
     <h2 id="unlocks-title">What this unlocks</h2>
-    <p>Get this secure and these topics open up:</p>
+    <p>${wording === 'young' ? 'When you are good at this, you can try:' : 'Get this secure and these topics open up:'}</p>
     <ul class="needs">
       ${items}
     </ul>
@@ -244,7 +269,8 @@ export function renderGlossaryPage(glossary, usage, graph, strands, figures = {}
 }
 
 /** The "Words you need" strip at the top of a topic: the glossary terms it uses, with their plain definitions. */
-export function renderWords(id, graph, glossaryById) {
+/** @param {Wording} [wording] */
+export function renderWords(id, graph, glossaryById, wording = 'standard') {
   const t = graph.get(id);
   const words = t.words ?? [];
   if (words.length === 0) return '';
@@ -255,7 +281,7 @@ export function renderWords(id, graph, glossaryById) {
   }).join('\n      ');
   return `<aside class="words-strip" aria-labelledby="words-title">
     <h2 id="words-title">Words you need</h2>
-    <p class="muted">Tap a teal word anywhere on the page to see this again.</p>
+    <p class="muted">${wording === 'young' ? 'Tap a teal word to see what it means.' : 'Tap a teal word anywhere on the page to see this again.'}</p>
     <dl>
       ${items}
     </dl>
