@@ -133,7 +133,7 @@ const CASES: Case[] = [
   // ----- warm-up -----
   { kind: 'fn', find: 'Differentiate y=(x^2+1)^4.', target: (x) => 8 * x * pw(x * x + 1, 3), xs: [0.3, 1, 1.7], slips: [
     { typed: '4(x^2+1)^3', g: (x) => 4 * pw(x * x + 1, 3), says: /left out the derivative of the inside/ },
-    { typed: '4x(x^2+1)^3', g: (x) => 4 * x * pw(x * x + 1, 3), says: /not .*x\. So the factor/ },
+    { typed: '4x(x^2+1)^3', g: (x) => 4 * x * pw(x * x + 1, 3), says: /2x, not/ },
   ] },
   { kind: 'anti', find: 'Find int() (3x+1)^5 dx', f: (x) => pw(3 * x + 1, 5), xs: [0, 0.5, 1], slips: [
     { typed: '(3x+1)^6/6+c', g: (x) => pw(3 * x + 1, 6) / 6, says: /did not divide by 3/ },
@@ -147,7 +147,7 @@ const CASES: Case[] = [
     { typed: '3sin(3x)+c', g: (x) => 3 * Math.sin(3 * x), says: /multiplied by 3/ },
     { typed: '-(1/3)sin(3x)+c', g: (x) => -Math.sin(3 * x) / 3, says: /minus sign/ },
   ] },
-  { kind: 'num', find: 'Find the value of int(0, 2) 3x^2 dx', answer: I((x) => 3 * x * x, 0, 2), slips: [{ typed: '6', calc: 3 * 4 / 2, says: /put the limit 2 into/ }] },
+  { kind: 'num', find: 'Find the value of int(0, 2) 3x^2 dx', answer: I((x) => 3 * x * x, 0, 2), slips: [{ typed: '12', calc: 3 * 4, says: /put the limit 2 into/ }] },
   // ----- lesson 1 -----
   { kind: 'anti', find: 'Find int() 2x(x^2+3)^4 dx', f: (x) => 2 * x * pw(x * x + 3, 4), xs: [0, 0.7, 1.5], slips: [
     { typed: '8x(x^2+3)^3+c', g: (x) => 8 * x * pw(x * x + 3, 3), says: /differentiated/ },
@@ -222,7 +222,7 @@ const CASES: Case[] = [
   // ----- flip it -----
   { kind: 'fn', find: 'find f(x). Type it like x(x^2+1)^2', target: (x) => x * Math.sqrt(x * x + 4), xs: [0, 1, 2.4], slips: [
     { typed: '(1/2)sqrt(x^2+4)', g: (x) => 0.5 * Math.sqrt(x * x + 4), says: /left out the derivative of the inside/ },
-    { typed: '2x*sqrt(x^2+4)', g: (x) => 2 * x * Math.sqrt(x * x + 4), says: /left out the factor/ },
+    { typed: '3x*sqrt(x^2+4)', g: (x) => 3 * x * Math.sqrt(x * x + 4), says: /left out the factor/ },
   ] },
   { kind: 'num', find: "find the value of F'(1)", answer: D((x) => pw(x * x + 1, 4) / 8, 1), slips: [
     { typed: '4', calc: 0.5 * 8, says: /left out the derivative of the inside/ },
@@ -560,7 +560,7 @@ test('the answer checker accepts the usual typings and refuses the usual slips',
   ok('Find int() frac(2x, x^2+4) dx', ['ln(x^2+4)+c', 'ln|x^2+4|+c', 'c+ln(x^2+4)'], ['ln(x^2+4)', '2ln(x^2+4)+c', '(1/2)ln(x^2+4)+c', 'ln(x^2+4)/2+c']);
   ok('Find int() sin(x) cos^4(x) dx', ['-cos^5(x)/5+c', '-(1/5)cos^5(x)+c', '-(cos(x))^5/5+c'], ['cos^5(x)/5+c', '-cos^5(x)/5']);
   ok('Find int() 5x^2 sqrt(x^3+4) dx', ['(10/9)(x^3+4)^(3/2)+c', '10(x^3+4)^(3/2)/9+c', '(10/9)(x^3+4)^1.5+c'], ['(10/3)(x^3+4)^(3/2)+c', '(10/9)(x^3+4)^(3/2)']);
-  ok('Find the exact value of int(0, 3) frac(x^2, x^3+9) dx', ['(1/3)ln4', '(2/3)ln2', 'ln4/3', '2/3 ln 2', '(1/3)ln(4)'], ['ln4', '(1/3)ln27', '0.462', '(1/3)ln3', '(2/3)ln4']);
+  ok('Find the exact value of int(0, 3) frac(x^2, x^3+9) dx', ['(1/3)ln4', '(2/3)ln2', 'ln4/3', '(1/3)ln(4)'], ['ln4', '(1/3)ln27', '0.462', '(1/3)ln3', '(2/3)ln4']);
   ok('Use u=1+sqrt(x) to find the exact value of int(0, 1)', ['2-2ln2', '2-2ln(2)', '-2ln2+2', '2 - 2 ln 2'], ['2+2ln2', '2-ln2', '0.614', 'ln2', '2-4ln2']);
   ok('Find the exact value of int(1, e) frac(ln(x), x) dx', ['1/2', '0.5'], ['1', '(e^2-1)/2', '2']);
   ok('Find the value of int(1, 5) x sqrt(2x-1) dx', ['428/15'], ['856/15', '28', '428/5']);

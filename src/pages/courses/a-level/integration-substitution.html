@@ -29,7 +29,7 @@
     <div class="q" data-answers="8x(x^2+1)^3;8(x^2+1)^3x" data-mode="exact">
       <p class="qtext">Differentiate {m:y=(x^2+1)^4}. Give {m:frac(dy, dx)}. Type it like 6x(x^2-3)^2.</p>
       <ol class="ladder"><li>Differentiate the outside, keep the inside, then multiply by the derivative of the inside. See <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</li><li>The derivative of the inside, {m:x^2+1}, is {m:2x}.</li></ol>
-      <ul class="wrong"><li data-if="4(x^2+1)^3">You left out the derivative of the inside. The chain rule multiplies by the derivative of {m:x^2+1}, which is {m:2x}.</li><li data-if="4x(x^2+1)^3">The derivative of the inside {m:x^2+1} is {m:2x}, not {m:x}. So the factor is {m:4*2x=8x}.</li></ul>
+      <ul class="wrong"><li data-if="4(x^2+1)^3">You left out the derivative of the inside. The chain rule multiplies by the derivative of {m:x^2+1}, which is {m:2x}.</li><li data-if="4x(x^2+1)^3">The derivative of the inside {m:x^2+1} is {m:2x}, not {m:x}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=4(x^2+1)^3*2x=8x(x^2+1)^3}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -51,7 +51,7 @@
     <div class="q" data-answers="ln(x^2+4)+c;ln|x^2+4|+c" data-mode="exact">
       <p class="qtext">Find {m:int() frac(2x, x^2+4) dx}. Include + c. Type it like 3ln(x^2+1)+c.</p>
       <ol class="ladder"><li>The top is the derivative of the bottom. See <a href="integration-standard.html">Integrating standard functions</a>.</li><li>The bottom {m:x^2+4} is always positive, so no modulus is needed.</li></ol>
-      <ul class="wrong"><li data-if="(1/2)ln(x^2+4)+c;(1/2)ln|x^2+4|+c;1/2ln(x^2+4)+c;1/2ln|x^2+4|+c;ln(x^2+4)/2+c;ln|x^2+4|/2+c">You divided by 2. The top {m:2x} is already exactly the derivative of the bottom, so nothing is divided.</li><li data-if="2ln(x^2+4)+c;2ln|x^2+4|+c;ln(x^2+4)*2+c;ln|x^2+4|*2+c">You multiplied by 2. The top is the derivative of the bottom, so the integral is one logarithm, with no number in front.</li><li data-if="ln(x^2+4);ln|x^2+4|">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <ul class="wrong"><li data-if="(1/2)ln(x^2+4)+c;(1/2)ln|x^2+4|+c;1/2ln(x^2+4)+c;1/2ln|x^2+4|+c;ln(x^2+4)/2+c;ln|x^2+4|/2+c">You divided by 2. The top {m:2x} is already exactly the derivative of the bottom, so nothing is divided.</li><li data-if="2ln(x^2+4)+c;2ln|x^2+4|+c;ln(x^2+4)*2+c;ln|x^2+4|*2+c">You multiplied by 2. The top is the derivative of the bottom, so no multiplier is needed.</li><li data-if="ln(x^2+4);ln|x^2+4|">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
       <div class="solution"><p>{m:int() frac(2x, x^2+4) dx=ln(x^2+4)+c}, because {m:2x} is the derivative of {m:x^2+4}.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
@@ -64,7 +64,7 @@
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">Find the value of {m:int(0, 2) 3x^2 dx}. Type only the number.</p>
       <ol class="ladder"><li>Integrate {m:3x^2}, then put in the upper limit and subtract the value at the lower limit. See <a href="definite-integrals.html">Definite integrals and area</a>.</li><li>The integral of {m:3x^2} is {m:x^3}.</li></ol>
-      <ul class="wrong"><li data-if="6">You put the limit 2 into {m:3x^2}, not into the answer {m:x^3}. Integrate first, then put in the limits.</li></ul>
+      <ul class="wrong"><li data-if="12">You put the limit 2 into {m:3x^2}, not into the answer {m:x^3}. Integrate first, then put in the limits.</li></ul>
       <div class="solution"><p>{m:int(0, 2) 3x^2 dx=2^3-0^3=8}.</p></div>
     </div>
     </details>
@@ -151,13 +151,13 @@
     <div class="q" data-answers="(x^2+3)^5/10+c" data-mode="exact">
       <p class="qtext">Find {m:int() x(x^2+3)^4 dx}. Include + c. Type it like (x^2+1)^3/6+c.</p>
       <ol class="ladder"><li>The derivative of the inside is {m:2x}. The front is {m:x}, which is half of it.</li><li>Integrate as for {m:2x(x^2+3)^4}, then multiply by one half.</li></ol>
-      <ul class="wrong"><li data-if="(x^2+3)^5/5+c">You did not allow for the front being {m:x}, not {m:2x}. {m:x} is half of {m:2x}, so the answer is half of {m:frac((x^2+3)^5, 5)}.</li><li data-if="2(x^2+3)^5/5+c">You doubled instead of halving. {m:x} is half of {m:2x}, so you multiply by one half.</li><li data-if="(x^2+3)^5/10">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <ul class="wrong"><li data-if="(x^2+3)^5/5+c">You did not allow for the front being {m:x}, not {m:2x}. {m:x} is half of {m:2x}, so you multiply by one half.</li><li data-if="2(x^2+3)^5/5+c">You doubled instead of halving. {m:x} is half of {m:2x}, so you multiply by one half.</li><li data-if="(x^2+3)^5/10">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
       <div class="solution"><p>{m:int() x(x^2+3)^4 dx=frac(1, 2)*frac((x^2+3)^5, 5)+c=frac((x^2+3)^5, 10)+c}.</p></div>
     </div>
     <div class="q" data-answers="(x^3-1)^4+c" data-mode="exact">
       <p class="qtext">Find {m:int() 12x^2(x^3-1)^3 dx}. Include + c. Type it like (x^3+2)^5/5+c.</p>
       <ol class="ladder"><li>The derivative of the inside {m:x^3-1} is {m:3x^2}. The front is 4 times that.</li><li>Integrate as for {m:3x^2(x^3-1)^3}, then multiply by 4.</li></ol>
-      <ul class="wrong"><li data-if="(x^3-1)^4/4+c">You left out the factor 4. The front {m:12x^2} is 4 times {m:3x^2}, so you multiply the result by 4.</li><li data-if="4(x^3-1)^4+c">You multiplied by 4 but did not divide by the new power 4. The integral of {m:3x^2(x^3-1)^3} is {m:frac((x^3-1)^4, 4)}.</li><li data-if="(x^3-1)^4">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <ul class="wrong"><li data-if="(x^3-1)^4/4+c">You left out the factor 4. The front {m:12x^2} is 4 times {m:3x^2}, so you multiply the result by 4.</li><li data-if="4(x^3-1)^4+c">You multiplied by 4 but did not divide by the new power 4.</li><li data-if="(x^3-1)^4">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
       <div class="solution"><p>{m:int() 12x^2(x^3-1)^3 dx=4*frac((x^3-1)^4, 4)+c=(x^3-1)^4+c}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -443,10 +443,10 @@
       <ul class="wrong"><li data-if="pi^3/24;(pi/2)^3/3">You did not change the limits. You put the x-limits {m:0} and {m:frac(pi, 2)} into {m:frac(u^3, 3)}. The u-limits are 0 and 1.</li></ul>
       <div class="solution"><p>{m:u=sin(x)}: {m:x=0} gives {m:u=0}, and {m:x=frac(pi, 2)} gives {m:u=1}. So {m:int(0, 1) u^2 du=frac(1, 3)}.</p></div>
     </div>
-    <div class="q" data-answers="(1/3)ln4;1/3ln4;ln4/3;(1/3)ln(4);ln(4)/3;1/3ln(4);(1/3)ln 4;(2/3)ln2;2/3ln2;2ln2/3;(2/3)ln(2);2/3ln(2);2ln(2)/3;(2/3)ln 2" data-mode="value">
+    <div class="q" data-answers="(1/3)ln4;ln4/3;(1/3)ln(4);ln(4)/3;(1/3)ln 4;(2/3)ln2;2ln2/3;(2/3)ln(2);2ln(2)/3;(2/3)ln 2" data-mode="value">
       <p class="qtext">Find the exact value of {m:int(0, 3) frac(x^2, x^3+9) dx}. Give your answer in the form {m:a ln b}, where a is a fraction and b is a whole number. Type it like (2/5)ln7.</p>
       <ol class="ladder"><li>Let {m:u=x^3+9}. Then {m:x^2 dx=frac(1, 3) du}. The limits are 9 and 36.</li><li>Use the quotient law: {m:ln a-ln b=ln(frac(a, b))}.</li></ol>
-      <ul class="wrong"><li data-if="ln4;ln(4);ln 4">You left out the factor {m:frac(1, 3)}. From {m:du=3x^2 dx} you get {m:x^2 dx=frac(1, 3) du}.</li><li data-if="(1/3)ln27;1/3ln27;ln27/3;(1/3)ln(27);ln(27)/3;1/3ln(27);(1/3)ln 27">You subtracted the numbers inside the logarithms. The quotient law says {m:ln a-ln b=ln(frac(a, b))}: divide, do not subtract.</li></ul>
+      <ul class="wrong"><li data-if="ln4;ln(4);ln 4">You left out the factor {m:frac(1, 3)}. From {m:du=3x^2 dx} you get {m:x^2 dx=frac(1, 3) du}.</li><li data-if="(1/3)ln27;ln27/3;(1/3)ln(27);ln(27)/3;(1/3)ln 27">You subtracted the numbers inside the logarithms. The quotient law says {m:ln a-ln b=ln(frac(a, b))}: divide, do not subtract.</li></ul>
       <div class="solution"><p>{m:u=x^3+9}: {m:x=0} gives {m:u=9}, and {m:x=3} gives {m:u=36}. So {m:frac(1, 3) int(9, 36) frac(1, u) du=frac(1, 3)(ln 36-ln 9)=frac(1, 3) ln 4}. This is also {m:frac(2, 3) ln 2}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -590,7 +590,7 @@
     <div class="q" data-answers="x*sqrt(x^2+4);x(x^2+4)^(1/2);xsqrt(x^2+4)" data-mode="exact">
       <p class="qtext">Given that {m:int() f(x) dx=frac((x^2+4)^(3/2), 3)+c}, find {m:f(x)}. Type it like x(x^2+1)^2.</p>
       <ol class="ladder"><li>Differentiate the answer. The power {m:frac(3, 2)} comes down, and the power goes down by 1.</li><li>Multiply by the derivative of {m:x^2+4}, which is {m:2x}.</li></ol>
-      <ul class="wrong"><li data-if="(1/2)sqrt(x^2+4);sqrt(x^2+4)/2">You left out the derivative of the inside. The chain rule multiplies by the derivative of {m:x^2+4}, which is {m:2x}.</li><li data-if="2x*sqrt(x^2+4);2xsqrt(x^2+4)">You left out the factor {m:frac(1, 3)} from the front of the answer. The factors are {m:frac(1, 3)*frac(3, 2)*2x=x}.</li></ul>
+      <ul class="wrong"><li data-if="(1/2)sqrt(x^2+4);sqrt(x^2+4)/2">You left out the derivative of the inside. The chain rule multiplies by the derivative of {m:x^2+4}, which is {m:2x}.</li><li data-if="3x*sqrt(x^2+4);3xsqrt(x^2+4)">You left out the factor {m:frac(1, 3)} from the front of the answer. The answer has a factor {m:frac(1, 3)} in front; keep it.</li></ul>
       <div class="solution"><p>{m:frac(d, dx)(frac((x^2+4)^(3/2), 3))=frac(1, 3)*frac(3, 2)(x^2+4)^(1/2)*2x=x sqrt(x^2+4)}.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
@@ -658,7 +658,7 @@
       <ul class="wrong"><li data-if="(x^2+5)^4/4+c">You left out the factor 2. The front {m:4x} is 2 times {m:2x}.</li><li data-if="(x^2+5)^4/8+c">You halved when you needed to double. {m:4x} is 2 times {m:2x}, so you multiply by 2.</li><li data-if="(x^2+5)^4/2">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
       <div class="solution"><p>{m:int() 4x(x^2+5)^3 dx=2*frac((x^2+5)^4, 4)+c=frac((x^2+5)^4, 2)+c}.</p></div>
     </div>
-    <div class="q" data-answers="(1/3)ln2;1/3ln2;ln2/3;(1/3)ln(2);ln(2)/3;1/3ln(2);(1/3)ln 2;(1/3)ln 2" data-mode="value">
+    <div class="q" data-answers="(1/3)ln2;ln2/3;(1/3)ln(2);ln(2)/3;(1/3)ln 2" data-mode="value">
       <p class="qtext">Find the exact value of {m:int(0, 1) frac(x^2, x^3+1) dx}. Give your answer in the form {m:a ln 2}, where a is a fraction. Type it like (2/5)ln2.</p>
       <ol class="ladder"><li>Let {m:u=x^3+1}. Then {m:x^2 dx=frac(1, 3) du}. The u-limits are 1 and 2.</li><li>{m:ln 1=0}.</li></ol>
       <ul class="wrong"><li data-if="ln2;ln(2);ln 2">You left out the factor {m:frac(1, 3)}. From {m:du=3x^2 dx} you get {m:x^2 dx=frac(1, 3) du}.</li></ul>
@@ -688,7 +688,7 @@
       <ol class="ladder"><li>From {m:u=2x+1} write {m:x} and {m:dx} in terms of u. Find the u-limits.</li><li>You get {m:frac(1, 4) int(1, 9) (u^(1/2)-u^(-1/2)) du}.</li></ol>
       <ul class="wrong"><li data-if="20/3">You left out one of the two factors of one half. One comes from {m:x=frac(u-1, 2)}, and one from {m:dx=frac(1, 2) du}.</li></ul>
       <div class="solution"><p>{m:u=2x+1} gives {m:x=frac(u-1, 2)} and {m:dx=frac(1, 2) du}. The limits are {m:u=1} and {m:u=9}. The area is {m:int(1, 9) frac(u-1, 2) u^(-1/2)*frac(1, 2) du}. This is {m:frac(1, 4) int(1, 9) h(u) du}, where {m:h(u)=u^(1/2)-u^(-1/2)}. An integral of {m:h(u)} is {m:H(u)=frac(2, 3) u^(3/2)-2u^(1/2)}. So the area is {m:frac(1, 4)(H(9)-H(1))}. Here {m:H(9)=18-6=12} and {m:H(1)=frac(2, 3)-2=-frac(4, 3)}, so the area is {m:frac(1, 4)*frac(40, 3)=frac(10, 3)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:x=frac(u-1, 2)} and {m:dx=frac(1, 2) du}</li><li><b>M1</b> for the new limits 1 and 9</li><li><b>M1</b> for integrating a power of u</li><li><b>M1</b> for {m:G(9)-G(1)}</li><li><b>A1</b> for {m:frac(10, 3)}</li></ul></div>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=frac(u-1, 2)} and {m:dx=frac(1, 2) du}</li><li><b>M1</b> for the new limits 1 and 9</li><li><b>M1</b> for integrating a power of u</li><li><b>M1</b> for {m:H(9)-H(1)}</li><li><b>A1</b> for {m:frac(10, 3)}</li></ul></div>
     </div>
     <div class="q" data-answers="5/27" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Find the gradient of the curve C in part (a) at the point where {m:x=4}. Type it as a fraction, like 5/8.</p>
@@ -701,14 +701,14 @@
       <p class="qtext"><b>(a)</b> [4 marks] The diagram shows the curve D with equation {m:y=frac(6x, 3x^2+1)}, for {m:x>=0}. The shaded region R is bounded by D, the x-axis and the line {m:x=2}. Use the substitution {m:u=3x^2+1} to find the exact area of R. Give your answer as a single logarithm. Type it like ln 5.</p>
       <figure class="qfig-lg">{fig:integration-substitution-q-region-b}</figure>
       <ol class="ladder"><li>Then {m:du=6x dx}. Find the u-limits.</li><li>The top {m:6x dx} is exactly {m:du}.</li></ol>
-      <ul class="wrong"><li data-if="ln12;ln(12);ln 12">You subtracted the numbers inside the logarithms. {m:ln 13-ln 1=ln(frac(13, 1))=ln 13}, because {m:ln 1=0}.</li></ul>
+      <ul class="wrong"><li data-if="ln12;ln(12);ln 12">You subtracted the numbers inside the logarithms. The quotient law says {m:ln a-ln b=ln(frac(a, b))}: divide, do not subtract.</li></ul>
       <div class="solution"><p>{m:u=3x^2+1} gives {m:du=6x dx}. The limits are {m:u=1} and {m:u=13}. The area is {m:int(1, 13) frac(1, u) du=ln 13-ln 1=ln 13}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:du=6x dx}</li><li><b>M1</b> for the new limits 1 and 13</li><li><b>M1</b> for {m:ln 13-ln 1}</li><li><b>A1</b> for {m:ln 13}</li></ul></div>
     </div>
     <div class="q" data-answers="sqrt(2);sqrt2" data-mode="value" data-marks="4">
       <p class="qtext"><b>(b)</b> [4 marks] Given that {m:int(0, a) frac(6x, 3x^2+1) dx=ln 7}, where {m:a>0}, find the exact value of a. Type it like sqrt(5).</p>
       <ol class="ladder"><li>Use the same substitution. The upper u-limit is {m:3a^2+1}.</li><li>The integral is {m:ln(3a^2+1)-ln 1}. Set it equal to {m:ln 7}.</li></ol>
-      <ul class="wrong"><li data-if="2">You found {m:a^2}. The equation {m:3a^2+1=7} gives {m:a^2=2}, so a is the positive square root of 2.</li></ul>
+      <ul class="wrong"><li data-if="2">You found {m:a^2}. The equation {m:3a^2+1=7} gives {m:a^2=2}. Take the square root.</li></ul>
       <div class="solution"><p>{m:int(0, a) frac(6x, 3x^2+1) dx=ln(3a^2+1)-ln 1=ln(3a^2+1)}. So {m:3a^2+1=7}, {m:a^2=2}, and {m:a=sqrt(2)}, because {m:a>0}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:ln(3a^2+1)}</li><li><b>M1</b> for {m:3a^2+1=7}</li><li><b>A1</b> for {m:a^2=2}</li><li><b>A1</b> for {m:a=sqrt(2)}</li></ul></div>
     </div>
@@ -744,7 +744,7 @@
       <li>Forgetting to replace the dx, or leaving it as dx in an integral in u.</li>
       <li>Getting the factor of du wrong. From {m:du=6x dx} you get {m:x dx=frac(1, 6) du}: divide, do not multiply.</li>
       <li>Leaving an x in an integral in u. Write x in terms of u.</li>
-      <li>Taking {m:x=u+1} when {m:u=x-1} gives {m:x=u+1}, and the reverse. Test with a number.</li>
+      <li>Taking {m:x=u-1} when {m:u=x-1}. It gives {m:x=u+1}. Test with a number.</li>
       <li>Forgetting to change the limits of a definite integral, or changing them and then changing back.</li>
       <li>Losing the minus sign from {m:du=-sin(x) dx}.</li>
       <li>Not putting x back into an indefinite integral. The answer must be in the letter of the question.</li>
@@ -769,7 +769,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>In Differential equations, separating the variables leaves integrals that often need a substitution, such as {m:int() frac(1, 1+y^2) dy} or {m:int() y e^(y^2) dy}. In Further Pure, a trigonometric substitution such as {m:x=2 sin(theta)} turns an integral with {m:sqrt(4-x^2)} into one with trigonometric functions. At university, a change of variable is the main tool for integrals in more than one variable, where it is called a change of coordinates.</p>
+    <p>In Differential equations, separating the variables leaves integrals that often need a substitution, such as {m:int() frac(y, 1+y^2) dy} or {m:int() y e^(y^2) dy}. In Further Pure, a trigonometric substitution such as {m:x=2 sin(theta)} turns an integral with {m:sqrt(4-x^2)} into one with trigonometric functions. At university, a change of variable is the main tool for integrals in more than one variable, where it is called a change of coordinates.</p>
     {unlocks}
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
   </div>

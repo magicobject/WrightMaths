@@ -269,7 +269,7 @@ export const TERMS = [
     term: 'du and dx',
     strand: 'al-integration',
     level: 'Y2',
-    def: 'The link between the new variable and the old one in a substitution: du is the derivative of u with respect to x, multiplied by dx. It is used to replace dx.',
+    def: 'The link between the new variable and the old one in a substitution: du equals the derivative of u with respect to x, written du/dx, multiplied by dx. It is used to replace dx.',
     example: 'If {m:u=x^2+1}, then {m:frac(du, dx)=2x}, so {m:du=2x dx}. This means {m:x dx=frac(1, 2) du}, and the x and the dx in {m:int() x(x^2+1)^3 dx} can both be replaced.',
     watch: 'Divide to find dx or x dx. From {m:du=6x dx} you get {m:x dx=frac(1, 6) du}, not {m:6 du}. If {m:u=x-1}, then {m:x=u+1}.',
     flip: 'This is the chain rule, written backwards: {m:frac(du, dx)=g\'(x)} becomes {m:du=g\'(x) dx}.',
