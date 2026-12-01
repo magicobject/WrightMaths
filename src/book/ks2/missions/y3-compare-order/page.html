@@ -183,6 +183,20 @@
       <ul class="wrong"><li data-if="235">235 is the smallest. It comes first, not in the middle.</li><li data-if="325">325 is the greatest. It comes last, not in the middle.</li></ul>
       <div class="solution"><p>In order: 235, 253, 325. The middle number is 253.</p></div>
     </div>
+    <div class="q" data-order data-ends="smallest|greatest" data-answers="83, 308, 380, 803" data-mode="exact">
+      <p class="qtext">Put 803, 380, 308 and 83 in order, smallest first.</p>
+      <ul class="order-items"><li>380</li><li>83</li><li>803</li><li>308</li></ul>
+      <ol class="ladder"><li>83 has no hundreds. Where does it go?</li><li>308 and 380 both have 3 hundreds. Compare their tens.</li></ol>
+      <ul class="wrong"><li data-if="803, 380, 308, 83">That list goes from greatest to smallest. We want smallest first.</li><li data-if="308, 380, 83, 803">83 has no hundreds. Is it bigger or smaller than a number with hundreds?</li><li data-if="83, 380, 308, 803">308 has 0 tens and 380 has 8 tens. Which one should come first?</li></ul>
+      <div class="solution"><p>83 has no hundreds, so it is the smallest. 308 and 380 both have 3 hundreds, and 308 has fewer tens. 803 has 8 hundreds, so it is the greatest. The order is 83, 308, 380, 803.</p></div>
+    </div>
+    <div class="q" data-order data-ends="greatest|smallest" data-answers="612, 261, 216, 126" data-mode="exact">
+      <p class="qtext">Put 126, 612, 216 and 261 in order, greatest first.</p>
+      <ul class="order-items"><li>126</li><li>612</li><li>216</li><li>261</li></ul>
+      <ol class="ladder"><li>Greatest first. Start with the number that has the most hundreds.</li><li>216 and 261 both have 2 hundreds. Compare their tens.</li></ol>
+      <ul class="wrong"><li data-if="126, 216, 261, 612">That list goes from smallest to greatest. We want greatest first.</li><li data-if="612, 216, 261, 126">261 has 6 tens and 216 has 1 ten. Which is greater?</li></ul>
+      <div class="solution"><p>612 has 6 hundreds, so it is the greatest. 126 has 1 hundred, so it is the smallest. 261 has more tens than 216. The order is 612, 261, 216, 126.</p></div>
+    </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which list is in order, smallest first?</p>
       <ul class="options">

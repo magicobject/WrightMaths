@@ -4,6 +4,9 @@
 // says what changed in words (aria-live), so nothing depends on seeing it or dragging. Without JavaScript the
 // markup's own text (a sentence inside the div) is shown instead. Nothing is stored or sent anywhere.
 
+import './ks2-rewards.mjs?m=3'; // stickers, the hub's filled-in map and "Start again" (backlog 15)
+import { initOrder } from './ks2-order.mjs?m=2'; // the drag-or-buttons "put in order" answer (backlog 7a)
+
 const make = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -232,7 +235,8 @@ function addPad(input) {
   where.after(make('div', { class: 'ks2-pad-wrap' }, toggle, pad));
 }
 const padAll = () => {
-  for (const input of document.querySelectorAll('.ks2 .q-form input:not([type="hidden"]):not([data-pad])')) {
+  for (const question of document.querySelectorAll('.ks2 .q[data-order]')) initOrder(question); // its answer box is filled by the order tool, so no pad
+  for (const input of document.querySelectorAll('.ks2 .q:not([data-order]) .q-form input:not([type="hidden"]):not([data-pad])')) {
     input.dataset.pad = '1';
     addPad(input);
   }

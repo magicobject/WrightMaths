@@ -299,3 +299,101 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 /* A wrong multiple-choice option: its label sits on its own line, never running on after the option's words. */
 .ks2 .mc-option.is-wrong::after { display: block; content: "Not this one"; margin-top: .25rem; }
 .ks2 .mc-option.is-right::after { display: block; margin-top: .25rem; }
+
+/* ---- Backlog 15: stickers, the filled-in map and gentle confetti (1 Dec 2026). New colour pairings are all recorded in
+   docs/ks2-design.md: sticker drawings use only ink, paper, the year accent and the year tint (ink on paper 16.82 / 16.59,
+   ink on tint and accent on tint as in the year table); the "Finished" word, the earned message and the sticker panel are ink on
+   tint or ink on paper. Finished is shown by a tick and the word "Finished" and a thicker double border, never by colour alone. ---- */
+.ks2 .ks2-sticker { width: 6rem; height: 6rem; display: block; flex: none; }
+.ks2 .stk-medal { fill: var(--tint); stroke: var(--acc); stroke-width: 3; stroke-linejoin: round; }
+.ks2 .stk-line { fill: none; stroke: var(--ks2-ink); stroke-width: 3; stroke-linecap: round; }
+.ks2 .stk-paper { fill: var(--ks2-paper); stroke: var(--ks2-ink); stroke-width: 3; }
+.ks2 .stk-acc { fill: var(--acc); stroke: var(--ks2-ink); stroke-width: 3; stroke-linejoin: round; }
+.ks2 .stk-ink { fill: var(--ks2-ink); }
+
+/* A mission page: the panel under the I can list, and the message under the last question. */
+.ks2 .ks2-sticker-panel, .ks2 .ks2-earned { margin: 1.25rem 0; padding: 1rem 1.25rem; border: 3px solid var(--acc); border-radius: 1.25rem; background: var(--tint); color: var(--ks2-ink); }
+.ks2 .ks2-sticker-panel.is-earned { border-style: double; border-width: 6px; }
+.ks2 .ks2-sticker-panel h3 { margin: 0 0 .5rem; }
+.ks2 .ks2-sticker-row, .ks2 .ks2-earned { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.ks2 .ks2-sticker-panel p, .ks2 .ks2-earned p { margin: .25rem 0; font-weight: 700; }
+.ks2 .ks2-earned { font-size: 1.2rem; }
+.ks2 .ks2-earned a, .ks2 .ks2-sticker-panel a { display: inline-block; min-height: 44px; padding: .5rem .35rem; }
+.ks2 .ks2-earned:empty { display: none; }
+
+/* The hub: finished cards are filled with the year colour and carry a sticker; the others stay plain paper. */
+.ks2-hub-js .ks2-card:not(.is-finished) { background: var(--ks2-paper); }
+.ks2-card.is-finished { background: var(--tint); border-style: double; border-width: 7px; }
+.ks2 .ks2-finished { font-weight: 800; font-size: 1.1rem; }
+.ks2 .ks2-card-sticker { position: absolute; top: .6rem; right: .75rem; }
+.ks2-card.is-finished h3 { padding-right: 4.5rem; }
+.ks2 .ks2-card-sticker .ks2-sticker { width: 3.5rem; height: 3.5rem; }
+.ks2 .ks2-stickers .ks2-sticker-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1rem 0; }
+.ks2 .ks2-sticker-list li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .25rem; }
+.ks2 .ks2-sticker-list .ks2-sticker { width: 6rem; height: 6rem; }
+.ks2 .ks2-sticker-name { font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
+.ks2 .ks2-reset-note { font-size: 1rem; margin: .5rem 0; }
+.ks2 .ks2-reset { min-height: 48px; padding: .4rem 1.1rem; font: inherit; font-size: 1rem; font-weight: 700; color: var(--ks2-ink); background: var(--ks2-paper);
+  border: 3px solid var(--ks2-ink); border-radius: 999px; cursor: pointer; }
+.ks2 .ks2-reset:focus-visible { outline: 4px solid var(--ks2-ink); outline-offset: 3px; }
+
+/* Confetti: paper squares falling once. It exists only when motion is allowed (ks2-stickers.mjs draws nothing under reduced
+   motion) and the rules below also switch it off, so there are two guards. No sound, nothing random, nothing to click. */
+.ks2 .ks2-confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 40; }
+.ks2 .ks2-confetti-piece { position: absolute; top: -24px; left: var(--x); width: 12px; height: 18px; border-radius: 3px; background: var(--y3); opacity: 0; }
+.ks2 .ks2-confetti-piece.c1 { background: var(--y4); }
+.ks2 .ks2-confetti-piece.c2 { background: var(--y5); }
+.ks2 .ks2-confetti-piece.c3 { background: var(--y6); }
+@media (prefers-reduced-motion: no-preference) {
+  .ks2 .ks2-confetti-piece { animation: ks2-confetti-fall 2.6s ease-in var(--delay) 1 both; }
+}
+@media (prefers-reduced-motion: reduce) { .ks2 .ks2-confetti { display: none; } }
+@keyframes ks2-confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+}
+
+/* ---- Backlog 7a: the "put these in order" answer (ks2-order.mjs). Ink on paper rows with an accent border (16.82 / 16.59 and
+   accent on paper 4.6+ as a UI component, docs/ks2-design.md); the position badge is paper on accent, as .qnum is. ---- */
+.ks2 .ord-list { list-style: none; margin: .5rem 0 1rem; padding: 0; display: grid; gap: .5rem; max-width: 30rem; }
+.ks2 .ord-item { display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem; background: var(--ks2-paper); color: var(--ks2-ink);
+  border: 3px solid var(--acc); border-radius: .9rem; position: relative; }
+.ks2 .ord-pos { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--acc); color: var(--ks2-paper); }
+.ks2 .ord-grab { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: .25rem .6rem; font: inherit; font-size: 1.4rem; font-weight: 800; text-align: left;
+  color: var(--ks2-ink); background: transparent; border: 0; border-radius: .6rem; cursor: grab; touch-action: none; overflow-wrap: anywhere; }
+.ks2 .ord-grab:focus-visible, .ks2 .ord-up:focus-visible, .ks2 .ord-down:focus-visible { outline: 4px solid var(--ks2-ink); outline-offset: 2px; }
+.ks2 .ord-help { font-weight: 400; }
+.ks2 .ord-rule { margin: 0 0 .5rem; font-weight: 700; font-size: 1.1rem; }
+.ks2 .ord-item.ord-drop-before { box-shadow: 0 -5px 0 0 var(--ks2-ink); }
+.ks2 .ord-item.ord-drop-after { box-shadow: 0 5px 0 0 var(--ks2-ink); }
+.ks2 .q-order-ready .manip-say { scroll-margin-bottom: 7rem; }
+.ks2 .ord-up, .ks2 .ord-down { flex: none; min-width: 44px; padding: .25rem .5rem; }
+.ks2 .ord-up[aria-disabled="true"], .ks2 .ord-down[aria-disabled="true"] { border-style: dashed; cursor: default; }
+.ks2 .ord-item.is-dragging { z-index: 5; background: var(--tint); box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .5); cursor: grabbing; }
+.ks2 .ord-item.is-dragging .ord-grab { cursor: grabbing; }
+.ks2 .q-order-ready .q-form .q-input { display: none; }
+.ks2 .ord-locked .ord-item { border-style: double; }
+@media (max-width: 480px) {
+  /* Narrow screens: the number and its position on one line, the Up and Down buttons on a second line under it. */
+  .ks2 .ord-item { flex-wrap: wrap; gap: .3rem .5rem; padding: .3rem .4rem; }
+  .ks2 .ord-grab { flex: 1 1 calc(100% - 3rem); }
+  .ks2 .ord-up, .ks2 .ord-down { margin-left: 0; }
+  .ks2 .ord-up { margin-left: 2.5rem; }
+}
+.ks2 .q-order-ready .q-form .sym-row { display: none; }
+
+/* Review changes (1 Dec 2026): the map hint, the in-page two-step reset, tighter phone layout. */
+.ks2 .ks2-map-hint { padding-top: 0; padding-bottom: 0; }
+.ks2 .ks2-map-hint p { margin: 0; font-weight: 700; }
+.ks2 .ks2-reset-sure { margin-top: .5rem; padding: .75rem 1rem; border: 3px solid var(--ks2-ink); border-radius: 1rem; max-width: 32rem; }
+.ks2 .ks2-reset-sure[hidden] { display: none; }
+.ks2 .ks2-reset-sure p { margin: 0 0 .5rem; font-weight: 700; }
+.ks2 .ks2-reset-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ks2 .ks2-reset-no { border-style: double; border-width: 6px; padding-block: .2rem; }
+@media (max-width: 480px) {
+  .ks2 .ks2-stickers .ks2-sticker-list { grid-template-columns: repeat(3, minmax(6rem, 1fr)); gap: .5rem; }
+  .ks2 .ks2-sticker-list .ks2-sticker { width: 5rem; height: 5rem; }
+  .ks2 .ks2-sticker-panel, .ks2 .ks2-earned { padding: .75rem; margin: .75rem 0; }
+  .ks2 .ks2-earned { gap: .5rem; font-size: 1.1rem; }
+  .ks2 .ks2-earned p, .ks2 .ks2-sticker-panel p { margin: .1rem 0; }
+}
