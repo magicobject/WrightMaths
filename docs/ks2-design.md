@@ -48,3 +48,20 @@ Sizes: tap targets ≥ 44px; body text 20px (18px at 320px); line length ≤ 60c
 
 ## Placeholders
 Every mission in the syllabus appears on the map from day one. Unwritten ones show "Coming soon" with the mission title and what it covers, no questions, and are excluded from progress.
+
+### Added with backlog 15: stickers, filled map, confetti (1 Dec 2026)
+A mission is finished when every question outside its Challenge section is done (`wm-ks2-v1`, read by `public/js/ks2-rewards.mjs`). It then wins one sticker, kept as a list of mission ids under `wm-ks2-stickers-v1` (its own key, because `book.mjs` rewrites `wm-ks2-v1` from memory on every save). "Start again" on the hub (My stickers) clears both keys. Each sticker is a drawn medal (14-point star edge) with one of the four cast (Pip, Dot, Duck, Captain Count), chosen from the mission id, never at random, in the year colours. Its name is "Sticker: <mission title>, with <cast>".
+
+Confetti: 28 paper squares falling once (CSS animation, no sound, nothing to click). It is not drawn at all under `prefers-reduced-motion: reduce` (the message is shown instead), and a second CSS rule also hides it. There is no separate motion setting on the site, so the media query is the only switch. No streaks, timers, leaderboards or random rewards.
+
+The map: on the hub, plain cards are paper; a finished card is filled with its year tint, gets a thick double border, a tick and the word "Finished", and its sticker (not colour alone).
+
+| Pairing | Light | Dark |
+|---|---|---|
+| sticker outlines and faces: ink on paper | 16.82 | 16.59 |
+| sticker medal edge: accent on tint (Y3 / Y4 / Y5 / Y6) | 5.19 / 4.61 / 5.06 / 5.84 | 7.19 / 7.84 / 7.33 / 7.43 |
+| sticker accent parts (hat, spikes, beak) against the medal tint: same as above, so they read as shapes; ink on accent (2.3 to 3.1 light, 1.7 to 2.0 dark) is only an outline and carries no meaning | | |
+| "Finished", earned message, sticker panel text: ink on tint (worst year) | 13.35 (Y6) | 12.98 (Y4) |
+| plain hub card: ink on paper; accent border on paper (lowest Y4) | 16.82; 5.38 | 16.59; 8.35 |
+| links in the panel and message: accent on tint (lowest Y4) | 4.61 | 7.19 |
+| Start again button: ink on paper, ink border | 16.82 | 16.59 |

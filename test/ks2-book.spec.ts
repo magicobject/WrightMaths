@@ -466,3 +466,125 @@ test('a wrong multiple-choice option is readable in dark mode and its label sits
   expect(await wrong.evaluate((el) => getComputedStyle(el, '::after').display)).toBe('block');
   expect(await axe(page)).toEqual([]);
 });
+
+// ---------- backlog 15: stickers, the filled-in map and gentle confetti ----------
+const STICKER_MISSION = 'y3-compare-order';
+const STICKER_TITLE = 'Compare and order to 1000';
+
+/** Opens the mission with every required question already finished except the first (a warm-up whose answer is 5). */
+async function openAlmostFinished(page: import('@playwright/test').Page) {
+  await page.goto(`/courses/ks2/${STICKER_MISSION}.html`);
+  const ids = await page.locator('.q[data-qid]').evaluateAll((qs) => qs
+    .filter((q) => !q.closest('section')?.querySelector('h2')?.textContent?.trim().startsWith('Challenge'))
+    .map((q) => (q as HTMLElement).dataset.qid as string));
+  await page.evaluate((done) => window.localStorage.setItem('wm-ks2-v1', JSON.stringify({ done })), Object.fromEntries(ids.slice(1).map((id) => [id, 1])));
+  await page.reload();
+  return ids;
+}
+
+async function answerLastQuestion(page: import('@playwright/test').Page) {
+  const q = page.locator('.q').first();
+  await q.locator('.q-form input').fill('5');
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q).toHaveClass(/q-correct/);
+}
+
+test('finishing a mission earns its sticker: a message, confetti when motion is allowed, and a named badge in the panel', async ({ page }) => {
+  const ids = await openAlmostFinished(page);
+  expect(ids.length).toBeGreaterThan(15);
+  const panel = page.locator('.ks2-sticker-panel');
+  await expect(panel).toContainText('1 question to go');
+  await expect(panel.getByRole('img')).toHaveCount(0);
+  await answerLastQuestion(page);
+  const banner = page.locator('.ks2-earned');
+  await expect(banner).toContainText('Mission complete! You won a sticker.');
+  await expect(banner).toHaveAttribute('role', 'status');
+  await expect(panel.getByRole('img', { name: new RegExp(`^Sticker: ${STICKER_TITLE}, with `) })).toHaveCount(1);
+  await expect(panel).toContainText('won its sticker');
+  const confetti = page.locator('.ks2-confetti');
+  await expect(confetti).toHaveCount(1);
+  expect(await confetti.evaluate((el) => [el.getAttribute('aria-hidden'), getComputedStyle(el).pointerEvents])).toEqual(['true', 'none']);
+  expect(await confetti.locator('.ks2-confetti-piece').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('ks2-confetti-fall');
+  expect(await page.evaluate(() => JSON.parse(window.localStorage.getItem('wm-ks2-stickers-v1') ?? '{}').earned)).toEqual([STICKER_MISSION]);
+  // Back later: the sticker is still there and nothing celebrates a second time.
+  await page.reload();
+  await expect(page.locator('.ks2-sticker-panel')).toContainText('won its sticker');
+  await expect(page.locator('.ks2-earned, .ks2-confetti')).toHaveCount(0);
+});
+
+test('a mission that is not finished earns nothing, and the Challenge is not required', async ({ page }) => {
+  await page.goto(`/courses/ks2/${STICKER_MISSION}.html`);
+  await expect(page.locator('.ks2-sticker-panel')).toContainText('except the Challenge');
+  await expect(page.locator('.ks2-sticker-panel')).not.toContainText('won its sticker');
+  expect(await page.evaluate(() => window.localStorage.getItem('wm-ks2-stickers-v1'))).toBeNull();
+  await openAlmostFinished(page);
+  const challenge = page.locator('section.ckw', { has: page.getByRole('heading', { name: 'Challenge' }) }).locator('.q');
+  expect(await challenge.count()).toBeGreaterThan(0);
+  await answerLastQuestion(page);
+  await expect(page.locator('.ks2-sticker-panel')).toContainText('won its sticker');
+});
+
+test('with reduced motion there is no confetti at all, only the static message', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openAlmostFinished(page);
+  await answerLastQuestion(page);
+  await expect(page.locator('.ks2-earned')).toContainText('Mission complete! You won a sticker.');
+  await expect(page.locator('.ks2-confetti')).toHaveCount(0);
+  const animated = await page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName).filter((n) => n.includes('confetti')));
+  expect(animated).toEqual([]);
+});
+
+test('the hub fills finished missions with colour and shows the sticker collection; Start again clears it', async ({ page }) => {
+  await page.goto('/courses/ks2/');
+  await page.evaluate((id) => window.localStorage.setItem('wm-ks2-stickers-v1', JSON.stringify({ earned: [id, '<img src=x>', 'y9-nope'] })), STICKER_MISSION);
+  await page.reload();
+  const section = page.locator('#my-stickers');
+  await expect(section.getByRole('heading', { name: 'My stickers' })).toBeVisible();
+  await expect(section.locator('.ks2-sticker-count')).toHaveText('You have 1 sticker. Finish a mission to win another.');
+  await expect(section.getByRole('img', { name: new RegExp(`^Sticker: ${STICKER_TITLE}`) })).toHaveCount(1);
+  const done = page.locator(`.ks2-card[data-mission="${STICKER_MISSION}"]`);
+  const other = page.locator('.ks2-card.live:not(.is-finished)').first();
+  await expect(done).toHaveClass(/is-finished/);
+  await expect(done.locator('.ks2-finished')).toHaveText('✓ Finished');
+  await expect(page.locator('.is-finished')).toHaveCount(1);
+  // Not by colour alone: a tick and the word, a thicker double border, and the card's own colour fill.
+  const look = (loc: import('@playwright/test').Locator) => loc.evaluate((el) => { const s = getComputedStyle(el); return { bg: s.backgroundColor, style: s.borderTopStyle, width: s.borderTopWidth }; });
+  const finished = await look(done);
+  const plain = await look(other);
+  expect(finished.style).toBe('double');
+  expect(plain.style).toBe('solid');
+  expect(finished.bg).not.toBe(plain.bg);
+  expect(plain.bg).toBe('rgb(255, 255, 255)');
+  // Start again: Cancel keeps everything, OK clears the stickers and the saved answers.
+  await page.evaluate(() => window.localStorage.setItem('wm-ks2-v1', JSON.stringify({ done: { 'y3-compare-order-1': 1 } })));
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await section.getByRole('button', { name: 'Start again' }).click();
+  await expect(page.locator('.is-finished')).toHaveCount(1);
+  page.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([page.waitForNavigation(), section.getByRole('button', { name: 'Start again' }).click()]);
+  expect(await page.evaluate(() => [window.localStorage.getItem('wm-ks2-stickers-v1'), window.localStorage.getItem('wm-ks2-v1')])).toEqual([null, null]);
+  await expect(page.locator('.is-finished')).toHaveCount(0);
+  await expect(page.locator('.ks2-sticker-count')).toHaveText('You have no stickers yet. Finish a mission to win your first one.');
+});
+
+test('stickers shown on the hub and on a finished mission: no third-party requests, no axe violations, light, dark and 320px', async ({ page }) => {
+  const foreign: string[] = [];
+  page.on('request', (r) => { if (!r.url().startsWith('http://localhost') && !r.url().startsWith('data:')) foreign.push(r.url()); });
+  await openAlmostFinished(page);
+  await answerLastQuestion(page);
+  await expect(page.locator('.ks2-earned')).toContainText('Mission complete');
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    expect(await axe(page), `mission ${scheme}`).toEqual([]);
+  }
+  await page.goto('/courses/ks2/');
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await expect(page.locator('.ks2-sticker-list li')).toHaveCount(1);
+    expect(await axe(page), `hub ${scheme}`).toEqual([]);
+  }
+  await page.setViewportSize({ width: 320, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await page.locator('.ks2-reset').evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  expect(foreign).toEqual([]);
+});
