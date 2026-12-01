@@ -109,7 +109,8 @@ for (const m of live) {
   // A match that is not the answer in that role (a clock number, a given value) goes in ks2-answer-in-clue-allowed.json,
   // with the mission, the answer, where it is, a snippet of that exact clue or description, and why.
   test(`${m.id}: no clue and no figure title or description gives the answer away`, () => {
-    const squash = (s) => strip(s).toLowerCase().replace(/\s+/g, '');
+    // One space stays where a tag or an entity (such as &times;) was, so "1/10 &times; 3" is not read as "1/103".
+    const squash = (s) => strip(s).toLowerCase().replace(/\s+/g, ' ').trim();
     const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const tokenIn = (key, text) => new RegExp(`(?<![0-9.])${escapeRe(squash(key))}(?![0-9]|\\.[0-9])`).test(squash(text));
     const isAllowed = (answer, where, text) => answerInClueAllowed.some((a) => a.mission === m.id && a.answer === answer && a.where === where && squash(text).includes(squash(a.contains)));

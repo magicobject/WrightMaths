@@ -656,5 +656,89 @@
     "where": "figure",
     "contains": "At 15 minutes: 45",
     "why": "PENDING RE-RECORDING: Listen reads this desc aloud and reading the value off the figure is the task, so it should give the position, not the value; changing it needs new recordings (npm run book:audio -- todo, then scripts/piper-batch.py)"
+  },
+  {
+    "mission": "y3-divide",
+    "answer": "6",
+    "where": "clue",
+    "contains": "Start with 1 &times; 12, then 2 &times; 6",
+    "why": "the 6 is a factor in the pair 2 x 6, not how many numbers of friends there are"
+  },
+  {
+    "mission": "y3-md-problems",
+    "answer": "8",
+    "where": "clue",
+    "contains": "Or work out 64 &divide; 8",
+    "why": "the 8 is the number being multiplied, given in the question"
+  },
+  {
+    "mission": "y3-perimeter",
+    "answer": "6",
+    "where": "clue",
+    "contains": "18 &minus; 6 = 12",
+    "why": "the 6 is the two short sides added together (3 + 3); the long side is half of what is left, which happens to be 6 too"
+  },
+  {
+    "mission": "y5-fractions-mult",
+    "answer": "2",
+    "where": "clue",
+    "contains": "Multiply the whole part: 2 &times; 3 = 6",
+    "why": "the 2 is the multiplier given in the question; the missing number is a numerator"
+  },
+  {
+    "mission": "y5-fractions-mult",
+    "answer": "2",
+    "where": "clue",
+    "contains": "Now multiply the fraction part: 2 &times; 1/5",
+    "why": "the 2 is the multiplier given in the question; the child still works out the product"
+  },
+  {
+    "mission": "y5-volume",
+    "answer": "3",
+    "where": "clue",
+    "contains": "One layer is 4 &times; 3 = 12",
+    "why": "the 3 is the width given in the question, not the number of layers"
+  },
+  {
+    "mission": "y5-volume",
+    "answer": "10",
+    "where": "clue",
+    "contains": "One layer of water on the floor is 20 &times; 10",
+    "why": "the 10 is the width given in the question, not the depth"
+  },
+  {
+    "mission": "y5-volume",
+    "answer": "5",
+    "where": "clue",
+    "contains": "One layer of water on the floor is 5 &times; 4",
+    "why": "the 5 is the length given in the question, not the depth"
+  },
+  {
+    "mission": "y6-equations",
+    "answer": "5",
+    "where": "clue",
+    "contains": "Take 3 &times; 5 from 20",
+    "why": "the 5 is the value of y given in the question; the answer is x"
+  },
+  {
+    "mission": "y6-fractions-mult-div",
+    "answer": "2",
+    "where": "clue",
+    "contains": "1/4 &times; 2/3. Multiply the tops",
+    "why": "the 2 is the numerator of 2/3 in the question; the child multiplies the tops"
+  },
+  {
+    "mission": "y6-mean",
+    "answer": "4",
+    "where": "clue",
+    "contains": "3 &times; 4 = 12",
+    "why": "the 4 is the number of matches given in the question; the answer is the fourth match score"
+  },
+  {
+    "mission": "y6-volume",
+    "answer": "5",
+    "where": "clue",
+    "contains": "One layer is 6 &times; 5 cubes",
+    "why": "the 5 is the width of the base given in the question, not the height"
   }
 ]
