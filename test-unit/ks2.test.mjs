@@ -103,6 +103,23 @@ for (const m of live) {
     });
   });
 
+  // A screen reader reads a figure's title and description, and a child opens the clues: neither may say the answer
+  // (docs/ks2-plan.md, same rule as KS3). A key is matched as a whole token, so 6 is not found inside 16 or 0.6.
+  test(`${m.id}: no clue and no figure title or description gives the answer away`, () => {
+    const squash = (s) => strip(s).toLowerCase().replace(/\s+/g, '');
+    const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const tokenIn = (key, text) => new RegExp(`(?<![0-9.])${escapeRe(squash(key))}(?![0-9]|\\.[0-9])`).test(squash(text));
+    qs.filter((q) => !q.includes('data-type="mc"') && !/^[^>]*\sdata-order[\s>]/.test(q)).forEach((q) => {
+      const keys = (q.match(/data-answers="([^"]+)"/)?.[1] ?? '').split(';').map((k) => k.trim()).filter(Boolean);
+      const clues = q.match(/<ol class="ladder">[\s\S]*?<\/ol>/)?.[0] ?? '';
+      const picture = (q.match(/<(?:title|desc)[^>]*>[\s\S]*?<\/(?:title|desc)>/g) ?? []).join(' ');
+      for (const key of keys) {
+        assert.ok(!tokenIn(key, clues), `a clue contains the answer ${key}: ${strip(clues).slice(0, 80)}`);
+        assert.ok(!tokenIn(key, picture), `a figure title or description contains the answer ${key}: ${strip(picture).slice(0, 80)}`);
+      }
+    });
+  });
+
   test(`${m.id}: no "just", "simply", "easy" or "obviously"`, () => {
     assert.doesNotMatch(strip(html), /\b(just|simply|easy|obviously)\b/i);
   });
