@@ -895,3 +895,20 @@ test('loose forms equal in value are not the exact form: leading zeros, times 1,
   assert.ok(matches('0.5+0.25x', ['0.5+0.25x'], 'exact'));
   assert.ok(matches('x+10', ['10+x'], 'exact'));
 });
+
+test('exact mode with the simplified option (KS3) rejects part-factorised and unsimplified answers', () => {
+  const ks3 = { simplified: true };
+  assert.ok(!matches('14(x+1.5)', ['7(2x+3)'], 'exact', '', ks3), 'a decimal left inside the bracket is not fully factorised');
+  assert.ok(!matches('2x+7*2', ['2x+14'], 'exact', '', ks3), 'arithmetic left undone');
+  assert.ok(!matches('2x+7×2', ['2x+14'], 'exact', '', ks3));
+  assert.ok(matches('7(2x+3)', ['7(2x+3)'], 'exact', '', ks3));
+  assert.ok(matches('0.5(y-1)', ['(y-1)/2'], 'exact', '', ks3), 'a decimal factor is still fine where the key divides');
+  assert.ok(matches('5*4(5x+2)^3', ['20(5x+2)^3'], 'exact'), 'without the option (A level) a chain-rule product is fine');
+});
+
+test('a counted noun the question uses, or millilitres, is just the number', () => {
+  assert.ok(matches('21 beads', ['21'], 'value', 'How many beads are in the bag?'));
+  assert.ok(matches('21 bead', ['21'], 'value', 'How many beads are in the bag?'));
+  assert.ok(matches('250 millilitres', ['250'], 'value', 'How many millilitres of juice are left?'));
+  assert.ok(!matches('21 cats', ['21'], 'value', 'How many beads are in the bag?'), 'a noun the question does not use');
+});
