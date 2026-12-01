@@ -121,7 +121,7 @@ A mission is **finished** when every question outside its Challenge section is d
 1. Work in your own worktree on a `claude/<mission>` branch; copy `node_modules`, do not link it.
 2. Write the page, then `node scripts/build.mjs`, `node --test test-unit/ks2.test.mjs`, then `npx playwright test ks2` (the Listen test fails until the clips exist). One suite at a time; the full `npm test` is the orchestrator's.
 3. Look at the page at 320px and on a desktop, light and dark; read the `toSpoken` text of every `qtext` and `key`.
-4. One mission per PR; the "what and why" goes in the PR description (no changelog or build number in this repo). A different agent does the maths check before it merges.
+4. One mission per PR; the "what and why" goes in the PR description (no changelog or build number in this repo). A different agent does the maths check before it merges. **After the author applies the checker's fixes, the checker re-reads the changed lines before merge**, and the mission gets a row in [ks2-maths-checks.md](ks2-maths-checks.md): who checked, when, what they found, and that the fixes were re-checked. A question added to a live mission later gets its own check and row.
 
 ## Checklist (tick before asking for the maths check)
 
