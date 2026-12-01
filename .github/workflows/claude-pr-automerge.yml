@@ -51,10 +51,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Which tests this PR needs (scripts/test-scope.mjs, agreed with Greg on 1 Dec 2026): a PR that touches only one
+  # course runs that course's browser tests; anything shared runs them all; docs only runs none.
+  scope:
+    if: startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      course: ${{ steps.scope.outputs.course }}
+      playwright: ${{ steps.scope.outputs.playwright }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Work out which tests this PR needs
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git diff --name-only "$(git merge-base "$BASE_SHA" "$HEAD_SHA")" "$HEAD_SHA" > "$RUNNER_TEMP/changed.txt"
+          cat "$RUNNER_TEMP/changed.txt"
+          node scripts/test-scope.mjs "$RUNNER_TEMP/changed.txt" | tee -a "$GITHUB_OUTPUT"
+
   # The browser tests, split four ways so they run at the same time (the whole suite outgrew one 20-minute job
   # in Dec 2026). Each shard builds the site, then runs its quarter; Playwright splits by test file.
   tests:
-    if: startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')
+    needs: scope
+    if: needs.scope.outputs.playwright != 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -88,7 +116,10 @@ jobs:
       - name: Browser tests, shard ${{ matrix.shard }} of 4
         env:
           WM_ALREADY_BUILT: '1'
-        run: npx playwright test --shard=${{ matrix.shard }}/4
+          SCOPE: ${{ needs.scope.outputs.playwright }}
+        run: |
+          if [[ "$SCOPE" == "all" ]]; then filters=(); else read -ra filters <<<"$SCOPE"; fi
+          npx playwright test "${filters[@]}" --shard=${{ matrix.shard }}/4
 
   # The unit tests (they read the built pages) and the security audit.
   unit-and-audit:
@@ -118,7 +149,7 @@ jobs:
   # The merge decision. It runs after every shard and the unit tests, even when one failed, so a failure is held
   # (with a note) rather than silently skipped. Its name stays "gate", the check every PR shows.
   gate:
-    needs: [tests, unit-and-audit]
+    needs: [scope, tests, unit-and-audit]
     if: always() && (startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -129,11 +160,15 @@ jobs:
         id: tests
         continue-on-error: true
         env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          PLAYWRIGHT_SCOPE: ${{ needs.scope.outputs.playwright }}
           TESTS_RESULT: ${{ needs.tests.result }}
           UNIT_RESULT: ${{ needs.unit-and-audit.result }}
         run: |
-          echo "browser tests: $TESTS_RESULT, unit tests and audit: $UNIT_RESULT"
-          [[ "$TESTS_RESULT" == "success" && "$UNIT_RESULT" == "success" ]]
+          echo "scope: $PLAYWRIGHT_SCOPE ($SCOPE_RESULT), browser tests: $TESTS_RESULT, unit tests and audit: $UNIT_RESULT"
+          [[ "$SCOPE_RESULT" == "success" && "$UNIT_RESULT" == "success" ]] || exit 1
+          # Docs-only PRs skip the browser tests on purpose; anything else must pass them.
+          if [[ "$PLAYWRIGHT_SCOPE" == "none" ]]; then [[ "$TESTS_RESULT" == "skipped" ]]; else [[ "$TESTS_RESULT" == "success" ]]; fi
 
       # The audit runs in unit-and-audit; its result is part of the step above.
       - name: Security audit result

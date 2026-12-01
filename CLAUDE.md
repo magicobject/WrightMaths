@@ -8,6 +8,8 @@ These apply to every change here, not just when explicitly asked for.
 
 - After each reply the Stop hook runs `npm run test:changed` (`scripts/test-changed.mjs`): nothing for docs-only changes, the KS2 tests for KS2-only changes, and the full suite otherwise. That is a quick gate, not a substitute: the full `npm test` still runs before any push. Don't start a second full run while one is going: they share a port and overload the laptop.
 
+- **Per-course gate (Greg, 1 Dec 2026).** A PR that only touches one course needs a green build for that course, not the whole suite. `scripts/test-scope.mjs` decides, for both the Stop hook and the CI gate: KS2-only, KS3-only, GCSE-pages-only or A-level-topics-only PRs run that course's browser tests; anything shared (book JS, CSS, templates, build scripts, the checker) runs everything; docs-only runs none. Unit tests and `npm audit --omit=dev` always run. The CI gate splits the browser tests into four parallel shards.
+
 ## Accessibility
 - This repo doesn't have an axe-core accessibility suite yet (unlike its sibling sites — see kington-parishes, kingtonfoodbank, MediaWright for the pattern: `@axe-core/playwright` in `test/accessibility.spec.ts`, driven by `test/support/pages.ts`). If accessibility work comes up here, set that up first rather than fixing issues ad hoc, so there's a regression test afterwards.
 - Any new heading needs to fit the existing outline (no skipped levels — h1 → h2 → h3, not h1 → h3).
