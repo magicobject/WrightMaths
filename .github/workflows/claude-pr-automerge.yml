@@ -150,7 +150,9 @@ jobs:
   # (with a note) rather than silently skipped. Its name stays "gate", the check every PR shows.
   gate:
     needs: [scope, tests, unit-and-audit]
-    if: always() && (startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/'))
+    # !cancelled(), not always(): a run cancelled by a newer push or label event is superseded, so it must not post a
+    # hold note or turn the check red; the newer run decides.
+    if: ${{ !cancelled() && (startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
