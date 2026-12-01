@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Read speed, price per unit and growth from a graph",
   needs: ["y8-real-graphs","y9-line-equations"],
   leadsTo: ["compound-measures","functions-graphs"],
-  words: [],
+  words: ["rate-of-change","rate","gradient","speed","unit-price"],
+  flip: "Going forwards, a rate and a time give an amount: a tap at 9 litres a minute for 7 minutes delivers 63 litres. Backwards, you are given the amount and the rate and find the time, or two amounts and find the rate.",
 };

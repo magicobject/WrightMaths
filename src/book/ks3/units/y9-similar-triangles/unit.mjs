@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Use matching ratios of sides to find a length you cannot measure",
   needs: ["y8-enlargement","y8-ratio-proportion"],
   leadsTo: ["similarity"],
-  words: [],
+  words: ["similar-shapes","scale-factor","enlargement","ratio"],
+  flip: "Start from the larger triangle and go back: a side of 20 cm on a triangle enlarged by scale factor 4 comes from a side of 5 cm, because you divide by 4.",
 };

@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Chance of one thing and then another",
   needs: ["y8-sample-spaces","y8-relative-frequency"],
   leadsTo: ["probability-basics","conditional-probability"],
-  words: [],
+  words: ["sample-space","outcome","equally-likely","independent-events","mutually-exclusive","tree-diagram","probability"],
+  flip: "Start with the chance of both events and work back to one of them: if two independent events both happen with probability 0.35 and one has probability 0.7, the other has probability 0.5.",
 };

@@ -158,3 +158,7 @@ Each term is a file `src/book/ks3/glossary/<id>.mjs`: `term`, `def` (plain text,
 
 ## Chart and figure descriptions (Greg's accessibility decision, applied since KS2)
 A figure's `desc` carries what a screen-reader user needs to answer: chart values (on gridlines), positions, which line goes through the centre. It never names the answer word or states the answer itself, and the question asks for a derived value (a difference, a total, a comparison) rather than a single reading where possible. Hiding the data would make the question impossible for a blind pupil.
+
+## Capital letters in answers (Greg, 1 Dec 2026)
+
+The answer checker ignores upper and lower case, so n = c/4 is accepted for n = C/4. This is deliberate: phone keyboards capitalise on their own. Do not write questions whose answer depends on the case of a letter (use different letters instead), and checkers should not flag case-insensitive matches.

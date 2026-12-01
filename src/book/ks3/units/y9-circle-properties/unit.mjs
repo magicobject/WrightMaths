@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Chords, tangents, arcs and sectors",
   needs: ["y8-angle-reasoning","y8-area-circles"],
   leadsTo: ["circle-theorems","circles"],
-  words: [],
+  words: ["radius","diameter","chord","tangent","arc","sector","segment","isosceles-triangle","perpendicular-bisector"],
+  flip: "Start from a measurement and decide something about the circle: if a line from the end of a radius makes a right angle with it, then the line is a tangent.",
 };

@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Rearrange formulae with powers and roots",
   needs: ["y8-formulae-subject","y7-powers-roots"],
   leadsTo: ["rearranging-formulae"],
-  words: [],
+  words: ["subject","formula","square-root","inverse-operation"],
+  flip: "Rearranging turns a formula round: C = 3p^2 becomes p = sqrt(C/3). Backwards, you meet the rearranged form and work out the formula it came from, by undoing each step in the opposite order.",
 };

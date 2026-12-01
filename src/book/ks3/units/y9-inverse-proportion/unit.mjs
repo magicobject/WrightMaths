@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "When one quantity goes up, the other comes down",
   needs: ["y8-direct-proportion","y9-other-graphs"],
   leadsTo: ["direct-inverse-proportion"],
-  words: [],
+  words: ["inverse-proportion","direct-proportion"],
+  flip: "Going forwards, k and x give y. Backwards, you know y and divide k by it to find x, or you know a time and find how many workers are needed: if k is 100 and y is 4, then x is 25.",
 };

@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Keep roots and pi exact",
   needs: ["y8-powers-indices","y7-prime-factors"],
   leadsTo: ["surds"],
-  words: [],
+  words: ["square-root","exact-value","surd","pi","like-terms"],
+  flip: "Going forwards, a root or a circle gives an exact answer. Backwards, you know the exact answer and find what it came from: if a circle has area 100 pi, the radius squared is 100, so the radius is 10.",
 };

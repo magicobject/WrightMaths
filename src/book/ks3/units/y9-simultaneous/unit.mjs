@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Two equations, one solution",
   needs: ["y8-straight-line-graphs","y8-equations-both-sides"],
   leadsTo: ["simultaneous-equations"],
-  words: [],
+  words: ["simultaneous-equations","equation","gradient"],
+  flip: "Solving finds the pair that fits two equations: x + y = 10 and x - y = 2 give x = 6, y = 4. Backwards, you start from the pair and build equations that it satisfies, or find a missing number in one equation.",
 };

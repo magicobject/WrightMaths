@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Equations with fractions and brackets, and harder problems",
   needs: ["y8-equations-both-sides","y8-fractions-negative"],
   leadsTo: ["solving-equations","algebraic-fractions"],
-  words: [],
+  words: ["equation","solve","brackets","denominator","inverse-operation"],
+  flip: "Solving works from the equation to x: x/2 + 1 = 6 gives x = 10. Backwards, you know the solution and use it to find a missing number in the equation, by putting x in and working out what makes both sides equal.",
 };

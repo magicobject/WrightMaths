@@ -138,7 +138,7 @@ test('every glossary term is unique, and every unit word is in the glossary', ()
 // A unit PR adds a folder and these tests pick it up: nothing here is a hand-kept list.
 const live = units.filter((u) => u.status === 'live');
 const questionsOf = (html) => html.split('<div class="q"').slice(1).map((chunk) => chunk.split(/<div class="q"|<\/section>/)[0]);
-const ENTITIES = { minus: '-', times: '×', divide: '/', pound: '£', sup2: '^2', sup3: '^3', deg: '°', hellip: '...', amp: '&', quot: '"', lt: '<', gt: '>' };
+const ENTITIES = { radic: '√', minus: '-', times: '×', divide: '/', pound: '£', sup2: '^2', sup3: '^3', deg: '°', hellip: '...', amp: '&', quot: '"', lt: '<', gt: '>' };
 const decode = (s) => s.replace(/&([a-z0-9]+);/gi, (m, name) => ENTITIES[name] ?? ' ');
 const strip = (s) => decode(s.replace(/<[^>]+>/g, ' '));
 // What the checker and the author both mean by "the same text": no spaces, a real minus, ^2 for a square.

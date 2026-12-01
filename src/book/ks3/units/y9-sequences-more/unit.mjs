@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Geometric, square and Fibonacci-type sequences",
   needs: ["y8-sequences-nth","y8-powers-indices"],
   leadsTo: ["sequences"],
-  words: [],
+  words: ["geometric-sequence","common-ratio","square-number","cube-number","triangular-number","fibonacci-sequence","quadratic-sequence"],
+  flip: "Going forwards, a rule gives the terms: n^2 + 5 gives 6, 9, 14, 21. Backwards, you are given terms or differences and work out the rule, by comparing with square numbers or by building the terms up from their differences.",
 };

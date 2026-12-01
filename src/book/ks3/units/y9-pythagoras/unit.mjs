@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Find the missing side of a right-angled triangle",
   needs: ["y7-powers-roots","y7-triangles-quads"],
   leadsTo: ["pythagoras"],
-  words: [],
+  words: ["hypotenuse","right-angled-triangle","square-number","square-root","coordinates","pythagorean-triple"],
+  flip: "Start from the answer: a right-angled triangle has a hypotenuse of 5 cm and one shorter side of 3 cm, and the other shorter side is found by taking 9 away from 25 and finding the square root, which gives 4 cm.",
 };

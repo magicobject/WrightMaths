@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Plot and read curves like y = x squared",
   needs: ["y8-gradient-intercept","y8-expand-binomials"],
   leadsTo: ["functions-graphs","quadratic-equations"],
-  words: [],
+  words: ["quadratic","parabola","turning-point","line-of-symmetry","root"],
+  flip: "Going forwards, you are given a rule and find points on its curve. Backwards, you are given a point on the curve, or a root, or a line of symmetry, and use it to find a missing number in the rule.",
 };
