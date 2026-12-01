@@ -52,6 +52,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/parametric.html', titleContains: 'Parametric equations', heading: /^Parametric equations$/ },
   { path: '/courses/a-level/iteration.html', titleContains: 'Iterative methods and Newton', heading: /^Iterative methods and Newton.Raphson$/ },
   { path: '/courses/a-level/differentiation-rules.html', titleContains: 'The chain, product, quotient and inverse rules', heading: /^The chain, product, quotient and inverse rules$/ },
+  { path: '/courses/a-level/integration-fractions.html', titleContains: 'Integrating with partial fractions', heading: /^Integrating with partial fractions$/ },
   { path: '/courses/a-level/curve-sketching.html', titleContains: 'Convexity and points of inflection', heading: /^Convexity and points of inflection$/ },
 ];
 
