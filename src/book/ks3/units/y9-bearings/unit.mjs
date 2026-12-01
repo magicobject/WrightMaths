@@ -8,5 +8,6 @@ export const UNIT = {
   preview: true,
   needs: ["y7-scale","y7-angles-parallel"],
   leadsTo: ["bearings"],
-  words: [],
+  words: ["bearing","scale-drawing","protractor","parallel","co-interior-angles","scale-factor"],
+  flip: "Start from the answer: if the bearing of a lighthouse from a boat is 300 degrees, the bearing of the boat from the lighthouse is 300 minus 180, which is 120 degrees.",
 };

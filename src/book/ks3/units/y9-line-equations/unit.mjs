@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Go from a graph or two points to y = mx + c",
   needs: ["y8-gradient-intercept"],
   leadsTo: ["coordinates-graphs"],
-  words: [],
+  words: ["gradient","y-intercept","parallel","rate"],
+  flip: "Going forwards, you are given a gradient and a point, or two points, and build the equation. Backwards, you are given an equation with one missing number, or a point that must lie on it, and put the point in to find that number.",
 };

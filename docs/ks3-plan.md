@@ -105,6 +105,8 @@ Each stage is a set of small PRs, one unit per PR, public as it lands (placehold
 Recommend **Opus 5.5 at high effort** for the design, engine, lints and reviews; **developer agents on Sonnet 5.5 at medium effort** writing units in parallel on disjoint folders in their own worktrees (max 3 alive); maths checks by a **different** agent (Opus, high) every time, as for KS2.
 
 ## 13. Open questions for Greg (defaults marked)
+
+Greg accepted the plan and every default below on 1 Dec 2026, so the defaults are now decisions.
 1. **Same repo and wrightmaths.uk domain?** Default: **yes**, at `/courses/ks3/`.
 2. **Year placement.** The programme of study is not split by year; the syllabus is our own ordering. Default: **keep the syllabus's split** (32 / 32 / 30), because it ends each year at a clean point; the hub's year filter lets a school re-order by unit.
 3. **Characters.** Default: **no mascots**; keep only the rubber Duck for "Explain it to the Duck" (or drop it entirely if it feels too young).

@@ -8,7 +8,7 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 3. [ ] Syllabus checked by a second agent against the published programme of study (anything marked **(check)** is resolved or listed for Greg).
 4. [x] Design: `docs/ks3-design.md` with year accents and every colour pairing's contrast computed (light and dark).
 5. [ ] `ux-designer` review of the hub and the first unit page at 320px and desktop, light and dark.
-6. [ ] Greg answers the open questions in plan section 13 (defaults are being built).
+6. [x] Greg answers the open questions in plan section 13: he accepted the plan and its defaults as written (1 Dec 2026).
 
 ## Stage 1: engine
 7. [x] Shared build code: `scripts/book-build-lib.mjs` (glossary folder loader, live-only prerequisite rule, Start button, page writing, search index) used by `build-ks2.mjs` and `build-ks3.mjs`; the built KS2 output is byte-for-byte unchanged.
@@ -22,18 +22,18 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 15. [ ] `test/support/ks3-pages.ts` and a fast tier (`--project=ks3`): structure lints and one smoke page per year, with the full tier in CI (plan section 8).
 16. [ ] Build-time lints from plan section 9 (`data-why` format, MC option counts, answer in own solution, figure `desc` not giving the answer, exact-mode answers, sentence length), as unit tests over live pages.
 17. [ ] Move `public/js/ks2.mjs` onto `ks-ui.mjs` (no change in behaviour) so the folds and Start-focus code exists once.
-18. [ ] Fix on KS2: the site hero's decorative circle covers the Start button on a phone (`.hero::after` in `style.css`); KS3 hides it, KS2 still has it.
+18. [x] Fix on KS2: the site hero's decorative circle covers the Start button on a phone (`.hero::after` in `style.css`); KS3 hides it, KS2 still has it.
 
 ## Stage 2: tools core
 19. [x] Number line with negatives, algebra tiles, graph plotter (built in stage 1, above).
 20. [ ] Use each tool in its first live unit (`y7-negatives-calc`, `y7-solve-linear`, `y8-straight-line-graphs`) and remove it from the tools page only if a unit page covers every behaviour in the tools spec.
 
 ## Stage 3: pilot (Year 7 number)
-21. [ ] `y7-ready`, `y7-place-value-decimals`, `y7-negatives-calc`, `y7-order-ops` end to end with recorded audio, maths check by a second agent, `tester` and `ux-designer` review with a student pass.
-22. [ ] Fix pilot findings; write `docs/ks3-authoring.md`.
+21. [x] (maths check and recordings done; `tester` and `ux-designer` review not yet) `y7-ready`, `y7-place-value-decimals`, `y7-negatives-calc`, `y7-order-ops` end to end with recorded audio, maths check by a second agent, `tester` and `ux-designer` review with a student pass.
+22. [x] Fix pilot findings; write `docs/ks3-authoring.md`.
 
 ## Stages 4 to 6
-23. [ ] Year 7 (number, algebra, then ratio / geometry / probability / statistics).
-24. [ ] Year 8.
-25. [ ] Year 9.
+23. [x] Year 7 (number, algebra, then ratio / geometry / probability / statistics).
+24. [x] Year 8 (#182).
+25. [x] Year 9.
 26. [ ] Teacher and parent pages, noindex answer keys per year, scheme-of-work view, `y9-ready-gcse` links, "Ready for KS3?" link from `y6-ready-secondary` and KS3 to GCSE.

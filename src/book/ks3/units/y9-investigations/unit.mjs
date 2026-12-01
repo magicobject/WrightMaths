@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Open problems that mix everything together",
   needs: ["y9-algebra-proof","y9-geometric-proof","y9-proportion-problems"],
   leadsTo: [],
-  words: [],
+  words: ["conjecture","counter-example","formula"],
+  flip: "Going forwards, you use a rule to find the value for a case. Backwards, you are given the value, such as a total number of sticks or handshakes, and work out which case it belongs to.",
 };

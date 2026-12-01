@@ -8,5 +8,6 @@ export const UNIT = {
   preview: true,
   needs: ["y8-powers-indices","y7-powers-roots","y8-fractions-negative"],
   leadsTo: ["indices"],
-  words: [],
+  words: ["square-root","cube-root","reciprocal","laws-of-indices","power"],
+  flip: "Going forwards, a fractional index gives a root: a number to the power one half is its square root. Backwards, you know the root and find the number: if the root is 12, the number is 12 squared, which is 144.",
 };

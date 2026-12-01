@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Compare data sets and spot misleading charts",
   needs: ["y8-grouped-data","y7-averages"],
   leadsTo: ["averages","histograms-cumulative-frequency"],
-  words: [],
+  words: ["mean","median","range","spread","frequency-polygon","outlier","modal-class","bar-chart","pie-chart"],
+  flip: "Start with the average and work back to the data: if 4 scores have a mean of 10 and three of them are 6, 9 and 12, the fourth must be 13.",
 };

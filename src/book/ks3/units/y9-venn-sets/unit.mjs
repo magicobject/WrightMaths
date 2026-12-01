@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Sort things into overlapping groups and find probabilities",
   needs: ["y8-sample-spaces","y7-fdp"],
   leadsTo: ["conditional-probability"],
-  words: [],
+  words: ["set","element","venn-diagram","two-way-table","probability","sample-space"],
+  flip: "Start with the total and work back to a group: if 20 people are surveyed and 12 of them are in at least one circle, the other 8 must be in neither.",
 };

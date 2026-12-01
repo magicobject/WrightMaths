@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Use sin, cos or tan to find a side you cannot measure",
   needs: ["y9-pythagoras","y9-similar-triangles","y8-formulae-subject"],
   leadsTo: ["trigonometry"],
-  words: [],
+  words: ["hypotenuse","opposite-side","adjacent-side","sine","cosine","tangent-ratio","right-angled-triangle","similar-shapes","subject"],
+  flip: "Start from the short side and work back to the long one: if the side opposite a 20 degree angle is 5 cm, the hypotenuse is 5 divided by sin 20 degrees, which is 14.6 cm.",
 };

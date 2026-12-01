@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Check you are ready for the GCSE book",
   needs: ["y9-investigations","y9-factorise","y9-simultaneous","y9-trig-angles","y9-combined-events","y9-statistics-compare"],
   leadsTo: [],
-  words: [],
+  words: ["multiplier","ratio","mean","range","probability"],
+  flip: "Start with the result and find what it came from: if three angles of a triangle are in the ratio 1 to 2 to 3, one part is 180 divided by 6, which is 30 degrees.",
 };
