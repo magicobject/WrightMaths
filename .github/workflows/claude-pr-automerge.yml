@@ -54,7 +54,8 @@ jobs:
   gate:
     if: startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'dependabot/')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The full suite (about 2,300 browser tests) outgrew 20 minutes on a 2-core runner in Dec 2026 and every gate was cut off.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
