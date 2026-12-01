@@ -61,6 +61,10 @@ for (const path of PAGES) {
     expect(await axe(page)).toEqual([]);
     await page.setViewportSize({ width: 320, height: 800 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    // Linux (CI, many Android phones) falls back to a wider font than Windows, and a long formula that fitted on
+    // Windows ran off the page there. A deliberately wide font catches that on every machine.
+    await page.addStyleTag({ content: '* { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), 'at 320px in a wide font').toBeLessThanOrEqual(320);
   });
 }
 
