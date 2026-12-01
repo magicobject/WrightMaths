@@ -25,6 +25,9 @@ const live = missions.filter((m) => m.status === 'live');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const strandChip = (m) => `<span class="ks2-strand"><span aria-hidden="true">${STRANDS[m.strand].icon}</span> ${STRANDS[m.strand].short}</span>`;
 
+// Years 3 and 4 (ages 7 to 9) get the child's wording in the boxes at the top of a mission (Greg, 1 Dec 2026).
+const wordingFor = (mission) => (mission.year <= 4 ? 'young' : 'standard');
+
 function renderYear(year) {
   const cards = missions.filter((m) => m.year === year).sort((a, b) => (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1) || graph.get(a.id).layer - graph.get(b.id).layer || a.id.localeCompare(b.id)).map((m) => {
     const head = m.status === 'live'
@@ -69,9 +72,9 @@ ${missions.some((m) => m.status !== 'live') ? '    <p class="ks2-note">We are wr
 function renderMission(m) {
   let html = readFileSync(m.pageFile, 'utf8').trimEnd();
   html = addQuestionIds(html, m.id)
-    .replaceAll('{prereqs}', () => renderLivePrereqs(graph, m.id))
-    .replaceAll('{unlocks}', () => renderUnlocks(m.id, graph))
-    .replaceAll('{words}', () => renderWords(m.id, graph, glossaryById));
+    .replaceAll('{prereqs}', () => renderLivePrereqs(graph, m.id, wordingFor(m)))
+    .replaceAll('{unlocks}', () => renderUnlocks(m.id, graph, wordingFor(m)))
+    .replaceAll('{words}', () => renderWords(m.id, graph, glossaryById, wordingFor(m)));
   html = addHeadingIds(html);
   html = addStartButton(html, m.id, { book: BOOK, cls: 'ks2-start', label: 'Start the mission' });
   html = expandInline(html, { glossaryById, page: m.id });
