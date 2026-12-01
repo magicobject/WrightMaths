@@ -299,3 +299,14 @@ jobs:
           REASON: ${{ steps.decide.outputs.reason }}
         run: |
           gh pr comment "$PR_NUMBER" --body "@magicobject this PR is tagged gnarly and needs your own look before it merges, whatever the gate says ($REASON). See the PR description for the overview and why it was referred."
+
+      # Last, so the hold note and the "ask Greg" mention above still run: the gate check itself goes red when the
+      # tests or audit failed. (Before Dec 2026 it showed green even then, and only the bot's note said otherwise.)
+      - name: Fail the gate check if the tests or audit failed
+        if: steps.tests.outcome != 'success' || steps.audit.outcome != 'success'
+        env:
+          TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+        run: |
+          echo "tests: $TESTS_OUTCOME, audit: $AUDIT_OUTCOME"
+          exit 1
