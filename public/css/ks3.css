@@ -311,6 +311,8 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 @media (max-width: 600px) { body:has(main.ks3) .to-top { display: none; } }
 /* Short expressions never break across lines: write them with {nb:n + 3} (docs/ks3-authoring.md). */
 .ks3 .m { white-space: nowrap; }
+/* A long formula may wrap, but only at the plain spaces the build leaves before = + − × ÷ (every other space is non-breaking). */
+.ks3 .m.m-long { white-space: normal; }
 /* Questions read at 1.2rem or more; Listen and clue buttons at 15px or more. */
 .ks3 .qtext { font-size: 1.2rem; }
 .ks3 .listen, .ks3 .btn-stuck, .ks3 .help-btn, .ks3 .q .btn-stuck { font-size: max(15px, .95rem); }
