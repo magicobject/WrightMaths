@@ -932,3 +932,19 @@ test('a typed name is judged against every key, even where a bare key is listed 
   assert.ok(matches('2x+5', ['y=2x+5', '2x+5'], 'exact'));
   assert.ok(matches('x=7', ['7'], 'value'), 'a short name is still fine where no key has a name');
 });
+
+test('units written out in words: rates, square and cubic units, and a unit the question does not ask for', () => {
+  const ask = (q) => q;
+  assert.ok(matches('8 litres per minute', ['8'], 'value', ask('At what rate, in litres per minute, does the tank drain?')));
+  assert.ok(matches('15 metres per second', ['15'], 'value', ask('What is the speed, in metres per second?')));
+  assert.ok(matches('200 square metres', ['200'], 'value', ask('What is the area, in square metres?')));
+  assert.ok(matches('200 m^2', ['200'], 'value', ask('What is the area, in square metres?')));
+  assert.ok(!matches('200 metres', ['200'], 'value', ask('What is the area, in square metres?')), 'a length is not an area');
+  assert.ok(matches('60 cubic centimetres', ['60'], 'value', ask('Find the volume in cubic centimetres.')));
+  assert.ok(!matches('60 centimetres', ['60'], 'value', ask('Find the volume in cubic centimetres.')), 'a length is not a volume');
+});
+
+test('a decimal typed without its leading zero is the same number', () => {
+  assert.ok(matches('.985', ['0.985'], 'exact'));
+  assert.ok(matches('-.5', ['-0.5'], 'value'));
+});

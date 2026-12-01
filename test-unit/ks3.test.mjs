@@ -230,7 +230,7 @@ for (const u of live) {
         assert.ok(matches(key, keys, mode), `${key} is not accepted for ${keys}`);
         if (/^-?[0-9.]+$/.test(key)) assert.ok(matches(`x = ${key}`, keys, mode), `x = ${key} is not accepted`);
       }
-      for (const [, list] of q.matchAll(/data-if="([^"]+)"/g)) for (const wrong of splitList(decode(list))) assert.ok(!matches(wrong, keys, mode), `the checker accepts the wrong answer ${wrong} for ${keys}`);
+      for (const [, list] of q.matchAll(/data-if="([^"]+)"/g)) for (const wrong of splitList(decode(list))) assert.ok(!matches(wrong, keys, mode, '', { simplified: true }), `the checker accepts the wrong answer ${wrong} for ${keys}`);
     }
   });
 
