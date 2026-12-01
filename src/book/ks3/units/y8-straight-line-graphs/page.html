@@ -127,15 +127,15 @@
 </div>
 <div class="q" data-type="mc">
 <p class="qtext">A straight line passes through the points (0, 2), (1, 5) and (2, 8). Which of these points is also on the line?</p>
-<ul class="options"><li data-why="The y-values go up by 3 each time x goes up by 1. After 8 comes 11, so y is 11 when x is 3.">(3, 10)</li><li data-why="At x = 3 the y-value is 11. At x = 4 it is 14, not 12.">(4, 12)</li><li data-correct>(3, 11)</li></ul>
+<ul class="options"><li data-why="The y-values go up by 3 each time x goes up by 1. Check the step from x = 2 to x = 3 again.">(3, 10)</li><li data-why="x = 4 is one step past x = 3. Work out x = 3 first, then take one more step.">(4, 12)</li><li data-correct>(3, 11)</li></ul>
 <ol class="ladder"><li>How much does y go up each time x goes up by 1?</li><li>Carry the pattern on to x = 3 and x = 4.</li></ol>
 <div class="solution"><p>The y-values go up by 3 each step: 2, 5, 8, 11, 14. So y is 11 when x is 3, and (3, 11) is on the line.</p></div>
 </div>
 <div class="q" data-answers="8" data-mode="value">
-<p class="qtext" data-say="Use the plotter above to draw y equals 3 x plus 2. Read the value of y on the line when x equals 2."><span class="qtag qtag-calc">Calculator</span> Use the plotter above to draw {nb:y = 3x + 2}. Read the value of y on the line when {nb:x = 2}.</p>
-<ol class="ladder"><li>Set the gradient to 3 and the intercept to 2, then slide the trace to {nb:x = 2}. Or put {nb:x = 2} into the equation.</li><li>3x means {nb:3 &times; x}. Multiplication comes before addition.</li></ol>
+<p class="qtext" data-say="The line y equals 3 x plus 2 passes through the point 2, k. Find k."><span class="qtag qtag-calc">Calculator</span> The line {nb:y = 3x + 2} passes through the point (2, k). Find k.</p>
+<ol class="ladder"><li>Set the plotter to {nb:y = 3x + 2} and slide the trace to {nb:x = 2}. Or put {nb:x = 2} into the equation.</li><li>3x means {nb:3 &times; x}. Multiplication comes before addition.</li></ol>
 <ul class="wrong"><li data-if="6">You worked out {nb:3 &times; 2} and did not add the 2.</li><li data-if="10">You added 3 and 2 first and then multiplied by 2. Multiplication comes before addition.</li></ul>
-<div class="solution"><p>{nb:3 &times; 2 = 6}. Then {nb:6 + 2 = 8}. The point on the line is (2, 8).</p></div>
+<div class="solution"><p>{nb:3 &times; 2 = 6}. Then {nb:6 + 2 = 8}, so {nb:k = 8}. The point on the line is (2, 8).</p></div>
 </div>
 </div>
 </section>
@@ -165,7 +165,7 @@
 <div class="q" data-answers="x=3" data-mode="exact" data-keys="x y = - 1 2 3">
 <p class="qtext">A vertical line passes through the points (3, 1) and (3, 6). Write its equation. Type it like y=5.</p>
 <ol class="ladder"><li>Which coordinate is the same at both points?</li><li>Write the letter for that coordinate, then an equals sign, then its value.</li></ol>
-<ul class="wrong"><li data-if="y=3">y = 3 is a horizontal line. On this line the x-coordinate stays the same and the y-coordinate changes.</li></ul>
+<ul class="wrong"><li data-if="y=3">y = 3 is a horizontal line. Which coordinate is the same at both points?</li></ul>
 <div class="solution"><p>Both points have x-coordinate 3, so the line is {nb:x = 3}.</p></div>
 </div>
 <div class="q" data-answers="7" data-mode="value">
@@ -240,10 +240,10 @@
 <ul class="wrong"><li data-if="8">You took away 3. The point has {nb:x = 2}, so 3x is {nb:3 &times; 2}.</li><li data-if="17">You added {nb:3 &times; 2} to 11. To find c, take it away.</li></ul>
 <div class="solution"><p>{nb:11 = 3 &times; 2 + c}, so {nb:11 = 6 + c} and {nb:c = 5}.</p></div>
 </div>
-<div class="q" data-answers="y=2x+7;2x+7" data-mode="exact" data-keys="x y = + - / ^">
+<div class="q" data-answers="y=2x+7" data-mode="exact" data-keys="x y = + - / ^">
 <p class="qtext">A table of values has x as 0, 1, 2, 3 and y as 7, 9, 11, 13. Write the equation of the line in the form {nb:y = mx + c}. Type it like y=4x+1.</p>
 <ol class="ladder"><li>How much does y go up for each step of 1 in x? That is the number in front of x.</li><li>What is y when x is 0? That is the number added on.</li></ol>
-<ul class="wrong"><li data-if="y=7x+2">y goes up by 2 each step, so the number in front of x is 2, not 7.</li><li data-if="y=2x">y is 7 when x is 0, so the equation needs a number added on as well.</li></ul>
+<ul class="wrong"><li data-if="y=7x+2">7 is the starting y-value. Look at how much y goes up for each step in x.</li><li data-if="y=2x">y is 7 when x is 0, so the equation needs a number added on as well.</li></ul>
 <div class="solution"><p>y goes up by 2 each time, so the equation starts {nb:y = 2x}. When {nb:x = 0}, y is 7, so the equation is {nb:y = 2x + 7}.</p></div>
 </div>
 <div class="q" data-answers="6" data-mode="value">
@@ -261,7 +261,7 @@
 <p class="intro">Each of these students made a slip. Find what went wrong.</p>
 <div class="q" data-type="mc">
 <p class="qtext" data-say="Amira completes a table for y equals 3 x minus 2. When x equals minus 2, she writes y equals 4. What went wrong?">Amira completes a table for {nb:y = 3x &minus; 2}. When {nb:x = &minus;2}, she writes {nb:y = 4}. What went wrong?</p>
-<ul class="options"><li data-correct>{nb:3 &times; (&minus;2) = &minus;6}, so y is {nb:&minus;6 &minus; 2 = &minus;8}, not 4.</li><li data-why="Only one of the numbers is negative, so the product is negative. Two negatives are needed for a positive.">Nothing is wrong, since a negative x gives a positive product.</li><li data-why="The rule takes 2 away. &minus;6 + 2 is &minus;4, but &minus;6 &minus; 2 is &minus;8.">She should have added 2, so y is {nb:&minus;6 + 2 = &minus;4}.</li></ul>
+<ul class="options"><li data-correct>{nb:3 &times; (&minus;2) = &minus;6}, so y is {nb:&minus;6 &minus; 2 = &minus;8}, not 4.</li><li data-why="Only one of the numbers is negative, so the product is negative. Two negatives are needed for a positive.">Nothing is wrong, since a negative x gives a positive product.</li><li data-why="The rule takes 2 away, not adds it. Work out the multiplication again, then follow the rule.">She should have added 2, so y is {nb:&minus;6 + 2 = &minus;4}.</li></ul>
 <ol class="ladder"><li>Work out {nb:3 &times; x} with {nb:x = &minus;2}. Is the answer positive or negative?</li><li>Then follow the rule and take 2 away.</li></ol>
 <div class="solution"><p>{nb:3 &times; (&minus;2) = &minus;6}, because a positive times a negative is negative. Then {nb:&minus;6 &minus; 2 = &minus;8}. Amira got 4 by treating {nb:3 &times; (&minus;2)} as +6.</p></div>
 </div>

@@ -8,5 +8,5 @@ export const UNIT = {
   needs: ["y6-draw-shapes","y7-triangles-quads"],
   leadsTo: ["area-perimeter"],
   words: ["face","edge","vertex","prism","pyramid","cylinder","cone","sphere","net","plan","elevation","isometric-drawing"],
-  flip: "Start with the counts and work out the solid: if a prism has 10 vertices, each end has half of them, so each end has 5 corners and the prism is a pentagonal prism.",
+  flip: "Start with the counts and work out the solid: if a prism has 12 vertices, each end has half of them, so each end has 6 corners and the prism is a hexagonal prism.",
 };
