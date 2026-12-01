@@ -35,7 +35,7 @@
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">Find the x-coordinate of the stationary point of {m:y=x e^(-x)}. Type only the number.</p>
       <ol class="ladder"><li>Use the product rule, then set the derivative equal to 0. See <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</li><li>The factor {m:e^(-x)} is never 0.</li></ol>
-      <ul class="wrong"><li data-if="-1">You lost a minus sign. The derivative is {m:(1-x)e^(-x)}, which is 0 when {m:x=1}.</li><li data-if="0">You solved {m:y=0}. A stationary point is where the derivative is 0, not where y is 0.</li></ul>
+      <ul class="wrong"><li data-if="-1">You lost a minus sign when you differentiated {m:e^(-x)}.</li><li data-if="0">You solved {m:y=0}. A stationary point is where the derivative is 0, not where y is 0.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=1*e^(-x)+x*(-e^(-x))=(1-x)e^(-x)}. This is 0 when {m:1-x=0}, because {m:e^(-x)} is never 0. So {m:x=1}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -62,7 +62,7 @@
     <div class="q" data-answers="0 or 3" data-mode="value">
       <p class="qtext">Solve {m:x^3-3x^2=0}. Type the solutions like 1 or 5.</p>
       <ol class="ladder"><li>Take out the common factor {m:x^2}.</li><li>A product is 0 when one of its factors is 0. See <a href="polynomials.html">Polynomials and the factor theorem</a>.</li></ol>
-      <ul class="wrong"><li data-if="3">You found one solution. The factor {m:x^2} is 0 when {m:x=0}, so there are two solutions.</li></ul>
+      <ul class="wrong"><li data-if="3">You found one solution. Check what the factor {m:x^2} gives.</li></ul>
       <div class="solution"><p>{m:x^3-3x^2=x^2(x-3)=0}. So {m:x=0} or {m:x=3}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -286,7 +286,7 @@
         <li data-why="The second derivative is 0 at x = 1 and at x = -3, and each factor changes sign once, so the second derivative changes sign at both.">One</li>
         <li data-why="The second derivative is 0 at two values, and it changes sign at each of them, so both give points of inflection.">None</li>
       </ul>
-      <ol class="ladder"><li>Where is the second derivative equal to 0?</li><li>Each factor is to the power 1, so it changes sign when it passes through 0.</li></ol>
+      <ol class="ladder"><li>Where is the second derivative equal to 0?</li><li>Is each factor to the power 1, or to a higher power? That decides whether the sign changes.</li></ol>
       <div class="solution"><p>The second derivative is 0 at {m:x=1} and at {m:x=-3}. Each factor is to the power 1, so the sign changes at both. There are two points of inflection.</p></div>
     </div>
   </div>
@@ -377,7 +377,7 @@
         <li data-why="For x slightly below 0, the gradient is positive, and for x slightly above 0 it is negative. It goes from positive to negative, so the point is a maximum, not a minimum.">A minimum point</li>
         <li data-why="The gradient changes sign at the origin, from positive to negative. At a stationary point of inflection the gradient has the same sign on both sides.">A stationary point of inflection</li>
       </ul>
-      <ol class="ladder"><li>Put a small negative x and a small positive x into {m:5x^3(x-4)}.</li><li>Positive then negative is a maximum.</li></ol>
+      <ol class="ladder"><li>Put a small negative x and a small positive x into {m:5x^3(x-4)}.</li><li>Compare the sign of the gradient on the two sides of the point.</li></ol>
       <div class="solution"><p>For small {m:x<0}, {m:x^3<0} and {m:x-4<0}, so the gradient is positive. For small {m:x>0}, {m:x^3>0} and {m:x-4<0}, so it is negative. The gradient goes from positive to negative: a maximum.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
@@ -393,7 +393,7 @@
         <li data-why="A maximum has the gradient going from positive to negative. Here it goes from negative to positive.">A turning point that is a maximum</li>
         <li data-why="At a stationary point of inflection the gradient has the same sign on both sides. Here the sign changes, so the point is a turning point.">A stationary point of inflection</li>
       </ul>
-      <ol class="ladder"><li>Imagine the tangent as you move through the point. It slopes down, is flat, then slopes up.</li><li>Down, flat, up is the shape of the bottom of a bowl.</li></ol>
+      <ol class="ladder"><li>Imagine the tangent as you move through the point. It slopes down, is flat, then slopes up.</li><li>Name the kind of point where the gradient goes negative, then zero, then positive.</li></ol>
       <div class="solution"><p>The gradient goes from negative to zero to positive, so the curve goes down, then up. That is a minimum.</p></div>
     </div>
   </div>
@@ -407,7 +407,7 @@
     <div class="key">
       <p><b>Key idea:</b> a checklist for a sketch.</p>
       <ul class="tick">
-        <li><b>Axes.</b> Put {m:x=0} into the equation to find where the curve meets the y-axis. Solve {m:y=0} to find where it meets the x-axis, if you can. A factor that is squared means the curve touches the axis there and does not cross it.</li>
+        <li><b>Axes.</b> Put {m:x=0} into the equation to find where the curve meets the y-axis. Solve {m:y=0} to find where it meets the x-axis, if you can. A factor with an even power, such as a square, means the curve touches the axis there and does not cross it. A repeated factor with an odd power, such as a cube, means the curve crosses the axis with a flat tangent.</li>
         <li><b>Large x.</b> Look at the {term:end-behaviour|end behaviour}: the term with the highest power decides what happens for large positive and large negative x.</li>
         <li><b>Stationary points.</b> Solve {m:frac(dy, dx)=0}. Find the y-values. Decide the nature of each point.</li>
         <li><b>Points of inflection.</b> Solve {m:frac(d^2y, dx^2)=0} and check that the sign changes.</li>
@@ -564,7 +564,7 @@
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Find the x-coordinate of the point of inflection of {m:y=x e^(-frac(x, 2))}. Type only the number.</p>
       <ol class="ladder"><li>Use the product rule twice. The factor {m:e^(-frac(x, 2))} is never 0.</li><li>The derivative of {m:e^(-frac(x, 2))} is {m:-frac(1, 2)e^(-frac(x, 2))}.</li></ol>
-      <ul class="wrong"><li data-if="2">That is the x-coordinate of the stationary point, where the first derivative is 0. A point of inflection needs the second derivative to be 0.</li><li data-if="-4">You lost a sign. The second derivative is {m:(frac(x, 4)-1)e^(-frac(x, 2))}, which is 0 when {m:frac(x, 4)=1}.</li></ul>
+      <ul class="wrong"><li data-if="2">That is the x-coordinate of the stationary point, where the first derivative is 0. A point of inflection needs the second derivative to be 0.</li><li data-if="-4">You lost a sign when you solved the equation {m:frac(x, 4)-1=0}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=e^(-frac(x, 2))-frac(x, 2)e^(-frac(x, 2))=(1-frac(x, 2))e^(-frac(x, 2))}. Then {m:frac(d^2y, dx^2)=-frac(1, 2)e^(-frac(x, 2))-frac(1, 2)(1-frac(x, 2))e^(-frac(x, 2))=(frac(x, 4)-1)e^(-frac(x, 2))}. This is 0 when {m:x=4}, and its sign changes there.</p></div>
     </div>
     <div class="q" data-answers="0.614" data-mode="value">
@@ -638,7 +638,7 @@
       <ol class="steps">
         <li>At a maximum or a minimum, {m:f'=0}. So the graph of f&prime; meets the x-axis at {m:x=0} and {m:x=4}.</li>
         <li>Between a maximum and a minimum the curve goes down, so f&prime; is negative for {m:0<x<4}. Outside that interval it is positive.</li>
-        <li>At the point of inflection, {m:f''} changes sign. So the graph of f&prime; has a turning point at {m:x=2}. It is a minimum, because f&prime; is negative there and is the lowest part of the graph between the two roots.</li>
+        <li>At the point of inflection, {m:f''} changes sign. So the graph of f&prime; has a turning point at {m:x=2}. Take f&prime; to be a smooth curve with no other turning point between its two roots. It is 0 at both roots and negative between them, so it falls and then rises, and the turning point is a minimum. It is the lowest part of the graph between the two roots.</li>
       </ol>
       <!-- No figure: the description is in words and the figure above shows the same reading in the other direction. -->
     </div>
@@ -661,7 +661,7 @@
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">A curve has {m:f'(x)=x^2-6x+5}. Find the x-coordinate of its point of inflection. Type only the number.</p>
       <ol class="ladder"><li>Differentiate the gradient function to get {m:f''(x)}.</li><li>Solve {m:f''(x)=0}.</li></ol>
-      <ul class="wrong"><li data-if="1 or 5">Those are the x-coordinates of the stationary points, where {m:f'(x)=0}. A point of inflection needs {m:f''(x)=0}.</li><li data-if="6">You forgot to divide by 2. {m:2x-6=0} gives {m:2x=6}, so {m:x=3}.</li></ul>
+      <ul class="wrong"><li data-if="1 or 5">Those are the x-coordinates of the stationary points, where {m:f'(x)=0}. A point of inflection needs {m:f''(x)=0}.</li><li data-if="6">You forgot to divide by 2 at the last step.</li></ul>
       <div class="solution"><p>{m:f''(x)=2x-6}, which is 0 when {m:x=3} and changes sign there.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -687,7 +687,7 @@
     <div class="q" data-answers="0 or 2" data-mode="value">
       <p class="qtext">A curve has {m:f'(x)=x^3-3x^2}. Find the x-coordinates of its points of inflection. Type them like 1 or 5.</p>
       <ol class="ladder"><li>Differentiate the gradient function to get {m:f''(x)}, then factorise it.</li><li>Check that {m:f''} changes sign at each solution.</li></ol>
-      <ul class="wrong"><li data-if="0 or 3">Those are the solutions of {m:f'(x)=0}, so they give the stationary points. Points of inflection need {m:f''(x)=0}.</li><li data-if="2">You found one solution. {m:f''(x)=3x(x-2)}, which is 0 at both {m:x=0} and {m:x=2}.</li></ul>
+      <ul class="wrong"><li data-if="0 or 3">Those are the solutions of {m:f'(x)=0}, so they give the stationary points. Points of inflection need {m:f''(x)=0}.</li><li data-if="2">You found one solution. {m:f''(x)=3x(x-2)} has two factors, so check each one.</li></ul>
       <div class="solution"><p>{m:f''(x)=3x^2-6x=3x(x-2)}, which is 0 at {m:x=0} and {m:x=2}. Each factor is to the power 1, so the sign changes at both. There are points of inflection at {m:x=0} and {m:x=2}.</p></div>
     </div>
   </div>
@@ -730,13 +730,13 @@
     <div class="q" data-answers="-12" data-mode="value">
       <p class="qtext">The curve {m:y=x^3+a x^2+5x} has a point of inflection at {m:x=4}. Find a. Type only the number.</p>
       <ol class="ladder"><li>Find the second derivative. It contains a.</li><li>Put {m:x=4} into the second derivative and set it equal to 0.</li></ol>
-      <ul class="wrong"><li data-if="12">You lost a sign. {m:24+2a=0} gives {m:2a=-24}, so a is negative.</li><li data-if="-24">You did not divide by 2. {m:24+2a=0} gives {m:2a=-24}, so {m:a=-12}.</li></ul>
+      <ul class="wrong"><li data-if="12">You lost a sign when you solved {m:24+2a=0}.</li><li data-if="-24">You did not divide by 2 at the last step.</li></ul>
       <div class="solution"><p>{m:frac(d^2y, dx^2)=6x+2a}. At {m:x=4} this is {m:24+2a=0}, so {m:a=-12}.</p></div>
     </div>
     <div class="q" data-answers="-9" data-mode="value">
       <p class="qtext">The curve {m:y=x^3+p x^2+q x} has a stationary point at {m:x=3} and a point of inflection at {m:x=1}. Find q. Type only the number.</p>
       <ol class="ladder"><li>Use the point of inflection to find p first.</li><li>Then use the stationary point to find q.</li></ol>
-      <ul class="wrong"><li data-if="9">You lost a sign. {m:27+6p+q=0} with {m:p=-3} gives {m:q=-9}.</li><li data-if="-3">That is the value of p. The question asks for q.</li></ul>
+      <ul class="wrong"><li data-if="9">You lost a sign when you solved for q, after putting in the value of p.</li><li data-if="-3">That is the value of p. The question asks for q.</li></ul>
       <div class="solution"><p>{m:frac(d^2y, dx^2)=6x+2p=0} at {m:x=1} gives {m:p=-3}. {m:frac(dy, dx)=3x^2+2p x+q=0} at {m:x=3} gives {m:27+6p+q=0}, so {m:27-18+q=0} and {m:q=-9}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -893,7 +893,7 @@
     <div class="q" data-answers="3" data-mode="value" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] Find the gradient of the curve E at the point of inflection. Type only the number.</p>
       <ol class="ladder"><li>The gradient comes from the first derivative, not the second.</li><li>Put your x-value from part (b) into the first derivative. The value of {m:cos(pi)} is on the unit circle.</li></ol>
-      <ul class="wrong"><li data-if="-1">You used {m:cos(pi)=1}. In fact {m:cos(pi)=-1}, so {m:1-2*(-1)=3}.</li><li data-if="2">You left out the 1. The first derivative is {m:1-2 cos x}, which has two terms.</li></ul>
+      <ul class="wrong"><li data-if="-1">You used {m:cos(pi)=1}. Check the value of {m:cos(pi)} on the unit circle.</li><li data-if="2">You left out the 1. The first derivative is {m:1-2 cos x}, which has two terms.</li></ul>
       <div class="solution">
         <p>{m:frac(dy, dx)=1-2 cos x}. At {m:x=pi}, {m:cos pi=-1}, so {m:frac(dy, dx)=1+2=3}.</p>
         <ul class="markscheme"><li><b>M1</b> for putting {m:x=pi} into {m:1-2 cos x}</li><li><b>A1</b> for 3</li></ul>
@@ -902,7 +902,7 @@
     <div class="q" data-answers="sqrt(e);e^(1/2);e^(0.5)" data-mode="value" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] The curve D has equation {m:y=frac(ln x, x^2)}, for {m:x>0}. Find the exact x-coordinate of the stationary point of D. Type it like sqrt(3).</p>
       <ol class="ladder"><li>Use the quotient rule, and simplify the top by taking out a common factor.</li><li>Set the derivative equal to 0. Solve for {m:ln x} first.</li></ol>
-      <ul class="wrong"><li data-if="e">You solved {m:ln x=frac(1, 2)} as {m:x=e}. Raising e to the power {m:frac(1, 2)} gives {m:sqrt(e)}.</li><li data-if="1/2;0.5">That is the value of {m:ln x}, not of x. Find x by raising e to that power.</li></ul>
+      <ul class="wrong"><li data-if="e">You solved {m:ln x=frac(1, 2)} as {m:x=e}. Raise e to the power {m:frac(1, 2)} instead.</li><li data-if="1/2;0.5">That is the value of {m:ln x}, not of x. Find x by raising e to that power.</li></ul>
       <div class="solution">
         <p>Let {m:u=ln x} and {m:v=x^2}. Then {m:frac(dy, dx)=frac(x^2*frac(1, x)-ln x*2x, x^4)=frac(1-2 ln x, x^3)}. This is 0 when {m:1-2 ln x=0}, so {m:ln x=frac(1, 2)} and {m:x=e^(frac(1, 2))=sqrt(e)}.</p>
         <ul class="markscheme"><li><b>M1</b> for the quotient rule with a correct numerator</li><li><b>A1</b> for {m:frac(1-2 ln x, x^3)}</li><li><b>A1</b> for {m:x=sqrt(e)}</li></ul>
@@ -929,7 +929,7 @@
     <div class="q" data-answers="3" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] The curve F has equation {m:y=x^3+p x^2+q x+2}, where p and q are numbers. F has a point of inflection at {m:x=-1}. Find p. Type only the number.</p>
       <ol class="ladder"><li>Find the second derivative. It contains p.</li><li>Put {m:x=-1} into it and set it equal to 0.</li></ol>
-      <ul class="wrong"><li data-if="-3">You lost a sign. {m:-6+2p=0} gives {m:2p=6}, so p is positive.</li><li data-if="6">You did not divide by 2. {m:-6+2p=0} gives {m:2p=6}, so {m:p=3}.</li></ul>
+      <ul class="wrong"><li data-if="-3">You lost a sign when you solved {m:-6+2p=0}.</li><li data-if="6">You did not divide by 2 at the last step.</li></ul>
       <div class="solution">
         <p>{m:frac(d^2y, dx^2)=6x+2p}. At {m:x=-1} this is {m:-6+2p=0}, so {m:p=3}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:frac(d^2y, dx^2)=6x+2p} and setting it equal to 0 at {m:x=-1}</li><li><b>A1</b> for {m:p=3}</li></ul>
@@ -938,7 +938,7 @@
     <div class="q" data-answers="-12" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] The gradient of F at the point of inflection is {m:-15}. Find q. Type only the number.</p>
       <ol class="ladder"><li>The gradient comes from the first derivative. Put {m:x=-1} and your value of p into it.</li><li>Set the result equal to {m:-15} and solve for q.</li></ol>
-      <ul class="wrong"><li data-if="-24">You used {m:2p x=+6} at {m:x=-1}. In fact {m:2*3*(-1)=-6}.</li><li data-if="-9">You left out the term {m:3x^2}. At {m:x=-1} it is 3, so {m:3-6+q=-15}.</li></ul>
+      <ul class="wrong"><li data-if="-24">You used {m:2p x=+6} at {m:x=-1}. In fact {m:2*3*(-1)=-6}.</li><li data-if="-9">You left out the term {m:3x^2}. It has a value at {m:x=-1}, and that value belongs in the equation.</li></ul>
       <div class="solution">
         <p>{m:frac(dy, dx)=3x^2+2p x+q=3x^2+6x+q}. At {m:x=-1}, {m:3-6+q=-15}, so {m:q=-12}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=3x^2+6x+q} with {m:x=-1} put in</li><li><b>A1</b> for {m:q=-12}</li></ul>

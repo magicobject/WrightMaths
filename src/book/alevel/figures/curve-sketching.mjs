@@ -328,11 +328,11 @@ export const FIGURES = {
     const fn = (x) => x - 2 * Math.sin(x);
     const p = start(id, { xmin: -0.7, xmax: 7.2, ymin: -1.4, ymax: 7.6, height: 440 });
     curve(p, id, 'wavy', fn, { from: 0, to: 2 * Math.PI });
-    tag(p, id, 'eq', 'wavy', 5.6, fn(5.6), 'C');
+    tag(p, id, 'eq', 'wavy', 5.6, fn(5.6), 'E');
     return finish(p, {
       id,
-      title: 'The curve C, for x from 0 to 2 pi',
-      desc: 'A curve C for x from 0 to 2 pi. It starts at the origin, dips slightly below the x-axis, and then climbs with a gentle wave: it flattens for a moment, goes on climbing, flattens again near the upper right, and ends at a point on the right well above the x-axis.',
+      title: 'The curve E, for x from 0 to 2 pi',
+      desc: 'A curve E for x from 0 to 2 pi. It starts at the origin, dips to a low point slightly below the x-axis, climbs steeply, reaches a high point near the upper right, and then falls slightly to its end point.',
     });
   },
 };

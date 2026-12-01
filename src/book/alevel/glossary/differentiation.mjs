@@ -278,7 +278,7 @@ export const TERMS = [
     term: 'point of inflection',
     strand: 'al-differentiation',
     level: 'Y1',
-    def: 'A point where a curve changes from bending one way to bending the other: from convex to concave, or from concave to convex. In a stationary point of inflection the tangent is horizontal, such as at (1, 0) on y = (x - 1)^3.',
+    def: 'A point where a curve levels out for a moment and keeps going the same way, such as (1, 0) on y = (x - 1)^3. In Year 2 the full definition is that the curve changes from bending one way to bending the other: from convex to concave, or from concave to convex. At a stationary point of inflection the tangent is horizontal.',
     example: ['{m:y=(x-1)^3} has {m:frac(dy, dx)=3(x-1)^2}.', 'This is zero at {m:x=1}, and the gradient is positive on both sides. So {m:(1, 0)} is a stationary point of inflection: the tangent is horizontal, but the curve does not turn.'],
     watch: 'A gradient of 0 is not enough. {m:y=x^4} also has gradient 0 at {m:x=0}, but there the gradient changes from negative to positive, so it is a minimum. Check the sign of the gradient on both sides.',
     see: ['stationary-point', 'minimum-point', 'maximum-point', 'convex', 'concave', 'inflection-test', 'stationary-point-of-inflection'],
