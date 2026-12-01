@@ -65,3 +65,6 @@ The map: on the hub, plain cards are paper; a finished card is filled with its y
 | plain hub card: ink on paper; accent border on paper (lowest Y4) | 16.82; 5.38 | 16.59; 8.35 |
 | links in the panel and message: accent on tint (lowest Y4) | 4.61 | 7.19 |
 | Start again button: ink on paper, ink border | 16.82 | 16.59 |
+
+### Added with backlog 7a: put-in-order rows
+Row text and Up/Down buttons: ink on paper (16.82 light, 16.59 dark). Row border: accent on paper (lowest Y4: 5.38 light; dark 8.35). Position badge: paper on accent (same pairing as the question number, 5.38 to 7.36 light, 8.35 to 10.02 dark). Disabled Up/Down are shown by a dashed border as well as aria-disabled, not by colour.

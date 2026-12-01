@@ -116,3 +116,43 @@ test('the teachers page coverage tables list every mission once, each with its c
   assert.equal(new Set(rows).size, rows.length, 'a mission is listed twice');
   for (const m of missions) assert.ok(html.includes(m.covers.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')), `${m.id} covers wording`);
 });
+
+// Drag-or-buttons "put in order" questions (data-order, docs/ks2-authoring.md): the listed items are exactly the answer's
+// items, they do not start in the answer's order, and every wrong-answer message is a different arrangement of the same items.
+const orderQuestions = live.flatMap((m) => questionsOf(readFileSync(m.pageFile, 'utf8')).filter((q) => /^[^>]*\sdata-order[\s>]/.test(q)).map((q) => ({ id: m.id, q })));
+const itemsOf = (text) => text.split(',').map((s) => s.trim());
+const sameItems = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+
+test('at least two live missions use the put-in-order answer', () => {
+  assert.ok(new Set(orderQuestions.map((o) => o.id)).size >= 2);
+});
+
+for (const { id, q } of orderQuestions) {
+  const key = q.match(/data-answers="([^"]+)"/)[1].split(';')[0].trim();
+  test(`${id}: order question "${key}" lists the answer's items, shuffled, with distinct wrong arrangements`, () => {
+    assert.match(q, /data-mode="exact"/);
+    assert.match(q, /data-ends="[a-z]+\|[a-z]+"/);
+    const listed = [...q.split('<ul class="order-items">')[1].split('</ul>')[0].matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]);
+    assert.ok(listed.length >= 3 && listed.length <= 6, `${listed.length} items`);
+    assert.ok(sameItems(listed, itemsOf(key)), 'items differ from the answer');
+    assert.notDeepEqual(listed, itemsOf(key), 'the items start already in order');
+    const wrongs = [...q.matchAll(/data-if="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(wrongs.length >= 2, 'needs at least two wrong-answer messages');
+    assert.equal(new Set(wrongs).size, wrongs.length);
+    for (const w of wrongs) assert.ok(sameItems(itemsOf(w), itemsOf(key)) && w !== key, `wrong arrangement "${w}"`);
+    for (const alt of q.match(/data-answers="([^"]+)"/)[1].split(';')) assert.ok(sameItems(itemsOf(alt.trim()).map(Number), itemsOf(key).map(Number)), `alternative "${alt}"`);
+  });
+}
+
+// What the order tool types into the answer box, run through the real checker: the key (and its alternatives) are right, the
+// starting order and every written slip are wrong.
+const { matches } = await import('../public/js/book-answer.mjs');
+for (const { id, q } of orderQuestions) {
+  const keys = q.match(/data-answers="([^"]+)"/)[1].split(';').map((k) => k.trim());
+  test(`${id}: order question "${keys[0]}" is checked as intended`, () => {
+    for (const key of keys) assert.ok(matches(key, keys, 'exact'), `key ${key}`);
+    const start = [...q.split('<ul class="order-items">')[1].split('</ul>')[0].matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]).join(', ');
+    assert.ok(!matches(start, keys, 'exact'), `the starting order ${start} must be wrong`);
+    for (const [, slip] of q.matchAll(/data-if="([^"]+)"/g)) assert.ok(!matches(slip, keys, 'exact'), `slip ${slip} must be wrong`);
+  });
+}

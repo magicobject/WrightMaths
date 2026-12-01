@@ -588,3 +588,141 @@ test('stickers shown on the hub and on a finished mission: no third-party reques
   expect(await page.locator('.ks2-reset').evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   expect(foreign).toEqual([]);
 });
+
+// ---------- backlog 7a: the put-in-order answer (drag, buttons or keyboard) ----------
+const ORDER_PAGE = '/courses/ks2/y3-compare-order.html';
+const SMALLEST_FIRST = '.q[data-answers="83, 308, 380, 803"]';
+const GREATEST_FIRST = '.q[data-answers="612, 261, 216, 126"]';
+type Pg = import('@playwright/test').Page;
+const orderOf = (page: Pg, selector: string) => page.locator(`${selector} .ord-grab`).allTextContents();
+
+async function dragRow(page: Pg, selector: string, value: string, target: number) {
+  const rows = page.locator(`${selector} .ord-item`);
+  const grab = page.locator(`${selector} .ord-grab`, { hasText: new RegExp(`^${value}$`) });
+  const from = (await grab.boundingBox())!;
+  const dest = (await rows.nth(target).boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  // Aim at the far edge of the target row so the pointer ends past the middle of the rows it must cross.
+  const y = from.y > dest.y ? dest.y + 2 : dest.y + dest.height - 2;
+  await page.mouse.move(from.x + 20, from.y + from.height / 2 + (y > from.y ? 12 : -12), { steps: 4 });
+  await page.mouse.move(from.x + 20, y, { steps: 8 });
+  await page.mouse.up();
+}
+
+test('order answer: drag with the pointer, then Check; right answers lock it', async ({ page }) => {
+  await page.goto(ORDER_PAGE);
+  const q = page.locator(SMALLEST_FIRST);
+  await q.scrollIntoViewIfNeeded();
+  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['803', '380', '308', '83']);
+  await dragRow(page, SMALLEST_FIRST, '83', 0);
+  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['83', '803', '380', '308']);
+  await expect(q.locator('.manip-say')).toContainText('83 moved to position 1 of 4. The order is now 83, 803, 380 and 308.');
+  await dragRow(page, SMALLEST_FIRST, '803', 3);
+  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['83', '380', '308', '803']);
+  // A wrong arrangement is a normal wrong answer, with its own message from the page.
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q.locator('.q-feedback')).toContainText('308 has 0 tens and 380 has 8 tens');
+  await expect(q).not.toHaveClass(/q-correct/);
+  await dragRow(page, SMALLEST_FIRST, '308', 1);
+  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['83', '308', '380', '803']);
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q).toHaveClass(/q-correct/);
+  await expect(q.locator('.ord-grab').first()).toBeDisabled();
+  await expect(q.locator('.solution')).toHaveClass(/open/);
+});
+
+test('order answer: with the keyboard alone (arrow keys and the Up and Down buttons), said in words', async ({ page }) => {
+  await page.goto(ORDER_PAGE);
+  const q = page.locator(GREATEST_FIRST);
+  await q.scrollIntoViewIfNeeded();
+  const say = q.locator('.manip-say');
+  await expect(say).toHaveAttribute('aria-live', 'polite');
+  expect(await orderOf(page, GREATEST_FIRST)).toEqual(['126', '612', '216', '261']);
+  // Tab reaches the first number; its name says where it is and what to do.
+  await page.locator(`${GREATEST_FIRST} .ord-grab`).first().focus();
+  await expect(page.locator(`${GREATEST_FIRST} .ord-grab`).first()).toHaveAttribute('aria-label', '126, position 1 of 4, greatest');
+  await page.keyboard.press('End');
+  await expect(say).toHaveText('126 moved to position 4 of 4. The order is now 612, 216, 261 and 126.');
+  await expect(page.locator(`${GREATEST_FIRST} .ord-grab`).last()).toBeFocused(); // focus follows the moved number
+  await page.keyboard.press('ArrowUp'); // 126 above 261
+  expect(await orderOf(page, GREATEST_FIRST)).toEqual(['612', '216', '126', '261']);
+  // Tab to the Up button of 261 (the last row's Up) and press Enter; then Space on a Down button.
+  await page.locator(`${GREATEST_FIRST} .ord-item`).last().locator('.ord-up').focus();
+  await page.keyboard.press('Enter');
+  expect(await orderOf(page, GREATEST_FIRST)).toEqual(['612', '216', '261', '126']);
+  await expect(say).toContainText('261 moved to position 3 of 4');
+  await page.locator(`${GREATEST_FIRST} .ord-item`).nth(1).locator('.ord-down').focus();
+  await page.keyboard.press('Space');
+  expect(await orderOf(page, GREATEST_FIRST)).toEqual(['612', '261', '216', '126']);
+  // At an end, a move does nothing but says so.
+  await page.locator(`${GREATEST_FIRST} .ord-item`).first().locator('.ord-up').focus();
+  await expect(page.locator(`${GREATEST_FIRST} .ord-item`).first().locator('.ord-up')).toHaveAttribute('aria-disabled', 'true');
+  await page.keyboard.press('Enter');
+  expect(await orderOf(page, GREATEST_FIRST)).toEqual(['612', '261', '216', '126']);
+  // Check by keyboard.
+  await q.getByRole('button', { name: 'Check' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(q).toHaveClass(/q-correct/);
+});
+
+test('order answer: a slip written on the page gets its own message, any other mistake the usual nudge, and the clues still work', async ({ page }) => {
+  await page.goto(ORDER_PAGE);
+  const q = page.locator(GREATEST_FIRST);
+  await q.scrollIntoViewIfNeeded();
+  // Smallest first is the slip "126, 216, 261, 612": press the buttons until the column reads that.
+  const press = async (value: string, direction: 'up' | 'down', times: number) => {
+    for (let i = 0; i < times; i += 1) await q.locator('.ord-item', { has: page.locator('.ord-grab', { hasText: new RegExp(`^${value}$`) }) }).locator(`.ord-${direction}`).click({ timeout: 4000 });
+  };
+  await press('612', 'down', 2); // 126, 216, 261, 612
+  expect(await orderOf(page, GREATEST_FIRST)).toEqual(['126', '216', '261', '612']);
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q.locator('.q-feedback')).toContainText('That list goes from smallest to greatest. We want greatest first.');
+  await press('126', 'down', 3); // 216, 261, 612, 126
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q.locator('.q-feedback')).toContainText(/Not this one yet|Not yet|clue/);
+  await q.getByRole('button', { name: 'Give me a clue' }).click();
+  await expect(q.locator('.rungs li').first()).toContainText('Greatest first');
+});
+
+test('order answer: 44px targets on a phone, no sideways scroll, no third-party requests, axe light, dark and 320px', async ({ page }) => {
+  const foreign: string[] = [];
+  page.on('request', (r) => { if (!r.url().startsWith('http://localhost') && !r.url().startsWith('data:')) foreign.push(r.url()); });
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(ORDER_PAGE);
+  await page.locator(SMALLEST_FIRST).scrollIntoViewIfNeeded();
+  for (const control of await page.locator(`${SMALLEST_FIRST} .ord-grab, ${SMALLEST_FIRST} .ord-up, ${SMALLEST_FIRST} .ord-down`).all()) {
+    const box = (await control.boundingBox())!;
+    expect(box.height, await control.innerText()).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expect(page.locator(`${SMALLEST_FIRST} .q-input`)).toBeHidden();
+  expect(await axe(page)).toEqual([]);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await axe(page)).toEqual([]);
+  expect(foreign).toEqual([]);
+});
+
+test('order answer: without the KS2 script the list is shown and the typed answer box still works', async ({ page }) => {
+  await page.route('**/js/ks2.mjs*', (route) => route.abort());
+  await page.goto(ORDER_PAGE);
+  const q = page.locator(SMALLEST_FIRST);
+  await expect(q.locator('.ord-list')).toHaveCount(0);
+  await expect(q.locator('ul.order-items')).toBeVisible();
+  await expect(q.locator('.q-input')).toBeVisible();
+  await q.locator('.q-input').fill('83, 308, 380, 803');
+  await q.getByRole('button', { name: 'Check' }).click();
+  await expect(q).toHaveClass(/q-correct/);
+});
+
+test('order answer: touch (tap the Up and Down buttons) works on a tablet-sized screen', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 768, height: 1024 }, baseURL });
+  const page = await context.newPage();
+  await page.goto(ORDER_PAGE);
+  const q = page.locator(SMALLEST_FIRST);
+  await q.scrollIntoViewIfNeeded();
+  await q.locator('.ord-item').last().locator('.ord-up').tap();
+  expect(await orderOf(page, SMALLEST_FIRST)).toEqual(['803', '380', '83', '308']);
+  await context.close();
+});

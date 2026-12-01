@@ -351,3 +351,29 @@ body:has(main.ks2) .to-top { bottom: 14px; }
   0% { transform: translateY(0) rotate(0deg); opacity: 1; }
   100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
 }
+
+/* ---- Backlog 7a: the "put these in order" answer (ks2-order.mjs). Ink on paper rows with an accent border (16.82 / 16.59 and
+   accent on paper 4.6+ as a UI component, docs/ks2-design.md); the position badge is paper on accent, as .qnum is. ---- */
+.ks2 .ord-list { list-style: none; margin: .5rem 0 1rem; padding: 0; display: grid; gap: .5rem; max-width: 30rem; }
+.ks2 .ord-item { display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem; background: var(--ks2-paper); color: var(--ks2-ink);
+  border: 3px solid var(--acc); border-radius: .9rem; position: relative; }
+.ks2 .ord-pos { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--acc); color: var(--ks2-paper); }
+.ks2 .ord-grab { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: .25rem .6rem; font: inherit; font-size: 1.4rem; font-weight: 800; text-align: left;
+  color: var(--ks2-ink); background: transparent; border: 0; border-radius: .6rem; cursor: grab; touch-action: none; overflow-wrap: anywhere; }
+.ks2 .ord-grab:focus-visible, .ks2 .ord-up:focus-visible, .ks2 .ord-down:focus-visible { outline: 4px solid var(--ks2-ink); outline-offset: 2px; }
+.ks2 .ord-end { font-size: .95rem; font-weight: 700; }
+.ks2 .ord-up, .ks2 .ord-down { flex: none; min-width: 44px; padding: .25rem .5rem; }
+.ks2 .ord-up[aria-disabled="true"], .ks2 .ord-down[aria-disabled="true"] { border-style: dashed; cursor: default; }
+.ks2 .ord-item.is-dragging { z-index: 5; background: var(--tint); box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .5); cursor: grabbing; }
+.ks2 .ord-item.is-dragging .ord-grab { cursor: grabbing; }
+.ks2 .q-order-ready .q-form .q-input { display: none; }
+.ks2 .ord-locked .ord-item { border-style: double; }
+@media (max-width: 480px) {
+  /* Narrow screens: the number and its position on one line, the Up and Down buttons on a second line under it. */
+  .ks2 .ord-item { flex-wrap: wrap; gap: .3rem .5rem; padding: .3rem .4rem; }
+  .ks2 .ord-grab { flex: 1 1 calc(100% - 3rem); }
+  .ks2 .ord-end { display: none; }
+  .ks2 .ord-up, .ks2 .ord-down { margin-left: 0; }
+  .ks2 .ord-up { margin-left: 2.5rem; }
+}
+.ks2 .q-order-ready .q-form .sym-row { display: none; }
