@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Rearrange a formula to get the letter you want",
   needs: ["y8-equations-both-sides","y7-formulae"],
   leadsTo: ["rearranging-formulae"],
-  words: [],
+  words: ["subject"],
+  flip: "Changing the subject undoes the steps in a formula: from y = 4x + 3 you get x = (y - 3)/4. Backwards, you rebuild the original: from x = (y - 5)/2 you multiply by 2 and add 5 to get y = 2x + 5.",
 };

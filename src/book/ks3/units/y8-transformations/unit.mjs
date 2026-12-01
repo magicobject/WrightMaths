@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Move a shape on a grid and describe exactly how",
   needs: ["y7-coordinates","y7-symmetry"],
   leadsTo: ["transformations"],
-  words: [],
+  words: ["translation","reflection","rotation","invariant-point","mirror-line","coordinates"],
+  flip: "Start with a point and its image and find the transformation: if (3, 8) lands on (3, 2) the mirror line is y = 5, halfway between them.",
 };

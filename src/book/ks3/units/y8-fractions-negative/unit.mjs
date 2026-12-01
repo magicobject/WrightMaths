@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Do all four operations when the numbers go below zero",
   needs: ["y7-fractions-calc","y7-negatives-calc"],
   leadsTo: ["fractions","negative-numbers"],
-  words: [],
+  words: ["mixed-number","improper-fraction","reciprocal","negative-number"],
+  flip: "Start with the answer and find the missing number: if a number plus 3 tenths gives 1 tenth, take 3 tenths away from 1 tenth, which gives minus 2 tenths.",
 };

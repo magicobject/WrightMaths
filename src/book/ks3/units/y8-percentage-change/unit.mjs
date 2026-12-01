@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Find the new price after a rise, or the change as a percentage",
   needs: ["y7-percent-of"],
   leadsTo: ["percentages"],
-  words: [],
+  words: ["percent","multiplier","percentage-change"],
+  flip: "Start with the new amount and find the original: if a price is 55 pounds after a 10% rise, divide by 1.1 to get back to 50 pounds.",
 };

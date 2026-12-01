@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Interest, tax, discounts and best buys",
   needs: ["y8-percentage-change"],
   leadsTo: ["percentages","percentage-change"],
-  words: [],
+  words: ["simple-interest","vat","profit-and-loss","multiplier"],
+  flip: "Start with the interest and find the rate: if 300 pounds earns 30 pounds in 2 years, that is 15 pounds a year, and 15 out of 300 is 5%.",
 };

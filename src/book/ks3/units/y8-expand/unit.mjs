@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Expand and factorise with one bracket",
   needs: ["y7-simplify","y7-negatives-calc"],
   leadsTo: ["algebra-basics"],
-  words: [],
+  words: ["expand","like-terms","factorise","common-factor"],
+  flip: "Expanding multiplies a bracket out. Backwards, factorising puts the common factor outside again: 5x + 20 is 5(x + 4), and expanding 5(x + 4) gets back to 5x + 20.",
 };

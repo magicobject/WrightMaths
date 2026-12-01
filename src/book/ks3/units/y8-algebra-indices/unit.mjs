@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Multiply and divide powers of letters",
   needs: ["y8-powers-indices","y7-simplify"],
   leadsTo: ["indices","algebra-basics"],
-  words: [],
+  words: ["power","coefficient","like-terms"],
+  flip: "Multiplying powers adds the indices: x^3 * x^2 = x^5. Backwards, you are given the product and find the missing power: if x^? * x^4 = x^9, the missing power is 5.",
 };

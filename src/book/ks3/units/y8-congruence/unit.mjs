@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "When two triangles are exactly the same",
   needs: ["y7-triangles-quads","y7-constructions"],
   leadsTo: ["similarity"],
-  words: [],
+  words: ["congruent","isosceles-triangle","right-angled-triangle"],
+  flip: "Start with equal parts and decide about the triangles: if two angles and the side between them are equal, the triangles are congruent by ASA.",
 };

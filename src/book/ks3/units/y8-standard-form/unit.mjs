@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Write very big and very small numbers neatly",
   needs: ["y8-powers-indices","y7-place-value-decimals"],
   leadsTo: ["indices"],
-  words: [],
+  words: ["standard-form","power","laws-of-indices"],
+  flip: "Start with the standard form and find the ordinary number: 8.7 times 10 to the power 4 means moving the point four places to the right, which gives 87,000.",
 };

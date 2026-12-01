@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Turn a problem into an equation, then solve it",
   needs: ["y8-equations-both-sides"],
   leadsTo: ["solving-equations"],
-  words: [],
+  words: ["equation"],
+  flip: "Forming an equation turns words into algebra, and solving it finds the number. Backwards, you start with the number and write the problem: start with 5, multiply by 3 and subtract 2 to get 13, so 3x - 2 = 13.",
 };

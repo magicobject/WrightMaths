@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Multiply (x + 2)(x + 3) with a grid",
   needs: ["y8-expand","y8-algebra-indices"],
   leadsTo: ["quadratic-equations"],
-  words: [],
+  words: ["binomial","expand","like-terms"],
+  flip: "Expanding multiplies two brackets into one expression: (x + 1)(x + 7) = x^2 + 8x + 7. Backwards, you find the two numbers that multiply to the last term and add to the middle term: x^2 + 9x + 14 came from (x + 2)(x + 7).",
 };
