@@ -168,7 +168,7 @@ const CASES: Case[] = [
   // ----- warm-up and recap -----
   anti('Find int() frac(8, x) dx', (x) => 8 / x, [0.5, 1.4, 2.6], [S('8ln(x)', (x) => 8 * ln(x), /left out \+ c/, { noC: true }), S('(1/8)ln(x)+c', (x) => ln(x) / 8, /divided by 8/)]),
   anti('Find int() frac(1, 3x-1) dx', (x) => 1 / (3 * x - 1), [0.6, 1.4, 2.5], [S('ln(3x-1)+c', (x) => ln(3 * x - 1), /did not divide by a/), S('3ln(3x-1)+c', (x) => 3 * ln(3 * x - 1), /multiplied by a/)]),
-  lst('Write frac(5x+7, (x+1)(x+2))', [2, 3], [N('2,-3', [2, -3], /lost a minus sign when you found B/)]),
+  lst('Write frac(5x+7, (x+1)(x+2))', [2, 3], [N('A=2,B=-3', [2, -3], /lost a minus sign when you found B/)]),
   num('Write 3 ln 2+ln 5 as a single logarithm', ln(40), [N('ln13', ln(13), /added the numbers inside/), N('ln30', ln(30), /wrote 3 ln 2 as ln 6/)]),
   anti('Find int() 6x^(-2) dx', (x) => 6 / (x * x), [0.5, 1.4, 2.6], [S('6/x+c', (x) => 6 / x, /lost the minus sign/), S('-6/x', (x) => -6 / x, /left out \+ c/, { noC: true })]),
   // ----- lesson 1 -----
@@ -211,12 +211,12 @@ const CASES: Case[] = [
   anti('Find int() frac(2x+1, x^2+x-6) dx', (x) => (2 * x + 1) / (x * x + x - 6), [2.5, 3.4, 6], [S('2ln(x^2+x-6)+c', (x) => 2 * ln(x * x + x - 6), /used the 2 from the top/), S('ln(x^2+x-6)', (x) => ln(x * x + x - 6), /left out \+ c/, { noC: true })]),
   num('Find the exact value of int(0, 2) frac(5x+2, (x+1)^2) dx', I((x) => (5 * x + 2) / (x + 1) ** 2, 0, 2), [N('5ln3+2', 5 * ln(3) + 2, /integrated/)]),
   // ----- exam style -----
-  lst('Find the numbers A and B such that frac(3x+7, (x+1)(x+3))', [2, 1], [N('2,-1', [2, -1], /lost a minus sign when you found B/)]),
+  lst('Find the numbers A and B such that frac(3x+7, (x+1)(x+3))', [2, 1], [N('A=2,B=-1', [2, -1], /lost a minus sign when you found B/)]),
   num('The area of the region R in part (a) is ln k', Math.exp(I((x) => (3 * x + 7) / ((x + 1) * (x + 3)), 1, 3)), [N('96', 96, /put in only the upper limit/), N('1.792', ln(6), /value of the area, ln 6/)]),
   num('Find the gradient of the curve C in part (a)', D((x) => (3 * x + 7) / ((x + 1) * (x + 3)), 1), [N('9/16', 9 / 16, /lost the minus sign/), N('-1/2', -0.5, /left out the second piece/)]),
   lst('Find the numbers A, B and C such that', [3, -2, 4], [N('3,-2,-4', [3, -2, -4], /lost a minus sign when you found C/), N('3,-3,4', [3, -3, 4], /took the x\^2 terms on the left as 0/)]),
   num('Find the exact area of the region R in part (a). Give your answer in the form', I((x) => (x * x + 8 * x + 3) / (x * (x + 1) ** 2), 1, 3), [N('3ln3-4ln2-1', 3 * ln(3) - 4 * ln(2) - 1, /put in only the upper limit/), N('3ln3-2ln2-1', 3 * ln(3) - 2 * ln(2) - 1, /subtracted the wrong way round/)]),
-  lst('Find the numbers A and B such that frac(3, (x+1)(x+4))', [1, -1], [N('3,-3', [3, -3], /left out the division by the other bracket/)]),
+  lst('Find the numbers A and B such that frac(3, (x+1)(x+4))', [1, -1], [N('A=3,B=-3', [3, -3], /left out the division by the other bracket/)]),
   num('Given that int(0, k) frac(3, (x+1)(x+4)) dx=ln 2', 2, [N('-7', -7, /put in only the upper limit/)]),
 ];
 
@@ -730,7 +730,7 @@ test('the answer checker accepts the usual typings', async () => {
   ok('Find the exact value of int(1, 4) frac(6, 2x+1) dx', ['3ln3', '3 ln 3', '3ln(3)'], ['6ln3', '3ln6', 'ln27', '3.3', '3ln 9']);
   ok('Given that int(2, 4) frac(6, (x-1)(x+2)) dx=ln k', ['4', 'k=4', '4.0'], ['2', '1.386', 'ln4', '-4']);
   ok('Given that int(0, k) frac(6, 2x+1) dx=3 ln 7', ['3', 'k=3'], ['7', '3.5', '-3']);
-  ok('Find the numbers A and B such that frac(3x+7, (x+1)(x+3))', ['2,1', '2, 1', 'A=2,B=1', 'A=2, B=1', '2 and 1', '(2,1)'], ['2,-1', '2', '2,1,1']);
+  ok('Find the numbers A and B such that frac(3x+7, (x+1)(x+3))', ['A=2,B=1', 'A=2, B=1', '(2,1)'], ['1,2', 'A=1,B=2', 'A=2,B=-1', '2', '2,1,1']);
   ok('Find the numbers A, B and C such that', ['3,-2,4', '3, -2, 4', 'A=3,B=-2,C=4', '(3,-2,4)'], ['3,2,4', '3,-2,-4', '4,-2,3', '3,-2']);
   ok('Find the exact area of the region R in part (a). Give your answer in the form', ['3ln3-2ln2+1', '1+3ln3-2ln2', '3ln(3)-2ln(2)+1', '-2ln2+3ln3+1', '3 ln 3 - 2 ln 2 + 1'], ['3ln3-2ln2-1', '3ln3-4ln2-1', '3ln3+2ln2+1', '3ln3-2ln2', '3ln2-2ln3+1']);
   ok('Given that int() f(x) dx=ln(x+3)+4 ln(x-2)+c', ['(5x+10)/((x+3)(x-2))', '5(x+2)/((x-2)(x+3))', '(5x+10)/(x^2+x-6)', '(10+5x)/((x+3)(x-2))'], ['5/((x+3)(x-2))', '(2x+1)/((x+3)(x-2))', '(5x+10)/(x+3)(x-2)', '5x+10/((x+3)(x-2))']);
@@ -1158,4 +1158,14 @@ test('at 320px every figure label is at least 12px tall and 2px clear of every o
     });
     expect(outside).toEqual([]);
   }
+});
+
+test('a question for labelled A and B accepts only the labelled or bracketed list, so the order is checked', async () => {
+  const { matches } = await import('../public/js/book-answer.mjs');
+  const asking = typedQs().filter((q) => /Type A and B in that order/.test(q.plain));
+  expect(asking.length).toBe(3);
+  for (const q of asking) for (const k of [...q.answers, ...q.wrongs.flatMap((w) => w.values)]) expect(k, q.plain.slice(0, 40)).toMatch(/^(A=|\()/);
+  const first = asking[0];
+  for (const bad of ['3,2', 'A=3,B=2', '3 and 2']) expect(matches(bad, first.answers, first.mode), bad).toBe(false);
+  for (const good of ['A=2, B=3', 'A=2,B=3', '(2,3)']) expect(matches(good, first.answers, first.mode), good).toBe(true);
 });
