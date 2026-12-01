@@ -358,6 +358,7 @@ export const TERMS = [
     see: ['general-solution', 'particular-solution', 'constant-of-integration'],
   },
   // ---------- Year 2: integrating standard functions ----------
+  // ---------- integration by parts ----------
   {
     id: 'choosing-u-and-dv',
     term: 'choosing u and dv by dx',
