@@ -59,6 +59,7 @@ test('every glossary term is unique, and every mission word is in the glossary',
 // Rules for every live mission page (docs/ks2-plan.md section 3). Data checks here, not in a browser.
 const live = missions.filter((m) => m.status === 'live');
 const { readFileSync } = await import('node:fs');
+const answerInClueAllowed = JSON.parse(readFileSync(new URL('./ks2-answer-in-clue-allowed.json', import.meta.url), 'utf8'));
 const questionsOf = (html) => html.split('<div class="q"').slice(1).map((chunk) => chunk.split(/<div class="q"|<\/section>/)[0]);
 const strip = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
 
@@ -104,20 +105,26 @@ for (const m of live) {
   });
 
   // A screen reader reads a figure's title and description, and a child opens the clues: neither may say the answer
-  // (docs/ks2-plan.md, same rule as KS3). A key is matched as a whole token, so 6 is not found inside 16 or 0.6.
+  // (docs/ks2-authoring.md, same rule as KS3). A key is matched as a whole token, so 6 is not found inside 16 or 0.6.
+  // A match that is not the answer in that role (a clock number, a given value) goes in ks2-answer-in-clue-allowed.json,
+  // with the mission, the answer, where it is, a snippet of that exact clue or description, and why.
   test(`${m.id}: no clue and no figure title or description gives the answer away`, () => {
     const squash = (s) => strip(s).toLowerCase().replace(/\s+/g, '');
     const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const tokenIn = (key, text) => new RegExp(`(?<![0-9.])${escapeRe(squash(key))}(?![0-9]|\\.[0-9])`).test(squash(text));
+    const isAllowed = (answer, where, text) => answerInClueAllowed.some((a) => a.mission === m.id && a.answer === answer && a.where === where && squash(text).includes(squash(a.contains)));
+    const giveaways = [];
     qs.filter((q) => !q.includes('data-type="mc"') && !/^[^>]*\sdata-order[\s>]/.test(q)).forEach((q) => {
       const keys = (q.match(/data-answers="([^"]+)"/)?.[1] ?? '').split(';').map((k) => k.trim()).filter(Boolean);
-      const clues = q.match(/<ol class="ladder">[\s\S]*?<\/ol>/)?.[0] ?? '';
-      const picture = (q.match(/<(?:title|desc)[^>]*>[\s\S]*?<\/(?:title|desc)>/g) ?? []).join(' ');
+      const clues = [...(q.match(/<ol class="ladder">[\s\S]*?<\/ol>/)?.[0] ?? '').matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((c) => ['clue', c[1]]);
+      const pictureParts = (q.match(/<(?:title|desc)[^>]*>[\s\S]*?<\/(?:title|desc)>/g) ?? []).map((p) => ['figure', p]);
       for (const key of keys) {
-        assert.ok(!tokenIn(key, clues), `a clue contains the answer ${key}: ${strip(clues).slice(0, 80)}`);
-        assert.ok(!tokenIn(key, picture), `a figure title or description contains the answer ${key}: ${strip(picture).slice(0, 80)}`);
+        for (const [where, text] of [...clues, ...pictureParts]) {
+          if (tokenIn(key, text) && !isAllowed(key, where, text)) giveaways.push(`${where} contains the answer ${key}: ${strip(text).trim()}`);
+        }
       }
     });
+    assert.deepEqual(giveaways, []);
   });
 
   test(`${m.id}: no "just", "simply", "easy" or "obviously"`, () => {
