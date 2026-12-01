@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Share and scale amounts in recipes, plans and prices",
   needs: ["y7-ratio-intro","y7-fractions-calc"],
   leadsTo: ["ratio"],
-  words: [],
+  words: ["ratio","equivalent-ratio","unitary-method","proportion"],
+  flip: "Going forwards, a multiplier scales every part of a ratio or recipe up or down. Backwards, you are given the result and find the multiplier by dividing, then use it to find the starting amount, the number of portions, or the missing part.",
 };

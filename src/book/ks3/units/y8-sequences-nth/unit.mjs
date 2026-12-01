@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Write a rule that jumps straight to the 100th term",
   needs: ["y7-sequences","y7-solve-linear"],
   leadsTo: ["sequences"],
-  words: [],
+  words: ["arithmetic-sequence","common-difference","nth-term","position-to-term-rule"],
+  flip: "Going forwards, the nth term gives any term. Backwards, you are told some terms and work out the rule: the gap between neighbouring terms is the number in front of n, and the first term fixes the number added or taken away.",
 };

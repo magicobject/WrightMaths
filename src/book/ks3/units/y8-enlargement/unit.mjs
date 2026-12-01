@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Make a shape bigger without changing its form",
   needs: ["y8-transformations","y8-ratio-proportion","y7-scale"],
   leadsTo: ["similarity","transformations"],
-  words: [],
+  words: ["enlargement","scale-factor","similar-shapes","area"],
+  flip: "Start with the big shape and find the small one: if a side of 30 cm is an enlargement by scale factor 5, the original side is 30 divided by 5, which is 6 cm.",
 };

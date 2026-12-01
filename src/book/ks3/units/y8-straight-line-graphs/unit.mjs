@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Turn an equation into a table, then into a line",
   needs: ["y7-coordinates","y7-solve-linear","y7-formulae"],
   leadsTo: ["coordinates-graphs"],
-  words: [],
+  words: ["linear-function","coordinates","formula"],
+  flip: "Going forwards, an equation gives a table of points and then a line. Backwards, you are given points on a line and work out the equation: how much y goes up for each step in x, and the value of y when x is 0.",
 };

@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Grouped data, frequency polygons and estimating the mean",
   needs: ["y7-data-charts","y7-averages"],
   leadsTo: ["averages","histograms-cumulative-frequency"],
-  words: [],
+  words: ["discrete-data","continuous-data","class-interval","grouped-frequency-table","modal-class","frequency-polygon","frequency","mean"],
+  flip: "Start with the mean and work back to the total: if the mean of 8 values is 6.5, the total of all the values is 6.5 times 8, which is 52.",
 };

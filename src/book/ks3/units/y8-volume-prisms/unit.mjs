@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "How much a prism holds, and how much wrapping it needs",
   needs: ["y8-3d-shapes","y8-area-circles","y8-area-volume-units"],
   leadsTo: ["area-perimeter"],
-  words: [],
+  words: ["volume","cuboid","prism","cross-section","cylinder","surface-area","cubic-centimetre"],
+  flip: "Start with the volume and find a length: if a box has volume 126 cm cubed and a base of 14 cm squared, its height is 126 divided by 14, which is 9 cm.",
 };

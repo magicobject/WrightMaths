@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "The rules for multiplying and dividing powers",
   needs: ["y7-powers-roots","y7-prime-factors"],
   leadsTo: ["indices"],
-  words: [],
+  words: ["power","laws-of-indices","prime-factorisation"],
+  flip: "Start with the answer and find what was multiplied: if 3 to the power 10 came from 3 squared times another power of 3, the missing index is 10 minus 2, which is 8.",
 };

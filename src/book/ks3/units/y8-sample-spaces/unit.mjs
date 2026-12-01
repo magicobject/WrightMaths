@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "List every outcome to work out probabilities",
   needs: ["y7-probability-intro","y7-fractions-calc"],
   leadsTo: ["probability-basics"],
-  words: [],
+  words: ["sample-space","outcome","probability","equally-likely","mutually-exclusive"],
+  flip: "Start with the probability and work back to the outcomes: if the probability of red is 3/10 and the bag holds 20 counters, then 6 of the counters are red.",
 };

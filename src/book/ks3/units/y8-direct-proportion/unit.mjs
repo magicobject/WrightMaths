@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "When one quantity doubles, so does the other",
   needs: ["y8-ratio-proportion","y8-straight-line-graphs"],
   leadsTo: ["direct-inverse-proportion"],
-  words: [],
+  words: ["direct-proportion","constant-of-proportionality","equivalent-ratio"],
+  flip: "Going forwards, k and an x-value give y. Backwards, you know y and find x by dividing by k, or you know one pair and find k first: divide y by x, then use k to move in either direction.",
 };

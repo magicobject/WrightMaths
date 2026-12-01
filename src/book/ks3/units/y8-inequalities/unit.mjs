@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Show a range of values on a number line",
   needs: ["y8-equations-both-sides","y7-place-value-decimals"],
   leadsTo: ["inequalities"],
-  words: [],
+  words: ["inequality","integer"],
+  flip: "An inequality tells you which numbers are allowed. Backwards, you start with the allowed numbers and write the inequality: the integers 4, 5, 6 and 7 are exactly those that satisfy 4 <= x < 8.",
 };
