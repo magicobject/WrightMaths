@@ -34,6 +34,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exi
 const files = (process.env.MW_CHANGED_FILES ?? '').split('\n').map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
 const sh = (cmd) => {
   console.log(`> ${cmd}`);
+  if (cmd === 'node scripts/build.mjs') process.env.WM_ALREADY_BUILT = '1'; // the Playwright server then skips its own build
   const r = spawnSync(cmd, { shell: true, stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);
 };

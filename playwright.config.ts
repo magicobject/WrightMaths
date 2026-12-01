@@ -6,6 +6,12 @@ import { defineConfig, devices } from '@playwright/test';
 const folderPort = 4200 + ([...__dirname].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 700);
 const PORT = Number(process.env.WM_TEST_PORT ?? folderPort);
 
+// Build once per run: `npm test` (npm_lifecycle_event "test") and `test:changed` (WM_ALREADY_BUILT) build before the
+// unit tests, which read the built pages, so the server must not build a second time. Run on its own
+// (`npx playwright test`), the server still builds first.
+const hasJustBuilt = process.env.npm_lifecycle_event === 'test' || process.env.WM_ALREADY_BUILT === '1';
+const serverCommand = 'node node_modules/tsx/dist/cli.mjs test/support/static-server.ts';
+
 export default defineConfig({
   testDir: './test',
   // The book has grown to over a hundred pages, and a few checks visit all of them: allow for a busy machine.
@@ -25,7 +31,7 @@ export default defineConfig({
   webServer: {
     // Run tsx directly: `npx tsx` can spend a minute resolving the package (for example in a git worktree whose node_modules is a link),
     // which is longer than this server's start-up allowance below.
-    command: 'node scripts/build.mjs && node node_modules/tsx/dist/cli.mjs test/support/static-server.ts',
+    command: hasJustBuilt ? serverCommand : `node scripts/build.mjs && ${serverCommand}`,
     env: { PORT: String(PORT) },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,

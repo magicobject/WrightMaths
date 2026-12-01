@@ -448,11 +448,12 @@ test('every summary on a phone is a 44px target, and grown-ups wording is plain'
 
 test('a wrong multiple-choice option is readable in dark mode and its label sits on its own line', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/courses/ks2/y6-equations.html');
   const q = page.locator('.q[data-type="mc"]').first();
-  const options = q.locator('.mc-option');
-  for (let i = 0; i < (await options.count()); i += 1) {
-    await options.nth(i).click();
+  // The options are shuffled, and a right answer locks the question (aria-disabled, which Playwright waits on), so
+  // click the first option and, if it was the right one, reload for a fresh shuffle until a wrong one is clicked.
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    await page.goto('/courses/ks2/y6-equations.html');
+    await q.locator('.mc-option').first().click();
     if (await q.locator('.mc-option.is-wrong').count()) break;
   }
   const wrong = q.locator('.mc-option.is-wrong');
