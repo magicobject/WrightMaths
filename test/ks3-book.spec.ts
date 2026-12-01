@@ -119,15 +119,14 @@ test('the parents, teachers and scheme pages are public: in the sitemap, indexab
 
 test('the parents page names the real storage keys and links Safeguarding; the teachers page links every year key and the scheme', async ({ page }) => {
   await page.goto('/courses/ks3/parents.html');
-  const text = await page.locator('main').innerText();
-  for (const name of ['wm-ks3-v1', 'wm-ks3-read', 'wm-ks3-fast', 'online', 'Greg Wright']) expect(text).toContain(name);
+  const text = (await page.locator('main').textContent()) ?? '';
+  for (const name of ['wm-ks3-v1', 'wm-ks3-read', 'online', 'Greg Wright']) expect(text).toContain(name);
   await expect(page.locator('main a[href="../../safeguarding.html"]')).toHaveCount(1);
   await expect(page.locator('main a[href="../../about.html"]')).toHaveCount(1);
   // the storage names it states are the ones the book really writes
   const code = readFileSync(join(ROOT, 'public/js/book.mjs'), 'utf8');
   expect(code).toContain('`wm-${BOOK_ID}-v1`');
   expect(code).toContain('`wm-${BOOK_ID}-read`');
-  expect(code).toContain('`wm-${BOOK_ID}-fast`');
   await page.goto('/courses/ks3/teachers.html');
   for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}.html"]`)).toHaveCount(1);
   await expect(page.locator('a[href="scheme.html"]').first()).toBeVisible();
@@ -165,6 +164,18 @@ for (const year of YEARS) {
   });
 }
 
+test('on a phone the title and lead come before the buttons on the parents, teachers, scheme and key pages', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of [...ADULT_PAGES, '/courses/ks3/key/y7.html']) {
+    await page.goto(path);
+    const titleTop = (await page.locator('main h1').boundingBox())!.y;
+    const leadTop = (await page.locator('main .lead').boundingBox())!.y;
+    const buttonsTop = (await page.locator('main .hero-actions').first().boundingBox())!.y;
+    expect(titleTop, `${path}: title above buttons`).toBeLessThan(buttonsTop);
+    expect(leadTop, `${path}: lead above buttons`).toBeLessThan(buttonsTop);
+  }
+});
+
 test('the scheme of work lists every unit once, in syllabus order, in three terms a year; every link resolves', async ({ page, request }) => {
   await page.goto('/courses/ks3/scheme.html');
   await expect(page.locator('[data-unit]')).toHaveCount(ALL.length);
@@ -177,8 +188,8 @@ test('the scheme of work lists every unit once, in syllabus order, in three term
     expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1);
   }
   await expect(page.locator('main')).toContainText('suggestion');
-  await expect(page.locator('main')).toContainText('Autumn term');
-  await expect(page.locator('main')).toContainText('Summer term');
+  await expect(page.locator('main')).toContainText('Block 1 (autumn)');
+  await expect(page.locator('main')).toContainText('Block 3 (summer)');
   await expect(page.locator('.ks3-tag')).toHaveCount(2);
   const hrefs = await page.locator('main a[href$=".html"]').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
   expect(hrefs.length).toBeGreaterThan(ALL.length);

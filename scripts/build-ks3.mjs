@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
-import { STRANDS, YEARS, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms, TERMS } from '../src/book/ks3/load.mjs';
+import { STRANDS, YEARS, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms } from '../src/book/ks3/load.mjs';
 import { expandInline, addQuestionIds, renderUnlocks, renderWords, addHeadingIds, renderGlossaryPage, extractKey } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { loadShell } from './page-shell.mjs';
@@ -60,19 +60,18 @@ function renderHub() {
     <p class="ks3-lead">A clear, interactive maths course for Key Stage 3, from the end of primary school to the start of GCSE.</p>
     <p class="ks3-note">Your progress stays on this device. Nothing is sent anywhere.</p>
   </section>
-  <nav class="ks3-years ks3-adults" aria-label="For grown-ups">
-    <ul><li><a href="parents.html">For parents and carers</a></li><li><a href="teachers.html">For teachers</a></li><li><a href="scheme.html">Scheme of work</a></li></ul>
-  </nav>
   <nav class="ks3-years" aria-label="Jump to a year">
     <ul>${YEARS.map((y) => `<li><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul>
   </nav>
+  <p class="ks3-adults" id="grown-ups">Parent, carer or teacher? <a href="parents.html">Guide for parents and carers</a> &middot; <a href="teachers.html">Guide for teachers</a> &middot; <a href="scheme.html">Scheme of work</a></p>
   <section class="ks3-legend" aria-label="What the labels mean">
     <p><span class="ks3-key">Coming soon</span> units are being written. <span class="ks3-key ks3-key-tag">GCSE preview</span> units go beyond the Key Stage 3 programme and are optional.</p>
   </section>
   ${YEARS.map(renderYear).join('\n  ')}
   <section class="ks3-onward" aria-labelledby="onward-title">
     <h2 id="onward-title">After Year 9</h2>
-    <p>The next step is the <a href="../gcse/index.html">GCSE maths book</a>. <a href="y9-ready-gcse.html">Ready for GCSE?</a> shows which topics are secure and links each area to the GCSE topics that follow. Coming from primary school? The <a href="../ks2/index.html">KS2 maths missions</a> lead into <a href="y7-ready.html">Ready for Year 7?</a>.</p>
+    <p>The next step is the <a href="../gcse/index.html">GCSE Maths Course</a>. <a href="y9-ready-gcse.html">Ready for GCSE?</a> is a short check. It shows which topics are secure and which to revise, and links each area to the GCSE topics that follow.</p>
+    <p>Coming from primary school? Finish the <a href="../ks2/index.html">KS2 maths missions</a>, then try <a href="y7-ready.html">Ready for Year 7?</a>.</p>
   </section>
 </main>`;
 }
@@ -111,6 +110,8 @@ function renderUnit(u) {
 const questionCountOf = (u) => (readFileSync(u.pageFile, 'utf8').match(/<div class="q"/g) ?? []).length;
 const unitById = new Map(units.map((u) => [u.id, u]));
 
+const BLOCK_NAMES = ['Block 1 (autumn)', 'Block 2 (spring)', 'Block 3 (summer)'];
+
 function renderSchemeYear(year) {
   const ids = teachingOrder.filter((id) => unitById.get(id)?.year === year);
   const terms = splitIntoTerms(ids).map((run, termIndex) => {
@@ -122,9 +123,9 @@ function renderSchemeYear(year) {
       const tag = u.preview ? ' <span class="ks3-tag">GCSE preview</span>' : '';
       return `<tr data-unit="${u.id}"><th scope="row">${u.number}</th><td>${title}${tag}</td><td>${esc(STRANDS[u.strand].short)}</td><td>${covers(u.covers)}</td></tr>`;
     }).join('');
-    const termName = TERMS[termIndex];
+    const termName = BLOCK_NAMES[termIndex];
     return `<h3 id="y${year}-term-${termIndex + 1}">${termName}: units ${firstNumber} to ${lastNumber}</h3>
-    <div class="qtable-wide" tabindex="0" role="region" aria-label="Year ${year}, ${termName.toLowerCase()} units (scroll sideways if it does not fit)"><table class="key-table"><caption>Year ${year}, ${termName.toLowerCase()}: ${run.length} units</caption><thead><tr><th scope="col">No.</th><th scope="col">Unit</th><th scope="col">Strand</th><th scope="col">Covers</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="qtable-wide" tabindex="0" role="region" aria-label="Year ${year}, ${termName} units (scroll sideways if it does not fit)"><table class="key-table"><caption>Year ${year}, ${termName}: ${run.length} units</caption><thead><tr><th scope="col">No.</th><th scope="col">Unit</th><th scope="col">Strand</th><th scope="col">Covers</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }).join('\n    ');
   return `<h2 id="year-${year}">Year ${year}</h2>
     <p>${ids.length} units.</p>
@@ -138,7 +139,7 @@ function renderScheme() {
     <div>
       <span class="eyebrow">For teachers</span>
       <h1>Scheme of work, Years 7 to 9</h1>
-      <p class="lead">Every unit in a suggested teaching order, split into autumn, spring and summer terms.</p>
+      <p class="lead">Every unit in a suggested teaching order, in three equal blocks of units, not weeks.</p>
       <div class="hero-actions">
         <a class="btn btn-ghost" href="teachers.html">Back to the teacher page</a>
       </div>
@@ -148,9 +149,10 @@ function renderScheme() {
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">KS3 Maths</a> <span aria-hidden="true">/</span> <span>Scheme of work</span></nav>
-    <p>This is a suggestion, not a requirement. Within each year the units are in the order in which they build on each other, and each year is split evenly into three terms by number of units. The National Curriculum does not say which year each idea belongs to at Key Stage 3, so the year each unit sits in is our choice. Terms differ from school to school, and units differ in length, so move the term breaks to suit your school.</p>
-    <p>The <b>Covers</b> column follows the National Curriculum programme of study for Key Stage 3, in shortened form. Units marked <b>GCSE preview</b> go beyond that programme and are optional.</p>
     <nav aria-label="Jump to a year"><ul class="ks3-key-jump">${YEARS.map((y) => `<li><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul></nav>
+    <h2>Suggested order, in three equal blocks of units</h2>
+    <p>This is a suggestion, not a requirement. Within each year the units are in the order in which they build on each other, and each year is split into three equal blocks of units, not weeks. Schools plan their terms differently, and units differ in length, so move the breaks to suit your school. The National Curriculum does not say which year each idea belongs to at Key Stage 3, so the year each unit sits in is our choice.</p>
+    <p>The <b>Covers</b> column uses shortened wording from the National Curriculum programme of study for Key Stage 3. Check it against your own scheme before you rely on it. Units marked <b>GCSE preview</b> go beyond that programme and are optional.</p>
     ${YEARS.map(renderSchemeYear).join('\n    ')}
     <p>Answer keys, tools and classroom tips are on <a href="teachers.html">the page for teachers</a>.</p>
   </div>
@@ -181,7 +183,7 @@ function renderYearKey(year) {
     }).join('\n');
     return `<section class="ks3-key-unit" data-key-unit="${u.id}">
     <h2 id="${u.id}">${esc(u.title)}</h2>
-    <p><a href="../${u.id}.html">Open the unit</a></p>
+    <p><a href="../${u.id}.html">Open the unit: ${esc(u.title)}</a></p>
     <div class="qtable-wide" tabindex="0" role="region" aria-label="Answers for ${esc(u.title)} (scroll sideways if it does not fit)">
     <table class="key-table">
       <caption>Answers for ${esc(u.title)}</caption>
@@ -200,7 +202,7 @@ ${rows}
     <div>
       <span class="eyebrow">Teacher answer key</span>
       <h1>Year ${year}: answers</h1>
-      <p class="lead">${total} questions in ${yearUnits.length} units. Question numbers match the unit pages. Use your browser's Print for a copy.</p>
+      <p class="lead">${total} questions in ${yearUnits.length} units. Question numbers match the unit pages. Use your browser's Print for a copy. Printing includes the worked solutions only if you have turned them on.</p>
       <div class="hero-actions">
         <a class="btn btn-ghost" href="../teachers.html">Back to the teacher page</a>
       </div>

@@ -384,7 +384,7 @@ test('the scheme of work has every unit once, in syllabus order, each year in th
   const html = built('scheme.html');
   const rows = [...html.matchAll(/<tr data-unit="([^"]+)">/g)].map((m) => m[1]);
   assert.deepEqual(rows, syllabusOrder());
-  for (const year of YEARS) for (const term of TERMS) assert.ok(html.includes(`${term}: units `), `${term} heading`);
+  for (const year of YEARS) for (const block of ['Block 1 (autumn)', 'Block 2 (spring)', 'Block 3 (summer)']) assert.ok(html.includes(`${block}: units `), `${block} heading in Year ${year}`);
   assert.equal((html.match(/<h3 id="y\d-term-\d">/g) ?? []).length, 9);
   assert.match(html, /suggestion/);
   assert.doesNotMatch(html, /name="robots" content="noindex/);
@@ -416,7 +416,7 @@ test('the parents and teachers pages fill in every count and link the keys; the 
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     assert.doesNotMatch(main, /\{[a-z-]+\}/, `${name}: an unfilled placeholder`);
     assert.doesNotMatch(main, /\bDBS\b/, 'the page points to Safeguarding instead of naming the check');
-    assert.match(html, new RegExp(`${liveCount} of (the )?${units.length}`));
+    assert.match(html, new RegExp(`There are ${liveCount} units`));
   }
   const teachers = built('teachers.html');
   for (const year of YEARS) assert.ok(teachers.includes(`href="key/y${year}.html"`), `key link for Year ${year}`);

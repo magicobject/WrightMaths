@@ -94,7 +94,7 @@ html.read-tint .ks3 { --ks3-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 .ks3 .ks3-filter[aria-pressed="true"], .ks3 .ks3-covers-toggle[aria-pressed="true"] { background: var(--ks3-ink); color: var(--ks3-paper); }
 .ks3 .ks3-filter[aria-pressed="true"]::before, .ks3 .ks3-covers-toggle[aria-pressed="true"]::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
 .ks3-filter-status { margin: .5rem 0 0; font-size: .95rem; }
-.ks3-adults { margin-top: .5rem; }
+.ks3-adults { margin: .75rem 0 0; }
 
 /* ---- Tools (public/js/ks3.mjs). Buttons: ink text on paper with an accent border (both >= 4.5:1, docs/ks3-design.md). ---- */
 .ks3 .manip { margin: 1.25rem 0; padding: 1rem; border: 2px solid var(--acc); border-radius: .75rem; background: var(--tint); color: var(--ks3-ink); }
@@ -332,6 +332,7 @@ body:has(main.ks3) .to-top { bottom: 14px; }
   .ks3 .ks3-unit-hero .lead { order: 3; }
   .ks3 .ks3-unit-hero .progress-line { order: 4; }
   .ks3 .ks3-unit-hero .voice-switch { order: 5; }
+  .ks3 .ks3-unit-hero .hero-actions { order: 6; }
 }
 /* Challenge and Problem badges, and the tickable "I can" and "Did you say" lists. */
 .ks3 .qtag-challenge { background: var(--ks3-ink); color: var(--ks3-paper); border-color: var(--ks3-ink); }
