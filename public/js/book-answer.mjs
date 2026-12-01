@@ -11,7 +11,7 @@ const UNITS = /\s*(cm³|cm\^3|cm3|m³|m\^3|m3|mm³|mm\^3|mm3|mm²|mm\^2|mm2|km²
 
 // Spoken and compound units. They are only stripped from a plain number ("1.98 seconds", "7.5 hours",
 // "8.83 m/s", "84 pounds"), so an algebra answer such as 3h or 2s is never cut short.
-const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm\u00b3|kg\/m\^?3|kg\/m\u00b3|m\/s\^?2|m\/s\u00b2|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:\u00b2|\^2)?|\s+u\u00b2|\s+u\^2|newtons?|m\s?s\^-1|ms\u207b\u00b9|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|years?|yrs?|months?|weeks?|wks?|days?|metres?|meters?|centimetres?|millimetres?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
+const SPOKEN_UNITS = /\s*(g\/cm\^?3|g\/cm\u00b3|kg\/m\^?3|kg\/m\u00b3|m\/s\^?2|m\/s\u00b2|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:\u00b2|\^2)?|\s+u\u00b2|\s+u\^2|newtons?|m\s?s\^-1|ms\u207b\u00b9|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|years?|yrs?|months?|weeks?|wks?|days?|metres?|meters?|centimetres?|millimetres?|millilitres?|milliliters?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
 const PLAIN_NUMBER = /^-?[\d.,\s/]+%?$/;
 
 // "9th", "13th year", "year 13", "week 16": the number of a term, a year or a week.
@@ -439,6 +439,13 @@ export function matches(input, answers, mode = 'value', context = '', options = 
     return list.some((a) => plain(a) === plain(typed));
   }
   if (context) {
+    // A counted noun the question itself uses ("21 beads" for "How many beads...") is just the number.
+    const counted = /^(-?[\d.,]+)\s+([a-z]{3,})$/i.exec(typed.trim());
+    const wholeUnit = (re) => re.exec(` ${counted?.[2]}`)?.[0].trim() === counted?.[2];
+    if (counted && !wholeUnit(UNITS) && !wholeUnit(SPOKEN_UNITS)) { // units are judged by unitMismatch
+      const noun = counted[2].toLowerCase().replace(/(?:es|s)$/, '');
+      if (new RegExp(`\\b${noun}(?:e?s)?\\b`, 'i').test(context)) typed = counted[1];
+    }
     if (unitMismatch(typed, context)) return false;
     // Each unit inside a typed list ("2 or 3 hours", "8 mins or 16 mins") must suit the question too.
     if (numberList(typed)) for (const unit of String(typed).toLowerCase().matchAll(LIST_UNITS)) if (unitMismatch(`1 ${unit[0].trim()}`, context)) return false;
@@ -497,7 +504,21 @@ export function matches(input, answers, mode = 'value', context = '', options = 
   const sign = PLUS_OR_MINUS.exec(key);
   if (sign && SYMBOLIC_ROOT.test(key.slice(sign[0].length)) && list.some((a) => textKey(a) === key.slice(sign[0].length))) return true;
   if (list.some((a) => sameEquation(typed, a))) return true;
-  return mode === 'exact' && list.some((a) => sameAlgebra(typed, a) === 'same');
+  return mode === 'exact' && list.some((a) => sameAlgebra(typed, a) === 'same' && !(options.simplified && notFullySimplified(typed, a)));
+}
+
+/**
+ * With the `simplified` option (KS3 pages): arithmetic left undone (2x+7*2 for 2x+14), or a factor taken out
+ * only partly, leaving a decimal inside a bracket (14(x+1.5) for 7(2x+3)), is not the simplified form.
+ * Not used by the A-level book, where a chain-rule product such as 5*4(5x+2)^3 is fine.
+ */
+export function notFullySimplified(input, key) {
+  const signs = (t) => clean(t).replace(/×/g, '*');
+  const a = signs(input);
+  const b = signs(key);
+  const numberTimesNumber = /(?<![a-zA-Z\d.^])\d+(?:\.\d+)?\s*\*\s*\d/;
+  if (numberTimesNumber.test(a) && !numberTimesNumber.test(b)) return true;
+  return b.includes('(') && !b.includes('/') && !b.includes('.') && /\([^()]*\d\.\d/.test(a);
 }
 
 /** The two sides of a typed equation such as "x^2+y^2=25" (after any name such as "y =" is dropped), or null. */
