@@ -514,12 +514,12 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: two different factors</h2>
-    <div class="q" data-answers="2,5" data-mode="exact">
-      <p class="qtext">Write {m:frac(7x+1, (x+1)(x-2))} as {m:frac(A, x+1)+frac(B, x-2)}. Find A and B. Type them like 3,4.</p>
+    <div class="q" data-answers="A=2,B=5;A=2, B=5;(2,5)" data-mode="exact">
+      <p class="qtext">Write {m:frac(7x+1, (x+1)(x-2))} as {m:frac(A, x+1)+frac(B, x-2)}. Find A and B. Type A and B in that order, like A=3, B=4.</p>
       <ol class="ladder"><li>Multiply both sides by {m:(x+1)(x-2)}.</li><li>Put {m:x=-1} to find A, then {m:x=2} to find B.</li></ol>
       <ul class="wrong">
-        <li data-if="5,2">You have A and B the wrong way round. A goes with {m:(x+1)}, so you find it by putting {m:x=-1}.</li>
-        <li data-if="-2,5">Check the sign of A. At {m:x=-1} the equation is {m:-6=A*(-3)}, and a negative divided by a negative is positive.</li>
+        <li data-if="A=5,B=2;A=5, B=2;(5,2)">You have A and B the wrong way round. A goes with {m:(x+1)}, so you find it by putting {m:x=-1}.</li>
+        <li data-if="A=-2,B=5;A=-2, B=5;(-2,5)">Check the sign of A. At {m:x=-1} the equation is {m:-6=A*(-3)}, and a negative divided by a negative is positive.</li>
       </ul>
       <div class="solution"><p>{m:7x+1=A(x-2)+B(x+1)}. Put {m:x=-1}: {m:-6=-3A}, so {m:A=2}. Put {m:x=2}: {m:15=3B}, so {m:B=5}. The fraction is {m:frac(2, x+1)+frac(5, x-2)}.</p></div>
     </div>
@@ -551,12 +551,12 @@
       <ol class="ladder"><li>Each partial fraction has one factor of the bottom on its own bottom.</li><li>The fractions are added.</li></ol>
       <div class="solution"><p>The two factors give {m:frac(5, (x+1)(x-4))=frac(A, x+1)+frac(B, x-4)}.</p></div>
     </div>
-    <div class="q" data-answers="2,1" data-mode="exact">
-      <p class="qtext">Write {m:frac(5x-1, (3x+1)(x-1))} as {m:frac(A, 3x+1)+frac(B, x-1)}. Find A and B. Type them like 3,4.</p>
+    <div class="q" data-answers="A=2,B=1;A=2, B=1;(2,1)" data-mode="exact">
+      <p class="qtext">Write {m:frac(5x-1, (3x+1)(x-1))} as {m:frac(A, 3x+1)+frac(B, x-1)}. Find A and B. Type A and B in that order, like A=3, B=4.</p>
       <ol class="ladder"><li>Multiply through by {m:(3x+1)(x-1)}.</li><li>The bracket {m:(3x+1)} is 0 when x is a fraction. Find it, and put it in.</li></ol>
       <ul class="wrong">
-        <li data-if="1,2">You have A and B the wrong way round. A goes with {m:(3x+1)}.</li>
-        <li data-if="-1,1">The bracket {m:3x+1} is 0 when {m:x=-frac(1, 3)}, not {m:frac(1, 3)}. Check the sign of the value you put in.</li>
+        <li data-if="A=1,B=2;A=1, B=2;(1,2)">You have A and B the wrong way round. A goes with {m:(3x+1)}.</li>
+        <li data-if="A=-1,B=1;A=-1, B=1;(-1,1)">The bracket {m:3x+1} is 0 when {m:x=-frac(1, 3)}, not {m:frac(1, 3)}. Check the sign of the value you put in.</li>
       </ul>
       <div class="solution"><p>{m:5x-1=A(x-1)+B(3x+1)}. Put {m:x=1}: {m:4=4B}, so {m:B=1}. Put {m:x=-frac(1, 3)}: {m:-frac(8, 3)=A*(-frac(4, 3))}, so {m:A=2}.</p></div>
     </div>
@@ -722,12 +722,12 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: a repeated factor</h2>
-    <div class="q" data-answers="4,1" data-mode="exact">
-      <p class="qtext">Write {m:frac(4x-3, (x-1)^2)} as {m:frac(A, x-1)+frac(B, (x-1)^2)}. Find A and B. Type them like 3,4.</p>
+    <div class="q" data-answers="A=4,B=1;A=4, B=1;(4,1)" data-mode="exact">
+      <p class="qtext">Write {m:frac(4x-3, (x-1)^2)} as {m:frac(A, x-1)+frac(B, (x-1)^2)}. Find A and B. Type A and B in that order, like A=3, B=4.</p>
       <ol class="ladder"><li>Multiply both sides by {m:(x-1)^2}.</li><li>Put {m:x=1} to find B. Then compare the x terms to find A.</li></ol>
       <ul class="wrong">
-        <li data-if="1,4">You have A and B the wrong way round. A goes with {m:frac(A, x-1)}. It is the number in front of x in the top.</li>
-        <li data-if="4,-3">B is not the number term of the top. Put {m:x=1} in {m:4x-3=A(x-1)+B}: that gives {m:1=B}.</li>
+        <li data-if="A=1,B=4;A=1, B=4;(1,4)">You have A and B the wrong way round. A goes with {m:frac(A, x-1)}. It is the number in front of x in the top.</li>
+        <li data-if="A=4,B=-3;A=4, B=-3;(4,-3)">B is not the number term of the top. Put {m:x=1} in {m:4x-3=A(x-1)+B}: that gives {m:1=B}.</li>
       </ul>
       <div class="solution"><p>{m:4x-3=A(x-1)+B}. Put {m:x=1}: {m:1=B}. Compare the x terms: {m:4=A}. The fraction is {m:frac(4, x-1)+frac(1, (x-1)^2)}.</p></div>
     </div>
@@ -888,11 +888,11 @@
       <ol class="ladder"><li>Work out {m:frac(2, 0-1)} and {m:frac(4, 0+2)}, and add them.</li><li>Compare the result with the value of the original fraction.</li></ol>
       <div class="solution"><p>{m:frac(2, -1)+frac(4, 2)=-2+2=0}. The original is {m:-frac(1, 2)}, so the values differ and the answer is wrong. The correct B is 3.</p></div>
     </div>
-    <div class="q" data-answers="2,3" data-mode="exact">
-      <p class="qtext">Write {m:frac(2x+7, x^2+4x+4)} as {m:frac(A, x+2)+frac(B, (x+2)^2)}. Find A and B. Type them like 3,4.</p>
+    <div class="q" data-answers="A=2,B=3;A=2, B=3;(2,3)" data-mode="exact">
+      <p class="qtext">Write {m:frac(2x+7, x^2+4x+4)} as {m:frac(A, x+2)+frac(B, (x+2)^2)}. Find A and B. Type A and B in that order, like A=3, B=4.</p>
       <ol class="ladder"><li>Factorise the bottom. It is a square.</li><li>Multiply through by the bottom. Put {m:x=-2}, then compare the x terms.</li></ol>
       <ul class="wrong">
-        <li data-if="2,7">B is not the number term of the top. Put {m:x=-2} in {m:2x+7=A(x+2)+B}: that gives {m:3=B}.</li>
+        <li data-if="A=2,B=7;A=2, B=7;(2,7)">B is not the number term of the top. Put {m:x=-2} in {m:2x+7=A(x+2)+B}: that gives {m:3=B}.</li>
       </ul>
       <div class="solution"><p>{m:x^2+4x+4=(x+2)^2}. {m:2x+7=A(x+2)+B}. Put {m:x=-2}: {m:3=B}. Compare the x terms: {m:A=2}. The fraction is {m:frac(2, x+2)+frac(3, (x+2)^2)}.</p></div>
     </div>
@@ -912,11 +912,11 @@
       </ul>
       <div class="solution"><p>{m:x^2+4x+1=1*(x^2+x-2)+(3x+3)}. The quotient is 1 and the remainder is {m:3x+3}.</p></div>
     </div>
-    <div class="q" data-answers="2,1" data-mode="exact">
-      <p class="qtext">[Extra] Write {m:frac(x^2+4x+1, (x-1)(x+2))} in the form {m:1+frac(A, x-1)+frac(B, x+2)}. Find A and B. Type them like 3,4.</p>
+    <div class="q" data-answers="A=2,B=1;A=2, B=1;(2,1)" data-mode="exact">
+      <p class="qtext">[Extra] Write {m:frac(x^2+4x+1, (x-1)(x+2))} in the form {m:1+frac(A, x-1)+frac(B, x+2)}. Find A and B. Type A and B in that order, like A=3, B=4.</p>
       <ol class="ladder"><li>Subtract 1 from the fraction. Write the result as one fraction over {m:(x-1)(x+2)}.</li><li>Then find A and B for that fraction.</li></ol>
       <ul class="wrong">
-        <li data-if="3,3">Those are the numbers in the remainder {m:3x+3}. Use the remainder as the new top, and put {m:x=1} and {m:x=-2}.</li>
+        <li data-if="A=3,B=3;A=3, B=3;(3,3)">Those are the numbers in the remainder {m:3x+3}. Use the remainder as the new top, and put {m:x=1} and {m:x=-2}.</li>
       </ul>
       <div class="solution"><p>{m:frac(x^2+4x+1, (x-1)(x+2))-1=frac(x^2+4x+1-x^2-x+2, (x-1)(x+2))=frac(3x+3, (x-1)(x+2))}. Then {m:3x+3=A(x+2)+B(x-1)}. Put {m:x=1}: {m:6=3A}, so {m:A=2}. Put {m:x=-2}: {m:-3=-3B}, so {m:B=1}.</p></div>
     </div>
@@ -1050,12 +1050,12 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="3,2" data-mode="exact">
-      <p class="qtext">The fraction {m:frac(x^2-x-6, x^2-4)} simplifies to {m:frac(x-a, x-b)}. Find a and b. Type them like 4,5.</p>
+    <div class="q" data-answers="a=3,b=2;a=3, b=2;(3,2)" data-mode="exact">
+      <p class="qtext">The fraction {m:frac(x^2-x-6, x^2-4)} simplifies to {m:frac(x-a, x-b)}. Find a and b. Type a and b in that order, like a=4, b=5.</p>
       <ol class="ladder"><li>Factorise the top and the bottom.</li><li>Cancel the common factor and read off the brackets that are left.</li></ol>
       <ul class="wrong">
-        <li data-if="2,3">You have a and b the wrong way round. The top {m:x^2-x-6=(x-3)(x+2)} gives a, and the bottom gives b.</li>
-        <li data-if="-3,-2">The brackets are {m:(x-a)} and {m:(x-b)}. {m:x-3} means {m:a=3}, not {m:-3}.</li>
+        <li data-if="a=2,b=3;a=2, b=3;(2,3)">You have a and b the wrong way round. The top {m:x^2-x-6=(x-3)(x+2)} gives a, and the bottom gives b.</li>
+        <li data-if="a=-3,b=-2;a=-3, b=-2;(-3,-2)">The brackets are {m:(x-a)} and {m:(x-b)}. {m:x-3} means {m:a=3}, not {m:-3}.</li>
       </ul>
       <div class="solution"><p>{m:x^2-x-6=(x-3)(x+2)} and {m:x^2-4=(x-2)(x+2)}. Cancel {m:(x+2)}: {m:frac(x-3, x-2)}, for {m:x != 2} and {m:x != -2}. So {m:a=3} and {m:b=2}.</p></div>
     </div>
@@ -1133,12 +1133,12 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="4,-1" data-mode="exact" data-marks="4">
-      <p class="qtext">[4 marks] Write {m:frac(3x-13, x^2-2x-3)} in the form {m:frac(A, x+1)+frac(B, x-3)}. Find A and B. Type them like 3,4.</p>
+    <div class="q" data-answers="A=4,B=-1;A=4, B=-1;(4,-1)" data-mode="exact" data-marks="4">
+      <p class="qtext">[4 marks] Write {m:frac(3x-13, x^2-2x-3)} in the form {m:frac(A, x+1)+frac(B, x-3)}. Find A and B. Type A and B in that order, like A=3, B=4.</p>
       <ol class="ladder"><li>Factorise the bottom first.</li><li>Multiply both sides by the bottom. Put in the value of x that makes each bracket 0.</li></ol>
       <ul class="wrong">
-        <li data-if="-1,4">You have A and B the wrong way round. A goes with {m:(x+1)}, so you find it by putting {m:x=-1}.</li>
-        <li data-if="4,1">Check the sign of B. At {m:x=3} the equation is {m:-4=B*(4)}, so B is negative.</li>
+        <li data-if="A=-1,B=4;A=-1, B=4;(-1,4)">You have A and B the wrong way round. A goes with {m:(x+1)}, so you find it by putting {m:x=-1}.</li>
+        <li data-if="A=4,B=1;A=4, B=1;(4,1)">Check the sign of B. At {m:x=3} the equation is {m:-4=B*(4)}, so B is negative.</li>
       </ul>
       <div class="solution">
         <p>{m:x^2-2x-3=(x+1)(x-3)}, so {m:3x-13=A(x-3)+B(x+1)}. Put {m:x=-1}: {m:-16=-4A}, so {m:A=4}. Put {m:x=3}: {m:-4=4B}, so {m:B=-1}.</p>
