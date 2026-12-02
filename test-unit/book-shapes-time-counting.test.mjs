@@ -16,7 +16,7 @@ import { GLOSSARY } from '../src/book/glossary.mjs';
 import { TOPICS } from '../src/book/topics.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const readPage = (name) => readFileSync(join(root, 'src', 'pages', 'courses', 'gcse', `${name}.html`), 'utf8');
+const readPage = (name) => readFileSync(join(root, 'src', 'pages', 'courses', 'gcse', `${name}.html`), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts have CRLF; the patterns below expect LF
 
 // Where each page's new sections start (the first new heading) and end (the "I can" section).
 const NEW_SECTION_START = {
