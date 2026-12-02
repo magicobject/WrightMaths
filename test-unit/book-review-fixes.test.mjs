@@ -154,3 +154,60 @@ test('fractions.html check questions no longer copy their worked examples, even 
   assert.deepEqual(repeatedProblems(html, sameWords), []);
   assert.deepEqual(repeatedProblems(html, allWordsIn), []);
 });
+
+// ---- Wrong multiple-choice options must say why they fail, not which option is right ----
+
+const ENTITY_TEXT = { minus: '-', deg: '\u00b0', times: '\u00d7', divide: '\u00f7', sup2: '\u00b2', sup3: '\u00b3', radic: '\u221a', pound: '\u00a3' };
+function plainText(html) {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\{frac:([^}]+)\}/g, '$1')
+    .replace(/&#8731;/g, '\u221b')
+    .replace(/&([a-z0-9]+);/g, (whole, name) => ENTITY_TEXT[name] ?? ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+const GIVES_AWAY_PHRASE = /\bthe correct\b|\bthe right answer\b|\bthe right option\b/;
+
+function multipleChoiceQuestions(html) {
+  const questions = [];
+  for (const block of html.split(/(?=<div class="q")/).filter((part) => /^<div class="q"[^>]*data-type="mc"/.test(part))) {
+    const body = block.split('<div class="solution"')[0];
+    const correctOptions = [...body.matchAll(/<li data-correct[^>]*>([\s\S]*?)<\/li>/g)].map((match) => plainText(match[1]));
+    const wrongMessages = [...body.matchAll(/<li data-why="([^"]*)"/g)].map((match) => plainText(match[1]));
+    questions.push({ correctOptions, wrongMessages });
+  }
+  return questions;
+}
+
+function mentionsAsWholeText(message, option) {
+  const escaped = option.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9.\u00b0])${escaped}($|[^a-z0-9])`).test(message);
+}
+
+// A wrong option's message may repeat the right option's text only when it is a different thing that happens to
+// contain it. Each entry is "page: the message", with the reason.
+const ALLOWED_MENTIONS = {
+  'factors-multiples.html: 2 \u00d7 2 \u00d7 2 \u00d7 7 = 56, not 28. multiply the primes to check.': 'the wrong option is 2 x 2 x 2 x 7, and the message checks that product; the key is 2 x 2 x 7, which is only part of it',
+  'surds.html: multiplying by 7 does not remove the root from the denominator: \u221a7 \u00d7 7 = 7\u221a7.': 'the key is root 7; the message works out root 7 times 7 for the wrong option and does not say which option is right',
+};
+
+test('wrong multiple-choice messages do not say which option is right', () => {
+  const found = [];
+  for (const file of pageFiles) {
+    for (const question of multipleChoiceQuestions(readPage(file))) {
+      for (const message of question.wrongMessages) {
+        const givesAway = GIVES_AWAY_PHRASE.test(message) || question.correctOptions.some((option) => option.length >= 2 && mentionsAsWholeText(message, option));
+        if (givesAway && !ALLOWED_MENTIONS[`${file}: ${message}`]) found.push(`${file}: ${message}`);
+      }
+    }
+  }
+  assert.deepEqual(found, []);
+});
+
+test('every allowed mention is still on a page', () => {
+  const allMessages = new Set(pageFiles.flatMap((file) => multipleChoiceQuestions(readPage(file)).flatMap((question) => question.wrongMessages.map((message) => `${file}: ${message}`))));
+  assert.deepEqual(Object.keys(ALLOWED_MENTIONS).filter((key) => !allMessages.has(key)), []);
+});
