@@ -243,6 +243,42 @@ const L6c = cv((t) => 9 * t, (t) => 20 * t - 5 * t * t, 0, 4);
 const L6d = cv((t) => 15 * t, (t) => 30 * t - 5 * t * t, 0, 6);
 const L6e = cv((t) => 6 * t, (t) => 40 * t - 5 * t * t, 0, 8);
 const WHEEL = cv((t) => 15 * S(10 * t), (t) => 18 - 15 * C(10 * t), 0, 36);
+// lesson 7: area under a parametric curve
+const L7a = cv((t) => t * t + 1, (t) => 3 * t, 0, 5); // worked example 1
+const L7b = cv((t) => 10 - t * t, (t) => 2 * t, 0, 3); // worked example 2: x falls as t grows
+const L7c = cv((t) => 2 * t, (t) => t * t + 1, 0, 5); // "Now you finish it"
+const L7q1 = cv((t) => t * t + 3, (t) => 6 * t, 0, 5);
+const L7q2 = cv((t) => 9 - t * t, (t) => 4 * t, 0, 3);
+const L7q3 = cv((t) => t ** 3, (t) => t, 0, 5);
+const L7mc = cv((t) => t * t, (t) => t + 2, 0, 5);
+/** The integral of f from a to b (Simpson's rule: exact for the cubics and below that the page uses; a < b or a > b both work). */
+const integral = (f: Fn, a: number, b: number, n = 2000) => {
+  const h = (b - a) / n;
+  let sum = f(a) + f(b);
+  for (let i = 1; i < n; i += 1) sum += f(a + i * h) * (i % 2 === 0 ? 2 : 4);
+  return (sum * h) / 3;
+};
+const derivative = (f: Fn): Fn => (t) => (f(t + 1e-5) - f(t - 1e-5)) / 2e-5;
+/**
+ * The area between a curve, the x-axis and the lines x = xa and x = xb, found without the page's formula: the curve is sampled
+ * very finely and every piece of it between the two lines adds (height of the piece) x (width of the piece).
+ */
+const areaBetweenLines = (c: Curve, xa: number, xb: number) => {
+  const n = 400000;
+  let area = 0;
+  let previous: [number, number] | undefined;
+  for (const t of grid(c, n)) {
+    const here: [number, number] = [c.x(t), c.y(t)];
+    if (previous && here[0] >= xa - 1e-12 && here[0] <= xb + 1e-12 && previous[0] >= xa - 1e-12 && previous[0] <= xb + 1e-12) area += ((here[1] + previous[1]) / 2) * Math.abs(here[0] - previous[0]);
+    previous = here;
+  }
+  return Math.round(area * 1e6) / 1e6;
+};
+/** The page's formula: the integral of y dx/dt from the t where x = xa to the t where x = xb, in that order. */
+const areaByFormula = (c: Curve, xa: number, xb: number) => {
+  const tAt = (x: number) => roots((t) => c.x(t) - x, c.t0, c.t1)[0];
+  return integral((t) => c.y(t) * derivative(c.x)(t), tAt(xa), tAt(xb));
+};
 const MIX1 = cv((t) => 2 * t - 3, (t) => t * t, -20, 20);
 const MIX2 = cv((t) => t * t - 2 * t - 3, (t) => 2 * t + 1, -20, 20);
 const MIX3 = cv((t) => 3 * C(t), (t) => 3 * S(t), 0, 360);
@@ -347,6 +383,13 @@ const CHECKS: Check[] = [
   { kind: 'gt', find: 'Write the values of x that the curve has', slips: [{ value: 'x>0', lim: [0, 0], says: /values of e\^t.*1 more/ }] },
   num('x=12 sin(15t) and y=14-12 cos(15t)', cleanStr(Math.round(peak(EW.y, 0, 24).value * 1e6) / 1e6), [{ value: '12', says: /radius.*height of the centre plus the radius/ }]),
   num('Find the times in the first turn', typedList(roots1((t) => EW.y(t) - 14, 0, 24)), [{ value: '6', says: /one time.*0 at two angles/ }, { value: typedList([90, 270]), says: /values of 15t.*divide by 15/ }]),
+  // ----- warm-up recap: circles and definite integrals (lesson 7 and lesson 5 build on them) -----
+  num('(x-6)^2+(y+3)^2=49. Find the coordinates of its centre', '6,-3', [{ value: '-6,3', says: /copied the signs from the brackets.*opposite signs/ }, { value: '6,3', says: /reversed the sign for the x bracket but not for the y bracket/ }], true),
+  num('Work out int(1, 3) (2t+1) dt', cleanStr(integral((t) => 2 * t + 1, 1, 3)), [{ value: cleanStr(3 * 3 + 3), says: /upper limit only/ }, { value: cleanStr(3 * 3 + 3 + (1 * 1 + 1)), says: /added the two values.*Subtract/ }]),
+  // ----- 7. area under a parametric curve (every key is the area found by sampling the curve, not by the page's formula) -----
+  num('x=t^2+3 and y=6t', cleanStr(areaBetweenLines(L7q1, 4, 12)), [{ value: cleanStr(integral(L7q1.y, 1, 3)), says: /integrated y with respect to t and left out frac\(dx, dt\)/ }, { value: cleanStr(integral((t) => L7q1.y(t) * derivative(L7q1.x)(t), 4, 12)), says: /4 and 12 as the limits.*values of x/ }]),
+  num('x=9-t^2 and y=4t', cleanStr(areaBetweenLines(L7q2, 0, 9)), [{ value: cleanStr(integral((t) => L7q2.y(t) * derivative(L7q2.x)(t), 0, 3)), says: /limits in the order of t.*gives minus the area/ }, { value: cleanStr(Math.abs(integral((t) => L7q2.y(t) * -t, 0, 3))), says: /wrote frac\(dx, dt\) as -t.*2t, not t/ }]),
+  num('x=t^3 and y=t, for', cleanStr(areaBetweenLines(L7q3, 1, 27)), [{ value: cleanStr(integral(L7q3.y, 1, 3)), says: /integrated y with respect to t and left out frac\(dx, dt\)/ }, { value: cleanStr(integral((t) => L7q3.y(t) * L7q3.x(t), 1, 3)), says: /multiplied y by x\..*rate of change of x with t/ }]),
 ];
 
 const SAMPLE_XY: [number, number][] = [[1, 2], [3, -1], [-2, 5], [4, 4], [0.5, -3], [-3.5, 0.7]];
@@ -571,6 +614,8 @@ test('the blanks in every "Now you finish it" are recomputed', () => {
     { value: roots((t) => F5.y(t) - (2 * F5.x(t) + 6), -4, 4)[1] }, { value: F5.x(roots((t) => F5.y(t) - (2 * F5.x(t) + 6), -4, 4)[1]) }, { value: F5.y(roots((t) => F5.y(t) - (2 * F5.x(t) + 6), -4, 4)[1]) },
     // 6. the time of flight, then the range
     { value: roots(F6.y, 0.001, 10)[0] }, { value: F6.x(roots(F6.y, 0.001, 10)[0]) },
+    // 7. x = 6 gives t, then the area under the curve between x = 0 and x = 6
+    { value: roots((t) => L7c.x(t) - 6, 0, 5)[0] }, { value: areaBetweenLines(L7c, 0, 6) },
   ];
   expect(blanks.length).toBe(expected.length);
   blanks.forEach((keys, i) => {
@@ -1254,8 +1299,68 @@ test('no figure text leaves its picture', async ({ page }) => {
 });
 
 // ---------- the page's shape and wording ----------
-test('the page keeps to its scope: no calculus, no other trigonometry, radians only in the one bridging sentence', () => {
-  const text = plain(SOURCE.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<p class="where-use">[\s\S]*?<\/p>/, ' ').replace(/<h2>Where this goes next<\/h2>\s*<p>[\s\S]*?<\/p>/, ' '));
+test('lesson 7: the area formula, the limits in t, the sign when x falls, and every number of the examples', async () => {
+  const { matches } = await import('../public/js/book-answer.mjs');
+  const lesson = /<h2>7\. Area under a parametric curve<\/h2>[\s\S]*?<\/section>/.exec(SOURCE)![0];
+  const text = plain(lesson.replace(/<!--[\s\S]*?-->/g, ' '));
+  // the lesson is marked [Rebuild], not [Learn], and the Formula sheet box says so
+  expect(text).toContain('Key idea: the area under a parametric curve. [Rebuild]');
+  expect(lesson).not.toContain('[Learn]');
+  expect(plain(SOURCE)).toContain('The area formula in lesson 7 is marked [Rebuild]');
+  // the formula: area = integral of y dx/dt dt, with the t-values of the two x-values, equals the area found by sampling the curve
+  for (const [c, xa, xb] of [[L7a, 2, 10], [L7b, 1, 10], [L7c, 0, 6], [L7q1, 4, 12], [L7q2, 0, 9], [L7q3, 1, 27], [L7mc, 1, 4]] as [Curve, number, number][]) {
+    const sampled = areaBetweenLines(c, xa, xb);
+    expect(Math.abs(Math.abs(areaByFormula(c, xa, xb)) - sampled), `${xa}..${xb}`).toBeLessThan(1e-4);
+  }
+  // worked example 1: dx/dt = 2t, the limits t = 1 and 3, the integrand 6t^2, the area 52, and the size check 24 < 52 < 72
+  expect([1, 2, 3].map((t) => clean(derivative(L7a.x)(t)))).toEqual([2, 4, 6]);
+  expect([L7a.x(1), L7a.x(3)]).toEqual([2, 10]);
+  expect(clean(integral((t) => L7a.y(t) * derivative(L7a.x)(t), 1, 3))).toBe(52);
+  expect(clean(areaBetweenLines(L7a, 2, 10))).toBe(52);
+  expect([L7a.y(1), L7a.y(3), 10 - 2, 8 * 3, 8 * 9]).toEqual([3, 9, 8, 24, 72]);
+  expect(text).toContain('So the area is between 8*3=24 and 8*9=72, and 52 is between them');
+  // worked example 2: dx/dt = -2t, x = 1 at t = 3 and x = 10 at t = 0; the integral from 3 to 0 is 36 and from 0 to 3 is minus 36
+  expect([1, 2, 3].map((t) => clean(derivative(L7b.x)(t)))).toEqual([-2, -4, -6]);
+  expect([L7b.x(3), L7b.x(0)]).toEqual([1, 10]);
+  const fall = (t: number) => L7b.y(t) * derivative(L7b.x)(t);
+  expect(clean(integral(fall, 3, 0))).toBe(36);
+  expect(clean(integral(fall, 0, 3))).toBe(-36);
+  expect(clean(areaBetweenLines(L7b, 1, 10))).toBe(36);
+  expect(clean(-(4 * 27) / 3)).toBe(-36);
+  expect(text).toContain('you would get minus 36');
+  // "Now you finish it": x = 6 at t = 3, the area 24, and both blanks are in the order the steps ask for
+  expect(L7c.x(3)).toBe(6);
+  expect(clean(areaBetweenLines(L7c, 0, 6))).toBe(24);
+  expect((2 * 27) / 3 + 2 * 3).toBe(24);
+  // the rule for the sign: the integral in the order of t is minus the area exactly when x falls as t grows, and it is the area when x rises
+  const sign = (c: Curve) => Math.sign(integral((t) => c.y(t) * derivative(c.x)(t), c.t0 + 0.5, c.t0 + 2.5));
+  expect([sign(L7a), sign(L7b)]).toEqual([1, -1]);
+  // the multiple-choice question: the right integral, and why each of the others is not
+  expect(roots((t) => L7mc.x(t) - 1, 0, 5)[0]).toBeCloseTo(1, 9);
+  expect(roots((t) => L7mc.x(t) - 4, 0, 5)[0]).toBeCloseTo(2, 9);
+  const rightIntegral = integral((t) => (t + 2) * 2 * t, 1, 2);
+  expect(rightIntegral).toBeCloseTo(areaBetweenLines(L7mc, 1, 4), 4);
+  expect(integral((t) => (t + 2) * 2 * t, 1, 4)).not.toBeCloseTo(rightIntegral, 1);
+  expect(integral((t) => t + 2, 1, 2)).not.toBeCloseTo(rightIntegral, 1);
+  expect(correctText('Which integral gives the area')).toBe('integrate (t + 2)(2t) from t = 1 to t = 2');
+  expect(whyOf('Which integral gives the area', 'integrate (t + 2)(2t) from t = 1 to t = 4')).toContain('x = t^2 gives t = 1 when x = 1 and t = 2 when x = 4');
+  expect(whyOf('Which integral gives the area', 'integrate (t + 2) from')).toContain('x = t^2 gives dx = 2t dt');
+  // the keys that are typed: each is accepted, and the area is the one found by sampling
+  const keyOf = (find: string) => questions().find((q) => q.plain.includes(find))!;
+  expect(matches('104', keyOf('x=t^2+3 and y=6t').answers, 'value')).toBe(true);
+  expect(matches('72', keyOf('x=9-t^2 and y=4t').answers, 'value')).toBe(true);
+  expect(matches('-72', keyOf('x=9-t^2 and y=4t').answers, 'value')).toBe(false);
+  expect(matches('60', keyOf('x=t^3 and y=t, for').answers, 'value')).toBe(true);
+  // lesson 7 is where the area is taught: the sections that point to it say so
+  expect(plain(SOURCE)).toContain('find the area under a parametric curve, change the limits to values of t');
+});
+
+test('the page keeps to its scope: calculus only in lesson 7 and the recap that prepares for it, no other trigonometry, radians only in the one bridging sentence', () => {
+  const text = plain(SOURCE.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<p class="where-use">[\s\S]*?<\/p>/, ' ').replace(/<h2>Where this goes next<\/h2>\s*<p>[\s\S]*?<\/p>/, ' ')
+    // lesson 7 and its check set are the one place for calculus, and the recap question and the links that prepare for it
+    .replace(/<section>\s*<div class="wrap narrow">\s*<h2>7\.[\s\S]*?<\/section>\s*<section class="ckw">[\s\S]*?<\/section>/, ' ')
+    .replace(/<div class="q"[^>]*>\s*<p class="qtext">Work out[\s\S]*?<div class="solution">[\s\S]*?<\/div>\s*<\/div>/, ' ')
+    .replace(/<a href="definite-integrals\.html">[^<]*<\/a>/g, ' '));
   expect(text.match(/differentiat|derivative|integrat|integral|rate of change|maclaurin|dy\/dx/i)?.[0]).toBeUndefined();
   // only the topics this one needs: no reciprocal functions, no addition or double-angle formulae
   expect(text.match(/\bsec\b|cosec|\bcot\b|double-angle|addition formula|R-form/i)?.[0]).toBeUndefined();
@@ -1264,10 +1369,10 @@ test('the page keeps to its scope: no calculus, no other trigonometry, radians o
   expect((plain(SOURCE).match(/\bpi\b/g) ?? []).length).toBe(2);
 });
 
-test('the page has six numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
+test('the page has seven numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
   const lessons = SOURCE.split('<section').filter((sec) => /<h2>\d+\./.test(sec));
-  expect(lessons.length).toBe(6);
-  expect(lessons.map((sec) => /<h2>(\d)\./.exec(sec)![1]).join('')).toBe('123456');
+  expect(lessons.length).toBe(7);
+  expect(lessons.map((sec) => /<h2>(\d)\./.exec(sec)![1]).join('')).toBe('1234567');
   for (const sec of lessons) {
     const name = /<h2>([^<]*)<\/h2>/.exec(sec)?.[1];
     expect(sec, `${name}: a Key idea box`).toContain('class="key"');
@@ -1300,19 +1405,19 @@ test('the page has at least 55 questions, one ladder and one solution on each, m
   expect(exam).toContain('A ball is hit from the ground');
   expect(exam).toContain('The pod of a big wheel');
   expect(SOURCE).toMatch(/<h2>Where this goes next<\/h2>\s*<p>[\s\S]*Further Pure and at university[\s\S]*<\/p>/);
-  expect((SOURCE.match(/<section class="ckw">/g) ?? []).length).toBeGreaterThanOrEqual(6);
+  expect((SOURCE.match(/<section class="ckw">/g) ?? []).length).toBeGreaterThanOrEqual(7);
   expect((SOURCE.match(/<section class="flip-section">/g) ?? []).length).toBe(1);
   for (const heading of ['Spot the mistake', 'Check your knowledge: mixed review', 'Exam style', 'Why it works', 'Common traps']) expect(SOURCE).toContain(`<h2>${heading}</h2>`);
 });
 
-test('the page builds on Functions and Trigonometric identities, links both in the first Key box and the warm-up, and the title and words match the topic graph', async () => {
+test('the page builds on Functions, Trigonometric identities, Circles and Definite integrals, links each in the first Key box and the warm-up, and the title and words match the topic graph', async () => {
   const { TOPICS } = await import('../src/book/alevel/topics.mjs');
   const { GLOSSARY } = await import('../src/book/alevel/glossary.mjs');
   const t = (TOPICS as { id: string; title: string; needs: string[]; words: string[]; status: string; year: number; strand: string }[]).find((x) => x.id === 'parametric')!;
   expect(t.status).toBe('live');
   expect(t.year).toBe(2);
   expect(t.strand).toBe('al-coordinate');
-  expect(t.needs).toEqual(['functions', 'trig-identities']);
+  expect(t.needs).toEqual(['functions', 'trig-identities', 'circles', 'definite-integrals']);
   expect(t.title).toBe('Parametric equations');
   expect(SOURCE).toContain('<h1>Parametric equations</h1>');
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];

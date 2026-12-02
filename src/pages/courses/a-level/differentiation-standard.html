@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Differentiating standard functions</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on four earlier pages. <a href="differentiation-basics.html">Differentiation from first principles</a>: the derivative as a limit, the power rule and the gradient at a point. <a href="exponentials-logs.html">Exponentials and logarithms</a>: the number e, the natural logarithm and the laws of logs. <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>: the formula for {m:sin(A+B)}. <a href="radians.html">Radians, arcs and sectors</a>: angles in radians and the small-angle approximations. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on five earlier pages. <a href="differentiation-basics.html">Differentiation from first principles</a>: the derivative as a limit, the power rule and the gradient at a point. <a href="exponentials-logs.html">Exponentials and logarithms</a>: the number e, the natural logarithm and the laws of logs. <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>: the formula for {m:sin(A+B)}. <a href="radians.html">Radians, arcs and sectors</a>: angles in radians and the small-angle approximations. <a href="differentiation-applications.html">Tangents, normals and stationary points</a>: the tangent at a point and where the gradient is zero, which lesson 7 uses. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Four reminders.</b> A formula marked <b>[Learn]</b> is one to remember: your specification lists it as something you must know without the formula sheet. A formula marked <b>[Given]</b> is in the AQA and OCR formula booklets, so you must know how to use it. Check your own board&rsquo;s booklet to see what it gives you. A formula marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from one you know. In every rule for sine, cosine and tangent on this page, x is in radians. Type only the answer, without dy/dx = in front. Set your own calculator to radians: the screen should show RAD or R. On this page&rsquo;s calculator, press RAD in the DEG | RAD switch. To type {m:pi} in an answer, write pi. Put brackets round a power that has more than one symbol: type e^(2x), because e^2x would mean e squared times x.</p></div>
   </div>
 </section>
@@ -24,7 +24,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember from earlier?</h2>
-    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. Each question uses one of the four pages above: <a href="differentiation-basics.html">Differentiation from first principles</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>, <a href="trig-compound.html">Addition formulae, double angles and the R-form</a> and <a href="radians.html">Radians, arcs and sectors</a>.</p>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. Each question uses one of four of the pages above: <a href="differentiation-basics.html">Differentiation from first principles</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>, <a href="trig-compound.html">Addition formulae, double angles and the R-form</a> and <a href="radians.html">Radians, arcs and sectors</a>. Lesson 7 also uses <a href="differentiation-applications.html">Tangents, normals and stationary points</a>.</p>
     <p><a href="#s-1-exponentials-with-base-e">Skip to the lesson</a></p>
     <div class="q" data-answers="12x^2-5" data-mode="exact">
       <p class="qtext">Differentiate {m:y=4x^3-5x+2}. Type it like 3x^2+1.</p>
@@ -534,7 +534,7 @@
     <p>The first column of numbers heads towards 1 and the second heads towards 0. These come from the small-angle approximations in <a href="radians.html">Radians, arcs and sectors</a>: for a small angle h in radians, {m:sin(h)~=h} and {m:cos(h)~=1-frac(h^2, 2)}. Then {m:frac(sin(h), h)~=frac(h, h)=1}, and {m:frac(cos(h)-1, h)~=-frac(h^2, 2h)=-frac(h, 2)}, which heads towards 0. The second limit follows exactly from the first: {m:frac(cos(h)-1, h)=frac(-2 sin^2(frac(h, 2)), h)=-sin(frac(h, 2))*frac(sin(frac(h, 2)), frac(h, 2))}, which heads towards {m:0*1=0}. A complete proof of the first limit squeezes {m:sin(h)} between two areas. It is in the "Why it works" part of that page.</p>
     <span id="proof-derivative-of-sin"></span>
     <div class="key">
-      <p><b>Proof you must be able to write:</b> the derivative of {m:sin x}, from first principles. <b>[Learn]</b> the result. The specifications ask you to be able to prove it from first principles.</p>
+      <p><b>Proof you should be able to write:</b> the derivative of {m:sin x}, from first principles. <b>[Learn]</b> the result. The specifications ask you to be able to prove it from first principles.</p>
       <ol class="steps">
         <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=sin x}.</li>
         <li>Use the addition formula: {m:sin(x+h)=sin x cos(h)+cos x sin(h)}. Then {m:sin(x+h)-sin x=sin x(cos(h)-1)+cos x sin(h)}.</li>
@@ -545,7 +545,7 @@
     </div>
     <span id="proof-derivative-of-cos"></span>
     <div class="key">
-      <p><b>Proof you must be able to write:</b> the derivative of {m:cos x}, from first principles.</p>
+      <p><b>Proof you should be able to write:</b> the derivative of {m:cos x}, from first principles.</p>
       <ol class="steps">
         <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=cos x}. Use {m:cos(x+h)=cos x cos(h)-sin x sin(h)}. Then {m:cos(x+h)-cos x=cos x(cos(h)-1)-sin x sin(h)}.</li>
         <li>Divide by h: {m:frac(cos(x+h)-cos x, h)=cos x*frac(cos(h)-1, h)-sin x*frac(sin(h), h)}.</li>
