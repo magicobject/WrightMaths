@@ -248,12 +248,12 @@ test('fractions to decimals: keys and slips are recomputed by long division', ()
   question = findQuestion('has a dot over the 6 only');
   assert.deepEqual(notationsIn(question)[0], { preDigits: '1', cycleDigits: '6' });
   assert.deepEqual(answerTokens(question), [recurringValue('1', '6').truncated(5)]);
-  assert.deepEqual(sorted(slipTokens(question)), sorted([recurringValue('', '16').truncated(5), recurringValue('1', '6').rounded(5), recurringValue('1', '6').truncated(4)]));
+  assert.deepEqual(sorted(slipTokens(question)), sorted([recurringValue('', '16').truncated(5), recurringValue('1', '6').rounded(5), recurringValue('1', '6').truncated(4), recurringValue('1', '6').truncated(6)]));
   // 5/6 to 3 d.p.
   question = findQuestion('Write 5/6 as a decimal, correct to 3 decimal places.');
   const fiveSixths = new Fraction(5n, 6n);
   assert.deepEqual(answerTokens(question), [fiveSixths.rounded(3)]);
-  assert.deepEqual(sorted(slipTokens(question)), sorted([fiveSixths.rounded(2), '0.834', fiveSixths.truncated(4)]));
+  assert.deepEqual(sorted(slipTokens(question)), sorted([fiveSixths.rounded(2), '0.834', fiveSixths.truncated(4), fiveSixths.rounded(1)]));
   assert.equal(fiveSixths.rounded(3), '0.833');
   assert.notEqual(fiveSixths.rounded(3), '0.834');
   // 30th digit of 3/11
@@ -290,7 +290,7 @@ test('which decimals stop: the multiple-choice options and the keys follow the p
   const blockers = [...new Set(primeFactors(12))].filter((p) => p !== 2 && p !== 5);
   assert.deepEqual(blockers, [3]);
   assert.deepEqual(answerTokens(question), blockers.map(String));
-  assert.deepEqual(sorted(slipTokens(question)), sorted(['2', '12', '6']));
+  assert.deepEqual(sorted(slipTokens(question)), sorted(['2', '12', '6', '4']));
   assert.ok(![2, 12, 6].every((slip) => blockers.includes(slip)) && ![12, 6].some((slip) => primeFactors(slip).length === 1));
   // n/12 for n = 1 to 12: exactly the multiples of 3 terminate
   question = findQuestion('Exactly four of them give a terminating decimal');
@@ -304,7 +304,7 @@ test('which decimals stop: the multiple-choice options and the keys follow the p
   const fourFifteenths = new Fraction(4n, 15n);
   question = findQuestion('Write 4/15 as a decimal, correct to 4 decimal places.');
   assert.deepEqual(answerTokens(question), [fourFifteenths.rounded(4)]);
-  assert.deepEqual(sorted(slipTokens(question)), sorted([fourFifteenths.truncated(4), fourFifteenths.rounded(2), new Fraction(15n, 4n).truncated(2)]));
+  assert.deepEqual(sorted(slipTokens(question)), sorted([fourFifteenths.truncated(4), fourFifteenths.rounded(2), fourFifteenths.rounded(3), fourFifteenths.rounded(5), new Fraction(15n, 4n).truncated(2)]));
   assert.equal(fourFifteenths.rounded(4), '0.2667');
   const thirteenFortieths = new Fraction(13n, 40n);
   question = findQuestion('Write 13/40 as a decimal.');
@@ -432,6 +432,7 @@ test('the answer checker accepts equivalent ways of writing each fraction key, a
     const doubled = `${BigInt(numerator) * 2n}/${BigInt(denominator) * 2n}`;
     assert.ok(!matches(doubled, answerTokens(question), mode(question), plain(question.markup)), `${label}: rejects ${doubled}`);
     for (const slip of slipTokens(question)) assert.ok(!matches(slip, answerTokens(question), mode(question), plain(question.markup)), `${label}: rejects the slip ${slip}`);
+    for (const k of [2n, 3n]) assert.ok(!matches(`${BigInt(numerator) * k}/${BigInt(denominator) * k}`, answerTokens(question), mode(question), plain(question.markup)), `${label}: rejects ${k}a/${k}b`);
     // a decimal that merely rounds the recurring value is not a fraction
     assert.ok(!matches(new Fraction(BigInt(numerator), BigInt(denominator)).rounded(3), answerTokens(question), mode(question), plain(question.markup)), `${label}: rejects a rounded decimal`);
   }
@@ -487,4 +488,52 @@ test('no hint rung contains the key, and no two rungs together contain the key o
     }
     assert.ok(rungs.length <= 3, `${label}: no more than three rungs, so the ladder stays a nudge`);
   }
+});
+
+// ---------- review fixes (PR gate) ----------
+const recSpans = () => [...html.slice(NEW_SECTIONS_START, NEW_SECTIONS_END).matchAll(/<span class="rec"([^>]*)>([^<]*)<\/span>/g)].map((m) => ({ attributes: m[1], written: m[2], at: m.index }));
+
+test('a recurring block of 3 or more digits has exactly 2 dots, on its first and last digit', () => {
+  let longBlocks = 0;
+  for (const { written } of recSpans()) {
+    const { cycleDigits } = parseNotation(written);
+    const dots = (written.match(/&#775;/g) ?? []).length;
+    if (cycleDigits.length >= 3) {
+      longBlocks += 1;
+      assert.equal(dots, 2, written);
+      assert.match(written.split('.')[1], new RegExp(`\\d*${cycleDigits[0]}&#775;${cycleDigits.slice(1, -1)}${cycleDigits.at(-1)}&#775;$`), written);
+    } else assert.equal(dots, cycleDigits.length, written);
+  }
+  assert.ok(longBlocks >= 3);
+});
+
+test('the digits shown in each recurring decimal match its spoken label', () => {
+  const words = { zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9' };
+  for (const { attributes, written } of recSpans()) {
+    const label = /aria-label="([^"]*)"/.exec(attributes)[1];
+    const beforeRecurring = label.split(' recurring')[0].replace(/, with the \d+/, '').split(' point ')[1];
+    const spokenDigits = [...beforeRecurring.matchAll(/[a-z]+|\d+/g)].map((m) => words[m[0]] ?? (/^\d+$/.test(m[0]) ? m[0] : '')).join('');
+    assert.equal(spokenDigits, written.replace(/&#775;/g, '').split('.')[1], `${written} vs "${label}"`);
+  }
+});
+
+test('no wrong-answer message names the subtraction ("N.N... from N.N...")', () => {
+  // The "100x - 10x" question is the one place where the subtraction is the subject, so it may name it.
+  for (const question of newQuestions.filter((q) => !questionText(q).includes('Work out 100x - 10x'))) for (const slip of slipEntries(question)) assert.ok(!/\d\.\d+(?:\.\.\.)? from \d/.test(slip.message), slip.message);
+});
+
+test('exact decimal questions that name a number of decimal places have slips for one place fewer and one place more', () => {
+  const asked = newQuestions.filter((question) => mode(question) === 'exact' && /decimal places/.test(questionText(question)) && /^\d+\.\d+$/.test(answerTokens(question)[0] ?? ''));
+  assert.equal(asked.length, 4);
+  for (const question of asked) {
+    const places = answerTokens(question)[0].split('.')[1].length;
+    const slipPlaces = [...slipTokens(question)].filter((token) => /^\d+\.\d+$/.test(token)).map((token) => token.split('.')[1].length);
+    assert.ok(slipPlaces.includes(places - 1) && slipPlaces.includes(places + 1), `${questionText(question)}: slips at ${places - 1} and ${places + 1} places`);
+  }
+});
+
+test('there is a space after "=" before each recurring decimal', () => {
+  const region = html.slice(NEW_SECTIONS_START, NEW_SECTIONS_END);
+  assert.ok(!/=<span class="rec"/.test(region));
+  assert.ok(!/=\s*\{r:/.test(region));
 });
