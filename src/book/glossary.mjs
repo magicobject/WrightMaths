@@ -3546,7 +3546,7 @@ export const GLOSSARY = [
     see: ['metric-prefix', 'compound-measure', 'ratio'],
   },
   {
-    id: 'product-rule', term: 'Product rule for counting', strand: 'p', level: 'F', aka: ['counting principle how many codes combinations multiplication principle'],
+    id: 'product-rule', term: 'Product rule for counting', strand: 'p', level: 'H', aka: ['counting principle how many codes combinations multiplication principle'],
     def: 'If one choice can be made in m ways and a second choice can be made in n ways, the two choices together can be made in m &times; n ways. It extends to any number of choices.',
     example: ['3 sizes and 5 toppings give 3 &times; 5 = 15 pizzas.', 'A 3-digit code with digits 0 to 9 that may repeat has 10 &times; 10 &times; 10 = 1000 codes.'],
     watch: 'Multiply choices that are made one after another. Add only when you pick either one thing or another. With a restriction such as &ldquo;no repeats&rdquo;, count the choices left for each position.',

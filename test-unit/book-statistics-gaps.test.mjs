@@ -43,7 +43,7 @@ function sliceRegion(page, startMarker, endMarker = '<h2>I can&hellip;</h2>') {
 }
 const averagesRegion = sliceRegion(averagesPage, '<h2>9. Frequency polygons</h2>');
 // The product-rule sections (test-unit/book-shapes-time-counting.test.mjs) follow this block, so it ends where they start.
-const probabilityRegion = sliceRegion(probabilityPage, '<h2>12. Set notation on Venn diagrams</h2>', '<h2>14. The product rule for counting</h2>');
+const probabilityRegion = sliceRegion(probabilityPage, '<h2>12. Set notation on Venn diagrams</h2>', '<h2>14. The product rule for counting');
 
 function questionsOf(region) {
   return region.split(/(?=<div class="q")/).filter((chunk) => chunk.startsWith('<div class="q"')).map((chunk) => {

@@ -96,7 +96,7 @@ for (const [page, entries] of Object.entries(SPEC)) {
 }
 
 test('every new question is in the spec once, and the sections have the counts the PR promises', () => {
-  const expected = { sq: 8, qa: 8, qf: 6, tc: 6, td: 8, tt: 6, mi: 8, tf: 5, pc: 7, pr: 9, pf: 5 };
+  const expected = { sq: 8, qa: 8, qf: 6, tc: 7, td: 8, tt: 6, mi: 8, tf: 5, pc: 7, pr: 9, pf: 5 };
   const counts = {};
   for (const entries of Object.values(SPEC)) for (const entry of entries) counts[entry.id.slice(0, 2)] = (counts[entry.id.slice(0, 2)] ?? 0) + 1;
   assert.deepEqual(counts, expected);
@@ -259,4 +259,42 @@ test('the quadrilateral facts in the table are the facts of the six shapes', () 
     assert.equal(Number(cells[3].match(/\d+/)[0]), symmetryLines[name], `${name}: lines of symmetry`);
     assert.equal(Number(cells[4].match(/\d+/)[0]), rotationOrder[name], `${name}: order of rotational symmetry`);
   }
+});
+
+// ---------- round 2 review fixes ----------
+import { matches, feedbackFor } from '../public/js/book-answer.mjs';
+
+test('the "Backwards" kite figure draws a kite: the cross-over point is not the middle of the longer diagonal', () => {
+  const html = readPage('shapes-angles');
+  const start = html.indexOf('aria-labelledby="ff-sa-q-1-t');
+  const svg = html.slice(start, html.indexOf('</svg>', start));
+  const vertical = /<line class="ln" x1="160" y1="([\d.]+)" x2="160" y2="([\d.]+)"/.exec(svg);
+  const horizontal = /<line class="ln" x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"/.exec(svg.slice(vertical.index + vertical[0].length));
+  assert.ok(vertical && horizontal, 'both diagonals are drawn');
+  const [top, bottom, crossAt] = [Number(vertical[1]), Number(vertical[2]), Number(horizontal[1])];
+  assert.ok(top < crossAt && crossAt < bottom, 'the diagonals cross');
+  assert.ok(Math.abs((crossAt - top) - (bottom - crossAt)) > 20, 'the two halves of the vertical diagonal differ');
+});
+
+const POUNDS_QUESTION = 'A parcel has a mass of 15 kg. Use 1 kg ≈ 2.2 pounds to find roughly how many pounds that is. 15 × 2.2 = 33 pounds.';
+const MILES_QUESTION = 'A road sign shows 40 miles to a town. Use 1 mile ≈ 1.6 km to find roughly how many kilometres that is. 40 × 1.6 = 64 km.';
+const KM_TO_MILES_QUESTION = 'A cyclist rides 72 km. Use 1 mile ≈ 1.6 km to find roughly how many miles that is. 72 ÷ 1.6 = 45 miles.';
+const INCHES_QUESTION = 'A tablet screen is 14 inches wide. Use 1 inch ≈ 2.5 cm to find roughly how wide it is. 14 × 2.5 = 35 cm.';
+test('imperial units are checked against the unit the answer is in', () => {
+  assert.equal(matches('33 kg', ['33'], 'value', POUNDS_QUESTION), false);
+  assert.equal(matches('33 pounds', ['33'], 'value', POUNDS_QUESTION), true);
+  assert.equal(matches('33 lb', ['33'], 'value', POUNDS_QUESTION), true);
+  assert.equal(matches('33', ['33'], 'value', POUNDS_QUESTION), true);
+  assert.equal(matches('64 miles', ['64'], 'value', MILES_QUESTION), false);
+  assert.equal(matches('64 km', ['64'], 'value', MILES_QUESTION), true);
+  assert.equal(matches('45 km', ['45'], 'value', KM_TO_MILES_QUESTION), false);
+  assert.equal(matches('45 miles', ['45'], 'value', KM_TO_MILES_QUESTION), true);
+  assert.equal(matches('35 cm', ['35'], 'value', INCHES_QUESTION), true);
+  assert.equal(matches('35 in', ['35'], 'value', INCHES_QUESTION), false);
+});
+
+test('a time typed with a dot gets the colon hint, not a size hint', () => {
+  const message = feedbackFor('18.15', ['18:15', '1815']);
+  assert.ok(message && !/times/.test(message), `got: ${message}`);
+  assert.match(message, /colon/);
 });

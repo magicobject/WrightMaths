@@ -1107,10 +1107,10 @@
     </div>
     <div class="worked">
       <h3>Worked example: 24-hour to 12-hour</h3>
-      <p>Write 00:40 as a 12-hour time.</p>
+      <p>Write 00:35 as a 12-hour time.</p>
       <ol class="steps">
         <li>The hour 00 is the start of the day, shortly after midnight.</li>
-        <li>In the 12-hour clock that hour is 12, and it is before noon, so 00:40 is 12:40 am.</li>
+        <li>In the 12-hour clock that hour is 12, and it is before noon, so 00:35 is 12:35 am.</li>
       </ol>
     </div>
     <div class="worked">
@@ -1169,8 +1169,14 @@
     <div class="q" data-answers="12:45;1245" data-mode="exact">
       <p class="qtext">Write 12:45 pm as a 24-hour time, like 07:30.</p>
       <ol class="ladder"><li>Is this time in the morning or the afternoon?</li><li>Noon is the first time of the afternoon. How is noon written on a 24-hour clock?</li></ol>
-      <ul class="wrong"><li data-if="00:45;0045;0:45;045">That reads the time as am, which is shortly after midnight. The question says pm, which is after noon.</li></ul>
+      <ul class="wrong"><li data-if="00:45;0045;0:45;045">That reads the time as am, which is shortly after midnight. The question says pm, which is after noon.</li><li data-if="24:45;2445">At noon the 24-hour clock already shows 12, so nothing is added.</li></ul>
       <div class="solution"><p>12:45 pm is 45 minutes after noon. Noon is 12:00, so 12:45 pm is 12:45.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Write 00:40 as a 12-hour time.</p>
+      <ul class="options"><li data-correct>12:40 am</li><li data-why="That is shortly after noon. The hour 00 is the start of the day, not the middle of it.">12:40 pm</li><li data-why="The 12-hour clock does not use an hour of 0. It counts 12, then 1, 2, 3 and so on.">0:40 am</li><li data-why="That is nearly an hour before midnight. 00:40 is a little after midnight.">11:20 pm</li></ul>
+      <ol class="ladder"><li>Is 00:40 a time in the night or in the afternoon?</li><li>The 12-hour clock has no hour 0. What number does it use for the first hour after midnight?</li><li>Both the first hour after midnight and the first hour after noon use that same number. What tells them apart?</li></ol>
+      <div class="solution"><p>00:40 is 40 minutes after midnight. The 12-hour clock shows that hour as 12, and it is before noon, so it is 12:40 am.</p></div>
     </div>
   </div>
 </section>
@@ -1240,7 +1246,7 @@
     </div>
     <div class="q" data-answers="7.75" data-mode="value">
       <p class="qtext">A shift runs from 07:15 to 15:45. There is an unpaid break of 45 minutes. How many hours are paid? Give your answer as a decimal number of hours.</p>
-      <ol class="ladder"><li>Find the length of the whole shift first, in hours and minutes.</li><li>Take off the break, then change the minutes to a decimal part of an hour.</li></ol>
+      <ol class="ladder"><li>What is the question really asking for: the whole shift, or only the time you are paid for?</li><li>The length of the shift and the length of the break are both durations. Which has to come off the other?</li><li>Count on to find the length of the shift, take off the break, then change the leftover minutes into a decimal part of an hour.</li></ol>
       <ul class="wrong"><li data-if="8.5">That is the whole shift in hours. The break is not paid.</li><li data-if="7.45">That writes the hours and the minutes with the minutes straight after the point. There are 60 minutes in an hour, not 100.</li><li data-if="8.05">That takes 0.45 hours off the shift, but the break is 45 minutes, which is not 0.45 of an hour.</li></ul>
       <div class="solution"><p>07:15 to 15:45 is 8 hours 30 minutes. Take off the 45 minutes: 7 hours 45 minutes. 45 &divide; 60 = 0.75, so the paid time is 7.75 hours.</p></div>
     </div>
@@ -1259,13 +1265,13 @@
     <div class="q" data-answers="24" data-mode="value">
       <p class="qtext">A cyclist rides 36 km in 1 hour 30 minutes. What is her average speed, in km/h?</p>
       <ol class="ladder"><li>Speed needs the time in hours. How can you write 1 hour 30 minutes as a number of hours?</li><li>Then use speed = distance &divide; time.</li></ol>
-      <ul class="wrong"><li data-if="27.7">That uses 1.3 hours. The 30 minutes is not 0.3 of an hour.</li><li data-if="54">That multiplies the distance by the time. A speed is the distance covered in each hour, so think about what to do with the distance.</li></ul>
+      <ul class="wrong"><li data-if="27.7;27.69;27.692">That uses 1.3 hours. The 30 minutes is not 0.3 of an hour.</li><li data-if="54">That multiplies the distance by the time. A speed is the distance covered in each hour, so think about what to do with the distance.</li></ul>
       <div class="solution"><p>1 hour 30 minutes is 1.5 hours. Speed = 36 &divide; 1.5 = 24 km/h.</p></div>
     </div>
     <div class="q" data-answers="30" data-mode="value">
       <p class="qtext">A bus travels 70 miles in 2 hours 20 minutes. Find its average speed, in mph.</p>
       <ol class="ladder"><li>Change 2 hours 20 minutes into hours. 20 minutes is a simple fraction of an hour: which one?</li><li>Divide the distance by the total time. Using the fraction instead of a rounded decimal keeps the answer exact.</li></ol>
-      <ul class="wrong"><li data-if="31.8">That uses 2.2 hours. 20 minutes is not 0.2 of an hour.</li><li data-if="35">That divides by 2 hours and ignores the 20 minutes.</li></ul>
+      <ul class="wrong"><li data-if="31.8;31.82;31.818">That uses 2.2 hours. 20 minutes is not 0.2 of an hour.</li><li data-if="35">That divides by 2 hours and ignores the 20 minutes.</li></ul>
       <div class="solution"><p>20 minutes is {frac:20/60} = {frac:1/3} of an hour, so the time is 2{frac:1/3} = {frac:7/3} hours. Speed = 70 &divide; {frac:7/3} = 70 &times; {frac:3/7} = 30 mph.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1343,7 +1349,7 @@
     </div>
     <div class="q" data-answers="72" data-mode="value">
       <p class="qtext">A tram runs every 15 minutes. The first tram is at 06:00 and the last tram is at 23:45. How many trams run in the day?</p>
-      <ol class="ladder"><li>Find how long it is from the first tram to the last tram.</li><li>How does the number of gaps between trams compare with the number of trams?</li></ol>
+      <ol class="ladder"><li>Picture the timetable: a tram at 06:00, then 06:15, then 06:30, and so on. What is the question asking you to count?</li><li>How does the number of gaps between trams compare with the number of trams?</li><li>Find the time from the first tram to the last in minutes, divide by 15 to count the gaps, then allow for the first tram.</li></ol>
       <ul class="wrong"><li data-if="71">That counts the gaps between trams. There is a tram at the start of the first gap as well.</li><li data-if="68">That counts 4 trams an hour for 17 hours. The last hour has trams too.</li></ul>
       <div class="solution"><p>06:00 to 23:45 is 17 hours 45 minutes, which is 1065 minutes. 1065 &divide; 15 = 71 gaps. There is a tram at the start of the first gap and one at the end of every gap, so 71 + 1 = 72 trams.</p></div>
     </div>
@@ -1360,7 +1366,7 @@
   <div class="wrap narrow">
     <h2>12. Metric and imperial units</h2>
     <p>Road signs, recipes and old tools still use imperial units such as miles, pounds, ounces, gallons and inches. Exam questions give you a rough {term:conversion-factor|conversion factor} and expect a rough answer. The sign &asymp; means &ldquo;is approximately equal to&rdquo;.</p>
-    <div class="qtable" style="overflow-x:auto;margin:6px 0 12px;" tabindex="0" role="region" aria-label="Table of times (scroll sideways if it does not fit)"><table style="border-collapse:collapse;margin:0 auto;"><caption style="font-weight:700;padding-bottom:4px;">Rough conversions (in an exam they are given in the question)</caption><thead><tr><th scope="col" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">Imperial unit</th><th scope="col" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">Metric</th></tr></thead><tbody><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 inch</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 2.5 cm</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 mile</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 1.6 km</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 pound</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 450 g</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 kg</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 2.2 pounds</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 ounce</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 28 g</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 gallon</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 4.5 litres</td></tr></tbody></table></div>
+    <div class="qtable" style="overflow-x:auto;margin:6px 0 12px;" tabindex="0" role="region" aria-label="Table of conversions (scroll sideways if it does not fit)"><table style="border-collapse:collapse;margin:0 auto;"><caption style="font-weight:700;padding-bottom:4px;">Rough conversions (in an exam they are given in the question)</caption><thead><tr><th scope="col" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">Imperial unit</th><th scope="col" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">Metric</th></tr></thead><tbody><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 inch</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 2.5 cm</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 mile</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 1.6 km</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 pound</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 450 g</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 kg</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 2.2 pounds</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 ounce</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 28 g</td></tr><tr><th scope="row" style="border:1px solid currentColor;padding:4px 10px;text-align:center;">1 gallon</th><td style="border:1px solid currentColor;padding:4px 10px;text-align:center;">&asymp; 4.5 litres</td></tr></tbody></table></div>
     <div class="key">
       <p><b>Key idea:</b> before you calculate, decide whether the new number should be bigger or smaller. A mile is longer than a kilometre, so the same distance is fewer miles than kilometres. When the new unit is the smaller one, multiply by the factor. When the new unit is the larger one, divide by it.</p>
     </div>
@@ -1398,38 +1404,38 @@
     <p class="intro">Give each answer as a number. The factor you need is in the question.</p>
     <div class="q" data-answers="35" data-mode="value">
       <p class="qtext">A tablet screen is 14 inches wide. Use 1 inch &asymp; 2.5 cm to find roughly how wide it is, in centimetres.</p>
-      <ol class="ladder"><li>An inch is a longer unit than a centimetre. Should the number of centimetres be more or fewer than the number of inches?</li><li>Use the conversion factor once, to go from inches to the smaller unit.</li></ol>
+      <ol class="ladder"><li>An inch is a longer unit than a centimetre. Should the number of centimetres be more or fewer than the number of inches?</li><li>The factor says how many centimetres there are in one inch.</li><li>You are going to the smaller unit, so multiply by the factor.</li></ol>
       <ul class="wrong"><li data-if="5.6">That divides by 2.5. Is a centimetre bigger or smaller than an inch? Should the number go up or down?</li></ul>
       <div class="solution"><p>An inch is about 2.5 cm, so 14 inches is about 14 &times; 2.5 = 35 cm.</p></div>
     </div>
     <div class="q" data-answers="64" data-mode="value">
       <p class="qtext">A road sign shows 40 miles to a town. Use 1 mile &asymp; 1.6 km to find roughly how many kilometres that is.</p>
-      <ol class="ladder"><li>A mile is a longer unit than a kilometre. Should the number of kilometres be more or fewer than the number of miles?</li><li>Use the conversion factor once, to go from miles to the smaller unit.</li></ol>
+      <ol class="ladder"><li>A mile is a longer unit than a kilometre. Should the number of kilometres be more or fewer than the number of miles?</li><li>The factor says how many kilometres there are in one mile.</li><li>You are going to the smaller unit, so multiply by the factor.</li></ol>
       <ul class="wrong"><li data-if="25">That divides by 1.6. Should there be more kilometres or fewer kilometres than miles?</li></ul>
       <div class="solution"><p>40 &times; 1.6 = 64 km.</p></div>
     </div>
     <div class="q" data-answers="45" data-mode="value">
       <p class="qtext">A cyclist rides 72 km. Use 1 mile &asymp; 1.6 km to find roughly how many miles that is.</p>
-      <ol class="ladder"><li>A mile is a longer unit than a kilometre. Should the number of miles be more or fewer than the number of kilometres?</li><li>Use the conversion factor once, to go from kilometres to the larger unit.</li></ol>
+      <ol class="ladder"><li>A mile is a longer unit than a kilometre. Should the number of miles be more or fewer than the number of kilometres?</li><li>The factor says how many kilometres there are in one mile.</li><li>You are going to the larger unit, so divide by the factor.</li></ol>
       <ul class="wrong"><li data-if="115.2">That multiplies by 1.6. Is the number of miles bigger or smaller than the number of kilometres?</li></ul>
       <div class="solution"><p>72 &divide; 1.6 = 45 miles.</p></div>
     </div>
     <div class="q" data-answers="33" data-mode="value">
       <p class="qtext">A parcel has a mass of 15 kg. Use 1 kg &asymp; 2.2 pounds to find roughly how many pounds that is.</p>
-      <ol class="ladder"><li>A pound is lighter than a kilogram. Should the number of pounds be more or fewer than the number of kilograms?</li><li>The factor tells you how many pounds there are in every kilogram.</li></ol>
-      <ul class="wrong"><li data-if="6.8">That divides by 2.2. Is a pound heavier or lighter than a kilogram?</li><li data-if="17.2">That adds 2.2 to 15. The factor says how many pounds are in each kilogram, so it works on every kilogram.</li></ul>
+      <ol class="ladder"><li>A pound is lighter than a kilogram. Should the number of pounds be more or fewer than the number of kilograms?</li><li>The factor tells you how many pounds there are in every kilogram.</li><li>You are going to the smaller unit, so multiply by the factor.</li></ol>
+      <ul class="wrong"><li data-if="6.8;6.82;6.818">That divides by 2.2. Is a pound heavier or lighter than a kilogram?</li><li data-if="17.2">That adds 2.2 to 15. The factor says how many pounds are in each kilogram, so it works on every kilogram.</li></ul>
       <div class="solution"><p>15 &times; 2.2 = 33 pounds.</p></div>
     </div>
     <div class="q" data-answers="12" data-mode="value">
       <p class="qtext">A tank holds 54 litres of fuel. Use 1 gallon &asymp; 4.5 litres to find roughly how many gallons that is.</p>
-      <ol class="ladder"><li>A gallon is a bigger amount than a litre. Should the number of gallons be more or fewer than the number of litres?</li><li>Use the conversion factor once, to go to the larger unit.</li></ol>
+      <ol class="ladder"><li>A gallon is a bigger amount than a litre. Should the number of gallons be more or fewer than the number of litres?</li><li>The factor says how many litres there are in one gallon.</li><li>You are going to the larger unit, so divide by the factor.</li></ol>
       <ul class="wrong"><li data-if="243">That multiplies by 4.5. Is a gallon bigger or smaller than a litre?</li><li data-if="58.5">That adds 4.5 to 54. The factor says how many litres are in one gallon: it is not an amount to add.</li></ul>
       <div class="solution"><p>54 &divide; 4.5 = 12 gallons.</p></div>
     </div>
     <div class="q" data-answers="168" data-mode="value">
       <p class="qtext">A recipe needs 6 ounces of flour. Use 1 ounce &asymp; 28 g to find roughly how many grams that is.</p>
-      <ol class="ladder"><li>An ounce is a large unit and a gram is a small one. Should the number of grams be more or fewer than the number of ounces?</li><li>The factor says how many grams are in each ounce.</li></ol>
-      <ul class="wrong"><li data-if="0.21">That divides 6 by 28. Should the number of grams be bigger or smaller than the number of ounces?</li><li data-if="34">That adds 28 to 6. The factor says how many grams are in each ounce.</li></ul>
+      <ol class="ladder"><li>An ounce is a large unit and a gram is a small one. Should the number of grams be more or fewer than the number of ounces?</li><li>The factor says how many grams are in each ounce.</li><li>You are going to the smaller unit, so multiply by the factor.</li></ol>
+      <ul class="wrong"><li data-if="0.21;0.214;0.2143">That divides 6 by 28. Should the number of grams be bigger or smaller than the number of ounces?</li><li data-if="34">That adds 28 to 6. The factor says how many grams are in each ounce.</li></ul>
       <div class="solution"><p>6 &times; 28 = 168 g.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1440,7 +1446,7 @@
     </div>
     <div class="q" data-answers="32" data-mode="value">
       <p class="qtext">A runner runs 5 miles every day for 4 days. Use 1 mile &asymp; 1.6 km to find roughly how many kilometres she runs in total.</p>
-      <ol class="ladder"><li>Find the total number of miles first, or convert one day first.</li><li>Use the conversion factor to change the unit. Will the number get bigger or smaller?</li></ol>
+      <ol class="ladder"><li>What unit does the runner use, and what unit does the question ask for? Is there more than one step?</li><li>Will the number of kilometres be bigger or smaller than the number of miles?</li><li>Find the total number of miles for all the days. Kilometres are the smaller unit, so then multiply by the factor.</li></ol>
       <ul class="wrong"><li data-if="20">That is the total in miles. The question asks for kilometres.</li><li data-if="12.5">That divides the miles by 1.6. Should the number of kilometres be bigger or smaller than the number of miles?</li></ul>
       <div class="solution"><p>5 &times; 4 = 20 miles in total. 20 &times; 1.6 = 32 km.</p></div>
     </div>
@@ -1502,13 +1508,13 @@
     </div>
     <div class="q" data-answers="50" data-mode="value">
       <p class="qtext">A distance, changed from miles into kilometres using 1 mile &asymp; 1.6 km, comes to 80 km. What was the distance in miles?</p>
-      <ol class="ladder"><li>The starting distance was in miles. Which way did the conversion go?</li><li>Undo the conversion step. Which operation does that?</li></ol>
+      <ol class="ladder"><li>The starting distance was in miles. Which way did the conversion go?</li><li>The conversion turned miles into kilometres. What would take you back?</li><li>The conversion multiplied by the factor, so undo it by dividing by the factor.</li></ol>
       <ul class="wrong"><li data-if="128">That multiplies 80 by 1.6. Should a distance in miles be a bigger or smaller number than the same distance in kilometres?</li></ul>
       <div class="solution"><p>The conversion multiplied the miles by 1.6, so divide to undo it: 80 &divide; 1.6 = 50 miles.</p></div>
     </div>
     <div class="q" data-answers="12" data-mode="value">
       <p class="qtext">A picture is 30 cm wide. Use 1 inch &asymp; 2.5 cm to find roughly how wide it is, in inches.</p>
-      <ol class="ladder"><li>A centimetre is smaller than an inch. Should the number of inches be more or fewer than the number of centimetres?</li><li>Use the conversion factor once, to go to the larger unit.</li></ol>
+      <ol class="ladder"><li>A centimetre is smaller than an inch. Should the number of inches be more or fewer than the number of centimetres?</li><li>The factor says how many centimetres there are in one inch.</li><li>You are going to the larger unit, so divide by the factor.</li></ol>
       <ul class="wrong"><li data-if="75">That multiplies by 2.5. Should the number of inches be bigger or smaller than the number of centimetres?</li></ul>
       <div class="solution"><p>30 &divide; 2.5 = 12 inches.</p></div>
     </div>

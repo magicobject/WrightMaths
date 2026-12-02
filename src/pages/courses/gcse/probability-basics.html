@@ -507,7 +507,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>14. The product rule for counting</h2>
+    <h2>14. The product rule for counting <span class="chip chip-higher">Higher</span></h2>
     <p>Section 4 listed every outcome. That works for small cases, but a padlock with three dials has hundreds of codes, and nobody wants to write them all down. There is a quicker way to count them.</p>
     <div class="key">
       <p><b>Key idea:</b> the {term:product-rule|product rule}. If one choice can be made in m ways, and for each of those a second choice can be made in n ways, then both choices together can be made in m &times; n ways. For three choices the total is m &times; n &times; p, and so on.</p>
@@ -552,7 +552,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the product rule</h2>
+    <h2>Check your knowledge: the product rule <span class="chip chip-higher">Higher</span></h2>
     <div class="q" data-answers="15" data-mode="value">
       <p class="qtext">A pizza shop offers 3 sizes and 5 toppings. A customer picks one size and one topping. How many different pizzas can be ordered?</p>
       <ol class="ladder"><li>Pick one size. How many toppings can go with it?</li><li>Do the same for every size, and put the results together.</li></ol>
@@ -600,7 +600,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>15. Counting with restrictions</h2>
+    <h2>15. Counting with restrictions <span class="chip chip-higher">Higher</span></h2>
     <p>Often a rule limits the choices: &ldquo;no digit is used twice&rdquo;, &ldquo;it cannot start with 0&rdquo;, &ldquo;it must be even&rdquo;. Count the choices for each position <b>after</b> the rule has been applied, then multiply as before.</p>
     <div class="key">
       <p><b>Key idea:</b> start with the position that has a restriction. Count how many choices it has, then fill the other positions, and multiply. If no digit may repeat, each later position has one fewer choice than the one before. Do not count the choices the rule forbids.</p>
@@ -646,10 +646,10 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: counting with restrictions</h2>
+    <h2>Check your knowledge: counting with restrictions <span class="chip chip-higher">Higher</span></h2>
     <div class="q" data-answers="900" data-mode="value">
       <p class="qtext">How many 3-digit numbers are there from 100 to 999?</p>
-      <ol class="ladder"><li>Which digit is not allowed to be 0 in a 3-digit number?</li><li>Count the choices for each digit separately.</li></ol>
+      <ol class="ladder"><li>Think about the first digit of a 3-digit number. Could it be 0?</li><li>The restriction affects only one of the three positions. Which positions can be any digit?</li><li>Count the choices for each position separately, then put the three counts together.</li></ol>
       <ul class="wrong"><li data-if="1000">That counts 000 to 999. A number such as 057 is not a 3-digit number.</li><li data-if="999">That counts every whole number from 1 to 999, including the 1-digit and 2-digit numbers.</li></ul>
       <div class="solution"><p>The first digit has 9 choices (1 to 9) and each of the other two digits has 10 choices: 9 &times; 10 &times; 10 = 900 numbers.</p></div>
     </div>
@@ -706,7 +706,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>Flip it: from the total back to the number of choices</h2>
+    <h2>Flip it: from the total back to the number of choices <span class="chip chip-higher">Higher</span></h2>
     <p>So far you knew the number of choices and found the total. Now go the other way: you know the total, and all the choices but one, and you need the missing number of choices.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 0 320 110" role="img" aria-labelledby="ff-pb-c-0-t ff-pb-c-0-d" class="geo-svg"><title id="ff-pb-c-0-t">Forwards: the choices to the total</title><desc id="ff-pb-c-0-d">A box showing 3 shirts and 5 pairs of trousers, an arrow labelled multiply, and a box with a question mark for the number of outfits.</desc><rect x="10" y="36" width="82" height="38" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2.5"/><rect x="228" y="36" width="82" height="38" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2.5"/><line class="ln" x1="96" y1="55" x2="222" y2="55" style="stroke-width:3"/><polyline fill="none" stroke="#0f2440" stroke-width="3" points="212,45 224,55 212,65"/><text class="svg-t" style="font-size:16px;font-weight:700" x="51" y="61" text-anchor="middle">3 and 5</text><text class="svg-t" style="font-size:16px;font-weight:700" x="269" y="61" text-anchor="middle">?</text><text class="svg-t" style="font-size:14px" x="159" y="44" text-anchor="middle">multiply</text></svg></figure><p>3 shirts and 5 pairs of trousers: 3 &times; 5 = 15 outfits.</p><p class="muted">Multiply the numbers of choices.</p></div>
@@ -735,7 +735,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: from the total back to the number of choices</h2>
+    <h2>Check your knowledge: from the total back to the number of choices <span class="chip chip-higher">Higher</span></h2>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">A menu has 4 starters and some mains. A diner picks one starter and one main, and there are 28 different two-course meals. How many mains are on the menu?</p>
       <ol class="ladder"><li>The total comes from multiplying the number of starters by the number of mains.</li><li>If you know the total and one of the numbers, which operation finds the other?</li></ol>
@@ -782,6 +782,7 @@
       <li><label><input type="checkbox"> work backwards from a probability to a total</label></li>
           <li><label><input type="checkbox"> write a Venn diagram region in set notation using &cup;, &cap;, A&prime; and &xi;</label></li>
       <li><label><input type="checkbox"> complete a frequency tree and use it to find a probability</label></li>
+      <li><label><input type="checkbox"> (Higher) use the product rule to count the ways of making a code, including when digits may not repeat</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}

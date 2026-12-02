@@ -29,6 +29,8 @@ const clockAfter = (hours, minutes, plusMinutes) => {
 const minutesBetween = (fromHours, fromMinutes_, toHours, toMinutes) =>
   (minutesOf(toHours, toMinutes) - minutesOf(fromHours, fromMinutes_) + 1440) % 1440;
 const roundTo = (value, places) => Number(value.toFixed(places));
+// A slip typed to more than one number of places is accepted at each of them: 27.7, 27.69 and 27.692.
+const spread = (value, placesList) => placesList.map((places) => roundTo(value, places));
 
 // ---------- counting helpers (exact, by listing) ----------
 /** Every code of `length` symbols from `symbols`, optionally with no symbol used twice, filtered by `allowed`. */
@@ -76,7 +78,7 @@ export const SPEC = {
     { id: 'qa2', find: 'In parallelogram ABCD, angle ABC = 123', mode: 'value', key: () => 123, slips: [
       { because: 'the angle next to it', value: () => 180 - 123 }, { because: 'taken from 360', value: () => 360 - 123 }] },
     { id: 'qa3', find: 'rhombus ABCD, angle DAB = 54', mode: 'value', key: () => 180 - 54, slips: [
-      { because: 'the same angle, as if it were opposite', value: () => 54 }, { because: 'taken from 90', value: () => 90 - 54 },
+      { because: 'the same angle, as if it were opposite', value: () => 54 }, { because: 'a rhombus read as having right angles', value: () => 90 }, { because: 'taken from 90', value: () => 90 - 54 },
       { because: 'taken from 360', value: () => 360 - 54 }] },
     { id: 'qa4', find: 'Angle DAB of the rhombus ABCD is 70', mode: 'value',
       // the diagonal AC halves angle A, the diagonals cross at 90 degrees, so ABP = 180 - 90 - 70/2
@@ -122,7 +124,8 @@ export const SPEC = {
     { id: 'tc5', find: 'Write 3:07 pm as a 24-hour', mode: 'exact', key: () => clockForms(3 + 12, 7), slips: [
       { because: 'pm read as am', value: () => clockForms(3, 7) }, { because: '1 pm hour', value: () => clockForms(13, 7) }] },
     { id: 'tc6', find: 'Write 12:45 pm as a 24-hour', mode: 'exact', key: () => clockForms(12, 45), slips: [
-      { because: '12 pm read as 12 am', value: () => clockForms(0, 45) }] },
+      { because: '12 pm read as 12 am', value: () => clockForms(0, 45) }, { because: '12 added at noon', value: () => ['24:45', '2445'] }] },
+    { id: 'tc7', find: 'Write 00:40 as a 12-hour time', choice: '12:40 am' },
     // durations and decimal hours
     { id: 'td1', find: 'A film starts at 14:35 and ends at 16:10', mode: 'value', key: () => minutesBetween(14, 35, 16, 10), slips: [
       { because: 'minutes taken the wrong way round', value: () => 2 * 60 + (35 - 10) }, { because: '100 minutes to the hour', value: () => 1610 - 1435 }] },
@@ -137,9 +140,9 @@ export const SPEC = {
     { id: 'td5', find: 'How many minutes are there in 2.4 hours', mode: 'value', key: () => 2.4 * 60, slips: [
       { because: '0.4 read as 40 minutes', value: () => 2 * 60 + 40 }, { because: 'multiplied by 100', value: () => 2.4 * 100 }] },
     { id: 'td6', find: 'cyclist rides 36 km in 1 hour 30 minutes', mode: 'value', key: () => 36 / (60 + 30) * 60, slips: [
-      { because: '1 hour 30 written as 1.3 hours', value: () => roundTo(36 / 1.3, 1) }, { because: 'multiplied instead of divided', value: () => 36 * 1.5 }] },
+      { because: '1 hour 30 written as 1.3 hours', value: () => spread(36 / 1.3, [1, 2, 3]) }, { because: 'multiplied instead of divided', value: () => 36 * 1.5 }] },
     { id: 'td7', find: 'A bus travels 70 miles in 2 hours 20 minutes', mode: 'value', key: () => 70 / ((2 * 60 + 20) / 60), slips: [
-      { because: '2 hours 20 written as 2.2 hours', value: () => roundTo(70 / 2.2, 1) }, { because: 'minutes ignored', value: () => 70 / 2 }] },
+      { because: '2 hours 20 written as 2.2 hours', value: () => spread(70 / 2.2, [1, 2, 3]) }, { because: 'minutes ignored', value: () => 70 / 2 }] },
     { id: 'td8', find: 'Which of these is the same as 0.2 hours', choice: '12 minutes' },
     // timetables
     { id: 'tt1', find: 'bus that leaves the Station at 08:20 take to reach the College', mode: 'value',
@@ -166,11 +169,11 @@ export const SPEC = {
     { id: 'mi2', find: 'road sign shows 40 miles', mode: 'value', key: () => 40 * 1.6, slips: [{ because: 'divided instead of multiplied', value: () => 40 / 1.6 }] },
     { id: 'mi3', find: 'cyclist rides 72 km', mode: 'value', key: () => 72 / 1.6, slips: [{ because: 'multiplied instead of divided', value: () => roundTo(72 * 1.6, 1) }] },
     { id: 'mi4', find: 'parcel has a mass of 15 kg', mode: 'value', key: () => 15 * 2.2, slips: [
-      { because: 'divided instead of multiplied', value: () => roundTo(15 / 2.2, 1) }, { because: 'added instead of multiplied', value: () => roundTo(15 + 2.2, 1) }] },
+      { because: 'divided instead of multiplied', value: () => spread(15 / 2.2, [1, 2, 3]) }, { because: 'added instead of multiplied', value: () => roundTo(15 + 2.2, 1) }] },
     { id: 'mi5', find: 'tank holds 54 litres', mode: 'value', key: () => 54 / 4.5, slips: [
       { because: 'multiplied instead of divided', value: () => 54 * 4.5 }, { because: 'added instead of divided', value: () => 54 + 4.5 }] },
     { id: 'mi6', find: 'recipe needs 6 ounces', mode: 'value', key: () => 6 * 28, slips: [
-      { because: 'divided instead of multiplied', value: () => roundTo(6 / 28, 2) }, { because: 'added instead of multiplied', value: () => 6 + 28 }] },
+      { because: 'divided instead of multiplied', value: () => spread(6 / 28, [2, 3, 4]) }, { because: 'added instead of multiplied', value: () => 6 + 28 }] },
     { id: 'mi7', find: 'Which is longer, 5 miles or 7 km', choice: '5 miles is longer' },
     { id: 'mi8', find: 'runner runs 5 miles every day for 4 days', mode: 'value', key: () => 5 * 4 * 1.6, slips: [
       { because: 'miles never converted', value: () => 5 * 4 }, { because: 'divided instead of multiplied', value: () => (5 * 4) / 1.6 }] },
