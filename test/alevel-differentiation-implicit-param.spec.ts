@@ -370,7 +370,7 @@ test('every typed answer is recomputed, and each wrong answer is the slip its me
   ]);
   // flat tangents of C: where 2x + y = 0 on either piece, found by scanning both pieces
   const flatOnC = [true, false].flatMap((upper) => [roots((x) => 2 * x + hyperbolaY(x, upper), 2, 12), roots((x) => 2 * x + hyperbolaY(x, upper), -12, -2)]).flat();
-  number('Find the number of points on C', flatOnC.length, [{ typed: roots((x) => 5 * x * x - 5, -5, 5).length, says: /lost the minus sign on the combined x\^2 term/ }]);
+  number('Find the number of points on C', flatOnC.length, [{ typed: roots((x) => 5 * x * x - 5, -5, 5).length, says: /Check the sign of each x\^2 term/ }]);
 
   // ---------- exam: the curve D ----------
   const fxD = (t: number) => t * t + 3;
