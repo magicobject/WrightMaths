@@ -37,8 +37,8 @@ const round2 = (value) => Math.round(value * 100) / 100;
 
 function sliceRegion(page, startMarker) {
   const start = page.indexOf(startMarker);
-  const end = page.indexOf('<h2>Spot the mistake</h2>');
-  assert.ok(start > 0 && end > start, `${startMarker} sits before "Spot the mistake"`);
+  const end = page.indexOf('<h2>I can&hellip;</h2>');
+  assert.ok(start > 0 && end > start, `${startMarker} sits before "I can..." (after every old question, so no saved id moves)`);
   return page.slice(page.lastIndexOf('<section', start), page.lastIndexOf('<section', end));
 }
 const averagesRegion = sliceRegion(averagesPage, '<h2>9. Frequency polygons</h2>');
@@ -450,7 +450,7 @@ test('the back-to-back diagram: the girls and boys are read from their own sides
   assert.equal(girls.length, 11);
   assert.equal(boys.length, 11);
   const sortedGirls = [...girls].sort((a, b) => a - b);
-  assertKeysAndSlips(asked, [median(girls)], [(girls.length + 1) / 2, girls.length / 2, sortedGirls[4]]);
+  assertKeysAndSlips(asked, [median(girls)], [(girls.length + 1) / 2, girls.length / 2, sortedGirls[4], median(boys)]);
   assertKeysAndSlips(av('boys scored more than 40'), [boys.filter((v) => v > 40).length], [girls.filter((v) => v > 40).length, boys.filter((v) => v > 40).length + girls.filter((v) => v > 40).length]);
   assert.notEqual(girls.filter((v) => v > 40).length, boys.filter((v) => v > 40).length, 'the girls\' count differs from the boys\', so the wrong-side slip is really wrong');
   const girlsRange = Math.max(...girls) - Math.min(...girls);
@@ -644,8 +644,8 @@ test('the question Venn diagram: the numbers sit in the regions they are labelle
   assert.deepEqual(pr('find n(A \u222a B)').slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A \u2229 B')), String(countOf(counts, 'A') + countOf(counts, 'B'))]);
   assert.deepEqual(pr("find n(A\u2032)").slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A')), String(countOf(counts, "A\u2032 \u2229 B"))]);
   assert.deepEqual(pr('find n((A \u222a B)\u2032)').slips.flatMap((s) => s.tokens), [String(countOf(counts, 'A \u222a B')), String(countOf(counts, "A\u2032"))]);
-  assert.deepEqual(pr('Find P(A\u2032)').slips.flatMap((s) => s.tokens), [simplest(countOf(counts, 'A'), total), `${countOf(counts, "A\u2032")}/${countOf(counts, 'A')}`]);
-  assert.deepEqual(pr('Find P(A \u222a B)').slips.flatMap((s) => s.tokens), [simplest(countOf(counts, 'A'), total), `${countOf(counts, 'A') + countOf(counts, 'B')}/${total}`]);
+  assert.deepEqual(pr('Find P(A\u2032)').slips.flatMap((s) => s.tokens), [simplest(countOf(counts, 'A'), total), `${countOf(counts, "A\u2032")}/${countOf(counts, 'A')}`, simplest(counts.bOnly, total)]);
+  assert.deepEqual(pr('Find P(A \u222a B)').slips.flatMap((s) => s.tokens), [simplest(countOf(counts, 'A'), total), `${countOf(counts, 'A') + countOf(counts, 'B')}/${total}`, simplest(counts.both, total)]);
   assert.notEqual(simplest(countOf(counts, 'A'), total), simplest(countOf(counts, 'A \u222a B'), total));
 });
 
@@ -892,10 +892,25 @@ test('flip it (probability): forwards and backwards Venn figures, and the revers
 
   const overlap = pr('n(A) = 15, n(B) = 12');
   assertKeysAndSlips(overlap, [15 + 12 - 21], [15 + 12, 21 - 12]);
-  assertKeysAndSlips(pr('holds 50 items and n(A\u2032) = 31'), [50 - 31], [31, 50 + 31]);
+  assertKeysAndSlips(pr('holds 60 items and n(A\u2032) = 38'), [60 - 38], [38, 60 + 38]);
   assertKeysAndSlips(pr('end boxes of a frequency tree show 18, 12, 20 and 10'), [18 + 12], [18 + 12 + 20 + 10, 18 + 20]);
   assertKeysAndSlips(pr('3/5 of the people who bought online'), [42 / (3 / 5)], [(42 * 3) / 5, (42 * 2) / 3]);
   const description = pr('Which description matches the set A\u2032 \u2229 B');
   assert.equal(correctOption(description), 'In B but not in A');
   assert.deepEqual(regionsOf("A\u2032 \u2229 B"), ['bOnly']);
+});
+
+test('every time-series point is a multiple of the minor gridline spacing, so it can be read to the unit', () => {
+  const series = [...averagesRegion.matchAll(/<svg[^>]*class="geo-svg"><title id="avs-ts-[^>]*>[\s\S]*?<\/svg>/g)].map((m) => m[0]);
+  assert.ok(series.length >= 7, 'the museum graph and six ice lolly graphs');
+  for (const svg of series) {
+    const chart = readLineChart(svg);
+    const minor = [...svg.matchAll(/<line x1="46" y1="([\d.]+)" x2="308" y2="[\d.]+" stroke="#0f2440" stroke-width="0.5" stroke-opacity="0.12"\/>/g)].map((m) => Number(m[1]));
+    assert.ok(minor.length >= 3, 'unlabelled minor gridlines are drawn');
+    const spacingPixels = Math.abs(minor[1] - minor[0]);
+    const unitsPerPixel = (130 / chart.yTop) ; // pixels per unit, from the axis labels
+    const spacing = spacingPixels / unitsPerPixel;
+    assert.ok(Math.abs(spacing - 2) < 0.05, `minor gridlines are 2 apart (got ${spacing})`);
+    for (const point of chart.points) assert.ok(Math.abs(point.y / 2 - Math.round(point.y / 2)) < 0.01, `the value ${point.y} sits on a gridline`);
+  }
 });
