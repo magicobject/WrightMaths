@@ -605,8 +605,8 @@
       <div class="solution"><p>{m:sin(h)~=h}, so {m:frac(sin(h), h)~=1}. B heads towards 1.</p></div>
     </div>
     <div class="q" data-answers="cos(x);cosx;cos x" data-mode="exact">
-      <p class="qtext">Use the same chord gradient, {m:sin x*A+cos x*B}. What does it head towards as {m:h -> 0}? Write your answer as a function of x. Type it like 3sin(x).</p>
-      <ol class="ladder"><li>Find the number that each of A and B heads towards.</li><li>Then put those two numbers into the chord gradient.</li></ol>
+      <p class="qtext">This carries on from the last question. In the first-principles proof for {m:sin x}, the gradient of the chord is {m:sin x*A+cos x*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. As {m:h -> 0}, A heads towards 0. What does the whole chord gradient head towards? Your answer is the derivative of {m:sin x}, written in terms of x. Type it like 3sin(x).</p>
+      <ol class="ladder"><li>A heads towards 0. B heads towards the number you found in the last question.</li><li>Then put those two numbers into the chord gradient.</li></ol>
       <ul class="wrong"><li data-if="-sin(x);-sinx;-sin x">That is the derivative of cosine. The chord for sine heads towards {m:sin x*0+cos x*1}.</li><li data-if="sin(x);sinx;sin x">That is the original function. A goes to 0, so the {m:sin x} term disappears, and B goes to 1, so the {m:cos x} term stays.</li></ul>
       <div class="solution"><p>A heads towards 0 and B heads towards 1, so the chord gradient heads towards {m:sin x*0+cos x*1=cos x}.</p></div>
     </div>
