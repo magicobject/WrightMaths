@@ -27,6 +27,21 @@ export const ALEVEL_PAGES = [
     title: `How to use this book | ${TITLE_TAIL}`,
     description: 'How the A-level book is laid out, how to use the hints, how your progress is saved on your own device, and how the maths is written.',
   },
+  {
+    slug: 'courses/a-level/proofs',
+    searchWords: 'proofs index proof you must be able to write first principles sum of arithmetic series geometric series addition formulae root 2 irrational infinitely many primes arc length sector area',
+    book: 'proofs',
+    title: `Proofs index | ${TITLE_TAIL}`,
+    description: 'Every proof an A-level student must be able to write, each with the result, the idea in one line and a link to where the book proves it.',
+  },
+  {
+    slug: 'courses/a-level/mixed-trig-calculus',
+    searchWords: 'mixed problems synoptic exam style trigonometry calculus differentiation integration parametric substitution parts R-form',
+    book: 'mixed',
+    questionIdPrefix: 'mixed-trig-calculus',
+    title: `Mixed problems: trigonometry and calculus | ${TITLE_TAIL}`,
+    description: 'Exam-style questions that mix Year 2 trigonometry and calculus, each with clues, a worked solution and links back to the topics it uses.',
+  },
 ];
 
 // What each topic page gets in its title and description.

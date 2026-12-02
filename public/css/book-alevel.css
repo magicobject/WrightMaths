@@ -123,3 +123,4 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
 .term-svg{max-width:340px;margin:0 auto;display:block;}
 .book .g-fig{max-width:540px;}
 .g-fig .term-svg{max-width:540px;}
+.book .q .uses{display:block;margin-top:8px;font-size:.92rem;}
