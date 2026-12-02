@@ -58,11 +58,20 @@ const questionWith = (fragment) => {
 const SIGNS = /(<=|>=|<|>|=)/;
 /** "x>=2", "-1<x<=4", "7>x>-2", "y<2x-1", "x+y>=4", "x<-3 or x>1", "x<-3,x>1" as a function of (x, y). */
 function predicate(rawText) {
-  const text = rawText.replace(/^\{\s*x\s*:(.*)\}$/, '$1'); // the braced form of a set answer
-  const alternatives = text.replace(/\u2264/g, '<=').replace(/\u2265/g, '>=').split(/\s+or\s+|,/).map((alternative) => {
-    const clean = alternative.replace(/\s+/g, '');
+  // The braced form of a set answer, and a union of two sets, read as plain rules joined by "or".
+  const text = rawText.replace(/\{\s*x\s*:\s*([^}]*)\}/g, '$1').replace(/\u222a/g, ' or ');
+  const alternatives = text.replace(/\u2264/g, '<=').replace(/\u2265/g, '>=').split(/\s+or\s+|,/).map((alternativeText) => {
+    const conjuncts = alternativeText.split(/\s+and\s+/).map((conjunct) => chainPredicate(conjunct, text));
+    return (x, y) => conjuncts.every((conjunct) => conjunct(x, y));
+  });
+  return (x, y) => alternatives.some((alternative) => alternative(x, y));
+}
+/** One chain such as "-1<x<=4" or "y<2x-1" as a function of (x, y). */
+function chainPredicate(chainText, wholeText) {
+  {
+    const clean = chainText.replace(/\s+/g, '');
     const parts = clean.split(SIGNS);
-    assert.ok(parts.length >= 3 && parts.length % 2 === 1, `an inequality: ${text}`);
+    assert.ok(parts.length >= 3 && parts.length % 2 === 1, `an inequality: ${wholeText}`);
     const operands = parts.filter((_, index) => index % 2 === 0).map((operand) => {
       assert.match(operand, /^[0-9xy+\-*/().]+$/, `a plain operand: ${operand}`);
       const withTimes = operand.replace(/(\d)(?=[xy(])/g, '$1*').replace(/([xy)])(?=\d)/g, '$1*');
@@ -74,8 +83,7 @@ function predicate(rawText) {
       const right = operands[index + 1](x, y);
       return sign === '<' ? left < right : sign === '<=' ? left <= right : sign === '>' ? left > right : sign === '>=' ? left >= right : left === right;
     });
-  });
-  return (x, y) => alternatives.some((alternative) => alternative(x, y));
+  }
 }
 /** A set written {x : rule}, or two of them joined by a union or an intersection sign. */
 function setPredicate(text) {
@@ -291,7 +299,7 @@ const allSatisfy = (constraints, x, y) => constraints.every((c) => satisfies(c, 
 const latticePoints = (constraints, low = -10, high = 12) => { const out = []; for (let x = low; x <= high; x += 1) for (let y = low; y <= high; y += 1) if (allSatisfy(constraints, x, y)) out.push([x, y]); return out; };
 
 /** The figure draws exactly these constraints: its shaded polygon lies inside them, each line is drawn in the right style, and the dots are the whole-number points. */
-function assertFigureShows(id, constraints, { dots = false, shaded = true } = {}) {
+function assertFigureShows(id, constraints, { dots = false, shaded = true, dotsFrom = constraints } = {}) {
   const figure = readGrid(id);
   if (shaded) {
     assert.ok(figure.polygon && figure.polygon.length >= 3, `${id}: a shaded polygon`);
@@ -311,7 +319,7 @@ function assertFigureShows(id, constraints, { dots = false, shaded = true } = {}
     assert.equal(drawn.dashed, strictOf({ op }), `${id}: the line ${a}x + ${b}y = ${c} is ${strictOf({ op }) ? 'dashed' : 'solid'}`);
   }
   if (dots) {
-    const expected = latticePoints(constraints);
+    const expected = latticePoints(dotsFrom);
     assert.equal(figure.dots.length, expected.length, `${id}: one dot for each whole-number point`);
     for (const [x, y] of expected) assert.ok(figure.dots.some(([dx, dy]) => near(dx, x) && near(dy, y)), `${id}: a dot at (${x}, ${y})`);
   } else assert.equal(figure.dots.length, 0, `${id}: no dots`);
@@ -347,7 +355,16 @@ test('every shaded figure draws the inequalities it stands for, with the right s
 test('the whole-number point figures draw their lines, with dots only where a question says to count the dots', () => {
   assertFigureShows('ir13', [C(1, 0, 1, '>='), C(0, 1, 1, '>='), C(1, 1, 4, '<=')], { dots: true });
   assertFigureShows('ir14', [C(1, 0, 1, '>='), C(0, 1, 1, '>='), C(1, 1, 6, '<=')]);
-  assertFigureShows('ir15', [C(1, 0, 1, '>'), C(0, 1, 1, '>'), C(1, 1, 7, '<')], { dots: true });
+  // The dashed triangle shows a dot at every grid point of the CLOSED triangle (edges included); the question asks only for the interior.
+  const strictTriangle = [C(1, 0, 1, '>'), C(0, 1, 1, '>'), C(1, 1, 7, '<')];
+  const closedTriangle = [C(1, 0, 1, '>='), C(0, 1, 1, '>='), C(1, 1, 7, '<=')];
+  const figure = assertFigureShows('ir15', strictTriangle, { dots: true, dotsFrom: closedTriangle });
+  assert.equal(figure.dots.length, latticePoints(closedTriangle).length);
+  assert.equal(figure.dots.length, 21);
+  const question = questionWith('so all three edges are dashed');
+  assert.deepEqual(question.keys, [String(latticePoints(strictTriangle).length)]);
+  assert.match(question.text, /not counting points on the edges\?$/);
+  assert.match(decode(/<desc id="ir15-d">([^<]*)<\/desc>/.exec(question.figure)[1]), /on its edges are marked with dots/);
 });
 
 test('the four labelled points are plotted to the grid, and exactly one is in the region', () => {
@@ -637,14 +654,15 @@ test('a question figure does not give its answer away: no solid or dashed, no ke
     const title = /<title id="[^"]+">([^<]+)<\/title>/.exec(question.figure)[1];
     const description = /<desc id="[^"]+">([^<]+)<\/desc>/.exec(question.figure)[1];
     const words = decode(`${title} ${description}`);
-    assert.doesNotMatch(words, /\b(solid|dashed)\b/i, `${title}`);
+    if (!/\b(solid|dashed)\b/.test(question.text)) assert.doesNotMatch(words, /\b(solid|dashed)\b/i, `${title}`); // the question itself may state it
+    assert.doesNotMatch(words, /\b(on it|near it)\b/i, `${title}: a description must not hint at where a point lies`);
     assert.doesNotMatch(words, /\b(above|below|left|right) (of )?(the )?line\b/i, `${title}`);
     for (const key of question.keys) if (key.length > 3) assert.ok(!words.includes(key), `${title} holds the key ${key}`);
   }
 });
 
 test('the Flip it section has a forwards and a backwards figure, and the page lists the new "I can" lines', () => {
-  assert.match(region, /<h2>Flip it: from a region/);
+  assert.match(region, /<h2>Flip it: from inequalities to a region, and back to a missing number /);
   // Exactly one flip-section per topic page is allowed, and the page already has one: this one is a plain section.
   assert.doesNotMatch(region, /class="flip-section"/);
   assert.match(region, /ff-inequalities-2-t/);
@@ -673,4 +691,105 @@ test('the glossary has the new terms, the topic lists them, and the topic graph 
 
 test('the page source for the new sections is plain ASCII', () => {
   assert.doesNotMatch(region, /[^\x00-\x7f]/);
+});
+
+// ====================================================================
+// Review fixes: closed and open critical values, slips for every near miss, ladders that keep the working back
+// ====================================================================
+
+test('the critical-value circles are filled for <= and >=, and open for < and >', () => {
+  const rootCircles = (id) => [...svgById(id).matchAll(/<circle cx="[\d.]+" cy="[\d.]+" r="4" fill="(#0f2440|#fff)"/g)].map((m) => m[1]);
+  // 8 + 2x - x^2 >= 0 (worked example): the roots are part of the answer, so the circles are filled.
+  assert.deepEqual(rootCircles('ir1'), ['#0f2440', '#0f2440']);
+  assert.match(region, /<p>Solve 8 \+ 2x &minus; x&sup2; &ge; 0\.<\/p>/);
+  // 3 - 2x - x^2 < 0 (question): the roots are left out, so the circles are open.
+  assert.deepEqual(rootCircles('ir2'), ['#fff', '#fff']);
+  assert.match(questionWith('Solve 3 - 2x - x\u00b2 < 0.').text, /< 0\./);
+});
+
+/** The variants a student might type for an interval answer, built from the true answer (roots r1 < r2). */
+function variantsOfQuadraticAnswer({ r1, r2, shape, strict }) {
+  const lowOp = strict ? '<' : '<=';
+  const highOp = strict ? '>' : '>=';
+  const swappedLow = strict ? '<=' : '<';
+  const swappedHigh = strict ? '>=' : '>';
+  if (shape === 'between') {
+    return {
+      'swapped strictness': [`${r1}${swappedLow}x${swappedLow}${r2}`],
+      'single interval': [`x>${r1}`, `x<${r2}`],
+      'wrong shape': [`x<${r1} or x>${r2}`],
+    };
+  }
+  return {
+    'swapped strictness': [`x${swappedLow}${r1} or x${swappedHigh}${r2}`],
+    'or became and': [`x${lowOp}${r1} and x${highOp}${r2}`],
+    'single interval': [`x${lowOp}${r1}`, `x${highOp}${r2}`],
+    'wrong shape': [`${r1}<=x<=${r2}`.replace(/<=/g, strict ? '<' : '<=')],
+  };
+}
+
+test('every quadratic question rejects each near-miss variant (swapped strictness, "and", one interval, wrong shape), and each has its own message', () => {
+  const cases = [
+    { fragment: 'Solve x\u00b2 - 5x - 14 < 0.', r1: -2, r2: 7, shape: 'between', strict: true },
+    { fragment: 'Solve x\u00b2 + 3x \u2265 10.', r1: -5, r2: 2, shape: 'outside', strict: false },
+    { fragment: 'Solve x\u00b2 < 3x.', r1: 0, r2: 3, shape: 'between', strict: true },
+    { fragment: 'Solve 5 + 4x - x\u00b2 > 0.', r1: -1, r2: 5, shape: 'between', strict: true },
+    { fragment: 'Solve 3 - 2x - x\u00b2 < 0.', r1: -3, r2: 1, shape: 'outside', strict: true },
+  ];
+  for (const { fragment, r1, r2, shape, strict } of cases) {
+    const question = questionWith(fragment);
+    const truth = quadraticTruth(question.text);
+    for (const [kind, variants] of Object.entries(variantsOfQuadraticAnswer({ r1, r2, shape, strict }))) {
+      for (const variant of variants) {
+        assert.equal(matches(variant, question.keys, question.mode, question.text), false, `${fragment} "${variant}" (${kind}) must not be accepted`);
+        assert.equal(agreeOnLine(predicate(variant), truth), false, `${fragment} "${variant}" (${kind}) is a different set of numbers`);
+        const hit = question.slips.find((slip) => matches(variant, slip.tokens, question.mode, question.text));
+        assert.ok(hit, `${fragment} "${variant}" (${kind}) has its own wrong-answer message`);
+      }
+    }
+  }
+  // The "and" slips say why: no number is both.
+  const outside = questionWith('Solve x\u00b2 + 3x \u2265 10.');
+  assert.ok(outside.slips.some((slip) => /same time/.test(slip.message)));
+});
+
+test('the union written in set notation is accepted where the question asks for "or" answers', () => {
+  const question = questionWith('Solve x\u00b2 + 3x \u2265 10.');
+  for (const typedAnswer of ['{x:x<=-5}\u222a{x:x>=2}', '{x : x<=-5} \u222a {x : x>=2}', '{x:x\u2264-5}\u222a{x:x\u22652}', '{x:x>=2}\u222a{x:x<=-5}']) {
+    assert.ok(matches(typedAnswer, question.keys, question.mode, question.text), typedAnswer);
+  }
+  assert.equal(matches('{x:x<-5}\u222a{x:x>2}', question.keys, question.mode, question.text), false);
+  assert.equal(matches('{x:x<=-5}\u2229{x:x>=2}', question.keys, question.mode, question.text), false);
+  for (const key of question.keys) assert.ok(agreeOnLine(predicate(key), quadraticTruth(question.text)), key);
+});
+
+test('the integer list question has a message for each end dropped', () => {
+  const list = questionWith('x is an integer and x\u00b2 - 4x - 5 \u2264 0');
+  const members = [];
+  for (let n = -30; n <= 30; n += 1) if (n * n - 4 * n - 5 <= 0) members.push(n);
+  for (const variant of [members.slice(0, -1), members.slice(1)]) {
+    const typedList = variant.join(',');
+    assert.equal(matches(typedList, list.keys, list.mode, list.text), false);
+    assert.ok(list.slips.some((slip) => matches(typedList, slip.tokens, list.mode, list.text)), typedList);
+  }
+});
+
+test('no hint rung contains the key, or the factorised form of the quadratic in the question', () => {
+  for (const question of questions) {
+    const rungs = [...(/<ol class="ladder">([\s\S]*?)<\/ol>/.exec(question.html)?.[1] ?? '').matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plain(m[1]));
+    for (const rung of rungs) {
+      const squashed = rung.replace(/\s+/g, '');
+      for (const key of question.keys) {
+        const squashedKey = key.replace(/\s+/g, '');
+        if (squashedKey.length >= 4) assert.ok(!squashed.includes(squashedKey), `a hint gives the key ${key}: ${rung}`);
+      }
+      // A hint may ask about the critical values but must not state both of them next to a factorisation of the question.
+      assert.ok(!(/\)\(/.test(squashed) && /critical values are/.test(rung)), `a hint gives the factorisation and the critical values together: ${rung}`);
+    }
+  }
+  // The specific rungs the review asked to be rewritten no longer give the working away.
+  const rungsOf = (fragment) => [...(/<ol class="ladder">([\s\S]*?)<\/ol>/.exec(questionWith(fragment).html)[1]).matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plain(m[1]));
+  assert.doesNotMatch(rungsOf('Solve 5 + 4x - x\u00b2 > 0.').join(' '), /\(5 - x\)\(1 \+ x\)|critical values are/);
+  assert.doesNotMatch(rungsOf('smallest positive integer that satisfies')[1], /x < -1 or x > 7/);
+  assert.doesNotMatch(rungsOf('Solve 2x + 1 > 9')[1], /Subtract 1|divide both sides by 2/);
 });
