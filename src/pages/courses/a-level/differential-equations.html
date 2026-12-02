@@ -47,7 +47,7 @@
     <div class="q" data-answers="15e^(3x)" data-mode="exact">
       <p class="qtext">Differentiate {m:y=5 e^(3x)}. Give {m:frac(dy, dx)}. Type it like 6e^(2x).</p>
       <ol class="ladder"><li>The derivative of {m:e^(k x)} is {m:k e^(k x)}. See <a href="exp-modelling.html">Exponential modelling</a>.</li><li>The 5 stays in front. Multiply by the number in front of x.</li></ol>
-      <ul class="wrong"><li data-if="5e^(3x)">You left out the factor 3 that the chain rule brings. The chain rule brings a factor from the {m:3x}.</li><li data-if="15e^(2x)">You lowered the power by 1, as you would for {m:x^n}. The power of e does not change when you differentiate.</li></ul>
+      <ul class="wrong"><li data-if="5e^(3x)">You left out the factor that the chain rule brings from the {m:3x}.</li><li data-if="15e^(2x)">You lowered the power by 1, as you would for {m:x^n}. The power of e does not change when you differentiate.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=5*3 e^(3x)=15 e^(3x)}. Notice that this is {m:3y}. You will use that idea in lesson 1.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
@@ -722,7 +722,7 @@
     <div class="q" data-answers="(3x^2+4)^2/4;(1/4)(3x^2+4)^2;((3x^2+4)/2)^2;(3x^2/2+2)^2;(1.5x^2+2)^2;9x^4/4+6x^2+4;(9/4)x^4+6x^2+4;2.25x^4+6x^2+4" data-mode="exact" data-marks="5">
       <p class="qtext"><b>(a)</b> [5 marks] The curve C satisfies {m:frac(dy, dx)=6x sqrt(y)}, for {m:y>0}, and passes through the point {m:(0, 4)}. Find y in terms of x. Type it like (2x^2+1)^2/9.</p>
       <ol class="ladder"><li>Separate: {m:y^(-1/2) dy=6x dx}. Integrate both sides, then use the point to find the constant.</li><li>The left side gives {m:2 sqrt(y)}. At {m:x=0}, {m:sqrt(y)=2}.</li></ol>
-      <ul class="wrong"><li data-if="(3x^2+2)^2">You integrated {m:y^(-1/2)} as {m:y^(1/2)}, with no factor 2. The new power is one half, so you divide by one half.</li><li data-if="(3x^2+4)^2/2">Square the whole of your expression for {m:sqrt(y)}, bottom included.</li></ul>
+      <ul class="wrong"><li data-if="(3x^2+2)^2">You integrated {m:y^(-1/2)} as {m:y^(1/2)}, with no factor 2. The new power is one half, so you divide by one half.</li><li data-if="(3x^2+4)^2/2">You squared only the top. Square the whole of your expression for {m:sqrt(y)}, bottom included.</li></ul>
       <div class="solution"><p>{m:y^(-1/2) dy=6x dx} gives {m:2 sqrt(y)=3x^2+c}. At {m:(0, 4)}: {m:4=c}. So {m:sqrt(y)=frac(3x^2+4, 2)} and {m:y=frac((3x^2+4)^2, 4)}.</p>
         <ul class="markscheme"><li><b>M1</b> for separating the variables</li><li><b>M1</b> for integrating both sides</li><li><b>A1</b> for {m:2 sqrt(y)=3x^2+c}</li><li><b>M1</b> for using {m:(0, 4)} to find c</li><li><b>A1</b> for {m:y=frac((3x^2+4)^2, 4)}</li></ul></div>
     </div>

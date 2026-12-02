@@ -150,7 +150,7 @@ const CASES: Case[] = [
     { typed: '4.5', calc: 9 / 2, says: /divided 9 by 2/ },
   ] },
   { kind: 'fn', find: 'Differentiate y=5 e^(3x)', target: (x) => D((t) => 5 * exp(3 * t), x), xs: [0, 0.4, 1], slips: [
-    { typed: '5e^(3x)', g: (x) => 5 * exp(3 * x), says: /left out the factor 3/ },
+    { typed: '5e^(3x)', g: (x) => 5 * exp(3 * x), says: /left out the factor that the chain rule brings/ },
     { typed: '15e^(2x)', g: (x) => 15 * exp(2 * x), says: /lowered the power/ },
   ] },
   { kind: 'anti', find: 'Find int() 4 e^(2x) dx', f: (x) => 4 * exp(2 * x), xs: [0, 0.4, 1], slips: [
