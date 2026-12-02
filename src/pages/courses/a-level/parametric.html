@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Coordinate geometry &middot; Year 2</span>
       <h1>Parametric equations</h1>
-      <p class="lead">A curve does not have to be given by one equation in x and y. You can say where a moving point is at each moment. Let a third letter, t, say which moment. Then x and y each depend on t, as in {m:x=2t+1} and {m:y=t^2-3}. These are {term:parametric-equations|parametric equations}, and t is the {term:parameter}. This page shows you how to find the points on a curve from its parameter, how to remove t to get an ordinary equation in x and y, and how to say which part of the curve you get. You then use the circle and the identity {m:sin^2 t+cos^2 t=1}, sketch a curve, find where it meets other curves and use parametric equations to model a ball in flight and a turning wheel.</p>
+      <p class="lead">A curve does not have to be given by one equation in x and y. You can say where a moving point is at each moment. Let a third letter, t, say which moment. Then x and y each depend on t, as in {m:x=2t+1} and {m:y=t^2-3}. These are {term:parametric-equations|parametric equations}, and t is the {term:parameter}. This page shows you how to find the points on a curve from its parameter, how to remove t to get an ordinary equation in x and y, and how to say which part of the curve you get. You then use the circle and the identity {m:sin^2 t+cos^2 t=1}, sketch a curve, find where it meets other curves and use parametric equations to model a ball in flight and a turning wheel. Last, you find the area under a parametric curve.</p>
       <p class="where-use"><b>Where you will use this:</b> in Implicit and parametric differentiation, where the gradient of a curve given by x and y in terms of t is found without removing t. In a mechanics course the position of a moving object is written this way. Computer graphics and animation also describe a path by giving x and y at each moment.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -16,8 +16,8 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Book</a> <span aria-hidden="true">/</span> <span>Parametric equations</span></nav>
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>: domain, range and the inverse of a function, which you use to say which values of x and y a curve has. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: {m:sin^2 theta+cos^2 theta=1}, {m:tan theta=frac(sin theta, cos theta)} and solving a trigonometric equation in an interval. It uses <a href="quadratics.html">Quadratics</a> to solve equations and to use the discriminant, and <a href="exponentials-logs.html">Exponentials and logarithms</a> for {m:e^t}. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees on this page. If your course uses radians, write each angle in radians instead (for example {m:360deg} is {m:2 pi} and {m:90deg} is {m:frac(pi, 2)}). The methods are the same.</p></div>
-    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. The only formula to learn on this page is the identity {m:sin^2 t+cos^2 t=1}, which is <b>[Learn]</b>. The rest of the page is a method, not a list of formulae: make t the subject, substitute, and state which values are allowed. Part of lesson 3 is marked <b>Extra</b>. It goes beyond what the specifications ask, so skip it if you are short of time.</p></div>
+    <div class="key"><p>This page builds on <a href="functions.html">Functions</a>: domain, range and the inverse of a function, which you use to say which values of x and y a curve has. It also builds on <a href="trig-identities.html">Trigonometric identities and equations</a>: {m:sin^2 theta+cos^2 theta=1}, {m:tan theta=frac(sin theta, cos theta)} and solving a trigonometric equation in an interval. It uses <a href="quadratics.html">Quadratics</a> to solve equations and to use the discriminant, and <a href="exponentials-logs.html">Exponentials and logarithms</a> for {m:e^t}. It builds on <a href="circles.html">Circles</a> for the equation of a circle, {m:(x-a)^2+(y-b)^2=r^2}, and on <a href="definite-integrals.html">Definite integrals and area</a> for lesson 7. The warm-up shows you where to look if you have forgotten any of it. Angles are in degrees on this page. If your course uses radians, write each angle in radians instead (for example {m:360deg} is {m:2 pi} and {m:90deg} is {m:frac(pi, 2)}). The methods are the same.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not on the exam formula sheet, so you must remember it. The only formula to learn on this page is the identity {m:sin^2 t+cos^2 t=1}, which is <b>[Learn]</b>. The rest of the page is a method, not a list of formulae: make t the subject, substitute, and state which values are allowed. The area formula in lesson 7 is marked <b>[Rebuild]</b>: you can rebuild it from {m:int(a, b) y dx}, so you do not need to memorise it. Part of lesson 3 is marked <b>Extra</b>. It goes beyond what the specifications ask, so skip it if you are short of time.</p></div>
     <div class="key"><p><b>How to type your answers.</b> Type a point like (3, -2). Type a list of numbers like 1 or 5. Type an equation with ^ for a power, like y=x^2/4 or x^2+y^2=9. Write a limit on x like 0&lt;=x&lt;=5, using &lt;= for &le;. Give a decimal to the number of places the question asks for. Where a question asks for an exact answer, type a fraction like 7/3, not a decimal.</p></div>
   </div>
 </section>
@@ -25,7 +25,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember from earlier?</h2>
-    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first question uses <a href="functions.html">Functions</a>. The other two use <a href="trig-identities.html">Trigonometric identities and equations</a>.</p>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look. The first question uses <a href="functions.html">Functions</a>. The other two use <a href="trig-identities.html">Trigonometric identities and equations</a>. The recap uses <a href="circles.html">Circles</a> and <a href="definite-integrals.html">Definite integrals and area</a> as well.</p>
     <p><a href="#s-1-points-from-a-parameter">Skip to the lesson</a></p>
     <div class="q" data-answers="-5" data-mode="value">
       <p class="qtext">The function {m:f(t)=t^2-5} has domain {m:-1<=t<=4}. Find the least value of {m:f(t)}. Type it like -7.</p>
@@ -57,6 +57,18 @@
       <ol class="ladder"><li>Undo the subtraction first, then undo the multiplication.</li><li>Do the same to both sides, and divide the whole of the other side.</li></ol>
       <ul class="wrong"><li data-if="(x-5)/3;x/3-5/3">You subtracted 5 from both sides. The equation has {m:-5}, so you add 5 to both sides.</li><li data-if="x/3+5">You divided only x by 3. Divide everything on that side by 3.</li></ul>
       <div class="solution"><p>{m:x=3t-5}, so {m:x+5=3t}, so {m:t=frac(x+5, 3)}.</p></div>
+    </div>
+    <div class="q" data-answers="(6, -3);(6,-3)" data-mode="value">
+      <p class="qtext">A circle has equation {m:(x-6)^2+(y+3)^2=49}. Find the coordinates of its centre. Type it like (5, -2).</p>
+      <ol class="ladder"><li>The equation of a circle is {m:(x-a)^2+(y-b)^2=r^2}. See <a href="circles.html">Circles</a>.</li><li>The centre is {m:(a, b)}. Compare each bracket with the form, including the sign.</li></ol>
+      <ul class="wrong"><li data-if="(-6, 3);(-6,3)">You copied the signs from the brackets. The centre has the opposite signs to the ones in the brackets.</li><li data-if="(6, 3);(6,3)">You reversed the sign for the x bracket but not for the y bracket. Reverse both.</li></ul>
+      <div class="solution"><p>{m:(x-6)^2} gives {m:a=6}, and {m:(y+3)^2=(y-(-3))^2} gives {m:b=-3}. The centre is {m:(6, -3)}, and the radius is {m:sqrt(49)=7}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Work out {m:int(1, 3) (2t+1) dt}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate {m:2t+1} with respect to t. See <a href="definite-integrals.html">Definite integrals and area</a>.</li><li>Put in the upper limit and the lower limit, and subtract the second value from the first.</li></ol>
+      <ul class="wrong"><li data-if="12">You put in the upper limit only. Put in both limits and subtract the value at the lower limit.</li><li data-if="14">You added the two values. Subtract the value at the lower limit from the value at the upper limit.</li></ul>
+      <div class="solution"><p>{m:[t^2+t]_1^3}. At the upper limit, {m:3^2+3=12}. At the lower limit, {m:1^2+1=2}. The value is {m:12-2=10}.</p></div>
     </div>
     </details>
   </div>
@@ -759,6 +771,92 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap narrow">
+    <h2>7. Area under a parametric curve</h2>
+    <p>You know that the area between a curve, the x-axis and the lines {m:x=a} and {m:x=b} is {m:int(a, b) y dx}. When the curve is given by parametric equations, you can find this area without removing t. A thin strip under the curve has height y and width dx. As t grows by a small amount dt, x grows by {m:frac(dx, dt) dt}, so the width of the strip is {m:frac(dx, dt) dt}. Then you add up the strips with t as the variable, so the limits must be values of t.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the area under a parametric curve. <b>[Rebuild]</b> (from {m:int(a, b) y dx} and {m:dx=frac(dx, dt) dt})</p>
+      <ul class="tick">
+        <li>For a curve on or above the x-axis, the area between the curve, the x-axis and the lines {m:x=a} and {m:x=b} is {m:int(a, b) y dx}.</li>
+        <li>For a curve given by {m:x(t)} and {m:y(t)}, write {m:dx=frac(dx, dt) dt}. The area is {m:int(p, q) y frac(dx, dt) dt}. You do not need to remove t.</li>
+        <li>The limits p and q are values of t, not values of x. Put each x-value into the equation for x, solve for t, and keep only a value of t that is in the range.</li>
+        <li>Keep the limits in the order of x: p is the t-value for {m:x=a} and q is the t-value for {m:x=b}. If x decreases as t increases, then p is bigger than q and the integral runs from the bigger t to the smaller t.</li>
+        <li>If you write the limits in the order of t instead, an integral that runs backwards gives minus the area. An area is positive, so change the sign.</li>
+        <li>If the curve is below the x-axis, the integral is negative. The area is its positive value.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the area between two values of x</h3>
+      <p>A curve has {m:x=t^2+1} and {m:y=3t}, for {m:t>=0}. Find the area between the curve, the x-axis and the lines {m:x=2} and {m:x=10}.</p>
+      <ol class="steps">
+        <li>Differentiate x with respect to t: {m:frac(dx, dt)=2t}.</li>
+        <li>Change the limits to values of t. When {m:x=2}, {m:t^2=1}, so {m:t=1} (t is not negative). When {m:x=10}, {m:t^2=9}, so {m:t=3}.</li>
+        <li>Write the area as an integral in t: {m:int(1, 3) y frac(dx, dt) dt=int(1, 3) 3t*2t dt=int(1, 3) 6t^2 dt}.</li>
+        <li>Integrate: {m:[2t^3]_1^3}. Put in the limits: {m:2*27-2*1=54-2=52}. The area is 52 square units.</li>
+        <li>Check that it is reasonable. The strip is {m:10-2=8} wide, and y goes from 3 (at {m:t=1}) to 9 (at {m:t=3}). So the area is between {m:8*3=24} and {m:8*9=72}, and 52 is between them.</li>
+      </ol>
+      <!-- No figure: this is a calculation on a curve that the page describes in words. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: x decreases as t increases</h3>
+      <p>A curve has {m:x=10-t^2} and {m:y=2t}, for {m:0<=t<=3}. Find the area between the curve, the x-axis and the lines {m:x=1} and {m:x=10}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=-2t}, which is negative for {m:t>0}. So x decreases as t increases.</li>
+        <li>Change the limits. When {m:x=1}, {m:10-t^2=1}, so {m:t=3}. When {m:x=10}, {m:t^2=0}, so {m:t=0}.</li>
+        <li>Keep the limits in the order of x. The lower x-value, 1, is at {m:t=3}, and the higher, 10, is at {m:t=0}. So the integral runs from 3 to 0: {m:int(3, 0) y frac(dx, dt) dt=int(3, 0) 2t*(-2t) dt=int(3, 0) -4t^2 dt}.</li>
+        <li>Integrate: {m:[-frac(4t^3, 3)]_3^0}. At the upper limit, 0, the value is 0. At the lower limit, 3, the value is {m:-frac(4*27, 3)=-36}. So the area is {m:0-(-36)=36} square units.</li>
+        <li>If you had written the limits in the order of t, from 0 to 3, you would get minus 36. That is minus the area. An area is positive, so the area is 36.</li>
+      </ol>
+      <!-- No figure: this is a calculation on a curve that the page describes in words. -->
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A curve has {m:x=2t} and {m:y=t^2+1}, for {m:t>=0}. Find the area between the curve, the x-axis and the lines {m:x=0} and {m:x=6}.</p>
+      <ol class="steps">
+        <li>{m:frac(dx, dt)=2}. When {m:x=0}, {m:t=0}. When {m:x=6}, {m:t=}<span class="blank" data-answers="3">___</span>.</li>
+        <li>The area is {m:int(0, 3) (t^2+1)*2 dt=int(0, 3) (2t^2+2) dt=[frac(2t^3, 3)+2t]_0^3}.</li>
+        <li>The lower limit gives 0. Put in the upper limit to find the area: <span class="blank" data-answers="24">___</span> square units.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x=6} gives {m:t=3}. At the upper limit, {m:frac(2*27, 3)+2*3=18+6=24}. The area is 24 square units.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: area under a parametric curve</h2>
+    <div class="q" data-answers="104" data-mode="value">
+      <p class="qtext">A curve has {m:x=t^2+3} and {m:y=6t}, for {m:t>=0}. Find the area between the curve, the x-axis and the lines {m:x=4} and {m:x=12}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:frac(dx, dt)}. Then find the values of t that give {m:x=4} and {m:x=12}.</li><li>The area is {m:int() y frac(dx, dt) dt}, with those two values of t as the limits.</li></ol>
+      <ul class="wrong"><li data-if="24">You integrated y with respect to t and left out {m:frac(dx, dt)}. The strip has width dx, so write dx as {m:frac(dx, dt) dt}.</li><li data-if="6656">You used 4 and 12 as the limits. They are values of x. Find the values of t that give them, and use those as the limits.</li></ul>
+      <div class="solution"><p>{m:frac(dx, dt)=2t}. {m:x=4} gives {m:t=1} and {m:x=12} gives {m:t=3}. The area is {m:int(1, 3) 6t*2t dt=int(1, 3) 12t^2 dt=[4t^3]_1^3}. Put in the limits: {m:4*27-4*1=108-4=104}.</p></div>
+    </div>
+    <div class="q" data-answers="72" data-mode="value">
+      <p class="qtext">A curve has {m:x=9-t^2} and {m:y=4t}, for {m:0<=t<=3}. Find the area between the curve, the x-axis and the lines {m:x=0} and {m:x=9}. Type only the number.</p>
+      <ol class="ladder"><li>Find {m:frac(dx, dt)}. Does x increase or decrease as t increases?</li><li>Find the value of t for each value of x. Keep the limits in the order of x, or change the sign at the end, because an area is positive.</li></ol>
+      <ul class="wrong"><li data-if="-72">You wrote the limits in the order of t, so the integral runs the wrong way for this curve and gives minus the area. An area is positive.</li><li data-if="36">You wrote {m:frac(dx, dt)} as {m:-t}. Differentiate {m:t^2} to get {m:2t}, not t.</li></ul>
+      <div class="solution"><p>{m:frac(dx, dt)=-2t}. {m:x=0} gives {m:t=3} and {m:x=9} gives {m:t=0}. In the order of x, the integral runs from 3 to 0: {m:int(3, 0) 4t*(-2t) dt=int(3, 0) -8t^2 dt=[-frac(8t^3, 3)]_3^0}. At the lower limit, {m:-frac(8*27, 3)=-72}, so the area is {m:0-(-72)=72}.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">A curve has {m:x=t^3} and {m:y=t}, for {m:t>=0}. Find the area between the curve, the x-axis and the vertical lines through the points where {m:t=1} and {m:t=3}. Type only the number.</p>
+      <ol class="ladder"><li>The limits are already values of t. Find {m:frac(dx, dt)}.</li><li>Multiply y by {m:frac(dx, dt)}, simplify, then integrate with respect to t.</li></ol>
+      <ul class="wrong"><li data-if="4">You integrated y with respect to t and left out {m:frac(dx, dt)}. The strip has width dx, so write dx as {m:frac(dx, dt) dt}.</li><li data-if="48.4;242/5">You multiplied y by x. The strip has width dx, which is {m:frac(dx, dt) dt}, so multiply y by the rate of change of x with t.</li></ul>
+      <div class="solution"><p>{m:frac(dx, dt)=3t^2}. The area is {m:int(1, 3) t*3t^2 dt=int(1, 3) 3t^3 dt=[frac(3t^4, 4)]_1^3}. Put in the limits: {m:frac(3*81, 4)-frac(3, 4)=frac(240, 4)=60}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A curve has {m:x=t^2} and {m:y=t+2}, for {m:t>=0}. Which integral gives the area between the curve, the x-axis and the lines {m:x=1} and {m:x=4}?</p>
+      <ul class="options">
+        <li data-correct>integrate (t + 2)(2t) from t = 1 to t = 2</li>
+        <li data-why="1 and 4 are values of x, not values of t. x = t^2 gives t = 1 when x = 1 and t = 2 when x = 4, so the limits for t are 1 and 2.">integrate (t + 2)(2t) from t = 1 to t = 4</li>
+        <li data-why="The strip has width dx, and x = t^2 gives dx = 2t dt. The integrand needs the factor 2t as well as y.">integrate (t + 2) from t = 1 to t = 2</li>
+      </ul>
+      <ol class="ladder"><li>Find the values of t that give {m:x=1} and {m:x=4}.</li><li>Write dx as {m:frac(dx, dt) dt}.</li></ol>
+      <div class="solution"><p>{m:frac(dx, dt)=2t}. {m:x=1} gives {m:t=1} and {m:x=4} gives {m:t=2}. The area is {m:int(1, 2) y frac(dx, dt) dt=int(1, 2) (t+2)(2t) dt}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from equations in t to one equation, and back</h2>
@@ -1102,6 +1200,7 @@
       <li><label><input type="checkbox"> find where a parametric curve meets a line or a curve, and reject values of the parameter that are outside the range</label></li>
       <li><label><input type="checkbox"> use parametric equations to model a path, find a time, a range or a greatest height, and state the assumptions of the model</label></li>
       <li><label><input type="checkbox"> write a Cartesian curve, such as a line or a circle, in parametric form</label></li>
+      <li><label><input type="checkbox"> find the area under a parametric curve, change the limits to values of t, and take care over the sign when x decreases as t increases</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>

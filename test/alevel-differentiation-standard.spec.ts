@@ -724,12 +724,12 @@ test('the page follows the book rules: calculator, links, markers, language, cou
     const text = m[1] ?? m[2];
     expect(text, text).not.toMatch(/\{m:|over|root/);
   }
-  // the first Key box links the four direct prerequisites, and the warm-up links each
+  // the first Key box links the five direct prerequisites, and the warm-up links each
   const { TOPICS } = await import('../src/book/alevel/topics.mjs');
   const row = (TOPICS as { id: string; needs: string[]; status: string; words: string[]; year: number }[]).find((t) => t.id === 'differentiation-standard')!;
   expect(row.status).toBe('live');
   expect(row.year).toBe(2);
-  expect(row.needs.sort()).toEqual(['differentiation-basics', 'exponentials-logs', 'radians', 'trig-compound']);
+  expect(row.needs.sort()).toEqual(['differentiation-applications', 'differentiation-basics', 'exponentials-logs', 'radians', 'trig-compound']);
   const first = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
   for (const n of row.needs) { expect(first, n).toContain(`href="${n}.html"`); expect(warm, n).toContain(`href="${n}.html"`); }

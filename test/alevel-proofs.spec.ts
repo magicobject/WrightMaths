@@ -94,7 +94,7 @@ test('the box each entry links to carries the page label (should be able to writ
     const source = read(file);
     const start = source.indexOf(`id="${id}"`);
     const box = source.slice(start, start + 700);
-    if (!/should be able to write|must be able to write|should understand/.test(box)) problems.push(`${entry.title}: the box at ${entry.href} has no proof label`);
+    if (!/should be able to write|should understand/.test(box)) problems.push(`${entry.title}: the box at ${entry.href} has no proof label`);
   }
   expect(problems).toEqual([]);
 });

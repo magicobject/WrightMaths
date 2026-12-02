@@ -64,7 +64,7 @@ test.describe('the A-level book has no voice and sends nothing anywhere', () => 
 });
 
 test.describe('the A-level hub', () => {
-  test('lists all 47 topics in two years, with Year 2 and Further Pure marked as coming soon', async ({ page }) => {
+  test('lists all 47 topics in two years, with Further Pure marked as coming soon', async ({ page }) => {
     await page.goto('/courses/a-level/');
     await expect(page.locator('.year-list').first().locator('li')).toHaveCount(21);
     await expect(page.locator('.year-list').nth(1).locator('li')).toHaveCount(26);
@@ -75,7 +75,7 @@ test.describe('the A-level hub', () => {
     await expect(page.locator('.book-year.is-soon', { hasText: 'Further Pure' })).toContainText('Coming soon');
   });
 
-  test('Year 2 is a section like Year 1: live topics are links, planned ones say coming soon', async ({ page }) => {
+  test('Year 2 is a section like Year 1: all 26 topics are ready and every one is a link', async ({ page }) => {
     await page.goto('/courses/a-level/');
     await expect(page.locator('.hero .eyebrow')).toHaveText('A-level Pure Maths · Years 1 and 2 · free preview');
     await expect(page.getByRole('link', { name: 'See the Year 2 topics' })).toHaveAttribute('href', '#year-2');
@@ -88,11 +88,13 @@ test.describe('the A-level hub', () => {
     const year2 = TOPICS.filter((t) => t.year === 2);
     expect(year2).toHaveLength(26);
     await expect(section.locator('.year-list li a')).toHaveCount(year2.filter((t) => t.status === 'live').length);
+    expect(year2.filter((t) => t.status === 'live')).toHaveLength(26);
+    await expect(section.locator('.year-list li a')).toHaveCount(26);
     for (const li of await items.all()) {
-      const isLink = (await li.locator('a').count()) > 0;
-      if (isLink) await expect(li.locator('.soon')).toHaveCount(0);
-      else await expect(li).toContainText('coming soon');
+      await expect(li.locator('a')).toHaveCount(1);
+      await expect(li.locator('.soon')).toHaveCount(0);
     }
+    await expect(section).toContainText('Every topic below is ready to read.');
     await expect(page.locator('main')).not.toContainText(/Year 2.{0,40}(is coming|not started|coming soon)/i);
     await expect(page.locator('main')).not.toContainText(/planned Year 2/i);
     await expect(page.locator('#coming-soon')).toContainText('Further Pure Maths');
