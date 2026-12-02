@@ -25,8 +25,8 @@ const splitTokens = (value) => value.split(';').map((token) => token.trim()).fil
 // ---------- the new region of the page ----------
 
 const start = page.indexOf('<h2>8. Set notation');
-const end = page.indexOf('<h2>Spot the mistake</h2>');
-assert.ok(start > 0 && end > start, 'the new sections sit before "Spot the mistake"');
+const end = page.indexOf('<h2>I can&hellip;</h2>');
+assert.ok(start > 0 && end > start, 'the new sections sit at the end, before "I can..." (so existing question ids do not move)');
 const region = page.slice(page.lastIndexOf('<section', start), page.lastIndexOf('<section', end));
 
 const questions = region.split(/(?=<div class="q")/).filter((chunk) => chunk.startsWith('<div class="q"')).map((chunk) => {
