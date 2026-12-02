@@ -1060,6 +1060,407 @@
 
 <section>
   <div class="wrap narrow">
+    <h2>Completing the square <span class="chip chip-higher">Higher</span></h2>
+    <p class="muted"><b>Before you start:</b> this part uses expanding double brackets and solving quadratics, from earlier on this page.</p>
+    <p>Many quadratics will not factorise, but you can always rewrite them as a bracket squared plus or minus a number. That is called {term:completing-the-square}. It gives the exact solutions, and it shows the {term:turning-point} of the graph.</p>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+    <div class="q" data-answers="x^2+6x+9;x&sup2;+6x+9;9+6x+x^2;9+6x+x&sup2;" data-mode="exact">
+      <p class="qtext">Expand and simplify (x + 3)&sup2;. Type it like x^2+3x+2.</p>
+      <ol class="ladder"><li>(x + 3)&sup2; means (x + 3)(x + 3).</li><li>Multiply every term in the first bracket by every term in the second, then join the like terms.</li></ol>
+      <ul class="wrong"><li data-if="x^2+9;x&sup2;+9">The two middle pieces are missing. Multiply every term by every term.</li><li data-if="x^2+3x+9;x&sup2;+3x+9">Two like terms join: 3x and 3x make one term. Check how many x there are in all.</li></ul>
+      <div class="solution"><p>(x + 3)(x + 3) = x&sup2; + 3x + 3x + 9 = x&sup2; + 6x + 9.</p></div>
+    </div>
+    <div class="q" data-answers="-1 and 5;-1,5;-1 or 5;5 and -1;5,-1;5 or -1" data-mode="exact">
+      <p class="qtext">Solve (x &minus; 2)&sup2; = 9. Type both answers with &ldquo;and&rdquo; between them, smaller first, like &minus;4 and 7.</p>
+      <ol class="ladder"><li>Take the square root of both sides. Remember the plus and the minus.</li><li>x &minus; 2 = 3 or x &minus; 2 = &minus;3. Then add 2 to each.</li></ol>
+      <ul class="wrong"><li data-if="5">There is a second solution, from the negative square root.</li><li data-if="-7 and 11;-7,11;-7 or 11;11 and -7;11,-7;11 or -7">Take the square root of 9 before you move the 2 across. The 9 itself is not the number to use.</li></ul>
+      <div class="solution"><p>x &minus; 2 = 3 gives x = 5. x &minus; 2 = &minus;3 gives x = &minus;1. Check: 3&sup2; = 9 and (&minus;3)&sup2; = 9.</p></div>
+    </div>
+    </details>
+    <h3>A square with a corner missing</h3>
+    <p>Look at x&sup2; + 6x as a picture. Cut the 6x into two strips, each 3 wide. Put them against the x by x square. The shape is nearly a bigger square, with a 3 by 3 corner missing.</p>
+    <figure class="figure"><svg viewBox="0 0 236 196" role="img" aria-labelledby="qe-ct1-t qe-ct1-d" class="geo-svg"><title id="qe-ct1-t">A square with two strips and a missing corner</title><desc id="qe-ct1-d">A pink square of side x. A blue strip 3 wide, labelled 3x, is joined to its right side and another blue strip, also labelled 3x, to its lower side. The corner where the strips meet is drawn with a dashed outline and is 3 by 3.</desc><rect x="40" y="30" width="90" height="90" fill="#fbe3ee" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="85" y="80" text-anchor="middle">x&sup2;</text><rect x="130" y="30" width="54" height="90" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="157" y="80" text-anchor="middle">3x</text><rect x="40" y="120" width="90" height="54" fill="#e4eefb" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:14px" x="85" y="151" text-anchor="middle">3x</text><rect x="130" y="120" width="54" height="54" fill="none" stroke="#0f2440" stroke-width="2" stroke-dasharray="6 4"/><text class="svg-t" style="font-size:14px" x="157" y="151" text-anchor="middle">3 &times; 3</text><text class="svg-t" style="font-size:14px" x="85" y="20" text-anchor="middle">x</text><text class="svg-t" style="font-size:14px" x="157" y="20" text-anchor="middle">3</text><text class="svg-t" style="font-size:14px" x="32" y="80" text-anchor="end">x</text><text class="svg-t" style="font-size:14px" x="32" y="151" text-anchor="end">3</text><text class="svg-t" style="font-size:11px" x="40" y="190" text-anchor="start">Not drawn to scale</text></svg><figcaption>The three solid pieces make x&sup2; + 6x. Add the dashed 3 &times; 3 = 9 and you have the whole square (x + 3)&sup2;.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> to complete the square on x&sup2; + bx + c, halve the number in front of x and put it in a bracket: (x + half of b)&sup2;. That bracket brings its own constant, the square of the half. Take that constant away again, and put c back. So x&sup2; + bx + c = (x + half of b)&sup2; &minus; (half of b)&sup2; + c.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Write x&sup2; + 8x + 3 in the form (x + p)&sup2; + q.</p>
+      <ol class="steps">
+        <li>Half of 8 is 4, so start with (x + 4)&sup2;.</li>
+        <li>Expand it: (x + 4)&sup2; = x&sup2; + 8x + 16. That has 16 where we want 3, so it is 13 too big.</li>
+        <li>Take 13 away: x&sup2; + 8x + 3 = (x + 4)&sup2; &minus; 13.</li>
+        <li>Check by expanding: x&sup2; + 8x + 16 &minus; 13 = x&sup2; + 8x + 3. &#10003;</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative number in front of x</h3>
+      <p>Write x&sup2; &minus; 10x + 4 in the form (x + p)&sup2; + q.</p>
+      <ol class="steps">
+        <li>Half of &minus;10 is &minus;5, so start with (x &minus; 5)&sup2;.</li>
+        <li>Expand it: x&sup2; &minus; 10x + 25. That has 25 where we want 4, so it is 21 too big.</li>
+        <li>x&sup2; &minus; 10x + 4 = (x &minus; 5)&sup2; &minus; 21. The p is &minus;5, so the bracket reads (x &minus; 5).</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write x&sup2; + 6x + 2 in the form (x + p)&sup2; + q.</p>
+      <ol class="steps">
+        <li>Half of 6 is <span class="blank" data-answers="3">___</span>. Start with (x + 3)&sup2;.</li>
+        <li>(x + 3)&sup2; = x&sup2; + 6x + <span class="blank" data-answers="9">___</span>. That is bigger than 2 by 7.</li>
+        <li>So x&sup2; + 6x + 2 = (x + 3)&sup2; &minus; <span class="blank" data-answers="7">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>(x + 3)&sup2; = x&sup2; + 6x + 9, which is 7 more than x&sup2; + 6x + 2. So x&sup2; + 6x + 2 = (x + 3)&sup2; &minus; 7.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: completing the square <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type your answer like (x+1)^2+5.</p>
+    <div class="q" data-answers="(x+2)^2-3;(x+2)&sup2;-3;-3+(x+2)^2;-3+(x+2)&sup2;" data-mode="exact">
+      <p class="qtext">Write x&sup2; + 4x + 1 in the form (x + p)&sup2; + q.</p>
+      <ol class="ladder"><li>Halve the number in front of x. That goes in the bracket.</li><li>Expand your bracket. How does its constant compare with the 1 you need?</li><li>Correct for the difference.</li></ol>
+      <ul class="wrong"><li data-if="(x+2)^2+3;(x+2)&sup2;+3">Expand your answer and look at the constant. It should come to 1.</li><li data-if="(x+4)^2-15;(x+4)&sup2;-15">The number in the bracket is half of the number in front of x, not all of it.</li></ul>
+      <div class="solution"><p>Half of 4 is 2. (x + 2)&sup2; = x&sup2; + 4x + 4, which is 3 more than x&sup2; + 4x + 1. So x&sup2; + 4x + 1 = (x + 2)&sup2; &minus; 3.</p></div>
+    </div>
+    <div class="q" data-answers="(x+5)^2-18;(x+5)&sup2;-18;-18+(x+5)^2;-18+(x+5)&sup2;" data-mode="exact">
+      <p class="qtext">Write x&sup2; + 10x + 7 in the form (x + p)&sup2; + q.</p>
+      <ol class="ladder"><li>Halve 10 for the bracket.</li><li>(x + 5)&sup2; has a constant of 25. You want 7.</li><li>How far apart are 25 and 7? Which way must you correct?</li></ol>
+      <ul class="wrong"><li data-if="(x+5)^2-25;(x+5)&sup2;-25">Expand your answer. The constant comes to 0, not 7. The 7 has to go back in.</li><li data-if="(x+5)^2-32;(x+5)&sup2;-32">Expand your answer and compare the constant with 7.</li></ul>
+      <div class="solution"><p>(x + 5)&sup2; = x&sup2; + 10x + 25, which is 18 more than x&sup2; + 10x + 7. So x&sup2; + 10x + 7 = (x + 5)&sup2; &minus; 18.</p></div>
+    </div>
+    <div class="q" data-answers="(x-3)^2-4;(x-3)&sup2;-4;-4+(x-3)^2;-4+(x-3)&sup2;" data-mode="exact">
+      <p class="qtext">Write x&sup2; &minus; 6x + 5 in the form (x + p)&sup2; + q.</p>
+      <ol class="ladder"><li>Half of &minus;6 is a negative number. It goes in the bracket with its sign.</li><li>Expand the bracket and compare its constant with 5.</li></ol>
+      <ul class="wrong"><li data-if="(x+3)^2-4;(x+3)&sup2;-4">Expand your bracket. The x term has the wrong sign.</li><li data-if="(x-3)^2+4;(x-3)&sup2;+4">Expand your answer and look at the constant. It should come to 5.</li></ul>
+      <div class="solution"><p>Half of &minus;6 is &minus;3. (x &minus; 3)&sup2; = x&sup2; &minus; 6x + 9, which is 4 more than x&sup2; &minus; 6x + 5. So x&sup2; &minus; 6x + 5 = (x &minus; 3)&sup2; &minus; 4.</p></div>
+    </div>
+    <div class="q" data-answers="(x-6)^2+4;(x-6)&sup2;+4;4+(x-6)^2;4+(x-6)&sup2;" data-mode="exact">
+      <p class="qtext">Write x&sup2; &minus; 12x + 40 in the form (x + p)&sup2; + q.</p>
+      <ol class="ladder"><li>Halve &minus;12 for the bracket.</li><li>Expand (x &minus; 6)&sup2;. Is its constant above or below 40?</li></ol>
+      <ul class="wrong"><li data-if="(x-6)^2-4;(x-6)&sup2;-4">Expand (x &minus; 6)&sup2;. Is its constant above or below the 40 you need? That decides the direction of the correction.</li><li data-if="(x-12)^2-104;(x-12)&sup2;-104">The number in the bracket is half of the number in front of x, not all of it.</li></ul>
+      <div class="solution"><p>(x &minus; 6)&sup2; = x&sup2; &minus; 12x + 36, which is 4 less than x&sup2; &minus; 12x + 40. So x&sup2; &minus; 12x + 40 = (x &minus; 6)&sup2; + 4.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is x&sup2; + 14x + 20 written in completed-square form?</p>
+      <ul class="options">
+        <li data-why="Expand it: (x + 7)&sup2; + 29 has a constant of 78, not 20.">(x + 7)&sup2; + 29</li>
+        <li data-correct>(x + 7)&sup2; &minus; 29</li>
+        <li data-why="Expand it: (x + 14)&sup2; has 28x in it, not 14x.">(x + 14)&sup2; &minus; 176</li>
+      </ul>
+      <ol class="ladder"><li>Halve 14 for the bracket.</li><li>Expand each option and compare with x&sup2; + 14x + 20.</li></ol>
+      <div class="solution"><p>(x + 7)&sup2; = x&sup2; + 14x + 49. That is 29 more than x&sup2; + 14x + 20, so the answer is (x + 7)&sup2; &minus; 29.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">x&sup2; + 6x + 13 = (x + 3)&sup2; + q. Find the value of q.</p>
+      <ol class="ladder"><li>Expand (x + 3)&sup2;.</li><li>What must you add to, or take from, its constant to get 13?</li></ol>
+      <ul class="wrong"><li data-if="22">Expand (x + 3)&sup2;. Its constant is already part of the answer. How does it compare with 13?</li><li data-if="-4">Expand (x + 3)&sup2; and see whether its constant is bigger or smaller than 13.</li></ul>
+      <div class="solution"><p>(x + 3)&sup2; = x&sup2; + 6x + 9. To reach 13 you add 4, so q = 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Completing the square when there is a number in front of x&sup2; <span class="chip chip-higher">Higher</span></h2>
+    <p>Now write ax&sup2; + bx + c in the form a(x + p)&sup2; + q. Take the a out of the x&sup2; term and the x term first, so that the bracket starts with a plain x&sup2;. Leave the constant outside.</p>
+    <div class="key">
+      <p><b>Key idea:</b> 2x&sup2; + 12x + 5 becomes 2(x&sup2; + 6x) + 5. Complete the square inside the bracket, then multiply the correction by the 2 before you put the 5 back.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Write 2x&sup2; + 12x + 5 in the form a(x + p)&sup2; + q.</p>
+      <ol class="steps">
+        <li>Take 2 out of the first two terms: 2(x&sup2; + 6x) + 5.</li>
+        <li>Complete the square inside: x&sup2; + 6x = (x + 3)&sup2; &minus; 9.</li>
+        <li>Put it back: 2[(x + 3)&sup2; &minus; 9] + 5 = 2(x + 3)&sup2; &minus; 18 + 5.</li>
+        <li>2x&sup2; + 12x + 5 = 2(x + 3)&sup2; &minus; 13. Check: 2(x&sup2; + 6x + 9) &minus; 13 = 2x&sup2; + 12x + 18 &minus; 13 = 2x&sup2; + 12x + 5. &#10003;</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write 3x&sup2; &minus; 12x + 7 in the form a(x + p)&sup2; + q.</p>
+      <ol class="steps">
+        <li>Take 3 out of the first two terms: 3(x&sup2; &minus; 4x) + 7.</li>
+        <li>Inside: x&sup2; &minus; 4x = (x &minus; 2)&sup2; &minus; <span class="blank" data-answers="4">___</span>.</li>
+        <li>So 3[(x &minus; 2)&sup2; &minus; 4] + 7 = 3(x &minus; 2)&sup2; &minus; <span class="blank" data-answers="12">___</span> + 7.</li>
+        <li>That is 3(x &minus; 2)&sup2; &minus; <span class="blank" data-answers="5">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Inside the bracket, x&sup2; &minus; 4x = (x &minus; 2)&sup2; &minus; 4. Then 3(x &minus; 2)&sup2; &minus; 12 + 7 = 3(x &minus; 2)&sup2; &minus; 5. Expanding it gives 3x&sup2; &minus; 12x + 12 &minus; 5 = 3x&sup2; &minus; 12x + 7.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a number in front of x&sup2; <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type your answer like 4(x+1)^2+3.</p>
+    <div class="q" data-answers="2(x+2)^2-5;2(x+2)&sup2;-5;-5+2(x+2)^2;-5+2(x+2)&sup2;" data-mode="exact">
+      <p class="qtext">Write 2x&sup2; + 8x + 3 in the form a(x + p)&sup2; + q.</p>
+      <ol class="ladder"><li>Take 2 out of the first two terms: 2(x&sup2; + 4x) + 3.</li><li>Complete the square inside the bracket.</li><li>Multiply the correction by 2 before you put the 3 back.</li></ol>
+      <ul class="wrong"><li data-if="2(x+2)^2-1;2(x+2)&sup2;-1">The correction inside the bracket is multiplied by the 2 as well. Multiply it out before adding the 3.</li><li data-if="2(x+4)^2-29;2(x+4)&sup2;-29">Take the 2 out of the x&sup2; term and the x term first. Then halve the number in front of x that is left.</li><li data-if="2(x+2)^2-8;2(x+2)&sup2;-8">Expand your answer and compare its constant with the 3 you need. Something has been left out.</li></ul>
+      <div class="solution"><p>2(x&sup2; + 4x) + 3 = 2[(x + 2)&sup2; &minus; 4] + 3 = 2(x + 2)&sup2; &minus; 8 + 3 = 2(x + 2)&sup2; &minus; 5.</p></div>
+    </div>
+    <div class="q" data-answers="3(x-3)^2-17;3(x-3)&sup2;-17;-17+3(x-3)^2;-17+3(x-3)&sup2;" data-mode="exact">
+      <p class="qtext">Write 3x&sup2; &minus; 18x + 10 in the form a(x + p)&sup2; + q.</p>
+      <ol class="ladder"><li>Take 3 out of the first two terms: 3(x&sup2; &minus; 6x) + 10.</li><li>Complete the square inside: halve &minus;6.</li><li>Multiply the correction by 3, then add the 10.</li></ol>
+      <ul class="wrong"><li data-if="3(x-3)^2+1;3(x-3)&sup2;+1">The correction inside the bracket has to be multiplied by 3 before the 10 is added.</li><li data-if="3(x+3)^2-17;3(x+3)&sup2;-17">Expand your bracket. The x term has the wrong sign.</li><li data-if="3(x-3)^2-27;3(x-3)&sup2;-27">Expand your answer and compare its constant with the 10 you need. Something has been left out.</li></ul>
+      <div class="solution"><p>3(x&sup2; &minus; 6x) + 10 = 3[(x &minus; 3)&sup2; &minus; 9] + 10 = 3(x &minus; 3)&sup2; &minus; 27 + 10 = 3(x &minus; 3)&sup2; &minus; 17.</p></div>
+    </div>
+    <div class="q" data-answers="2(x-1)^2+7;2(x-1)&sup2;+7;7+2(x-1)^2;7+2(x-1)&sup2;" data-mode="exact">
+      <p class="qtext">Write 2x&sup2; &minus; 4x + 9 in the form a(x + p)&sup2; + q.</p>
+      <ol class="ladder"><li>2(x&sup2; &minus; 2x) + 9.</li><li>x&sup2; &minus; 2x = (x &minus; 1)&sup2; minus a number.</li><li>Multiply that number by 2 before adding the 9.</li></ol>
+      <ul class="wrong"><li data-if="2(x-1)^2+8;2(x-1)&sup2;+8">The correction inside the bracket has to be multiplied by 2 first.</li><li data-if="2(x+1)^2+7;2(x+1)&sup2;+7">Expand your bracket. The x term has the wrong sign.</li><li data-if="2(x-1)^2-2;2(x-1)&sup2;-2">Expand your answer and compare its constant with the 9 you need. Something has been left out.</li></ul>
+      <div class="solution"><p>2(x&sup2; &minus; 2x) + 9 = 2[(x &minus; 1)&sup2; &minus; 1] + 9 = 2(x &minus; 1)&sup2; &minus; 2 + 9 = 2(x &minus; 1)&sup2; + 7.</p></div>
+    </div>
+    <div class="q" data-answers="5(x+2)^2-16;5(x+2)&sup2;-16;-16+5(x+2)^2;-16+5(x+2)&sup2;" data-mode="exact">
+      <p class="qtext">Write 5x&sup2; + 20x + 4 in the form a(x + p)&sup2; + q.</p>
+      <ol class="ladder"><li>Take 5 out of the first two terms: 5(x&sup2; + 4x) + 4.</li><li>Complete the square inside the bracket, then multiply the correction by 5.</li></ol>
+      <ul class="wrong"><li data-if="5(x+2)^2;5(x+2)&sup2;">Expand your answer and compare the constant with the 4 you need.</li><li data-if="5(x+4)^2-76;5(x+4)&sup2;-76">Take the 5 out first. Then halve the number in front of x that is left.</li><li data-if="5(x+2)^2-20;5(x+2)&sup2;-20">Expand your answer. Its constant is 0, not 4. Something has been left out.</li></ul>
+      <div class="solution"><p>5(x&sup2; + 4x) + 4 = 5[(x + 2)&sup2; &minus; 4] + 4 = 5(x + 2)&sup2; &minus; 20 + 4 = 5(x + 2)&sup2; &minus; 16.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">4x&sup2; &minus; 8x + 3 = 4(x &minus; 1)&sup2; + q. Find the value of q.</p>
+      <ol class="ladder"><li>Expand 4(x &minus; 1)&sup2; fully, multiplying every term by 4.</li><li>Compare its constant with 3.</li></ol>
+      <ul class="wrong"><li data-if="1">Expand 4(x &minus; 1)&sup2; fully. Is its constant bigger or smaller than 3?</li><li data-if="3">That is the constant in the question. The bracket brings a constant of its own, which q has to correct.</li></ul>
+      <div class="solution"><p>4(x &minus; 1)&sup2; = 4x&sup2; &minus; 8x + 4, which is 1 more than 4x&sup2; &minus; 8x + 3. So q = &minus;1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the right first step in writing 3x&sup2; + 18x + 5 in the form a(x + p)&sup2; + q?</p>
+      <ul class="options">
+        <li data-why="(x + 9)&sup2; expands to x&sup2; + 18x + 81. Its x&sup2; has no 3 in front, so it cannot match 3x&sup2; + 18x + 5.">Halve 18 to get 9, and write (x + 9)&sup2;.</li>
+        <li data-correct>Take 3 out of the first two terms: 3(x&sup2; + 6x) + 5.</li>
+        <li data-why="Dividing the whole expression changes its value. Only an equation can be divided on both sides.">Divide every term by 3, including the 5.</li>
+      </ul>
+      <ol class="ladder"><li>The bracket must start with a plain x&sup2;, with no number in front.</li></ol>
+      <div class="solution"><p>3x&sup2; + 18x + 5 = 3(x&sup2; + 6x) + 5. Then complete the square inside the bracket: 3[(x + 3)&sup2; &minus; 9] + 5 = 3(x + 3)&sup2; &minus; 22.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Solving by completing the square <span class="chip chip-higher">Higher</span></h2>
+    <p class="muted">Reminder: &radic;7 means &ldquo;the square root of 7&rdquo;, left exact. It is a {term:surd}.</p>
+    <p>Once the x is only in one bracket, the equation is easy to unwrap. Get the squared bracket on its own, take the square root of both sides (with a plus and a minus) and finish.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if (x + p)&sup2; = k, then x + p = &plusmn;&radic;k, so x = &minus;p &plusmn; &radic;k. If k is not a square number, leave the {term:surd} as it is for an exact answer. Use a calculator only when the question asks you to round.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve x&sup2; + 6x + 2 = 0. Give the exact solutions.</p>
+      <ol class="steps">
+        <li>Complete the square: (x + 3)&sup2; &minus; 7 = 0.</li>
+        <li>Get the bracket on its own: (x + 3)&sup2; = 7.</li>
+        <li>Square root both sides: x + 3 = &plusmn;&radic;7.</li>
+        <li>x = &minus;3 + &radic;7 or x = &minus;3 &minus; &radic;7. As decimals, x = &minus;0.35 or x = &minus;5.65 to 2 decimal places.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve x&sup2; + 4x &minus; 1 = 0. Give the exact solutions.</p>
+      <ol class="steps">
+        <li>Complete the square: (x + 2)&sup2; &minus; 4 &minus; 1 = 0, so (x + 2)&sup2; = <span class="blank" data-answers="5">___</span>.</li>
+        <li>Square root both sides: x + 2 = &plusmn;&radic;<span class="blank" data-answers="5">___</span>.</li>
+        <li>So x = <span class="blank" data-answers="-2">___</span> &plusmn; &radic;5.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>x&sup2; + 4x = (x + 2)&sup2; &minus; 4, so the equation is (x + 2)&sup2; &minus; 5 = 0. Then (x + 2)&sup2; = 5 and x = &minus;2 &plusmn; &radic;5.</p></details>
+    </div>
+    <p class="muted">This is where the {term:quadratic-formula} comes from. Completing the square on ax&sup2; + bx + c = 0 in general gives the formula.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: exact solutions <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Where the answer is x = p &plusmn; &radic;q, type p then q, like p=2, q=9. Where it asks for decimals, type both answers with &ldquo;and&rdquo; between them, smaller first.</p>
+    <div class="q" data-answers="p=-5,q=5;-5,5" data-mode="exact">
+      <p class="qtext">Solve x&sup2; + 10x + 20 = 0 by completing the square. Write the solutions as x = p &plusmn; &radic;q. Type p then q.</p>
+      <ol class="ladder"><li>Complete the square: (x + 5)&sup2; minus a number.</li><li>Get the bracket on its own, then take the square root of both sides.</li><li>x + 5 = &plusmn;&radic;q. Move the 5 across.</li></ol>
+      <ul class="wrong"><li data-if="p=5,q=5;5,5">Look at the sign of p when you moved the 5 across to the other side.</li><li data-if="p=-5,q=45;-5,45">Expand (x + 5)&sup2; and compare its constant with the 20 in the equation. Then check the sign of the correction.</li></ul>
+      <div class="solution"><p>x&sup2; + 10x + 20 = (x + 5)&sup2; &minus; 5 = 0, so (x + 5)&sup2; = 5. Then x + 5 = &plusmn;&radic;5 and x = &minus;5 &plusmn; &radic;5. Answer: p=-5, q=5.</p></div>
+    </div>
+    <div class="q" data-answers="p=3,q=10;3,10" data-mode="exact">
+      <p class="qtext">Solve x&sup2; &minus; 6x &minus; 1 = 0 by completing the square. Write the solutions as x = p &plusmn; &radic;q. Type p then q.</p>
+      <ol class="ladder"><li>x&sup2; &minus; 6x = (x &minus; 3)&sup2; minus a number.</li><li>The equation has a &minus;1 as well. Put both numbers together on the other side.</li></ol>
+      <ul class="wrong"><li data-if="p=-3,q=10;-3,10">The bracket is (x &minus; 3). Look at the sign of p once you move the 3 across.</li><li data-if="p=3,q=8;3,8">Expand (x &minus; 3)&sup2;. Its constant is 9. The equation has &minus;1 as well. How do those two combine?</li></ul>
+      <div class="solution"><p>(x &minus; 3)&sup2; &minus; 9 &minus; 1 = 0, so (x &minus; 3)&sup2; = 10. Then x = 3 &plusmn; &radic;10. Answer: p=3, q=10.</p></div>
+    </div>
+    <div class="q" data-answers="-7.61 and -0.39;-7.61,-0.39;-7.61 or -0.39;-0.39 and -7.61;-0.39,-7.61;-0.39 or -7.61" data-mode="exact">
+      <p class="qtext">Solve x&sup2; + 8x + 3 = 0 by completing the square. Give both answers to 2 decimal places. Type both answers with &ldquo;and&rdquo; between them, smaller first, like &minus;1 and 8.</p>
+      <ol class="ladder"><li>Complete the square on x&sup2; + 8x. Halve the 8 for the bracket, then correct the constant.</li><li>Take the square root of both sides, with a plus and a minus.</li><li>x&sup2; + 8x = (x + 4)&sup2; &minus; 16, so the equation is (x + 4)&sup2; &minus; 13 = 0. Use your calculator for &radic;13, then take away or add it to &minus;4.</li></ol>
+      <ul class="wrong"><li data-if="0.39 and 7.61;0.39,7.61;0.39 or 7.61">Look at the sign of the number you move across with the bracket: x + 4 = &plusmn;&radic;13.</li><li data-if="-0.39;-7.61">This equation has two solutions. The plus and the minus of the square root give one each.</li></ul>
+      <div class="solution"><p>(x + 4)&sup2; = 13, so x + 4 = &plusmn;3.6056&hellip;. Then x = &minus;0.39 or x = &minus;7.61, to 2 decimal places.</p></div>
+    </div>
+    <div class="q" data-answers="p=1,q=6;1,6" data-mode="exact">
+      <p class="qtext">Solve x&sup2; &minus; 2x &minus; 5 = 0 by completing the square. Write the solutions as x = p &plusmn; &radic;q. Type p then q.</p>
+      <ol class="ladder"><li>x&sup2; &minus; 2x = (x &minus; 1)&sup2; minus a number.</li><li>Move that number and the 5 to the other side.</li></ol>
+      <ul class="wrong"><li data-if="p=-1,q=6;-1,6">The bracket is (x &minus; 1). Check the sign of p when you move the 1 across.</li><li data-if="p=1,q=5;1,5">Expand (x &minus; 1)&sup2; and look at its constant. It has to be dealt with before the 5 is moved across.</li></ul>
+      <div class="solution"><p>(x &minus; 1)&sup2; &minus; 1 &minus; 5 = 0, so (x &minus; 1)&sup2; = 6. Then x = 1 &plusmn; &radic;6. Answer: p=1, q=6.</p></div>
+    </div>
+    <div class="q" data-answers="p=-2,q=7;-2,7" data-mode="exact">
+      <p class="qtext">Solve 2x&sup2; + 8x &minus; 6 = 0 by completing the square. Write the solutions as x = p &plusmn; &radic;q. Type p then q.</p>
+      <ol class="ladder"><li>Take 2 out of the first two terms: 2(x&sup2; + 4x) &minus; 6.</li><li>Complete the square inside, multiply the correction by 2, then deal with the &minus;6.</li><li>Divide both sides by 2 to get the bracket on its own.</li></ol>
+      <ul class="wrong"><li data-if="p=-2,q=14;-2,14">The 2 in front of the bracket divides both sides. What happens to the number on the other side?</li><li data-if="p=2,q=7;2,7">Look at the sign of p when you move the 2 across to the other side.</li></ul>
+      <div class="solution"><p>2(x&sup2; + 4x) &minus; 6 = 2[(x + 2)&sup2; &minus; 4] &minus; 6 = 2(x + 2)&sup2; &minus; 14 = 0. So (x + 2)&sup2; = 7 and x = &minus;2 &plusmn; &radic;7. Answer: p=-2, q=7.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Complete the square on x&sup2; + 4x + 7 = 0. What does it tell you about the solutions?</p>
+      <ul class="options">
+        <li data-why="Rearrange to (x + 2)&sup2; = a number. Decide whether the number is positive, zero or negative, then ask whether a square can equal it.">Two solutions, written with a square root</li>
+        <li data-correct>There are no real solutions: a square cannot equal a negative number.</li>
+        <li data-why="A single repeated solution happens only when the constant left over is exactly 0. Work out what is left over here.">One solution, x = &minus;2</li>
+      </ul>
+      <ol class="ladder"><li>x&sup2; + 4x = (x + 2)&sup2; &minus; 4.</li><li>Write the equation with the bracket squared on its own on one side.</li></ol>
+      <div class="solution"><p>x&sup2; + 4x + 7 = (x + 2)&sup2; + 3 = 0, so (x + 2)&sup2; = &minus;3. A square is never negative, so there are no real solutions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>The turning point from completing the square <span class="chip chip-higher">Higher</span></h2>
+    <p>The graph of y = x&sup2; + bx + c is a {term:parabola}. Written as y = (x + p)&sup2; + q, its lowest point can be read straight off.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a squared bracket is never negative, and it is 0 when x = &minus;p. So the smallest value of y is q, and it happens at x = &minus;p. The turning point of y = (x + p)&sup2; + q is (&minus;p, q). Notice the sign of p flips for the x-coordinate. If the x&sup2; has a negative number in front, the graph is upside down and the turning point is a maximum.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Find the turning point of y = x&sup2; &minus; 6x + 11.</p>
+      <ol class="steps">
+        <li>Complete the square: (x &minus; 3)&sup2; &minus; 9 + 11 = (x &minus; 3)&sup2; + 2.</li>
+        <li>The bracket is 0 when x = 3, and then y = 2.</li>
+        <li>The turning point is (3, 2), and it is a minimum. Check: when x = 3, y = 9 &minus; 18 + 11 = 2. &#10003;</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an upside-down parabola</h3>
+      <p>Find the turning point of y = &minus;x&sup2; + 6x &minus; 4.</p>
+      <ol class="steps">
+        <li>Take out &minus;1: y = &minus;(x&sup2; &minus; 6x) &minus; 4.</li>
+        <li>Complete the square inside: &minus;[(x &minus; 3)&sup2; &minus; 9] &minus; 4 = &minus;(x &minus; 3)&sup2; + 9 &minus; 4 = &minus;(x &minus; 3)&sup2; + 5.</li>
+        <li>The most y can be is 5, when x = 3. The turning point is (3, 5), a maximum. Check: &minus;9 + 18 &minus; 4 = 5. &#10003;</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the turning point of y = x&sup2; + 8x + 19.</p>
+      <ol class="steps">
+        <li>Half of 8 is 4. (x + 4)&sup2; = x&sup2; + 8x + <span class="blank" data-answers="16">___</span>.</li>
+        <li>So y = (x + 4)&sup2; + <span class="blank" data-answers="3">___</span>.</li>
+        <li>The turning point is (<span class="blank" data-answers="-4">___</span>, 3).</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>19 &minus; 16 = 3, so y = (x + 4)&sup2; + 3. The bracket is 0 when x = &minus;4, so the turning point is (&minus;4, 3). Check: 16 &minus; 32 + 19 = 3.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: turning points <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type a turning point as x first, then y, like 2,5.</p>
+    <div class="q" data-answers="2,3;(2,3)" data-mode="exact">
+      <p class="qtext">The graph shows y = x&sup2; &minus; 4x + 7. Complete the square to find its turning point, then check it against the graph. Type x first, then y.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 264 268" role="img" aria-labelledby="qe-ctsq1-t qe-ctsq1-d" class="geo-svg"><title id="qe-ctsq1-t">A U-shaped graph above the x-axis</title><desc id="qe-ctsq1-d">A pink U-shaped curve on a grid with numbered axes. It opens upwards and never reaches the x-axis. It crosses the y-axis at 7. The equation of the curve is y = x squared minus 4x plus 7.</desc><path d="M34 238V18M70 238V18M106 238V18M142 238V18M178 238V18M214 238V18M250 238V18M34 238H250M34 216H250M34 194H250M34 172H250M34 150H250M34 128H250M34 106H250M34 84H250M34 62H250M34 40H250M34 18H250" fill="none" stroke="#d3d9e3" stroke-width="1"/><line x1="34" y1="216" x2="250" y2="216" stroke="#0f2440" stroke-width="2"/><line x1="70" y1="238" x2="70" y2="18" stroke="#0f2440" stroke-width="2"/><line x1="34" y1="213" x2="34" y2="219" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="34" y="231" text-anchor="middle">&minus;1</text><line x1="106" y1="213" x2="106" y2="219" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="106" y="231" text-anchor="middle">1</text><line x1="142" y1="213" x2="142" y2="219" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="142" y="231" text-anchor="middle">2</text><line x1="178" y1="213" x2="178" y2="219" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="178" y="231" text-anchor="middle">3</text><line x1="214" y1="213" x2="214" y2="219" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="214" y="231" text-anchor="middle">4</text><line x1="250" y1="213" x2="250" y2="219" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="250" y="231" text-anchor="middle">5</text><line x1="67" y1="238" x2="73" y2="238" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="242" text-anchor="end">&minus;1</text><line x1="67" y1="194" x2="73" y2="194" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="198" text-anchor="end">1</text><line x1="67" y1="172" x2="73" y2="172" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="176" text-anchor="end">2</text><line x1="67" y1="150" x2="73" y2="150" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="154" text-anchor="end">3</text><line x1="67" y1="128" x2="73" y2="128" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="132" text-anchor="end">4</text><line x1="67" y1="106" x2="73" y2="106" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="110" text-anchor="end">5</text><line x1="67" y1="84" x2="73" y2="84" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="88" text-anchor="end">6</text><line x1="67" y1="62" x2="73" y2="62" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="66" text-anchor="end">7</text><line x1="67" y1="40" x2="73" y2="40" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="44" text-anchor="end">8</text><line x1="67" y1="18" x2="73" y2="18" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="22" text-anchor="end">9</text><text class="svg-t" style="font-size:13px" x="248" y="208" text-anchor="end">x</text><text class="svg-t" style="font-size:13px" x="78" y="28" text-anchor="start">y</text><text class="svg-t" style="font-size:11px" x="64" y="231" text-anchor="end">0</text><polyline points="59.2,33.62 61,38.63 62.8,43.52 64.6,48.3 66.4,52.98 68.2,57.55 70,62 71.8,66.35 73.6,70.58 75.4,74.7 77.2,78.72 79,82.63 80.8,86.42 82.6,90.1 84.4,93.68 86.2,97.15 88,100.5 89.8,103.75 91.6,106.88 93.4,109.91 95.2,112.82 97,115.63 98.8,118.32 100.6,120.91 102.4,123.38 104.2,125.75 106,128 107.8,130.15 109.6,132.18 111.4,134.11 113.2,135.92 115,137.63 116.8,139.22 118.6,140.71 120.4,142.08 122.2,143.35 124,144.5 125.8,145.55 127.6,146.48 129.4,147.31 131.2,148.02 133,148.63 134.8,149.12 136.6,149.51 138.4,149.78 140.2,149.95 142,150 143.8,149.95 145.6,149.78 147.4,149.51 149.2,149.12 151,148.63 152.8,148.02 154.6,147.31 156.4,146.48 158.2,145.55 160,144.5 161.8,143.35 163.6,142.08 165.4,140.71 167.2,139.22 169,137.63 170.8,135.92 172.6,134.11 174.4,132.18 176.2,130.15 178,128 179.8,125.75 181.6,123.38 183.4,120.91 185.2,118.32 187,115.63 188.8,112.82 190.6,109.91 192.4,106.88 194.2,103.75 196,100.5 197.8,97.15 199.6,93.68 201.4,90.11 203.2,86.42 205,82.63 206.8,78.72 208.6,74.71 210.4,70.58 212.2,66.35 214,62 215.8,57.55 217.6,52.98 219.4,48.31 221.2,43.52 223,38.63 224.8,33.62" fill="none" stroke="#b0245e" stroke-width="2.5" stroke-linejoin="round"/></svg></figure>
+      <ol class="ladder"><li>Half of &minus;4 is &minus;2. Write (x &minus; 2)&sup2; and compare its constant with 7.</li><li>The turning point is where the bracket is 0.</li><li>Does your point sit on the lowest part of the picture?</li></ol>
+      <ul class="wrong"><li data-if="-2,3;(-2,3)">Look at the picture: is the lowest point on the left or the right of the y-axis?</li><li data-if="2,11;(2,11)">Expand (x &minus; 2)&sup2; and compare its constant with 7. Then think about which way the correction goes.</li><li data-if="3,2;(3,2)">The point is written as x first, then y.</li></ul>
+      <div class="solution"><p>(x &minus; 2)&sup2; = x&sup2; &minus; 4x + 4, which is 3 less than x&sup2; &minus; 4x + 7. So y = (x &minus; 2)&sup2; + 3. The bracket is 0 when x = 2, so the turning point is (2, 3).</p></div>
+    </div>
+    <div class="q" data-answers="-5,5;(-5,5)" data-mode="exact">
+      <p class="qtext">Find the turning point of y = x&sup2; + 10x + 30. Type x first, then y.</p>
+      <ol class="ladder"><li>Complete the square: (x + 5)&sup2; plus or minus a number.</li><li>The turning point is where the bracket is 0.</li></ol>
+      <ul class="wrong"><li data-if="5,5;(5,5)">Check the sign of the x-coordinate. It is the number that makes the bracket 0.</li><li data-if="-5,-5;(-5,-5)">Expand (x + 5)&sup2; and compare its constant with 30. Does the correction go up or down?</li></ul>
+      <div class="solution"><p>(x + 5)&sup2; = x&sup2; + 10x + 25, which is 5 less than x&sup2; + 10x + 30. So y = (x + 5)&sup2; + 5, and the turning point is (&minus;5, 5).</p></div>
+    </div>
+    <div class="q" data-answers="3,-7;(3,-7)" data-mode="exact">
+      <p class="qtext">Find the turning point of y = x&sup2; &minus; 6x + 2. Type x first, then y.</p>
+      <ol class="ladder"><li>Complete the square: (x &minus; 3)&sup2; and a correction.</li><li>The bracket is 0 at the turning point.</li></ol>
+      <ul class="wrong"><li data-if="3,7;(3,7)">Expand (x &minus; 3)&sup2; and compare its constant with 2. Is the correction a plus or a minus?</li><li data-if="-3,-7;(-3,-7)">Check the sign of the x-coordinate. It is the number that makes the bracket 0.</li></ul>
+      <div class="solution"><p>(x &minus; 3)&sup2; = x&sup2; &minus; 6x + 9, which is 7 more than x&sup2; &minus; 6x + 2. So y = (x &minus; 3)&sup2; &minus; 7 and the turning point is (3, &minus;7).</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">y = (x &minus; 4)&sup2; + 1. What is the smallest value that y can take?</p>
+      <ol class="ladder"><li>What is the smallest value a squared bracket can have?</li><li>Then add the 1.</li></ol>
+      <ul class="wrong"><li data-if="4">That is the value of x where the smallest y happens. The question asks for the value of y.</li><li data-if="-1">A squared bracket is never negative. How small can (x &minus; 4)&sup2; be?</li></ul>
+      <div class="solution"><p>(x &minus; 4)&sup2; is at least 0, so y is at least 0 + 1 = 1. The smallest value of y is 1, when x = 4.</p></div>
+    </div>
+    <div class="q" data-answers="3,5;(3,5)" data-mode="exact">
+      <p class="qtext">Find the turning point of y = 2x&sup2; &minus; 12x + 23. Type x first, then y.</p>
+      <ol class="ladder"><li>Take 2 out of the first two terms: 2(x&sup2; &minus; 6x) + 23.</li><li>Complete the square inside, multiply the correction by 2 and add the 23.</li></ol>
+      <ul class="wrong"><li data-if="3,14;(3,14)">The correction inside the bracket is multiplied by the 2 before the 23 is added.</li><li data-if="-3,5;(-3,5)">Check the sign of the x-coordinate. It is the number that makes the bracket 0.</li></ul>
+      <div class="solution"><p>2(x&sup2; &minus; 6x) + 23 = 2[(x &minus; 3)&sup2; &minus; 9] + 23 = 2(x &minus; 3)&sup2; + 5. The turning point is (3, 5).</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">y = &minus;x&sup2; + 6x &minus; 4 can be written as y = &minus;(x &minus; 3)&sup2; + 5. What is true of its turning point?</p>
+      <ul class="options">
+        <li data-correct>It is a maximum at (3, 5).</li>
+        <li data-why="The number in front of x&sup2; is negative, so the graph is upside down. Decide what that means for the turning point.">It is a minimum at (3, 5).</li>
+        <li data-why="The x-coordinate is the number that makes the bracket (x &minus; 3) equal to 0.">It is a maximum at (&minus;3, 5).</li>
+      </ul>
+      <ol class="ladder"><li>Is the graph U-shaped or upside down?</li><li>Which x makes the bracket 0?</li></ol>
+      <div class="solution"><p>The bracket is 0 when x = 3, where y = 5. As the bracket is multiplied by &minus;1, y can never be more than 5, so it is a maximum.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Completing the square run backwards <span class="chip chip-higher">Higher</span></h2>
+    <p>Everything above goes from x&sup2; + bx + c to a bracket. Flip it: start from the bracket, or from a turning point, and build the quadratic.</p>
+    <div class="key">
+      <p><b>Key idea:</b> expanding (x + p)&sup2; + q gives x&sup2; + 2px + (p&sup2; + q). So the number in front of x is twice p, and the turning point (&minus;p, q) tells you both numbers.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>A parabola has its turning point at (2, &minus;5) and the form y = x&sup2; + bx + c. Find b and c.</p>
+      <ol class="steps">
+        <li>The turning point is (&minus;p, q), so p = &minus;2 and q = &minus;5. That gives y = (x &minus; 2)&sup2; &minus; 5.</li>
+        <li>Expand: x&sup2; &minus; 4x + 4 &minus; 5 = x&sup2; &minus; 4x &minus; 1.</li>
+        <li>So b = &minus;4 and c = &minus;1. Check: at x = 2, y = 4 &minus; 8 &minus; 1 = &minus;5. &#10003;</li>
+      </ol>
+    </div>
+    <p><b>Try it:</b> write the equation of a parabola with turning point (1, 6) in the form y = x&sup2; + bx + c.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: run it backwards <span class="chip chip-higher">Higher</span></h2>
+    <div class="q" data-answers="x^2+6x+1;x&sup2;+6x+1;1+6x+x^2;1+6x+x&sup2;" data-mode="exact">
+      <p class="qtext">Expand and simplify (x + 3)&sup2; &minus; 8. Type it like x^2+3x+2.</p>
+      <ol class="ladder"><li>Expand (x + 3)&sup2; first. It has three terms.</li><li>Then take 8 away from the constant.</li></ol>
+      <ul class="wrong"><li data-if="x^2+6x-8;x&sup2;+6x-8">Expand (x + 3)&sup2; fully. It has a constant term of its own.</li><li data-if="x^2+1;x&sup2;+1">Squaring a bracket does not square each term. Multiply (x + 3)(x + 3) out.</li></ul>
+      <div class="solution"><p>(x + 3)&sup2; = x&sup2; + 6x + 9. Then 9 &minus; 8 = 1, so the answer is x&sup2; + 6x + 1.</p></div>
+    </div>
+    <div class="q" data-answers="y=x^2-4x-1;x^2-4x-1;y=x&sup2;-4x-1;x&sup2;-4x-1" data-mode="exact">
+      <p class="qtext">A parabola has its turning point at (2, &minus;5) and and the number in front of x&sup2; is 1. Write its equation as y = x&sup2; + bx + c. Type it like y=x^2+3x+1.</p>
+      <ol class="ladder"><li>Write it as y = (x + p)&sup2; + q. What are p and q?</li><li>The x-coordinate of the turning point is &minus;p.</li><li>Expand the bracket and tidy up.</li></ol>
+      <ul class="wrong"><li data-if="y=x^2+4x-1;x^2+4x-1;y=x&sup2;+4x-1;x&sup2;+4x-1">Look at the sign inside your bracket. The x-coordinate of the turning point is the value of x that makes the bracket 0.</li><li data-if="y=x^2-4x-5;x^2-4x-5;y=x&sup2;-4x-5;x&sup2;-4x-5">Expand (x &minus; 2)&sup2; fully. It has a constant of its own before you apply the &minus;5.</li></ul>
+      <div class="solution"><p>y = (x &minus; 2)&sup2; &minus; 5 = x&sup2; &minus; 4x + 4 &minus; 5 = x&sup2; &minus; 4x &minus; 1.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The turning point of y = x&sup2; + bx + 7 is (&minus;3, &minus;2). Find b.</p>
+      <ol class="ladder"><li>Write the equation as y = (x + 3)&sup2; &minus; 2.</li><li>Expand it, and read off the number in front of x.</li></ol>
+      <ul class="wrong"><li data-if="3">b is not the number in the bracket. Expand the bracket to see where b comes from.</li><li data-if="-6">The bracket is (x + 3), because the turning point has x = &minus;3. Expand it and look at the sign of the x term.</li></ul>
+      <div class="solution"><p>y = (x + 3)&sup2; &minus; 2 = x&sup2; + 6x + 9 &minus; 2 = x&sup2; + 6x + 7. So b = 6, and the constant 7 matches the question.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which equation has its turning point at (&minus;1, 6)?</p>
+      <ul class="options">
+        <li data-correct>y = (x + 1)&sup2; + 6</li>
+        <li data-why="The bracket (x &minus; 1) is 0 when x = 1. Where is the turning point of this one?">y = (x &minus; 1)&sup2; + 6</li>
+        <li data-why="The number added at the end is the y-coordinate of the turning point. What is it here?">y = (x + 1)&sup2; &minus; 6</li>
+      </ul>
+      <ol class="ladder"><li>Which x makes the bracket 0?</li><li>The y-coordinate is the number added after the bracket.</li></ol>
+      <div class="solution"><p>(x + 1)&sup2; is 0 when x = &minus;1, and then y = 6. So the turning point is (&minus;1, 6).</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="quadratic-equations">
       <li><label><input type="checkbox"> expand double brackets, including with negatives and squares</label></li>
@@ -1070,6 +1471,10 @@
       <li><label><input type="checkbox"> form a quadratic from an area problem and solve it</label></li>
       <li><label><input type="checkbox"> run it backwards: build a quadratic from its solutions</label></li>
       <li><label><input type="checkbox"> (Higher) solve ax&sup2; + bx + c = 0 by factorising or with the quadratic formula</label></li>
+      <li><label><input type="checkbox"> (Higher) complete the square on x&sup2; + bx + c and on ax&sup2; + bx + c</label></li>
+      <li><label><input type="checkbox"> (Higher) solve a quadratic by completing the square, and leave the answer as a surd</label></li>
+      <li><label><input type="checkbox"> (Higher) read off the turning point of a quadratic graph, and say if it is a maximum or a minimum</label></li>
+      <li><label><input type="checkbox"> (Higher) run it backwards: build a quadratic from its turning point</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}

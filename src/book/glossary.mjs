@@ -656,8 +656,8 @@ export const GLOSSARY = [
   },
   {
     id: 'completing-the-square', term: 'Completing the square', strand: 'a', level: 'H',
-    def: 'Rewriting x&sup2; + bx + c as (x + p)&sup2; + q. It shows the turning point of the graph straight away.',
-    example: 'x&sup2; &minus; 6x + 11 = (x &minus; 3)&sup2; + 2, so the turning point is (3, 2).',
+    def: 'Rewriting x&sup2; + bx + c as (x + p)&sup2; + q, or ax&sup2; + bx + c as a(x + p)&sup2; + q. It gives exact solutions of a quadratic equation, and it shows the turning point of the graph straight away.',
+    example: ['x&sup2; &minus; 6x + 11 = (x &minus; 3)&sup2; + 2, so the turning point is (3, 2).', '2x&sup2; + 12x + 5 = 2(x + 3)&sup2; &minus; 13.'],
     see: ['quadratic', 'turning-point'],
   },
   {
