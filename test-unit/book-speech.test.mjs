@@ -187,3 +187,23 @@ test('£21 is "twenty-one pounds", £1 is "one pound"', () => {
   assert.match(toSpoken('It costs £21.'), /twenty-one pounds/);
   assert.match(toSpoken('It costs £1.'), /one pound\b/);
 });
+
+test('set notation is read as words: n(A) is "the number in", not "n times"; ∪ ∩ ′ ξ and {x: ...} are spoken', () => {
+  assert.equal(toSpoken('n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'), 'the number in eigh union B equals the number in eigh plus the number in B minus the number in eigh intersection B');
+  assert.equal(toSpoken('then n(A′) = 9 + 8 = 17.'), 'then the number in eigh prime equals nine plus eight equals seventeen.');
+  assert.equal(toSpoken('{x: x > 1} ∩ {x: x ≤ 6}'), 'the set of x such that x is greater than one intersection the set of x such that x is less than or equal to six');
+  assert.equal(toSpoken('Find n(n + 1) when n = 3.'), 'Find n times (n plus one) when n equals three.'); // algebra keeps "times"
+  assert.equal(toSpoken('Shade A ∩ B′.'), 'Shade eigh intersection B prime.');
+});
+
+test('stem-and-leaf keys, "given", m/s, km/h, typed powers and algebra p are read as words', () => {
+  assert.equal(toSpoken('The key 6 | 4 means 6.4 kg.'), 'The key six stem, four leaf means six point four kilograms.');
+  assert.equal(toSpoken('Find P(B | A).'), 'Find the probability of B given eigh.');
+  assert.equal(toSpoken('a speed of 5 m/s'), 'a speed of five metres per second');
+  assert.equal(toSpoken('in km/h?'), 'in kilometres per hour?');
+  assert.equal(toSpoken('Type it like 5p^4.'), 'Type it like five p to the power of four.');
+  assert.equal(toSpoken('3.2x10^5'), 'three point two times ten to the power of five');
+  assert.equal(toSpoken('Simplify (4p³)².'), 'Simplify (four p cubed) squared.'); // not "four pence cubed"
+  assert.equal(toSpoken('It costs 85p.'), 'It costs eighty-five pence.');
+  assert.equal(toSpoken('Density: g/cm³.'), 'Density: g per cm cubed.');
+});
