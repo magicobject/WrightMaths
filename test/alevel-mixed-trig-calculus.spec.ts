@@ -60,7 +60,7 @@ const decode = (t: string) => t.replace(/&([a-z0-9]+);/gi, (m, n) => ENTITIES[n]
 const plain = (h: string) => decode(h.replace(/\{m:([^}]*)\}/g, '$1').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 
 type Wrong = { values: string[]; text: string };
-type Question = { number: number; plain: string; type: string; mode: string; marks: number; answers: string[]; wrongs: Wrong[]; hints: string[]; hintLinks: string[]; solution: string; block: string };
+type Question = { number: number; plain: string; type: string; mode: string; marks: number; answers: string[]; wrongs: Wrong[]; hints: string[]; hintLinks: string[]; usesLinks: string[]; solution: string; block: string };
 const QUESTIONS: Question[] = SOURCE.split(/(?=<div class="q")/).filter((b) => b.startsWith('<div class="q"')).map((block, i) => {
   const attrs = /^<div class="q"([^>]*)>/.exec(block)?.[1] ?? '';
   const ladder = /<ol class="ladder">([\s\S]*?)<\/ol>/.exec(block)?.[1] ?? '';
@@ -74,6 +74,7 @@ const QUESTIONS: Question[] = SOURCE.split(/(?=<div class="q")/).filter((b) => b
     wrongs: [...(/<ul class="wrong">([\s\S]*?)<\/ul>/.exec(block)?.[1] ?? '').matchAll(/<li data-if="([^"]*)">([\s\S]*?)<\/li>/g)].map((m) => ({ values: decode(m[1]).split(';').map((x) => x.trim()).filter(Boolean), text: plain(m[2]) })),
     hints: [...ladder.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plain(m[1])),
     hintLinks: [...ladder.matchAll(/href="([a-z0-9-]+)\.html"/g)].map((m) => m[1]),
+    usesLinks: [...(/<span class="uses">([\s\S]*?)<\/span>/.exec(block)?.[1] ?? '').matchAll(/href="([a-z0-9-]+)\.html"/g)].map((m) => m[1]),
     solution: /<div class="solution">([\s\S]*?)<\/div>\s*<\/div>/.exec(block)?.[1] ?? '',
     block,
   };
@@ -91,15 +92,16 @@ function expectKeysToBe(n: number, truth: number, places?: number) {
   }
 }
 /** The wrong value `typed` is listed under, and says `says`, and it is the value `slipValue` recomputed from the slip. */
-function expectSlip(n: number, typedExample: string, slipValue: number, says: RegExp, places?: number) {
+function expectSlip(n: number, typedExample: string, slipValues: number | number[], says: RegExp, places?: number) {
+  const candidates = Array.isArray(slipValues) ? slipValues : [slipValues];
   const q = question(n);
   const wrong = q.wrongs.find((w) => w.values.includes(typedExample));
   expect(wrong, `question ${n}: a wrong-answer message for "${typedExample}"`).toBeTruthy();
   for (const value of wrong!.values) {
     const v = typedValue(value);
     const decimals = places === undefined ? null : (/\.(\d+)$/.exec(value)?.[1].length ?? 0);
-    if (decimals === null) expect(close(v, slipValue, 1e-3), `question ${n}: "${value}" is ${v}, the slip gives ${slipValue}`).toBe(true);
-    else expect(v, `question ${n}: "${value}" is the slip ${slipValue} to ${decimals} places`).toBe(round(slipValue, decimals));
+    if (decimals === null) expect(candidates.some((c) => close(v, c, 1e-3)), `question ${n}: "${value}" is ${v}, the slip gives ${candidates}`).toBe(true);
+    else expect(candidates.map((c) => round(c, decimals)), `question ${n}: "${value}" is a slip value to ${decimals} places`).toContain(v);
   }
   expect(wrong!.text, `question ${n}: the message for "${typedExample}"`).toMatch(says);
 }
@@ -113,6 +115,9 @@ test('1: the maximum of 12 sin x + 5 cos x on [0, 2 pi] is at 1.176', () => {
   expectKeysToBe(1, maximum, 3);
   expectSlip(1, '4.318', minimum, /other stationary point[\s\S]*second derivative/, 3);
   expectSlip(1, '0.395', Math.atan(5 / 12), /upside down/, 3);
+  // tan x = -12/5 (the signs lost when setting the derivative to 0) has solutions pi - 1.176 and 2 pi - 1.176
+  const wrongRatio = Math.atan(-12 / 5);
+  expectSlip(1, '1.966', [wrongRatio + PI, wrongRatio + 2 * PI], /tan x=-12\/5|solved tan x/, 3);
   expectSlip(1, '67.4', (maximum * 180) / PI, /degrees[\s\S]*radians/, 3);
 });
 
@@ -126,7 +131,7 @@ test('2: the tangent to y = x cos 2x at x = pi/4 meets the y-axis at pi^2/8', ()
   expectKeysToBe(2, intercept(slope));
   expectSlip(2, '-pi^2/8', intercept(-slope), /wrong sign/);
   expectSlip(2, 'pi^2/16', intercept(Math.cos(2 * a) - a * Math.sin(2 * a)), /factor 2[\s\S]*chain rule/);
-  expectSlip(2, 'pi/2', intercept(-2 * Math.sin(2 * a)), /product rule[\s\S]*factor x/);
+  expectSlip(2, 'pi/2', intercept(-2 * Math.sin(2 * a)), /dropped the factor x[\s\S]*product rule keeps it/);
 });
 
 test('3: the integral of tan^2 x from 0 to pi/4 is 1 - pi/4', () => {
@@ -134,6 +139,7 @@ test('3: the integral of tan^2 x from 0 to pi/4 is 1 - pi/4', () => {
   expectKeysToBe(3, value, undefined);
   expectSlip(3, 'pi/4-1', -value, /sign[\s\S]*never negative/);
   expectSlip(3, '1', Math.tan(PI / 4), /left out one term/);
+  expectSlip(3, '1+pi/4', integral((x) => 1 / Math.cos(x) ** 2 + 1, 0, PI / 4), /Check the identity/);
   expectSlip(3, '1/3', Math.tan(PI / 4) ** 3 / 3, /power rule/);
 });
 
@@ -168,6 +174,7 @@ test('6: the gradient of x = 3 sin t, y = 2 cos 2t at t = pi/6 is -4/3', () => {
   const dydt = derivative((s) => 2 * Math.cos(2 * s), t);
   expectKeysToBe(6, dydt / dxdt);
   expectSlip(6, '-3/4', dxdt / dydt, /wrong way up/);
+  expectSlip(6, '4/3', -dydt / dxdt, /sign of/);
   expectSlip(6, '-2/3', (-2 * Math.sin(2 * t)) / dxdt, /factor 2/);
 });
 
@@ -182,6 +189,10 @@ test('7: cos^2 x - 3 sin^2 x = A + B cos 2x has A = -1 and B = 2', () => {
   const swapped = q.wrongs.find((w) => w.values.includes('A=2,B=-1'))!;
   for (const [a, b] of pairs(swapped.values)) { expect(a).toBe(B); expect(b).toBe(A); }
   expect(swapped.text).toMatch(/swapped/);
+  // Forgetting the final division by 2 doubles both numbers.
+  const undivided = q.wrongs.find((w) => w.values.includes('A=-2,B=4'))!;
+  for (const [a, b] of pairs(undivided.values)) { expect(a).toBe(2 * A); expect(b).toBe(2 * B); }
+  expect(undivided.text).toMatch(/divide both numbers by 2/);
   // Using sin^2 x = (1 + cos 2x)/2 by mistake gives (1+c)/2 - 3(1+c)/2 = -1 - c.
   const wrongSign = q.wrongs.find((w) => w.values.includes('A=-1,B=-1'))!;
   for (const [a, b] of pairs(wrongSign.values)) { expect(a).toBe(-1); expect(b).toBe(-1); }
@@ -200,6 +211,8 @@ test('9 (challenge): the integral of 1/(sin x + cos x)^2 from 0 to pi/4 is 1/2',
   const value = integral((x) => 1 / (Math.sin(x) + Math.cos(x)) ** 2, 0, PI / 4);
   expectKeysToBe(9, value);
   expectSlip(9, '-1/2', -value, /sign[\s\S]*positive/);
+  // (sin x + cos x)^2 taken as sin^2 x + cos^2 x = 1, so the integrand is 1 and the integral is the width of the interval.
+  expectSlip(9, 'pi/4', integral(() => 1, 0, PI / 4), /middle term/);
   expectSlip(9, 'ln(2)', Math.log(2), /logarithm/);
 });
 
@@ -219,14 +232,15 @@ test('every question has marked clues, a link back to a live topic, a worked sol
   for (const q of QUESTIONS) {
     const name = `question ${q.number}`;
     if (q.hints.length < 2) problems.push(`${name}: fewer than 2 clues`);
-    if (!q.hintLinks.length) problems.push(`${name}: no clue links back to a topic page`);
-    for (const link of q.hintLinks) if (!live.has(link)) problems.push(`${name}: links to "${link}", which is not a live topic`);
+    if (!q.usesLinks.length) problems.push(`${name}: no "Uses:" line with a topic link`);
+    for (const link of [...q.hintLinks, ...q.usesLinks]) if (!live.has(link)) problems.push(`${name}: links to "${link}", which is not a live topic`);
     if (!/class="markscheme"/.test(q.solution) && !/<div class="solution">[\s\S]*<ul class="markscheme">/.test(q.block) && q.type !== 'mc') problems.push(`${name}: no mark scheme`);
     if (!q.solution.trim() && !/<div class="solution">/.test(q.block)) problems.push(`${name}: no solution`);
     if (!q.marks) problems.push(`${name}: no data-marks`);
     if (q.type !== 'mc') {
       if (!q.wrongs.length) problems.push(`${name}: no wrong-answer message`);
-      if (!/Type it like/.test(q.plain)) problems.push(`${name}: no "Type it like" example`);
+      if ([2, 3, 7].includes(q.number) && !/Type it like/.test(q.plain)) problems.push(`${name}: no "Type it like" example (exact form or pair)`);
+      if (![2, 3, 7].includes(q.number) && /Type it like/.test(q.plain)) problems.push(`${name}: has an example the "How to type your answers" box already covers`);
     }
   }
   expect(problems).toEqual([]);
@@ -235,7 +249,8 @@ test('every question has marked clues, a link back to a live topic, a worked sol
 test('the "Type it like" example is never an accepted answer or a listed slip, and no clue or message gives an answer away', () => {
   const problems: string[] = [];
   for (const q of QUESTIONS.filter((x) => x.type !== 'mc')) {
-    const example = /Type it like ([^\s]+?)\.?(?:\s|$)/.exec(q.plain)?.[1] ?? '';
+    const example = /Type it like ([^\s]+?)\.?(?:\s|$)/.exec(q.plain)?.[1];
+    if (!example) continue;
     const everyKey = [...q.answers, ...q.wrongs.flatMap((w) => w.values)].map((k) => k.replace(/\s/g, ''));
     if (everyKey.includes(example.replace(/\s/g, '').replace(/\.$/, ''))) problems.push(`question ${q.number}: the example "${example}" is a key or a slip`);
     const texts = [...q.hints, ...q.wrongs.map((w) => w.text)];
@@ -279,10 +294,36 @@ test('typing a key marks a typed question right, and a slip shows its message', 
     for (const slip of q.wrongs) {
       await input.fill(slip.values[0]);
       await box.getByRole('button', { name: 'Check' }).click();
-      await expect(box.locator('.q-feedback'), `question ${q.number} with "${slip.values[0]}"`).toContainText(slip.text.slice(0, 12));
+      await expect(box.locator('.q-feedback').first(), `question ${q.number} with "${slip.values[0]}"`).toContainText(/[A-Za-z][A-Za-z ,']{11,}/.exec(slip.text)![0].split(' ').slice(0, 3).join(' '));
     }
     await input.fill(q.answers[0]);
     await box.getByRole('button', { name: 'Check' }).click();
     await expect(box.locator('.q-feedback'), `question ${q.number} with "${q.answers[0]}"`).toHaveClass(/ok/);
   }
+});
+
+test('the topic list in the opening box matches the Uses lines: each topic names exactly the questions that use it', () => {
+  const opening = SOURCE.slice(0, SOURCE.indexOf('<h2>Exam style</h2>'));
+  const problems: string[] = [];
+  let listed = 0;
+  for (const m of opening.matchAll(/<li><a href="([a-z0-9-]+)\.html">[^<]*<\/a>[^<]*?(?:\{m:[^}]*\}[^<]*?)*Questions? ([\d, and]+)\.<\/li>/g)) {
+    listed += 1;
+    const said = (m[2].match(/\d+/g) ?? []).map(Number);
+    const using = QUESTIONS.filter((q) => q.usesLinks.includes(m[1])).map((q) => q.number);
+    if (said.join() !== using.join()) problems.push(`${m[1]}: the box says questions ${said}, the Uses lines say ${using}`);
+  }
+  expect(listed).toBe(9);
+  expect(problems).toEqual([]);
+});
+
+test('the challenge has two nudges that do not name the method, and the page says so', () => {
+  const challenge = question(9);
+  expect(challenge.hints).toHaveLength(2);
+  expect(challenge.hints.join(' ')).not.toMatch(/substitut|divide|sec|tan|cos\^2|u =|parts|identity/i);
+  expect(SOURCE).toMatch(/neither names the method/);
+});
+
+test('the page says numerator and denominator, never the top or the bottom of a fraction', () => {
+  const text = SOURCE.replace(/\{m:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
+  expect(text.match(/\b(top|bottom)\b/gi) ?? []).toEqual([]);
 });

@@ -19,7 +19,7 @@ const entries = [...INDEX.matchAll(/<h3>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3>|<h2>|<
 /** Every boxed proof the topic pages label with "Proof(s) you ...", read from those pages, not typed here. */
 function labelledProofs(): string[] {
   const found: string[] = [];
-  for (const file of ['series-arithmetic', 'series-geometric', 'trig-compound', 'trig-reciprocal-inverse', 'differentiation-standard', 'radians', 'vectors-3d']) {
+  for (const file of ['differentiation-basics', 'series-arithmetic', 'series-geometric', 'trig-compound', 'trig-reciprocal-inverse', 'differentiation-standard', 'radians', 'vectors-3d']) {
     for (const m of read(`${file}.html`).matchAll(/(<span id="([^"]+)"><\/span>\s*)?<div class="key">\s*<p><b>Proofs? you /g)) found.push(`${file}.html#${m[2] ?? '(no id)'}`);
   }
   return found;
@@ -45,7 +45,7 @@ test('each entry has a result, an idea, a label and a link to an id that exists 
   const problems: string[] = [];
   for (const entry of entries) {
     for (const part of ['<b>The result.</b>', '<b>The idea.</b>', '<b>Where it is proved.</b>']) if (!entry.body.includes(part)) problems.push(`${entry.title}: no ${part}`);
-    if (!/class="chip chip-year2">(Write it|Understand and follow)</.test(entry.body)) problems.push(`${entry.title}: no Write it / Understand and follow label`);
+    if (!/class="chip chip-year">Write it</.test(entry.body) && !/class="chip chip-year2">Follow it</.test(entry.body)) problems.push(`${entry.title}: no Write it / Follow it label`);
     const [file, id] = entry.href.split('#');
     if (!/^[a-z0-9-]+\.html$/.test(file) || !id) { problems.push(`${entry.title}: link "${entry.href}" is not page.html#id`); continue; }
     const uses = read(file).split(`id="${id}"`).length - 1;
@@ -54,7 +54,7 @@ test('each entry has a result, an idea, a label and a link to an id that exists 
   expect(problems).toEqual([]);
 });
 
-test('an entry marked "Understand and follow" links to a proof the page marks the same way', () => {
+test('an entry marked "Follow it" links to a proof the page marks the same way', () => {
   const problems: string[] = [];
   for (const entry of entries) {
     const [file, id] = entry.href.split('#');
@@ -62,7 +62,7 @@ test('an entry marked "Understand and follow" links to a proof the page marks th
     const start = source.indexOf(`id="${id}"`);
     const near = source.slice(start, start + 400);
     const pageSaysFollow = /understand and be able to follow/i.test(near);
-    const indexSaysFollow = /Understand and follow/.test(entry.body);
+    const indexSaysFollow = /Follow it</.test(entry.body);
     if (pageSaysFollow !== indexSaysFollow) problems.push(`${entry.title}: the page says ${pageSaysFollow ? 'follow' : 'write'} and the index says ${indexSaysFollow ? 'follow' : 'write'}`);
   }
   expect(problems).toEqual([]);
@@ -85,4 +85,35 @@ test('every entry link lands on its proof in the built page', async ({ page }) =
     await expect(page.locator(`#${id}`), entry.href).toHaveCount(1);
     await expect(page.locator(`#${id} + .key, #${id}`).first(), entry.href).toBeAttached();
   }
+});
+
+test('the box each entry links to carries the page label (should be able to write, or should understand)', () => {
+  const problems: string[] = [];
+  for (const entry of entries) {
+    const [file, id] = entry.href.split('#');
+    const source = read(file);
+    const start = source.indexOf(`id="${id}"`);
+    const box = source.slice(start, start + 700);
+    if (!/should be able to write|must be able to write|should understand/.test(box)) problems.push(`${entry.title}: the box at ${entry.href} has no proof label`);
+  }
+  expect(problems).toEqual([]);
+});
+
+test('each link text is a topic title, followed by ", lesson N"', async () => {
+  const { TOPICS } = await import('../src/book/alevel/topics.mjs');
+  const titles = new Set((TOPICS as { title: string }[]).map((t) => t.title));
+  const problems: string[] = [];
+  for (const entry of entries) {
+    const m = /<b>Where it is proved\.<\/b>\s*<a href="[^"]+">([^<]+)<\/a>, lesson \d/.exec(entry.body);
+    if (!m) problems.push(`${entry.title}: link text is not "[Page title], lesson N"`);
+    else if (!titles.has(m[1])) problems.push(`${entry.title}: "${m[1]}" is not a topic title`);
+  }
+  expect(problems).toEqual([]);
+});
+
+test('the labels are defined once at the top, the contents list works, and the page says numerator and denominator', () => {
+  expect(INDEX).toMatch(/chip chip-year">Write it<\/span> The page says/);
+  expect(INDEX).toMatch(/chip chip-year2">Follow it<\/span> The page says/);
+  for (const m of INDEX.matchAll(/href="#([a-z0-9-]+)"/g)) expect(INDEX, m[1]).toContain(`id="${m[1]}"`);
+  expect(INDEX.replace(/\{m:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ').match(/\b(top|bottom)\b/gi) ?? []).toEqual([]);
 });
