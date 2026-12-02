@@ -86,19 +86,19 @@ const CASES = [
   // 5. spheres and hemispheres
   { q: /sphere has a radius of 3 cm. Its volume/, key: sphereVolume(3), slips: [4 * 27, (4 * 9) / 3] },
   { q: /sphere has a diameter of 10 cm. Its surface area/, key: sphereArea(5), slips: [sphereArea(10), 4 * 5] },
-  { q: /football has a radius of 11 cm/, key: round1(sphereVolume(11) * PI), slips: [round1(sphereArea(11) * PI), round1(4 * 11 ** 3 * PI)] },
+  { q: /football has a radius of 11 cm/, key: round1(sphereVolume(11) * PI), slips: [round1(sphereArea(11) * PI), round1(4 * 11 ** 3 * PI), round1(sphereVolume(11) / 11 * PI)] },
   { q: /hemisphere with a diameter of 12 cm/, key: sphereVolume(6) / 2, slips: [sphereVolume(6), sphereVolume(12) / 2] },
-  { q: /solid hemisphere has a radius of 5 cm. Its total/, key: sphereArea(5) / 2 + 5 * 5, slips: [sphereArea(5) / 2, sphereArea(5)] },
+  { q: /solid hemisphere has a radius of 5 cm. Its total/, key: sphereArea(5) / 2 + 5 * 5, slips: [sphereArea(5) / 2, sphereArea(5), sphereArea(5) + 5 * 5] },
   { q: /round water tank is a sphere/, key: Math.round(sphereVolume(1.5) * PI * 1000), slips: [round1(sphereVolume(1.5) * PI), round1((4 / 3) * 1.5 ** 2 * PI * 1000)] },
   // 6. composite solids
   { q: /ice cream is a cone with a hemisphere/, key: coneVolume(3, 12) + sphereVolume(3) / 2, slips: [coneVolume(3, 12), coneVolume(3, 12) + sphereVolume(3)] },
-  { q: /capsule is a cylinder with a hemisphere/, key: 2 * 4 * 6 + 4 * 4 + 2 * 4 * 4, slips: [2 * 4 * 6 + 4 * 4 + 2 * 4 * 4 + 4 * 4, 2 * 4 * 6 + 2 * 4 * 4] },
+  { q: /capsule is a cylinder with a hemisphere/, key: 2 * 4 * 6 + 4 * 4 + 2 * 4 * 4, slips: [2 * 4 * 6 + 4 * 4 + 2 * 4 * 4 + 4 * 4, 2 * 4 * 6 + 2 * 4 * 4, 2 * 4 * 6 + 4 * 4 + sphereArea(4)] },
   { q: /cone-shaped hole/, key: cylinderVolume(6, 9) - coneVolume(6, 9), slips: [cylinderVolume(6, 9), cylinderVolume(6, 9) + coneVolume(6, 9)] },
   { q: /grain silo/, key: round1(cylinderVolume(2.5, 6) * PI + (sphereVolume(2.5) / 2) * PI), slips: [round1(cylinderVolume(2.5, 6) * PI), round1((cylinderVolume(2.5, 6) + sphereVolume(2.5)) * PI)] },
   { q: /cylinder with a cone on top. Both have a radius of 3 cm/, key: cylinderVolume(3, 6) + coneVolume(3, 4), slips: [cylinderVolume(3, 6), cylinderVolume(3, 6) - coneVolume(3, 4)] },
-  { q: /The same solid has a cone with a slant height of 5 cm/, key: coneCurved(3, 5) + 2 * 3 * 6 + 3 * 3, slips: [coneCurved(3, 5) + 2 * 3 * 6 + 3 * 3 + 3 * 3, coneCurved(3, 5) + 2 * 3 * 6] },
+  { q: /The same solid has a cone with a slant height of 5 cm/, key: coneCurved(3, 5) + 2 * 3 * 6 + 3 * 3, slips: [coneCurved(3, 5) + 2 * 3 * 6 + 3 * 3 + 3 * 3, coneCurved(3, 5) + 2 * 3 * 6, coneCurved(3, 4) + 2 * 3 * 6 + 3 * 3] },
   // 7. frustums
-  { q: /base radius of 9 cm, a top radius of 3 cm and a height of 8 cm/, key: bigFrustum.whole - bigFrustum.small, slips: [bigFrustum.whole, bigFrustum.small] },
+  { q: /base radius of 9 cm, a top radius of 3 cm and a height of 8 cm/, key: bigFrustum.whole - bigFrustum.small, slips: [bigFrustum.whole, bigFrustum.small, coneVolume(9, 8) - coneVolume(3, 8)] },
   { q: /bucket is a frustum. Its top radius is 6 cm/, key: bucketCone.whole - bucketCone.small, slips: [bucketCone.whole, bucketCone.whole + bucketCone.small] },
   { q: /What fraction of the volume of the whole cone/, key: (4 / 12) ** 3, slips: [4 / 12, (4 / 12) ** 2] },
   { q: /lampshade is a frustum/, key: round1((lamp.whole - lamp.small) * PI), slips: [round1(lamp.whole * PI), round1(lamp.small * PI)] },
@@ -110,10 +110,10 @@ const CASES = [
   { q: /sphere has a volume of 500 cm/, key: round1(Math.cbrt((3 * 500) / (4 * PI))), slips: [round1((3 * 500) / (4 * PI))] },
   { q: /volume of 250 cm.*perpendicular height of 12 cm/, key: round1(Math.sqrt((3 * 250) / (PI * 12))), slips: [round1((3 * 250) / (PI * 12))] },
   { q: /slant height of 15 cm and a curved surface area of 90/, key: 90 / 15, slips: [90 * 15] },
-  { q: /volume of 96.*radius of 6 cm. What is its perpendicular height/, key: (96 * 3) / (6 * 6), slips: [96 * 3] },
+  { q: /volume of 60.*radius of 3 cm. What is its perpendicular height/, key: (60 * 3) / (3 * 3), slips: [60 * 3] },
   // flip it
   { q: /rectangular base 6 cm by 4 cm and a volume of 96/, key: (96 * 3) / (6 * 4), slips: [96 / (6 * 4), 96 * 3] },
-  { q: /radius of 3 cm and a volume of 48.*perpendicular height/, key: (48 * 3) / (3 * 3), slips: [48 * 3, round1(48 / (3 * 3))] },
+  { q: /radius of 4 cm and a volume of 80.*perpendicular height/, key: (80 * 3) / (4 * 4), slips: [80 * 3, 80 / (4 * 4)] },
   { q: /surface area of 144.*What is its radius/, key: Math.sqrt(144 / 4), slips: [144 / 4, Math.sqrt(144)] },
   { q: /height of 9 cm and a volume of 75 cm.*one side of its base/, key: Math.sqrt((75 * 3) / 9), slips: [(75 * 3) / 9] },
   // mixed review
@@ -124,9 +124,9 @@ const CASES = [
   { q: /cube has edges of 4 cm/, key: 6 * 4 * 4, slips: [4 ** 3, 4 * 4] },
   { q: /volume of 12.*perpendicular height of 4 cm. What is its radius/, key: Math.sqrt((12 * 3) / 4), slips: [(12 * 3) / 4] },
   // exam style
-  { q: /pile of sand is the shape of a cone/, key: round1(sandCone), slips: [round1(1.5 * 1.5 * 1.2 * PI)] },
+  { q: /pile of sand is the shape of a cone/, key: round1(sandCone), slips: [round1(1.5 * 1.5 * 1.2 * PI), round1(((1.5 * 1.2) / 3) * PI)] },
   { q: /solid pyramid has a square base with sides of 12 cm/, key: pyramidVolume(12 * 12, Math.sqrt(10 ** 2 - 6 ** 2)), slips: [pyramidVolume(144, 10), 144 * 8] },
-  { q: /toy is a solid hemisphere of radius 5 cm/, key: sphereArea(5) / 2 + coneCurved(5, slantHeight(5, 12)), slips: [sphereArea(5) / 2 + coneCurved(5, 13) + 25, coneCurved(5, 13)] },
+  { q: /toy is a solid hemisphere of radius 5 cm/, key: sphereArea(5) / 2 + coneCurved(5, slantHeight(5, 12)), slips: [sphereArea(5) / 2 + coneCurved(5, 13) + 25, coneCurved(5, 13), sphereArea(5) / 2 + coneCurved(5, 12)] },
   { q: /bucket is a frustum. Its top radius is 18 cm/, key: round1((bucket.whole - bucket.small) * PI), slips: [round1(bucket.whole * PI), round1(bucket.small * PI)] },
   { q: /How many cones can be made/, key: sphereVolume(6) / coneVolume(3, 4), slips: [sphereVolume(6) / (3 * 3 * 4)] },
   // warm-up, recap and going further
@@ -143,11 +143,40 @@ test('every numeric question has the key and the slips worked out from scratch',
     const question = find(entry.q);
     const keyNumbers = question.keys.filter((token) => !/[=]|or|,/.test(token)).map(number);
     if (keyNumbers.length === 0 || !keyNumbers.every((value) => approx(value, entry.key))) failures.push(`${entry.q}: key ${question.keys} should be ${entry.key}`);
-    const slipNumbers = question.slips.flatMap((slip) => slip.values).filter((token) => !/,| and /.test(token)).map(number).sort((a, b) => a - b);
+    const slipNumbers = question.slips.flatMap((slip) => slip.values.filter((token) => !/,| and /.test(token)).slice(0, 1)).map(number).sort((a, b) => a - b);
     const expectedSlips = entry.slips.map((value) => (Number.isInteger(value) ? value : Math.round(value * 10) / 10)).sort((a, b) => a - b);
     const sameSlips = slipNumbers.length === expectedSlips.length && slipNumbers.every((value, i) => Math.abs(value - expectedSlips[i]) < 0.051);
     if (!sameSlips) failures.push(`${entry.q}: slips ${slipNumbers} should be ${expectedSlips}`);
     for (const value of entry.slips) if (approx(value, entry.key)) failures.push(`${entry.q}: slip ${value} equals the key`);
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('a decimal slip also gets its message when the value is typed to two decimal places', () => {
+  // The full-precision value of each slip, worked out again here, in the same question order as the page.
+  const FULL_PRECISION_SLIPS = [
+    [/football has a radius of 11 cm/, [sphereArea(11) * PI, 4 * 11 ** 3 * PI, (4 / 3) * 11 ** 2 * PI]],
+    [/radius of 4.5 cm and a perpendicular height of 10 cm/, [4.5 * 4.5 * 10 * PI, ((4.5 * 10) / 3) * PI]],
+    [/waffle cone is 12 cm tall/, [3 * 3 * 12 * PI, ((3 * 12) / 3) * PI]],
+    [/round water tank is a sphere/, [sphereVolume(1.5) * PI, (4 / 3) * 1.5 ** 2 * PI * 1000]],
+    [/grain silo/, [cylinderVolume(2.5, 6) * PI, (cylinderVolume(2.5, 6) + sphereVolume(2.5)) * PI]],
+    [/lampshade is a frustum/, [lamp.whole * PI, lamp.small * PI]],
+    [/bucket is a frustum. Its top radius is 18 cm/, [bucket.whole * PI, bucket.small * PI]],
+    [/bowl is a hemisphere with a radius of 4 cm/, [sphereVolume(4) * PI, (2 / 3) * 4 ** 2 * PI]],
+    [/pile of sand is the shape of a cone/, [1.5 * 1.5 * 1.2 * PI, ((1.5 * 1.2) / 3) * PI]],
+    [/sloping faces are 13 cm high/, [pyramidVolume(100, 13)]],
+    [/sphere has a volume of 500 cm/, [(3 * 500) / (4 * PI)]],
+    [/volume of 250 cm.*perpendicular height of 12 cm/, [(3 * 250) / (PI * 12)]],
+  ];
+  const failures = [];
+  for (const [pattern, values] of FULL_PRECISION_SLIPS) {
+    const question = find(pattern);
+    for (const value of values) {
+      const slip = question.slips.find((candidate) => candidate.values.some((token) => Math.abs(number(token) - value) < 0.051));
+      if (!slip) { failures.push(`${pattern}: no slip for ${value}`); continue; }
+      const typed = String(Math.round(value * 100) / 100);
+      if (!matches(typed, slip.values, 'value')) failures.push(`${pattern}: ${typed} (from ${value}) does not trigger "${slip.message}"`);
+    }
   }
   assert.deepEqual(failures, []);
 });
@@ -170,7 +199,8 @@ test('the dice net: the face opposite 2 is the one two along the row, and opposi
 test('the faces, edges and vertices questions follow the solids they name', () => {
   for (const [name, solid] of [['cube', prism(4)], ['triangular prism', prism(3)], ['hexagonal prism', prism(6)], ['square-based pyramid', pyramid(4)], ['tetrahedron', pyramid(3)], ['pentagonal pyramid', pyramid(5)]]) assert.ok(eulerHolds(solid), name);
   const prismQuestion = find(/How many faces and how many vertices does it have/);
-  assert.deepEqual(prismQuestion.keys, ['5 or 6', '5, 6', 'F=5, V=6', 'F=5 and V=6']);
+  assert.deepEqual(prismQuestion.keys, ['5, 6', 'F=5, V=6', 'F=5 and V=6']);
+  assert.ok(!prismQuestion.keys.some((key) => key.split(/[\s,]+/).includes('or')), 'a hedged "5 or 6" is not written into the answers');
   assert.equal(prism(3).faces, 5);
   assert.equal(prism(3).vertices, 6);
   assert.deepEqual(prismQuestion.slips[0].values, ['5, 9', '5 and 9']);
@@ -223,6 +253,11 @@ test('the worked examples quote the right numbers', () => {
   assert.equal(2 * (4 * 3 + 4 * 2 + 3 * 2), 52);
   assert.equal(6 * 5 * 5, 150);
   assert.equal(pyramidVolume(25, 9), 75);
+  assert.equal(sphereVolume(9), 972);
+  assert.equal(sphereArea(7) / 2 + 7 * 7, 147);
+  assert.equal((2 * 49) + 49, 147);
+  assert.equal(coneVolume(3, 20), 60);
+  assert.equal(coneVolume(4, 15), 80);
 });
 
 test('a typed answer is accepted when it is right, and the labelled pair only with each value against its own name', () => {
@@ -278,7 +313,8 @@ test('every figure has a title and a description, and its ids are unique', () =>
 test('the Higher sections carry the Higher chip in their headings, and the Foundation ones do not', () => {
   const headings = [...html.matchAll(/<h2>([\s\S]*?)<\/h2>/g)].map((m) => m[1]);
   const higher = headings.filter((h) => h.includes('chip-higher')).map(plain);
-  assert.deepEqual(higher, ['6. Composite solids Higher', 'Check your knowledge: composite solids Higher', '7. Frustums Higher', 'Check your knowledge: frustums Higher', '8. Finding a radius or height from a volume or area Higher', 'Check your knowledge: running it backwards Higher']);
+  assert.deepEqual(higher, ['6. Composite solids Higher', 'Check your knowledge: composite solids Higher', '7. Frustums Higher', 'Check your knowledge: frustums Higher', '8. Finding a radius or height from a volume or area Higher', 'Check your knowledge: running it backwards Higher', 'Flip it: run it backwards Higher']);
+  assert.match(html, /<h3>Worked example: the height of a pyramid <span class="chip chip-higher">Higher<\/span><\/h3>/);
   for (const foundation of ['1. Faces, edges and vertices', '2. Nets', '3. The volume of a pyramid', '4. Cones', '5. Spheres and hemispheres']) assert.ok(headings.some((h) => h === foundation), foundation);
 });
 
