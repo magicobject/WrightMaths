@@ -202,7 +202,7 @@ test('every typed answer is recomputed, and each wrong answer is the slip its me
   const circleSlope = gradImplicit(circle13, 2, 3);
   number('x^2+y^2=13', circleSlope, [
     { typed: -circleSlope, says: /lost a minus sign/ },
-    { typed: -3 / 2, says: /put y on the top and x on the bottom/ },
+    { typed: -3 / 2, says: /put y in the numerator and x in the denominator/ },
   ]);
   onCurve(cubicY, 1, 2);
   const cubicSlope = gradImplicit(cubicY, 1, 2);
@@ -449,7 +449,7 @@ test('the multiple-choice keys are decided from the maths', () => {
     expect(close(gradParametric((s) => s * s, (s) => s ** 3, t), (3 * t) / 2, 1e-6)).toBe(true);
     expect(close((3 * t) / 2, 2 / (3 * t))).toBe(false);
   }
-  mc('Cara says', 'She put dx/dt on the top and dy/dt on the bottom');
+  mc('Cara says', 'She put dx/dt in the numerator and dy/dt in the denominator');
   // Dev: the product of -3/4 and 3/4 is -9/16, not -1
   expect(close(-0.75 * 0.75, -9 / 16)).toBe(true);
   expect(close(-0.75 * (4 / 3), -1)).toBe(true);

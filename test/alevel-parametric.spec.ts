@@ -290,9 +290,9 @@ const CHECKS: Check[] = [
   num('x=t+2 and y=t^2 for -2<=t<=1. Find the greatest value of y', cleanStr(peak(L1e.y, -2, 1).value), [{ value: cleanStr(L1e.y(1)), says: /value at the end t=1.*t=-2.*larger y/ }, { value: cleanStr(trough(L1e.y, -2, 1).value), says: /least value of y.*t=0/ }]),
   num('x=t^2-1 and y=2t for -5<=t<=5. How many points of the curve have x=8', String(new Set(roots((t) => L1f.x(t) - 8, -5, 5).map((t) => `${clean(L1f.x(t))},${clean(L1f.y(t))}`)).size), [{ value: '1', says: /only the positive value of t.*negative value.*different point/ }]),
   // ----- 2. eliminating the parameter -----
-  yOfX(L2a, 'x=3t-2 and y=t^2. Find y in terms of x', [{ value: '(x-2)^2/9', fn: (v) => ((v.x - 2) / 3) ** 2, says: /t=frac\(x-2, 3\).*add 2 to both sides/ }, { value: '(x+2)^2/3', fn: (v) => (v.x + 2) ** 2 / 3, says: /squared the top but not the 3.*3\^2=9/ }]),
+  yOfX(L2a, 'x=3t-2 and y=t^2. Find y in terms of x', [{ value: '(x-2)^2/9', fn: (v) => ((v.x - 2) / 3) ** 2, says: /t=frac\(x-2, 3\).*add 2 to both sides/ }, { value: '(x+2)^2/3', fn: (v) => (v.x + 2) ** 2 / 3, says: /squared the numerator but not the 3.*3\^2=9/ }]),
   yOfX(L2b, 'x=t-4 and y=3t+1. Find y in terms of x', [{ value: '3x-11', fn: (v) => 3 * (v.x - 4) + 1, says: /t=x-4.*add 4 to both sides to get t=x\+4/ }, { value: '3x+1', fn: (v) => 3 * v.x + 1, says: /put x in place of t.*t=x\+4/ }]),
-  yOfX(L2c, 'x=5t and y=frac(2, t)', [{ value: '2/(5x)', fn: (v) => 2 / v.x / 5, says: /t=5x.*t=frac\(x, 5\).*frac\(10, x\)/ }, { value: '2x/5', fn: (v) => (2 * v.x) / 5, says: /That is 2t.*bottom of the fraction/ }]),
+  yOfX(L2c, 'x=5t and y=frac(2, t)', [{ value: '2/(5x)', fn: (v) => 2 / v.x / 5, says: /t=5x.*t=frac\(x, 5\).*frac\(10, x\)/ }, { value: '2x/5', fn: (v) => (2 * v.x) / 5, says: /That is 2t.*denominator of the fraction/ }]),
   yOfX(L2d, 'x=e^t and y=4 e^(-t)', [{ value: '4x', fn: (v) => 4 * v.x, says: /replaced e\^\(-t\) by x.*reciprocal/ }]),
   { kind: 'lim', find: 'x=5t-2 and y=t^2 for 0<=t<=2. Write the limits on x', lo: rangeOf(L2e, 'x').lo, hi: rangeOf(L2e, 'x').hi, slips: [{ value: '0<=x<=2', lim: [0, 2], says: /limits on t.*Put t=0 and t=2 into x=5t-2/ }] },
   xOfY(L2f, 'x=t^2 and y=3t, for every real t', [{ value: 'y^2/3', fn: (v) => v.y ** 2 / 3, says: /squared y but not the 3/ }]),
@@ -667,7 +667,7 @@ test('lesson 2: eliminating the parameter, and the limits it gives, with the con
   for (const t of [-4, -1, 0, 0.3, 5]) { expect(3 * Math.exp(-t)).toBeCloseTo(3 / Math.exp(t), 12); expect(Math.exp(t)).toBeGreaterThan(0); }
   for (const v of [0.001, 0.5, 1, 7, 300]) expect(Math.exp(Math.log(v))).toBeCloseTo(v, 9);
   const text = pageText();
-  expect(text).toContain('If t cannot be 0, because it is on the bottom of a fraction, a value of x or y that comes only from t=0 is also missing. For x=2t, the value x=0 comes only from t=0, so x != 0.');
+  expect(text).toContain('If t cannot be 0, because it is in the denominator of a fraction, a value of x or y that comes only from t=0 is also missing. For x=2t, the value x=0 comes only from t=0, so x != 0.');
   expect(text).toContain('If x(t) turns round between the ends, such as t^2 at t=0, put that value in too.');
   expect(text).toContain('The exponential e^t is greater than 0 for every real t. So if x=e^t with no limit on t, the curve has x>0.');
 });

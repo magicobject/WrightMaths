@@ -169,7 +169,7 @@ const CHECKS: Check[] = [
   // ----- 4. convergent and divergent -----
   val('u_n=5+frac(2, n). Find the limit', s(Math.round((5 + 2 / 1e8) * 1e4) / 1e4), [{ value: s(5 + 2 / 1), says: /That is u_1/ }]),
   val('u_(n+1)=0.5u_n+4. Given that it is convergent', s(limitOf(0, (u) => 0.5 * u + 4)), [{ value: s(4), says: /value of 0\.5L/ }]),
-  val('u_n=frac(6n-1, 2n+3). Find the limit', s(Math.round(((6 * 1e8 - 1) / (2 * 1e8 + 3)) * 1e4) / 1e4), [{ value: s(6), says: /only the top, 6n/ }]),
+  val('u_n=frac(6n-1, 2n+3). Find the limit', s(Math.round(((6 * 1e8 - 1) / (2 * 1e8 + 3)) * 1e4) / 1e4), [{ value: s(6), says: /only the numerator, 6n/ }]),
   val('u_(n+1)=sqrt(2u_n+3)', s(limitOf(1, (u) => Math.sqrt(2 * u + 3))), [{ value: s(-1), says: /every term after u_1 is a square root/ }]),
   val('u_1=4 and u_(n+1)=2u_n-3', s(firstAbove(4, (u) => 2 * u - 3, 100)), [{ value: s(7), says: /seventh term is 67/ }, { value: s(termOf(4, (u) => 2 * u - 3, firstAbove(4, (u) => 2 * u - 3, 100))), says: /131 is the term/ }]),
   val('[Extra] A sequence has u_(n+1)=-0.5u_n+6', s(limitOf(0, (u) => -0.5 * u + 6)), [{ value: s(12), says: /without changing its sign/ }]),

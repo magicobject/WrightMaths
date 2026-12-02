@@ -175,7 +175,7 @@ const CHECKS: Check[] = [
   { find: 'exact value of cos(105deg)', answer: String(C(105)), slips: [{ value: String(C(15)), says: /plus between the two products.*cos\(A\+B\).*minus/ }, { value: String(-C(105)), says: /size but not the sign.*quadrant 2/ }] },
   { find: 'exact value of tan(75deg)', answer: String(T(75)), slips: [{ value: '1', says: /1-tan A tan B.*minus.*plus/ }, { value: '3.73', says: /decimal value/ }] },
   { find: 'sin A=frac(4, 5) and cos B=frac(5, 13)', answer: String(Math.sqrt(1 - 0.64) * (5 / 13) - 0.8 * Math.sqrt(1 - (5 / 13) ** 2)), slips: [{ value: String(Math.sqrt(1 - 0.64) * (5 / 13) + 0.8 * Math.sqrt(1 - (5 / 13) ** 2)), says: /added the products.*cos\(A\+B\).*minus/ }, { value: String(33 / 65), says: /size but not the sign.*negative/ }] },
-  { find: 'tan A=frac(1, 2) and tan B=frac(1, 3)', answer: String((1 / 2 + 1 / 3) / (1 - 1 / 6)), slips: [{ value: String((1 / 2 + 1 / 3) / (1 + 1 / 6)), says: /plus on the bottom.*1-tan A tan B/ }, { value: String(1 / 2 + 1 / 3), says: /top of the fraction.*Divide it/ }] },
+  { find: 'tan A=frac(1, 2) and tan B=frac(1, 3)', answer: String((1 / 2 + 1 / 3) / (1 - 1 / 6)), slips: [{ value: String((1 / 2 + 1 / 3) / (1 + 1 / 6)), says: /plus in the denominator.*1-tan A tan B/ }, { value: String(1 / 2 + 1 / 3), says: /numerator of the fraction.*Divide it/ }] },
   // ----- 2. where the formulae come from -----
   { find: 'OP makes an angle of 150deg', answer: String(Math.sqrt(2 - 2 * C(150 - 30))), slips: [{ value: String(2 - 2 * C(150 - 30)), says: /That is PQ\^2.*square root/ }, { value: String(Math.sqrt(2 - 2 * C(150 + 30))), says: /150deg\+30deg.*difference/ }, { value: '1.732', says: /decimal value/ }] },
   { find: 'Put A=90deg in cos(A-B)', target: (x) => C(90 - x), at: AT, slips: [{ value: '-sinB', fn: (x) => -S(x), says: /formula for cos\(A\+B\), which has a minus.*cos\(A-B\) has a plus/ }] },
@@ -183,7 +183,7 @@ const CHECKS: Check[] = [
   // ----- 3. the double-angle formulae -----
   { find: 'cos A=frac(7, 25). Find sin 2A', answer: String(2 * Math.sqrt(1 - (7 / 25) ** 2) * (7 / 25)), slips: [{ value: String(2 * Math.sqrt(1 - (7 / 25) ** 2)), says: /That is 2 sin A.*multiply by cos A/ }, { value: String(2 * (7 / 25) ** 2 - 1), says: /That is cos 2A/ }] },
   { find: 'exact value of cos^2(15deg)-sin^2(15deg)', answer: String(C(15) ** 2 - S(15) ** 2), slips: [{ value: String(C(15) ** 2 + S(15) ** 2), says: /cos\^2\(15deg\)\+sin\^2\(15deg\), which is 1/ }, { value: '0.866', says: /decimal value/ }] },
-  { find: 'tan A=frac(1, 3), find tan 2A', answer: String(2 * (1 / 3) / (1 - (1 / 3) ** 2)), slips: [{ value: String(2 / 3), says: /top of the fraction/ }, { value: String(2 * (1 / 3) / (1 + (1 / 3) ** 2)), says: /plus on the bottom.*1-tan\^2 A/ }] },
+  { find: 'tan A=frac(1, 3), find tan 2A', answer: String(2 * (1 / 3) / (1 - (1 / 3) ** 2)), slips: [{ value: String(2 / 3), says: /numerator of the fraction/ }, { value: String(2 * (1 / 3) / (1 + (1 / 3) ** 2)), says: /plus in the denominator.*1-tan\^2 A/ }] },
   { find: 'cos 2A=-frac(41, 841). Find cos A', answer: String(Math.sqrt((1 - 41 / 841) / 2)), slips: [{ value: String((1 - 41 / 841) / 2), says: /That is cos\^2 A/ }, { value: String(Math.sqrt((1 + 41 / 841) / 2)), says: /That is sin A/ }] },
   { find: 'The angle A is obtuse and sin A=frac(15, 17)', answer: String(2 * (15 / 17) * -Math.sqrt(1 - (15 / 17) ** 2)), slips: [{ value: String(2 * (15 / 17) * Math.sqrt(1 - (15 / 17) ** 2)), says: /size but not the sign.*cos A.*negative/ }] },
   // ----- 4. proving identities and simplifying -----
@@ -200,14 +200,14 @@ const CHECKS: Check[] = [
   { find: 'How many solutions does sin 2x=2 cos x have', answer: String(sols((x) => S(2 * x) - 2 * C(x), 0, 360).length), slips: [{ value: '3', says: /counted 90deg twice.*counts once/ }, { value: String(sols((x) => S(x) - 1, 0, 360).length), says: /after dividing by cos x.*loses/ }] },
   // ----- 6. the R-form -----
   { find: '8 cos theta+15 sin theta=R cos(theta-alpha), with R>0 and 0deg<alpha<90deg. Find R', answer: String(Math.hypot(8, 15)), slips: [{ value: '23', says: /added the two numbers.*square each number/ }, { value: String(r1(Math.sqrt(8 + 15))), says: /You found sqrt\(8\+15\)/ }] },
-  { find: '8 cos theta+15 sin theta=R cos(theta-alpha), with R>0 and 0deg<alpha<90deg. Find alpha', answer: String(r1(atanD(15 / 8))), slips: [{ value: String(r1(atanD(8 / 15))), says: /tan alpha upside down.*15.*top/ }] },
+  { find: '8 cos theta+15 sin theta=R cos(theta-alpha), with R>0 and 0deg<alpha<90deg. Find alpha', answer: String(r1(atanD(15 / 8))), slips: [{ value: String(r1(atanD(8 / 15))), says: /tan alpha upside down.*15.*numerator/ }] },
   { find: '3 sin theta-3 cos theta=R sin(theta-alpha), with R>0 and 0deg<alpha<90deg. Find the exact value of R', answer: String(Math.hypot(3, 3)), slips: [{ value: '6', says: /added the two numbers/ }, { value: '4.24', says: /decimal value/ }] },
-  { find: '12 cos theta-5 sin theta=R cos(theta+alpha)', answer: String(r1(atanD(5 / 12))), slips: [{ value: String(r1(atanD(12 / 5))), says: /tan alpha upside down.*5.*top/ }] },
+  { find: '12 cos theta-5 sin theta=R cos(theta+alpha)', answer: String(r1(atanD(5 / 12))), slips: [{ value: String(r1(atanD(12 / 5))), says: /tan alpha upside down.*5.*numerator/ }] },
   { find: 'Use the right-hand side to find the value of 3 sin(20deg)+4 cos(20deg)', answer: String(Math.round((3 * S(20) + 4 * C(20)) * 100) / 100), slips: [{ value: String(t3(5 * S(20))), says: /left out the 53\.13deg inside the bracket/ }] },
   // ----- 7. using the R-form -----
   { find: 'greatest value of 12 sin x+5 cos x', answer: cleanStr(Math.round(peak((x) => 12 * S(x) + 5 * C(x), 0, 360).value * 1e6) / 1e6), slips: [{ value: '17', says: /added the two numbers.*square each number/ }] },
   { find: 'least value of 6 cos x-8 sin x', answer: cleanStr(Math.round(trough((x) => 6 * C(x) - 8 * S(x), 0, 360).value * 1e6) / 1e6), slips: [{ value: '10', says: /That is the greatest value.*-R/ }, { value: '-14', says: /added the two numbers/ }] },
-  { find: '20 cos x+21 sin x=29 cos(x-alpha). Find the smallest value of x', answer: String(r1(peak((x) => 20 * C(x) + 21 * S(x), 0, 360).at)), slips: [{ value: String(r1(atanD(20 / 21))), says: /tan alpha upside down.*21.*top/ }] },
+  { find: '20 cos x+21 sin x=29 cos(x-alpha). Find the smallest value of x', answer: String(r1(peak((x) => 20 * C(x) + 21 * S(x), 0, 360).at)), slips: [{ value: String(r1(atanD(20 / 21))), says: /tan alpha upside down.*21.*numerator/ }] },
   { find: 'Solve sin x+cos x=1 for', answer: listX((x) => S(x) + C(x) - 1, 0, 360), slips: [{ value: '0 or 90', says: /misses a solution.*360deg/ }] },
   { find: 'How many solutions does 5 cos x+12 sin x=14 have', answer: String(sols((x) => 5 * C(x) + 12 * S(x) - 14, 0, 360).length), slips: [{ value: '2', says: /frac\(14, 13\), which is more than 1.*no solutions/ }] },
   { find: 'Find the greatest value of H', answer: cleanStr(Math.round(peak((t) => 10 + 6 * S(15 * t) + 8 * C(15 * t), 0, 24).value * 1e6) / 1e6), slips: [{ value: '24', says: /added all three numbers.*sqrt\(6\^2\+8\^2\)/ }] },
@@ -218,14 +218,14 @@ const CHECKS: Check[] = [
   // ----- mixed review -----
   { find: 'Given that tan A=4, find cos 2A', answer: String(2 / (1 + 4 ** 2) - 1), slips: [{ value: String(1 / (1 + 4 ** 2)), says: /That is cos\^2 A/ }, { value: String(1 - 2 / (1 + 4 ** 2)), says: /size but not the sign.*negative/ }] },
   { find: 'Solve sin 2x=tan x for', answer: listX((x) => (Math.abs(C(x)) < 1e-6 ? NaN : S(2 * x) - T(x)), 0, 180), slips: [{ value: '45 or 135', says: /divided by sin x.*sin x=0.*0deg.*180deg/ }] },
-  { find: 'tan theta=frac(1, 2), find tan(theta+45deg)', answer: String((0.5 + 1) / (1 - 0.5)), slips: [{ value: String((0.5 + 1) / (1 + 0.5)), says: /plus on the bottom.*1-tan A tan B/ }] },
+  { find: 'tan theta=frac(1, 2), find tan(theta+45deg)', answer: String((0.5 + 1) / (1 - 0.5)), slips: [{ value: String((0.5 + 1) / (1 + 0.5)), says: /plus in the denominator.*1-tan A tan B/ }] },
   { find: 'cos(2 sin^(-1)(frac(8, 17)))', answer: String(C(2 * asinD(8 / 17))), slips: [{ value: String(C(asinD(8 / 17))), says: /That is cos alpha.*double-angle/ }] },
   // ----- exam style -----
   { find: 'has gradient 3 and the line L_2 has gradient frac(1, 2)', answer: cleanStr(atanD(3) - atanD(1 / 2)), slips: [{ value: cleanStr(T(atanD(3) - atanD(1 / 2))), says: /That is tan\(A-B\).*inverse tangent/ }, { value: String(r1(atanD(3))), says: /angle that L_1 makes/ }, { value: String(r1(atanD(1 / 2))), says: /angle that L_2 makes/ }] },
   { find: 'Given that cos x=frac(1, 3), find the exact value of cos 3x', answer: String(C(3 * acosD(1 / 3))), slips: [{ value: String((2 * (1 / 3) ** 2 - 1) * (1 / 3)), says: /found only cos 2x cos x.*-sin 2x sin x/ }, { value: String(23 / 27), says: /size but not the sign.*cos 2x cos x.*negative.*subtracts/ }] },
-  { find: 'Write 40 sin theta+9 cos theta in the form R sin(theta+alpha)', answer: `${Math.hypot(40, 9)},${r1(atanD(9 / 40))}`, ordered: true, slips: [{ value: `${Math.hypot(40, 9)},${r1(atanD(40 / 9))}`, says: /tan alpha upside down.*9.*top/ }, { value: `${40 + 9},${r1(atanD(9 / 40))}`, says: /added the two numbers for R/ }] },
+  { find: 'Write 40 sin theta+9 cos theta in the form R sin(theta+alpha)', answer: `${Math.hypot(40, 9)},${r1(atanD(9 / 40))}`, ordered: true, slips: [{ value: `${Math.hypot(40, 9)},${r1(atanD(40 / 9))}`, says: /tan alpha upside down.*9.*numerator/ }, { value: `${40 + 9},${r1(atanD(9 / 40))}`, says: /added the two numbers for R/ }] },
   { find: 'Hence solve 40 sin theta+9 cos theta=9', answer: list1((x) => 40 * S(x) + 9 * C(x) - 9, 0, 360), slips: [{ value: '154.6', says: /one solution.*two more/ }, { value: '0 or 154.6', says: /missed a solution.*360deg/ }] },
-  { find: 'Find the exact greatest value of frac(1, 60+40 sin theta+9 cos theta)', answer: String(1 / (60 + trough((x) => 40 * S(x) + 9 * C(x), 0, 360).value)), slips: [{ value: String(1 / (60 + 41)), says: /greatest value of the bottom.*least/ }, { value: String(t3(1 / 19)), says: /decimal value.*fraction/ }] },
+  { find: 'Find the exact greatest value of frac(1, 60+40 sin theta+9 cos theta)', answer: String(1 / (60 + trough((x) => 40 * S(x) + 9 * C(x), 0, 360).value)), slips: [{ value: String(1 / (60 + 41)), says: /greatest value of the denominator.*least/ }, { value: String(t3(1 / 19)), says: /decimal value.*fraction/ }] },
   { find: 'Write 1+cos 2x in terms of cos x only', target: (x) => 1 + C(2 * x), at: AT, slips: [{ value: 'cos^2x', fn: (x) => C(x) ** 2, says: /half of the answer.*2 in front/ }, { value: '2cos^2x-1', fn: (x) => 2 * C(x) ** 2 - 1, says: /That is cos 2x/ }] },
   { find: 'Hence find the exact value of frac(sin(30deg), 1+cos(30deg))', answer: String(S(30) / (1 + C(30))), slips: [{ value: '0.268', says: /decimal value/ }, { value: String((1 + C(30)) / S(30)), says: /turned upside down.*less than 1/ }] },
   { find: 'Find the greatest depth of the water', answer: cleanStr(Math.round(peak((t) => 9 + 5 * S(30 * t) + 12 * C(30 * t), 0, 12).value * 1e6) / 1e6), slips: [{ value: '26', says: /added all three numbers.*sqrt\(5\^2\+12\^2\)/ }, { value: '13', says: /amplitude R.*the 9/ }] },
@@ -336,7 +336,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
     expect(close(1 - T(a) * T(b), 1 + T(a) * T(b), 1e-6)).toBe(false);
     expect(close(1 - T(a) * T(b), 1 - T(a) / T(b), 1e-6)).toBe(false);
   }
-  expect(correctText('What does the bottom')).toBe('1 - tan A tan B');
+  expect(correctText('What does the denominator')).toBe('1 - tan A tan B');
   // cos 2A = 1 - 2 sin^2 A; 2 sin^2 A - 1 is -1 at A = 0; 2 cos A - 1 is 0 at A = 60 but cos 120 = -0.5
   for (const a of ANGLES) { expect(C(2 * a)).toBeCloseTo(1 - 2 * S(a) ** 2, 12); }
   expect(2 * S(0) ** 2 - 1).toBe(-1);
@@ -491,11 +491,11 @@ test('lesson 1: the six addition formulae hold, the tangent ones where the page 
     // tan(A + B): true when tan A, tan B and tan(A + B) all exist (then the bottom is never 0)
     if (exists(a) && exists(b) && exists(a + b)) {
       tangentPairs += 1;
-      if (Math.abs(1 - T(a) * T(b)) < 1e-6) bad.push(`bottom of tan(${a}+${b}) is 0`);
+      if (Math.abs(1 - T(a) * T(b)) < 1e-6) bad.push(`denominator of tan(${a}+${b}) is 0`);
       eq(`tan(${a}+${b})`, T(a + b), (T(a) + T(b)) / (1 - T(a) * T(b)));
     }
     if (exists(a) && exists(b) && exists(a - b)) {
-      if (Math.abs(1 + T(a) * T(b)) < 1e-6) bad.push(`bottom of tan(${a}-${b}) is 0`);
+      if (Math.abs(1 + T(a) * T(b)) < 1e-6) bad.push(`denominator of tan(${a}-${b}) is 0`);
       eq(`tan(${a}-${b})`, T(a - b), (T(a) - T(b)) / (1 + T(a) * T(b)));
     }
   }
@@ -543,7 +543,7 @@ test('lesson 1: the six addition formulae hold, the tangent ones where the page 
   expect(atanD(1 / 2) + atanD(1 / 3)).toBeCloseTo(45, 9);
   const text = plain(SOURCE);
   expect(text).toContain('The four sine and cosine formulae are true for all angles A and B. The two tangent formulae are true when tan A, tan B and the tangent of the combined angle all exist. That means none of A, B, A+B (or A-B) is 90deg+180deg*n, where n is a whole number.');
-  expect(text).toContain('In the sine formulae the sign in the middle matches the sign in the bracket. In the cosine formulae it is the opposite sign. In the tangent formulae the top matches the bracket and the bottom is the opposite.');
+  expect(text).toContain('In the sine formulae the sign in the middle matches the sign in the bracket. In the cosine formulae it is the opposite sign. In the tangent formulae the numerator matches the bracket and the denominator is the opposite.');
 });
 
 test('lesson 2: every step of the proof is right, and the other five formulae follow from the first', () => {
@@ -875,7 +875,7 @@ test('lesson 7: the range of a wave, when an equation has solutions, and the shi
   expect(text).toContain('So a sin theta+b cos theta takes every value from -sqrt(a^2+b^2) to sqrt(a^2+b^2), and no value outside.');
   expect(text).toContain('This has solutions only when -R<=c<=R.');
   expect(text).toContain('For 0deg<=theta<=360deg, it is -alpha<=theta-alpha<=360deg-alpha.');
-  expect(text).toContain('is where the bottom is least, provided the bottom is always positive.');
+  expect(text).toContain('is where the denominator is least, provided the denominator is always positive.');
 });
 
 test('every calculation {m:a=b=c} on the page is right', () => {

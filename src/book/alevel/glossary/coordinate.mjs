@@ -10,7 +10,7 @@ export const TERMS = [
       'The line through (1, 1) and (3, 5) has {m:m = frac(5 - 1, 3 - 1) = frac(4, 2) = 2}. It goes up 2 for every 1 across.',
       'The general formula is {m:m = frac(y_2 - y_1, x_2 - x_1)}.',
     ],
-    watch: 'Take the coordinates in the same order on the top and the bottom. Mixing the order flips the sign. A line that goes down to the right has a negative gradient. A horizontal line has gradient 0. A vertical line has no gradient, because its change in x is 0 and you cannot divide by 0. On a curve the gradient changes from point to point. The gradient of a curve at a point means the gradient of the {term:tangent} there.',
+    watch: 'Take the coordinates in the same order in the numerator and the denominator. Mixing the order flips the sign. A line that goes down to the right has a negative gradient. A horizontal line has gradient 0. A vertical line has no gradient, because its change in x is 0 and you cannot divide by 0. On a curve the gradient changes from point to point. The gradient of a curve at a point means the gradient of the {term:tangent} there.',
     flip: 'If you know the gradient and one point, you can find every other point: go across 1 and up by the gradient, again and again.',
     see: ['equation-of-a-line', 'parallel-lines', 'perpendicular', 'angle-of-inclination'],
   },

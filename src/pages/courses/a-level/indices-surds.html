@@ -133,7 +133,7 @@
       <p>Work out {m:(frac(3, 4))^(-2)}.</p>
       <ol class="steps">
         <li>Flip the fraction: {m:(frac(4, 3))^2}.</li>
-        <li>Square the top: {m:4^2=}<span class="blank" data-answers="16">___</span>. Square the bottom: {m:3^2=}<span class="blank" data-answers="9">___</span>.</li>
+        <li>Square the numerator: {m:4^2=}<span class="blank" data-answers="16">___</span>. Square the denominator: {m:3^2=}<span class="blank" data-answers="9">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:(frac(3, 4))^(-2)=(frac(4, 3))^2=frac(16, 9)}.</p></details>
     </div>
@@ -169,14 +169,14 @@
     </div>
     <div class="q" data-answers="25/4;6.25" data-mode="value">
       <p class="qtext">Work out {m:(frac(2, 5))^(-2)}. Type it as a fraction, like 3/4.</p>
-      <ol class="ladder"><li>A negative index flips the fraction.</li><li>The fraction becomes {m:(frac(5, 2))^2}. Square the top and the bottom.</li></ol>
+      <ol class="ladder"><li>A negative index flips the fraction.</li><li>The fraction becomes {m:(frac(5, 2))^2}. Square the numerator and the denominator.</li></ol>
       <ul class="wrong"><li data-if="4/25;0.16">You squared the fraction but did not flip it. The negative index flips it first: {m:(frac(5, 2))^2}.</li></ul>
       <div class="solution"><p>{m:(frac(2, 5))^(-2)=(frac(5, 2))^2=frac(25, 4)}.</p></div>
     </div>
     <div class="q" data-answers="5x^(-3);5x^-3;5*x^(-3)" data-mode="exact">
       <p class="qtext">Write {m:frac(5, x^3)} using a negative index. Type it like 4x^(-2).</p>
       <ol class="ladder"><li>{m:frac(1, x^3)} is {m:x^(-3)}.</li><li>The 5 stays as a number in front.</li></ol>
-      <ul class="wrong"><li data-if="(5x)^(-3);(5x)^-3">The index 3 belongs to x only. The 5 is not raised to a power, so write {m:5x^(-3)}.</li><li data-if="-5x^3;-5x^(3)">A negative index does not make the term negative. It moves the power to the bottom of a fraction.</li></ul>
+      <ul class="wrong"><li data-if="(5x)^(-3);(5x)^-3">The index 3 belongs to x only. The 5 is not raised to a power, so write {m:5x^(-3)}.</li><li data-if="-5x^3;-5x^(3)">A negative index does not make the term negative. It moves the power to the denominator of a fraction.</li></ul>
       <div class="solution"><p>{m:frac(5, x^3)=5*frac(1, x^3)=5x^(-3)}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -197,9 +197,9 @@
     <h2>2. Fractional indices</h2>
     <p>What could {m:x^(frac(1, 2))} mean? Use the first law. If you multiply it by itself, you add the indices: {m:x^(frac(1, 2))*x^(frac(1, 2))=x^1=x}. A number that multiplies by itself to give x is the square root of x. So {m:x^(frac(1, 2))=sqrt(x)}.</p>
     <figure class="figure-lg">{fig:indices-surds-root-graph}<figcaption>Look at the point {m:(4, 2)}. The curve is {m:y=x^(frac(1, 2))}, so the height at {m:x=4} is the square root of 4, which is 2. The same holds at {m:x=9}, where the height is 3.</figcaption></figure>
-    <p>The same idea works for other roots. A {term:fractional-index|fractional index} has a root on the bottom of the fraction and a power on the top. We write {m:root(3, x)} for the cube root of x, and {m:root(n, x)} for the nth root.</p>
+    <p>The same idea works for other roots. A {term:fractional-index|fractional index} has a root in the {term:denominator|denominator} of the fraction and a power in the {term:numerator|numerator}. We write {m:root(3, x)} for the cube root of x, and {m:root(n, x)} for the nth root.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:a^(frac(1, n))=root(n, a)} and {m:a^(frac(m, n))=(root(n, a))^m}. The bottom of the fraction is the root. The top is the power. Take the root first, then the power. The numbers stay small.</p>
+      <p><b>Key idea:</b> {m:a^(frac(1, n))=root(n, a)} and {m:a^(frac(m, n))=(root(n, a))^m}. The denominator of the fraction is the root. The numerator is the power. Take the root first, then the power. The numbers stay small.</p>
     </div>
     <p>A negative fractional index combines both ideas. The negative sign means &ldquo;one over&rdquo;. The fraction means &ldquo;root and power&rdquo;.</p>
     <p>Even roots of negative numbers are not real numbers. So {m:x^(frac(1, 2))} only has a value when {m:x >= 0}. Odd roots are fine: the cube root of {m:-8} is {m:-2}.</p>
@@ -212,11 +212,11 @@
       </ol>
     </div>
     <div class="worked">
-      <h3>Worked example: a power on top</h3>
+      <h3>Worked example: a power in the numerator</h3>
       <p>Work out {m:27^(frac(2, 3))}.</p>
       <ol class="steps">
-        <li>The bottom is 3, so take the cube root: {m:root(3, 27)=3}.</li>
-        <li>The top is 2, so square it: {m:3^2=9}.</li>
+        <li>The denominator is 3, so take the cube root: {m:root(3, 27)=3}.</li>
+        <li>The numerator is 2, so square it: {m:3^2=9}.</li>
         <li>So {m:27^(frac(2, 3))=9}. Taking the root first kept the numbers small. The other order gives {m:27^2=729} and then a cube root, which is much harder.</li>
       </ol>
     </div>
@@ -237,7 +237,7 @@
       <p>Simplify {m:3x^(frac(1, 2))*4x^(frac(3, 2))}. Then write {m:frac(1, x*sqrt(x))} as a single power of x.</p>
       <ol class="steps">
         <li>Multiply the numbers: {m:3*4=12}. Add the indices: {m:frac(1, 2)+frac(3, 2)=2}. So the first answer is {m:12x^2}.</li>
-        <li>For the second, write each part as a power: {m:x=x^1} and {m:sqrt(x)=x^(frac(1, 2))}. The bottom is {m:x^1*x^(frac(1, 2))=x^(frac(3, 2))}.</li>
+        <li>For the second, write each part as a power: {m:x=x^1} and {m:sqrt(x)=x^(frac(1, 2))}. The denominator is {m:x^1*x^(frac(1, 2))=x^(frac(3, 2))}.</li>
         <li>One over a power is a negative index: {m:frac(1, x*sqrt(x))=x^(-frac(3, 2))}.</li>
       </ol>
     </div>
@@ -245,8 +245,8 @@
       <h3>Now you finish it</h3>
       <p>Work out {m:16^(frac(3, 4))}.</p>
       <ol class="steps">
-        <li>The bottom is 4, so take the fourth root of 16. It is <span class="blank" data-answers="2">___</span>, because {m:2*2*2*2=16}.</li>
-        <li>The top is 3, so cube it: {m:2^3=}<span class="blank" data-answers="8">___</span>.</li>
+        <li>The denominator is 4, so take the fourth root of 16. It is <span class="blank" data-answers="2">___</span>, because {m:2*2*2*2=16}.</li>
+        <li>The numerator is 3, so cube it: {m:2^3=}<span class="blank" data-answers="8">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:16^(frac(3, 4))=(root(4, 16))^3=2^3=8}.</p></details>
     </div>
@@ -264,7 +264,7 @@
     </div>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">Work out {m:27^(frac(2, 3))}.</p>
-      <ol class="ladder"><li>The bottom of the fraction is the root. The top is the power.</li><li>Take the cube root of 27 first.</li></ol>
+      <ol class="ladder"><li>The denominator of the fraction is the root. The numerator is the power.</li><li>Take the cube root of 27 first.</li></ol>
       <ul class="wrong"><li data-if="18">You multiplied 27 by {m:frac(2, 3)}. An index is not a multiplier. Take the cube root, then square.</li><li data-if="3">That is the cube root only. Then square it: {m:3^2=9}.</li><li data-if="729">You squared 27 but did not take the cube root. The index also asks for the cube root.</li></ul>
       <div class="solution"><p>{m:27^(frac(2, 3))=(root(3, 27))^2=3^2=9}.</p></div>
     </div>
@@ -276,14 +276,14 @@
     </div>
     <div class="q" data-answers="2/3" data-mode="value">
       <p class="qtext">Work out {m:(frac(9, 4))^(-frac(1, 2))}. Type it as a fraction, like 3/4.</p>
-      <ol class="ladder"><li>The negative sign flips the fraction.</li><li>Now take the square root of {m:frac(4, 9)}. Take the root of the top and of the bottom.</li></ol>
+      <ol class="ladder"><li>The negative sign flips the fraction.</li><li>Now take the square root of {m:frac(4, 9)}. Take the root of the numerator and of the denominator.</li></ol>
       <ul class="wrong"><li data-if="3/2;1.5">You took the square root but did not flip the fraction. The negative index flips it first.</li></ul>
       <div class="solution"><p>{m:(frac(9, 4))^(-frac(1, 2))=(frac(4, 9))^(frac(1, 2))=frac(sqrt(4), sqrt(9))=frac(2, 3)}.</p></div>
     </div>
     <div class="q" data-answers="x^(3/2);x^1.5;x^(1.5)" data-mode="exact">
       <p class="qtext">Write {m:x*sqrt(x)} as a single power of x. Type it like x^(2/5).</p>
       <ol class="ladder"><li>Write each part as a power of x: {m:x=x^1} and {m:sqrt(x)=x^(frac(1, 2))}.</li><li>To multiply, add the indices.</li></ol>
-      <ul class="wrong"><li data-if="x^(1/2)">You dropped the x in front. {m:x=x^1}, so add {m:1+frac(1, 2)}.</li><li data-if="x^(2/3)">You wrote the fraction upside down. The top of the fraction is the power: {m:frac(3, 2)}.</li></ul>
+      <ul class="wrong"><li data-if="x^(1/2)">You dropped the x in front. {m:x=x^1}, so add {m:1+frac(1, 2)}.</li><li data-if="x^(2/3)">You wrote the fraction upside down. The numerator of the fraction is the power: {m:frac(3, 2)}.</li></ul>
       <div class="solution"><p>{m:x*sqrt(x)=x^1*x^(frac(1, 2))=x^(frac(3, 2))}.</p></div>
     </div>
     <div class="q" data-answers="2x^2" data-mode="exact">
@@ -302,11 +302,11 @@
       <p class="qtext">Which of these is the same as {m:root(3, x^2)}?</p>
       <ul class="options">
         <li data-correct>x to the power 2/3</li>
-        <li data-why="The bottom of the fraction is the root and the top is the power. This has them the wrong way round: it would mean the square root of x cubed.">x to the power 3/2</li>
+        <li data-why="The denominator of the fraction is the root and the numerator is the power. This has them the wrong way round: it would mean the square root of x cubed.">x to the power 3/2</li>
         <li data-why="This multiplies 2 by 3. A root is a fractional index, not a multiplier of the index.">x to the power 6</li>
       </ul>
       <ol class="ladder"><li>The cube root of {m:x^2} is {m:(x^2)^(frac(1, 3))}.</li><li>Multiply the indices: {m:2*frac(1, 3)}.</li></ol>
-      <div class="solution"><p>{m:root(3, x^2)=(x^2)^(frac(1, 3))=x^(frac(2, 3))}. The root, 3, is on the bottom.</p></div>
+      <div class="solution"><p>{m:root(3, x^2)=(x^2)^(frac(1, 3))=x^(frac(2, 3))}. The root, 3, is in the denominator.</p></div>
     </div>
   </div>
 </section>
@@ -506,53 +506,53 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Rationalising denominators</h2>
-    <p>A fraction such as {m:frac(1, sqrt(3))} has a surd on the bottom. The convention is to remove it. To {term:rationalise-denominator|rationalise the denominator} means to rewrite the fraction so that the bottom is a whole number. This does not change the value. It gives every answer one standard form, so you can compare answers and add them without extra work.</p>
+    <p>A fraction such as {m:frac(1, sqrt(3))} has a surd in the denominator. The convention is to remove it. To {term:rationalise-denominator|rationalise the denominator} means to rewrite the fraction so that the denominator is a whole number. This does not change the value. It gives every answer one standard form, so you can compare answers and add them without extra work.</p>
     <figure class="figure-lg">{fig:indices-surds-nl}<figcaption>Look at the point on the number line. The fractions {m:frac(1, sqrt(3))} and {m:frac(sqrt(3), 3)} are the same number, about 0.577. Rationalising changes the name, not the value.</figcaption></figure>
-    <p>The method is to multiply the top and the bottom by the same expression. That is multiplying by 1, so the value stays the same.</p>
-    <h3>One surd on the bottom</h3>
-    <p>Multiply the top and the bottom by that surd. Then {m:sqrt(a)*sqrt(a)=a} makes the bottom a whole number.</p>
+    <p>The method is to multiply the numerator and the denominator by the same expression. That is multiplying by 1, so the value stays the same.</p>
+    <h3>One surd in the denominator</h3>
+    <p>Multiply the numerator and the denominator by that surd. Then {m:sqrt(a)*sqrt(a)=a} makes the denominator a whole number.</p>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Rationalise the denominator of {m:frac(1, sqrt(3))}, and then of {m:frac(6, sqrt(2))}.</p>
       <ol class="steps">
-        <li>Multiply the top and the bottom by {m:sqrt(3)}: {m:frac(1, sqrt(3))=frac(1*sqrt(3), sqrt(3)*sqrt(3))=frac(sqrt(3), 3)}.</li>
-        <li>Multiply the top and the bottom by {m:sqrt(2)}: {m:frac(6, sqrt(2))=frac(6sqrt(2), 2)}.</li>
-        <li>Divide the top and the bottom by 2: {m:frac(6sqrt(2), 2)=3sqrt(2)}.</li>
+        <li>Multiply the numerator and the denominator by {m:sqrt(3)}: {m:frac(1, sqrt(3))=frac(1*sqrt(3), sqrt(3)*sqrt(3))=frac(sqrt(3), 3)}.</li>
+        <li>Multiply the numerator and the denominator by {m:sqrt(2)}: {m:frac(6, sqrt(2))=frac(6sqrt(2), 2)}.</li>
+        <li>Divide the numerator and the denominator by 2: {m:frac(6sqrt(2), 2)=3sqrt(2)}.</li>
       </ol>
     </div>
-    <h3>A number plus or minus a surd on the bottom</h3>
-    <p>For a bottom such as {m:2+sqrt(3)}, multiplying by {m:sqrt(3)} does not work, because it creates a new surd. Use the {term:conjugate-surd|conjugate} instead. It is the same expression with the sign between the terms changed. The conjugate of {m:2+sqrt(3)} is {m:2-sqrt(3)}.</p>
+    <h3>A number plus or minus a surd in the denominator</h3>
+    <p>For a denominator such as {m:2+sqrt(3)}, multiplying by {m:sqrt(3)} does not work, because it creates a new surd. Use the {term:conjugate-surd|conjugate} instead. It is the same expression with the sign between the terms changed. The conjugate of {m:2+sqrt(3)} is {m:2-sqrt(3)}.</p>
     <p>Why does this work? The product of an expression and its conjugate is a difference of two squares: {m:(a+b)(a-b)=a^2-b^2}. The square of a surd is a whole number, so the surd disappears.</p>
     <figure class="figure-lg">{fig:indices-surds-conjugate}<figcaption>Look at the left shape. It is a square of side 3 with a corner of area 2 removed, so its area is {m:9-2=7}. The same area is a rectangle of sides {m:3+sqrt(2)} and {m:3-sqrt(2)}. So {m:(3+sqrt(2))(3-sqrt(2))=7}, with no surd.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> to rationalise a bottom of the form {m:a+sqrt(b)} or {m:a-sqrt(b)}, multiply the top and the bottom by its conjugate. The new bottom is {m:a^2-b}.</p>
+      <p><b>Key idea:</b> to rationalise a denominator of the form {m:a+sqrt(b)} or {m:a-sqrt(b)}, multiply the numerator and the denominator by its conjugate. The new denominator is {m:a^2-b}.</p>
     </div>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Rationalise the denominator of {m:frac(1, 2+sqrt(3))}.</p>
       <ol class="steps">
-        <li>The conjugate of {m:2+sqrt(3)} is {m:2-sqrt(3)}. Multiply the top and the bottom by it.</li>
-        <li>The bottom is {m:(2+sqrt(3))(2-sqrt(3))=4-3=1}.</li>
-        <li>The top is {m:1*(2-sqrt(3))=2-sqrt(3)}.</li>
+        <li>The conjugate of {m:2+sqrt(3)} is {m:2-sqrt(3)}. Multiply the numerator and the denominator by it.</li>
+        <li>The denominator is {m:(2+sqrt(3))(2-sqrt(3))=4-3=1}.</li>
+        <li>The numerator is {m:1*(2-sqrt(3))=2-sqrt(3)}.</li>
         <li>So {m:frac(1, 2+sqrt(3))=2-sqrt(3)}. Check: {m:frac(1, 3.732)=0.268}, and {m:2-1.732=0.268}.</li>
       </ol>
     </div>
     <div class="worked">
-      <h3>Worked example: a top with a surd</h3>
+      <h3>Worked example: a numerator with a surd</h3>
       <p>Write {m:frac(3+sqrt(2), 1-sqrt(2))} in the form {m:a+b*sqrt(2)}.</p>
       <ol class="steps">
         <li>The conjugate of {m:1-sqrt(2)} is {m:1+sqrt(2)}.</li>
-        <li>The bottom is {m:(1-sqrt(2))(1+sqrt(2))=1-2=-1}.</li>
-        <li>The top is {m:(3+sqrt(2))(1+sqrt(2))=3+3sqrt(2)+sqrt(2)+2}. That is {m:5+4sqrt(2)}.</li>
+        <li>The denominator is {m:(1-sqrt(2))(1+sqrt(2))=1-2=-1}.</li>
+        <li>The numerator is {m:(3+sqrt(2))(1+sqrt(2))=3+3sqrt(2)+sqrt(2)+2}. That is {m:5+4sqrt(2)}.</li>
         <li>So the fraction is {m:frac(5+4sqrt(2), -1)=-5-4sqrt(2)}.</li>
       </ol>
     </div>
     <div class="worked">
-      <h3>Worked example: two surds on the bottom</h3>
+      <h3>Worked example: two surds in the denominator</h3>
       <p>Rationalise the denominator of {m:frac(1, sqrt(5)-sqrt(3))}.</p>
       <ol class="steps">
         <li>The conjugate is {m:sqrt(5)+sqrt(3)}.</li>
-        <li>The bottom is {m:(sqrt(5)-sqrt(3))(sqrt(5)+sqrt(3))=5-3=2}.</li>
+        <li>The denominator is {m:(sqrt(5)-sqrt(3))(sqrt(5)+sqrt(3))=5-3=2}.</li>
         <li>So {m:frac(1, sqrt(5)-sqrt(3))=frac(sqrt(5)+sqrt(3), 2)}.</li>
       </ol>
     </div>
@@ -560,8 +560,8 @@
       <h3>Worked example: show that</h3>
       <p>Show that {m:frac(4, 3-sqrt(5))=3+sqrt(5)}.</p>
       <ol class="steps">
-        <li>Multiply the top and the bottom by {m:3+sqrt(5)}.</li>
-        <li>The bottom is {m:9-5=4}. The top is {m:4(3+sqrt(5))}.</li>
+        <li>Multiply the numerator and the denominator by {m:3+sqrt(5)}.</li>
+        <li>The denominator is {m:9-5=4}. The numerator is {m:4(3+sqrt(5))}.</li>
         <li>So {m:frac(4, 3-sqrt(5))=frac(4(3+sqrt(5)), 4)=3+sqrt(5)}. This is what we had to show.</li>
       </ol>
     </div>
@@ -570,13 +570,13 @@
       <p>Write {m:frac(5, 2-sqrt(3))} in the form {m:a+b*sqrt(3)}.</p>
       <ol class="steps">
         <li>The conjugate of {m:2-sqrt(3)} is {m:2+}<span class="blank" data-answers="sqrt(3);sqrt3">___</span>.</li>
-        <li>The bottom is {m:(2-sqrt(3))(2+sqrt(3))=4-3=}<span class="blank" data-answers="1">___</span>.</li>
-        <li>The top is {m:5(2+sqrt(3))=10+}<span class="blank" data-answers="5sqrt(3);5sqrt3">___</span>.</li>
+        <li>The denominator is {m:(2-sqrt(3))(2+sqrt(3))=4-3=}<span class="blank" data-answers="1">___</span>.</li>
+        <li>The numerator is {m:5(2+sqrt(3))=10+}<span class="blank" data-answers="5sqrt(3);5sqrt3">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(5, 2-sqrt(3))=5(2+sqrt(3))=10+5sqrt(3)}. Check: {m:frac(5, 0.268)=18.66}, and {m:10+8.66=18.66}.</p></details>
     </div>
     <h3>Algebraic surds</h3>
-    <p>The same method works with a letter. Take {m:x >= 0} and {m:x != 1}, so that the bottom of the fraction is not 0. Then {m:frac(1, 1+sqrt(x))=frac(1-sqrt(x), (1+sqrt(x))(1-sqrt(x)))=frac(1-sqrt(x), 1-x)}.</p>
+    <p>The same method works with a letter. Take {m:x >= 0} and {m:x != 1}, so that the denominator of the fraction is not 0. Then {m:frac(1, 1+sqrt(x))=frac(1-sqrt(x), (1+sqrt(x))(1-sqrt(x)))=frac(1-sqrt(x), 1-x)}.</p>
   </div>
 </section>
 
@@ -585,44 +585,44 @@
     <h2>Check your knowledge: rationalising denominators</h2>
     <div class="q" data-answers="sqrt(5)/5;sqrt5/5;(1/5)sqrt(5);1/5*sqrt(5)" data-mode="exact">
       <p class="qtext">Rationalise the denominator of {m:frac(1, sqrt(5))}. Type it like sqrt(3)/4.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:sqrt(5)}.</li><li>The bottom becomes {m:sqrt(5)*sqrt(5)}.</li></ol>
-      <ul class="wrong"><li data-if="sqrt(5)">You multiplied the top by {m:sqrt(5)} but not the bottom. Multiply both, so that the value does not change.</li><li data-if="1/5">You squared the bottom but left the top as 1. Multiply the top by {m:sqrt(5)} too.</li></ul>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:sqrt(5)}.</li><li>The denominator becomes {m:sqrt(5)*sqrt(5)}.</li></ol>
+      <ul class="wrong"><li data-if="sqrt(5)">You multiplied the numerator by {m:sqrt(5)} but not the denominator. Multiply both, so that the value does not change.</li><li data-if="1/5">You squared the denominator but left the numerator as 1. Multiply the numerator by {m:sqrt(5)} too.</li></ul>
       <div class="solution"><p>{m:frac(1, sqrt(5))=frac(sqrt(5), sqrt(5)*sqrt(5))=frac(sqrt(5), 5)}. Check: {m:frac(1, 2.236)=0.447}, and {m:frac(2.236, 5)=0.447}.</p></div>
     </div>
     <div class="q" data-answers="2sqrt(6);2sqrt6;2*sqrt(6)" data-mode="exact">
       <p class="qtext">Write {m:frac(12, sqrt(6))} in the form {m:a*sqrt(b)}. Type it like 5sqrt(2).</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:sqrt(6)}.</li><li>You get {m:frac(12sqrt(6), 6)}. Can you cancel?</li></ol>
-      <ul class="wrong"><li data-if="12sqrt(6)/6;12sqrt6/6">That is the right number, but it is not finished. Divide the 12 and the 6 by 6.</li><li data-if="12sqrt(6);12sqrt6">You multiplied the top by {m:sqrt(6)} but forgot that the bottom becomes 6. Divide by 6.</li></ul>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:sqrt(6)}.</li><li>You get {m:frac(12sqrt(6), 6)}. Can you cancel?</li></ol>
+      <ul class="wrong"><li data-if="12sqrt(6)/6;12sqrt6/6">That is the right number, but it is not finished. Divide the 12 and the 6 by 6.</li><li data-if="12sqrt(6);12sqrt6">You multiplied the numerator by {m:sqrt(6)} but forgot that the denominator becomes 6. Divide by 6.</li></ul>
       <div class="solution"><p>{m:frac(12, sqrt(6))=frac(12sqrt(6), 6)=2sqrt(6)}.</p></div>
     </div>
     <div class="q" data-answers="sqrt(3)/2;sqrt3/2;(1/2)sqrt(3);1/2*sqrt(3)" data-mode="exact">
       <p class="qtext">Rationalise the denominator of {m:frac(3, 2sqrt(3))}. Type it like sqrt(3)/4.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:sqrt(3)}.</li><li>The bottom is {m:2sqrt(3)*sqrt(3)=2*3=6}. Then cancel.</li></ol>
-      <ul class="wrong"><li data-if="3sqrt(3)/2;3sqrt3/2">The bottom is {m:2sqrt(3)*sqrt(3)=6}, not 2. Then {m:frac(3sqrt(3), 6)=frac(sqrt(3), 2)}.</li></ul>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:sqrt(3)}.</li><li>The denominator is {m:2sqrt(3)*sqrt(3)=2*3=6}. Then cancel.</li></ol>
+      <ul class="wrong"><li data-if="3sqrt(3)/2;3sqrt3/2">The denominator is {m:2sqrt(3)*sqrt(3)=6}, not 2. Then {m:frac(3sqrt(3), 6)=frac(sqrt(3), 2)}.</li></ul>
       <div class="solution"><p>{m:frac(3, 2sqrt(3))=frac(3sqrt(3), 6)=frac(sqrt(3), 2)}. Check: {m:frac(3, 3.464)=0.866}, and {m:frac(1.732, 2)=0.866}.</p></div>
     </div>
     <div class="q" data-answers="(3-sqrt(2))/7;(3-sqrt2)/7;3/7-sqrt(2)/7;(-sqrt(2)+3)/7;(1/7)(3-sqrt(2));3/7-(1/7)sqrt(2)" data-mode="exact">
       <p class="qtext">Rationalise the denominator of {m:frac(1, 3+sqrt(2))}. Type it like (1+sqrt(3))/2.</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by the conjugate, {m:3-sqrt(2)}.</li><li>The bottom is {m:(3+sqrt(2))(3-sqrt(2))=9-2}.</li></ol>
-      <ul class="wrong"><li data-if="(3+sqrt(2))/7;(3+sqrt2)/7">Use the conjugate, with the sign changed. The top is {m:1*(3-sqrt(2))}.</li><li data-if="(3-sqrt(2))/11;(3-sqrt2)/11">The bottom is a difference of two squares: {m:9-2=7}, not {m:9+2}.</li></ul>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by the conjugate, {m:3-sqrt(2)}.</li><li>The denominator is {m:(3+sqrt(2))(3-sqrt(2))=9-2}.</li></ol>
+      <ul class="wrong"><li data-if="(3+sqrt(2))/7;(3+sqrt2)/7">Use the conjugate, with the sign changed. The numerator is {m:1*(3-sqrt(2))}.</li><li data-if="(3-sqrt(2))/11;(3-sqrt2)/11">The denominator is a difference of two squares: {m:9-2=7}, not {m:9+2}.</li></ul>
       <div class="solution"><p>{m:frac(1, 3+sqrt(2))=frac(3-sqrt(2), 9-2)=frac(3-sqrt(2), 7)}. Check: {m:frac(1, 4.414)=0.2266}, and {m:frac((3-1.414), 7)=0.2266}.</p></div>
     </div>
     <div class="q" data-answers="3+sqrt(3);sqrt(3)+3;3+sqrt3;sqrt3+3" data-mode="exact">
       <p class="qtext">Write {m:frac(6, 3-sqrt(3))} in the form {m:a+sqrt(b)}. Type it like 2+sqrt(5).</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:3+sqrt(3)}.</li><li>The bottom is {m:9-3=6}. The top is {m:6(3+sqrt(3))}.</li></ol>
-      <ul class="wrong"><li data-if="3-sqrt(3);3-sqrt3">You used {m:3-sqrt(3)} on the top. The conjugate on the top has the sign changed: {m:3+sqrt(3)}.</li><li data-if="(18+6sqrt(3))/6">That is the right number, but divide the top and the bottom by 6.</li></ul>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:3+sqrt(3)}.</li><li>The denominator is {m:9-3=6}. The numerator is {m:6(3+sqrt(3))}.</li></ol>
+      <ul class="wrong"><li data-if="3-sqrt(3);3-sqrt3">You used {m:3-sqrt(3)} in the numerator. The conjugate in the numerator has the sign changed: {m:3+sqrt(3)}.</li><li data-if="(18+6sqrt(3))/6">That is the right number, but divide the numerator and the denominator by 6.</li></ul>
       <div class="solution"><p>{m:frac(6, 3-sqrt(3))=frac(6(3+sqrt(3)), 9-3)=frac(6(3+sqrt(3)), 6)=3+sqrt(3)}.</p></div>
     </div>
     <div class="q" data-answers="7+4sqrt(3);4sqrt(3)+7" data-mode="exact">
       <p class="qtext">Write {m:frac(2+sqrt(3), 2-sqrt(3))} in the form {m:a+b*sqrt(3)}. Type it like 7+2sqrt(5).</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:2+sqrt(3)}.</li><li>The bottom is {m:4-3=1}. The top is {m:(2+sqrt(3))^2}.</li></ol>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:2+sqrt(3)}.</li><li>The denominator is {m:4-3=1}. The numerator is {m:(2+sqrt(3))^2}.</li></ol>
       <ul class="wrong"><li data-if="7+2sqrt(3);2sqrt(3)+7">The middle term of {m:(2+sqrt(3))^2} is {m:2*2*sqrt(3)=4sqrt(3)}.</li><li data-if="7">You squared each term but missed the middle term {m:4sqrt(3)}.</li></ul>
-      <div class="solution"><p>{m:(2+sqrt(3))^2=4+4sqrt(3)+3=7+4sqrt(3)}, and the bottom is 1. Check: {m:frac(3.732, 0.268)=13.93}, and {m:7+6.928=13.93}.</p></div>
+      <div class="solution"><p>{m:(2+sqrt(3))^2=4+4sqrt(3)+3=7+4sqrt(3)}, and the denominator is 1. Check: {m:frac(3.732, 0.268)=13.93}, and {m:7+6.928=13.93}.</p></div>
     </div>
     <div class="q" data-answers="(sqrt(5)+sqrt(3))/2;(sqrt(3)+sqrt(5))/2;(sqrt5+sqrt3)/2;(sqrt3+sqrt5)/2;sqrt(5)/2+sqrt(3)/2;sqrt(3)/2+sqrt(5)/2;(1/2)(sqrt(5)+sqrt(3))" data-mode="exact">
       <p class="qtext">Rationalise the denominator of {m:frac(1, sqrt(5)-sqrt(3))}. Type it like (sqrt(2)+sqrt(7))/3.</p>
-      <ol class="ladder"><li>The conjugate is {m:sqrt(5)+sqrt(3)}.</li><li>The bottom is {m:5-3}. Write the answer as one fraction.</li></ol>
-      <ul class="wrong"><li data-if="(sqrt(5)+sqrt(3))/8;(sqrt5+sqrt3)/8">The bottom is {m:(sqrt(5))^2-(sqrt(3))^2=5-3=2}. You added them.</li></ul>
+      <ol class="ladder"><li>The conjugate is {m:sqrt(5)+sqrt(3)}.</li><li>The denominator is {m:5-3}. Write the answer as one fraction.</li></ol>
+      <ul class="wrong"><li data-if="(sqrt(5)+sqrt(3))/8;(sqrt5+sqrt3)/8">The denominator is {m:(sqrt(5))^2-(sqrt(3))^2=5-3=2}. You added them.</li></ul>
       <div class="solution"><p>{m:frac(1, sqrt(5)-sqrt(3))=frac(sqrt(5)+sqrt(3), 5-3)=frac(sqrt(5)+sqrt(3), 2)}. Check: {m:frac(1, 0.504)=1.984}, and {m:frac((2.236+1.732), 2)=1.984}.</p></div>
     </div>
   </div>
@@ -651,7 +651,7 @@
       <p>Solve {m:x^(frac(2, 3))=4}.</p>
       <ol class="steps">
         <li>Raise both sides to the power {m:frac(3, 2)}: {m:x=4^(frac(3, 2))=(sqrt(4))^3=8}.</li>
-        <li>The top of the index is 2, which is even. Test {m:x=-8}: the cube root of {m:-8} is {m:-2}, and {m:(-2)^2=4}. It works.</li>
+        <li>The numerator of the index is 2, which is even. Test {m:x=-8}: the cube root of {m:-8} is {m:-2}, and {m:(-2)^2=4}. It works.</li>
         <li>So {m:x=8} or {m:x=-8}.</li>
       </ol>
     </div>
@@ -740,7 +740,7 @@
     </div>
     <div class="q" data-answers="-27 or 27;-27 and 27;-27,27;27 or -27;27 and -27;27,-27" data-mode="value">
       <p class="qtext">Solve {m:x^(frac(2, 3))=9}. Type both solutions with &ldquo;or&rdquo; between them, smallest first, like {m:-1} or 8.</p>
-      <ol class="ladder"><li>Raise both sides to the power {m:frac(3, 2)}.</li><li>The top of the index is 2, which is even. Does a negative x also work?</li></ol>
+      <ol class="ladder"><li>Raise both sides to the power {m:frac(3, 2)}.</li><li>The numerator of the index is 2, which is even. Does a negative x also work?</li></ol>
       <ul class="wrong"><li data-if="27">You found one solution. Test {m:x=-27}: the cube root is {m:-3}, and {m:(-3)^2=9}. It works too.</li></ul>
       <div class="solution"><p>{m:x=9^(frac(3, 2))=(sqrt(9))^3=27}. Also {m:x=-27}, since {m:(-3)^2=9}. So {m:x=27} or {m:x=-27}.</p></div>
     </div>
@@ -824,8 +824,8 @@
     </div>
     <div class="q" data-answers="2sqrt(3);2sqrt3;2*sqrt(3)" data-mode="exact">
       <p class="qtext">A rectangle has area 12 cm&sup2; and length {m:2sqrt(3)} cm. Find its width, in centimetres, in the form {m:a*sqrt(b)}. Type it like 5sqrt(2).</p>
-      <ol class="ladder"><li>Width is area divided by length: {m:frac(12, 2sqrt(3))=frac(6, sqrt(3))}.</li><li>Rationalise the denominator: multiply the top and the bottom by {m:sqrt(3)}.</li></ol>
-      <ul class="wrong"><li data-if="6/sqrt(3);6/sqrt3">That is the right number, but the bottom still has a surd. Rationalise it.</li><li data-if="sqrt(3);sqrt3">{m:frac(6sqrt(3), 3)=2sqrt(3)}, not {m:sqrt(3)}.</li></ul>
+      <ol class="ladder"><li>Width is area divided by length: {m:frac(12, 2sqrt(3))=frac(6, sqrt(3))}.</li><li>Rationalise the denominator: multiply the numerator and the denominator by {m:sqrt(3)}.</li></ol>
+      <ul class="wrong"><li data-if="6/sqrt(3);6/sqrt3">That is the right number, but the denominator still has a surd. Rationalise it.</li><li data-if="sqrt(3);sqrt3">{m:frac(6sqrt(3), 3)=2sqrt(3)}, not {m:sqrt(3)}.</li></ul>
       <div class="solution"><p>{m:frac(12, 2sqrt(3))=frac(6, sqrt(3))=frac(6sqrt(3), 3)=2sqrt(3)}. Check: {m:2sqrt(3)*2sqrt(3)=4*3=12}.</p></div>
     </div>
     <div class="q" data-answers="2sqrt(5);2sqrt5;2*sqrt(5)" data-mode="exact">
@@ -900,7 +900,7 @@
       <p class="qtext">Which of these is the same as {m:x^(frac(5, 2))}, for {m:x >= 0}?</p>
       <ul class="options">
         <li data-correct>x squared times the square root of x</li>
-        <li data-why="The bottom of the fraction is the root and the top is the power. This would be the fifth root of x squared, which is x to the power 2/5.">The fifth root of x squared</li>
+        <li data-why="The denominator of the fraction is the root and the numerator is the power. This would be the fifth root of x squared, which is x to the power 2/5.">The fifth root of x squared</li>
         <li data-why="x to the power 5/2 is the square root of x to the fifth power. There is no extra factor of 2 in front.">2 times the square root of x to the power 5</li>
       </ul>
       <ol class="ladder"><li>Split the index: {m:frac(5, 2)=2+frac(1, 2)}.</li><li>{m:x^(frac(5, 2))=x^2*x^(frac(1, 2))}.</li></ol>
@@ -952,7 +952,7 @@
         <li data-why="8 &times; 2/3 = 16/3 is correct arithmetic. The mistake is the first step, treating the index as a multiplier.">{m:8*frac(2, 3)} is not {m:frac(16, 3)}</li>
         <li data-why="An index of 2/3 is allowed. Any fraction can be an index.">A fraction cannot be an index</li>
       </ul>
-      <ol class="ladder"><li>The bottom of the fraction is the root. The top is the power.</li><li>What is the cube root of 8?</li></ol>
+      <ol class="ladder"><li>The denominator of the fraction is the root. The numerator is the power.</li><li>What is the cube root of 8?</li></ol>
       <div class="solution"><p>{m:8^(frac(2, 3))=(root(3, 8))^2=2^2=4}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -966,14 +966,14 @@
       <div class="solution"><p>{m:(-8)^(frac(2, 3))=(root(3, -8))^2=(-2)^2=4}. So {m:x=8} or {m:x=-8}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Aisha says:</b> to rationalise {m:frac(1, 2+sqrt(3))}, multiply the top and the bottom by {m:2+sqrt(3)}. What went wrong?</p>
+      <p class="qtext"><b>Aisha says:</b> to rationalise {m:frac(1, 2+sqrt(3))}, multiply the numerator and the denominator by {m:2+sqrt(3)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The bottom becomes {m:(2+sqrt(3))^2=7+4sqrt(3)}, which still has a surd. She needed the conjugate, {m:2-sqrt(3)}</li>
-        <li data-why="Multiplying the top and the bottom by the same thing is allowed. It keeps the value. The mistake is which thing she chose.">You cannot multiply the top and the bottom by the same thing</li>
+        <li data-correct>The denominator becomes {m:(2+sqrt(3))^2=7+4sqrt(3)}, which still has a surd. She needed the conjugate, {m:2-sqrt(3)}</li>
+        <li data-why="Multiplying the numerator and the denominator by the same thing is allowed. It keeps the value. The mistake is which thing she chose.">You cannot multiply the numerator and the denominator by the same thing</li>
         <li data-why="Multiplying by 2 + &radic;3 over 2 + &radic;3 is multiplying by 1. That is fine, but it does not remove the surd.">The fraction changes value</li>
       </ul>
-      <ol class="ladder"><li>Work out the new bottom. Does it still have a surd?</li><li>What expression makes the surd cancel?</li></ol>
-      <div class="solution"><p>With {m:2-sqrt(3)}: the bottom is {m:(2+sqrt(3))(2-sqrt(3))=4-3=1}, so the answer is {m:2-sqrt(3)}.</p></div>
+      <ol class="ladder"><li>Work out the new denominator. Does it still have a surd?</li><li>What expression makes the surd cancel?</li></ol>
+      <div class="solution"><p>With {m:2-sqrt(3)}: the denominator is {m:(2+sqrt(3))(2-sqrt(3))=4-3=1}, so the answer is {m:2-sqrt(3)}.</p></div>
     </div>
   </div>
 </section>
@@ -995,8 +995,8 @@
     </div>
     <div class="q" data-answers="2sqrt(7)+2sqrt(2);2sqrt(2)+2sqrt(7)" data-mode="exact">
       <p class="qtext">Rationalise the denominator of {m:frac(10, sqrt(7)-sqrt(2))}. Type it like 3sqrt(5)+4sqrt(2).</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by {m:sqrt(7)+sqrt(2)}.</li><li>The bottom is {m:7-2=5}. Then cancel.</li></ol>
-      <ul class="wrong"><li data-if="2sqrt(7)-2sqrt(2);-2sqrt(2)+2sqrt(7)">The top is {m:10(sqrt(7)+sqrt(2))}, with a plus sign. The minus was in the original bottom, which is now cancelled.</li><li data-if="10sqrt(7)+10sqrt(2)">You did not divide by the new bottom, 5.</li></ul>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by {m:sqrt(7)+sqrt(2)}.</li><li>The denominator is {m:7-2=5}. Then cancel.</li></ol>
+      <ul class="wrong"><li data-if="2sqrt(7)-2sqrt(2);-2sqrt(2)+2sqrt(7)">The numerator is {m:10(sqrt(7)+sqrt(2))}, with a plus sign. The minus was in the original denominator, which is now cancelled.</li><li data-if="10sqrt(7)+10sqrt(2)">You did not divide by the new denominator, 5.</li></ul>
       <div class="solution"><p>{m:frac(10, sqrt(7)-sqrt(2))=frac(10(sqrt(7)+sqrt(2)), 7-2)=2(sqrt(7)+sqrt(2))=2sqrt(7)+2sqrt(2)}.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
@@ -1038,8 +1038,8 @@
     </div>
     <div class="q" data-answers="4sqrt(3)/3;(4sqrt(3))/3;(4/3)sqrt(3);4/3sqrt(3);(4*sqrt(3))/3;sqrt(3)*4/3" data-mode="exact" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Hence, or otherwise, write {m:frac(12, sqrt(75)-sqrt(12))} in the form {m:frac(a*sqrt(3), b)}, where a and b are whole numbers with no common factor. Type it like 5sqrt(3)/2.</p>
-      <ol class="ladder"><li>Use your answer to part (a) for the bottom.</li><li>{m:frac(12, 3sqrt(3))=frac(4, sqrt(3))}. Now rationalise.</li></ol>
-      <ul class="wrong"><li data-if="4/sqrt(3);4/sqrt3">That is the right number, but the bottom still has a surd. Multiply the top and the bottom by {m:sqrt(3)}.</li><li data-if="4sqrt(3)">You did not divide by 3. {m:frac(4, sqrt(3))=frac(4sqrt(3), 3)}.</li></ul>
+      <ol class="ladder"><li>Use your answer to part (a) for the denominator.</li><li>{m:frac(12, 3sqrt(3))=frac(4, sqrt(3))}. Now rationalise.</li></ol>
+      <ul class="wrong"><li data-if="4/sqrt(3);4/sqrt3">That is the right number, but the denominator still has a surd. Multiply the numerator and the denominator by {m:sqrt(3)}.</li><li data-if="4sqrt(3)">You did not divide by 3. {m:frac(4, sqrt(3))=frac(4sqrt(3), 3)}.</li></ul>
       <div class="solution">
         <p>{m:frac(12, sqrt(75)-sqrt(12))=frac(12, 3sqrt(3))=frac(4, sqrt(3))=frac(4sqrt(3), 3)}.</p>
         <ul class="markscheme">
@@ -1063,13 +1063,13 @@
     </div>
     <div class="q" data-answers="6+2sqrt(2);2sqrt(2)+6;6+2sqrt2;2sqrt2+6;6+2*sqrt(2);2*sqrt(2)+6" data-mode="exact" data-marks="3">
       <p class="qtext">[3 marks] Write {m:frac(14, 3-sqrt(2))} in the form {m:a+b*sqrt(2)}, where a and b are whole numbers. Type it like 1+4sqrt(2).</p>
-      <ol class="ladder"><li>Multiply the top and the bottom by the conjugate of the bottom.</li><li>The conjugate is {m:3+sqrt(2)}. The bottom is {m:9-2}.</li></ol>
-      <ul class="wrong"><li data-if="(42+14sqrt(2))/7;(42+14sqrt2)/7">That is the right number, but divide the top and the bottom by 7.</li><li data-if="6-2sqrt(2);6-2sqrt2">The conjugate has the opposite sign, so the top is {m:14(3+sqrt(2))}, with a plus.</li><li data-if="2(3+sqrt(2));2(3+sqrt2);2(3+&radic;2)">That is the right number, but the question asks for the form {m:a+b*sqrt(2)}. Expand the bracket.</li><li data-if="14(3+sqrt(2))/7;14(3+sqrt2)/7;14(3+&radic;2)/7">That is the right number. Divide 14 by 7 first, then expand the bracket.</li><li data-if="3+sqrt(2);3+sqrt2;3+&radic;2">You left out the 14. The top is {m:14(3+sqrt(2))}, and dividing by 7 gives {m:2(3+sqrt(2))}.</li><li data-if="6+sqrt(8);6+sqrt8;6+&radic;8">That is the right number, but not fully simplified. {m:8=4*2}, so {m:sqrt(8)=2sqrt(2)}.</li></ul>
+      <ol class="ladder"><li>Multiply the numerator and the denominator by the conjugate of the denominator.</li><li>The conjugate is {m:3+sqrt(2)}. The denominator is {m:9-2}.</li></ol>
+      <ul class="wrong"><li data-if="(42+14sqrt(2))/7;(42+14sqrt2)/7">That is the right number, but divide the numerator and the denominator by 7.</li><li data-if="6-2sqrt(2);6-2sqrt2">The conjugate has the opposite sign, so the numerator is {m:14(3+sqrt(2))}, with a plus.</li><li data-if="2(3+sqrt(2));2(3+sqrt2);2(3+&radic;2)">That is the right number, but the question asks for the form {m:a+b*sqrt(2)}. Expand the bracket.</li><li data-if="14(3+sqrt(2))/7;14(3+sqrt2)/7;14(3+&radic;2)/7">That is the right number. Divide 14 by 7 first, then expand the bracket.</li><li data-if="3+sqrt(2);3+sqrt2;3+&radic;2">You left out the 14. The numerator is {m:14(3+sqrt(2))}, and dividing by 7 gives {m:2(3+sqrt(2))}.</li><li data-if="6+sqrt(8);6+sqrt8;6+&radic;8">That is the right number, but not fully simplified. {m:8=4*2}, so {m:sqrt(8)=2sqrt(2)}.</li></ul>
       <div class="solution">
         <p>{m:frac(14, 3-sqrt(2))=frac(14(3+sqrt(2)), (3-sqrt(2))(3+sqrt(2)))=frac(14(3+sqrt(2)), 7)=2(3+sqrt(2))=6+2sqrt(2)}.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for multiplying the top and the bottom by {m:3+sqrt(2)}</li>
-          <li><b>A1</b> for the bottom equal to 7</li>
+          <li><b>M1</b> for multiplying the numerator and the denominator by {m:3+sqrt(2)}</li>
+          <li><b>A1</b> for the denominator equal to 7</li>
           <li><b>A1</b> for {m:6+2sqrt(2)}</li>
         </ul>
       </div>
@@ -1125,7 +1125,7 @@
       <li><b>Fractional indices.</b> Keep the first law true again. Then {m:a^(frac(1, 2))*a^(frac(1, 2))=a^1}, so {m:a^(frac(1, 2))} is a number that multiplies by itself to give a. That is the square root.</li>
       <li><b>Surds are exact.</b> A calculator gives a rounded copy of {m:sqrt(2)}. Rounding errors grow through a long calculation. A surd has none, so it is the exact answer.</li>
       <li><b>Conjugates.</b> {m:(a+b)(a-b)=a^2-b^2}: the two middle terms are {m:-ab} and {m:+ab}, which cancel. If b is a square root, {m:b^2} is a whole number.</li>
-      <li><b>Rationalising.</b> Multiplying the top and the bottom by the same number is multiplying by 1. So the value never changes, only its form.</li>
+      <li><b>Rationalising.</b> Multiplying the numerator and the denominator by the same number is multiplying by 1. So the value never changes, only its form.</li>
       <li><b>Rejecting solutions.</b> A square root is never negative. So a value of u that would need {m:sqrt(x)} to be negative gives no solution.</li>
     </ul>
     <h2>Common traps</h2>

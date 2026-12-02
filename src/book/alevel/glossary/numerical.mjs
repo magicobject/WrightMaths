@@ -214,7 +214,7 @@ export const TERMS = [
       'Here {m:a} and {m:b} are the ends of the interval and {m:n} is the number of strips.',
       'From {m:x=1} to {m:x=3} with 4 strips: {m:h=frac(3-1, 4)=0.5}. The x-values are 1, 1.5, 2, 2.5, 3.',
     ],
-    watch: 'It is the number of strips that goes in the bottom of the fraction, not the number of y-values. 4 strips need 5 y-values.',
+    watch: 'It is the number of strips that goes in the denominator of the fraction, not the number of y-values. 4 strips need 5 y-values.',
     see: ['trapezium-rule', 'ordinate'],
     aka: ['width of each strip', 'h'],
   },

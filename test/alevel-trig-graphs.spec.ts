@@ -121,7 +121,7 @@ const CASES: Case[] = [
   C('Find {m:cos(480deg)}', cos(480), dp1, [[0.5, 'quadrant 2']]),
   C('Find {m:sin(225deg)} to 3', sin(225), dp3, [[0.707, 'quadrant 3']]),
   // 2 exact values (numeric ones)
-  C('{m:sin(60deg) cos(30deg)}. Type it like', sin(60) * cos(30), dp2, [[1.5, 'bottoms']]),
+  C('{m:sin(60deg) cos(30deg)}. Type it like', sin(60) * cos(30), dp2, [[1.5, 'denominators']]),
   C('hypotenuse of 12 cm and an angle of', 12 * sin(60), sf3, [[sf3(12 * cos(60)), 'next to the angle']]),
   // 3 sine and cosine
   C('does {m:sin x=0} have', sol(sin, 0, 0, 360).length, id, [[2, 'both ends']]),

@@ -38,7 +38,7 @@
     </div>
     <div class="q" data-answers="x!=2;x&ne;2" data-mode="exact">
       <p class="qtext">The function g is given by {m:g(x)=frac(1, x-2)}. Find its largest possible domain. Type it like x!=7.</p>
-      <ol class="ladder"><li>A fraction is not defined when its bottom is 0.</li><li>Solve {m:x-2=0}.</li></ol>
+      <ol class="ladder"><li>A fraction is not defined when its denominator is 0.</li><li>Solve {m:x-2=0}.</li></ol>
       <ul class="wrong"><li data-if="x!=-2;x&ne;-2">You changed the sign. {m:x-2=0} gives {m:x=2}, so 2 is the value to leave out.</li></ul>
       <div class="solution"><p>{m:x-2=0} gives {m:x=2}. The domain is every real number except 2: {m:x != 2}.</p></div>
     </div>
@@ -193,7 +193,7 @@
       <p class="qtext">Which function is continuous for every real number x?</p>
       <ul class="options">
         <li data-correct>f(x) = x&sup3; &minus; 2x + 1</li>
-        <li data-why="This function is not defined at x = 2, where the bottom is 0. It has an asymptote there, so it is not continuous for every x.">f(x) = 1/(x &minus; 2)</li>
+        <li data-why="This function is not defined at x = 2, where the denominator is 0. It has an asymptote there, so it is not continuous for every x.">f(x) = 1/(x &minus; 2)</li>
         <li data-why="This function is not defined for x less than or equal to 0, so it has no graph there. It is continuous only for x greater than 0.">f(x) = ln x</li>
       </ul>
       <ol class="ladder"><li>A function is not continuous at an x-value where it is not defined.</li><li>Check each formula for a division by 0 or a logarithm of a number that is not positive.</li></ol>
@@ -491,7 +491,7 @@
       <p><b>Key idea:</b> a change of sign across a break does not show a root. Check for breaks before you use the test.</p>
       <ul class="tick">
         <li>The test works only if f is continuous for every x from a to b, including the ends.</li>
-        <li>To check, find every x where f breaks. For a fraction, solve &ldquo;bottom = 0&rdquo;. Then see whether any of those x-values is in the interval.</li>
+        <li>To check, find every x where f breaks. For a fraction, solve &ldquo;denominator = 0&rdquo;. Then see whether any of those x-values is in the interval.</li>
         <li>A break inside the interval can cause a sign change where there is no root. A break outside the interval does not matter.</li>
         <li>If the test cannot be used, solve {m:f(x)=0} directly, or choose an interval with no break.</li>
       </ul>
@@ -502,7 +502,7 @@
       <ol class="steps">
         <li>{m:f(0)=frac(1, -1)=-1} and {m:f(2)=frac(1, 1)=1}. The signs are different.</li>
         <li>But f is not defined at {m:x=1}, which is between 0 and 2, so f is not continuous on the interval. The test cannot be used.</li>
-        <li>In fact {m:frac(1, x-1)=0} has no solution, because a fraction with top 1 is never 0. So there is no root.</li>
+        <li>In fact {m:frac(1, x-1)=0} has no solution, because a fraction with numerator 1 is never 0. So there is no root.</li>
       </ol>
       <!-- The first picture above the Key idea box (the graph of 1/(x - 1)) shows exactly this example. -->
     </div>
@@ -511,8 +511,8 @@
       <p>The function f is given by {m:f(x)=frac(x+3, x-2)}. Show that {m:f(x)=0} has no root between 1 and 3, even though f changes sign.</p>
       <ol class="steps">
         <li>{m:f(1)=frac(4, -1)=-4} and {m:f(3)=frac(6, 1)=6}. The signs are different.</li>
-        <li>The bottom {m:x-2} is 0 at {m:x=2}, which is between 1 and 3. So f is not continuous on the interval.</li>
-        <li>A fraction is 0 only when its top is 0. {m:x+3=0} gives {m:x=-3}, which is not between 1 and 3. So there is no root between 1 and 3.</li>
+        <li>The denominator {m:x-2} is 0 at {m:x=2}, which is between 1 and 3. So f is not continuous on the interval.</li>
+        <li>A fraction is 0 only when its numerator is 0. {m:x+3=0} gives {m:x=-3}, which is not between 1 and 3. So there is no root between 1 and 3.</li>
       </ol>
       <!-- No figure: this example is about checking where the function breaks. The graph of a similar fraction is above. -->
     </div>
@@ -544,7 +544,7 @@
         <li>{m:f(0)=frac(1, 0-2)} = <span class="blank" data-answers="-0.5">___</span>.</li>
         <li>{m:f(4)=frac(1, 4-2)} = <span class="blank" data-answers="0.5">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The signs are different. But f is not defined at {m:x=2}, which is between 0 and 4, so f is not continuous on the interval. A fraction with top 1 is never 0, so there is no root.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>The signs are different. But f is not defined at {m:x=2}, which is between 0 and 4, so f is not continuous on the interval. A fraction with numerator 1 is never 0, so there is no root.</p></details>
     </div>
   </div>
 </section>
@@ -559,17 +559,17 @@
         <li data-why="f(0) = &minus;1 and f(2) = 1 have different signs, so the signs are not the problem.">f(0) and f(2) have the same sign</li>
         <li data-why="1/(x &minus; 1) is negative for x less than 1, as f(0) = &minus;1 shows. A fraction can be negative.">1/(x &minus; 1) is never negative</li>
       </ul>
-      <ol class="ladder"><li>The test has a condition on f, as well as one on the signs. Which one fails?</li><li>Where is the bottom of the fraction 0?</li></ol>
+      <ol class="ladder"><li>The test has a condition on f, as well as one on the signs. Which one fails?</li><li>Where is the denominator of the fraction 0?</li></ol>
       <div class="solution"><p>The signs differ, but f is not defined at {m:x=1}, which is between 0 and 2, so f is not continuous on the interval. The test cannot be used.</p></div>
     </div>
     <div class="q" data-answers="-3" data-mode="value">
       <p class="qtext">The function f is given by {m:f(x)=frac(x+3, x-2)}. Find the x-coordinate of the point where the graph of {m:y=f(x)} crosses the x-axis.</p>
-      <ol class="ladder"><li>The graph crosses the x-axis where {m:f(x)=0}.</li><li>A fraction is 0 when its top is 0 and its bottom is not.</li></ol>
+      <ol class="ladder"><li>The graph crosses the x-axis where {m:f(x)=0}.</li><li>A fraction is 0 when its numerator is 0 and its denominator is not.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is where the bottom is 0. There the graph has an asymptote and f is not defined, so it is not a root.</li>
+        <li data-if="2">That is where the denominator is 0. There the graph has an asymptote and f is not defined, so it is not a root.</li>
         <li data-if="3">You changed the sign. {m:x+3=0} gives {m:x=-3}.</li>
       </ul>
-      <div class="solution"><p>{m:f(x)=0} when {m:x+3=0}, so {m:x=-3}. At {m:x=-3} the bottom is {m:-5}, which is not 0. So the graph crosses the axis at {m:x=-3}.</p></div>
+      <div class="solution"><p>{m:f(x)=0} when {m:x+3=0}, so {m:x=-3}. At {m:x=-3} the denominator is {m:-5}, which is not 0. So the graph crosses the axis at {m:x=-3}.</p></div>
     </div>
     <div class="q" data-answers="1.73" data-mode="value">
       <p class="qtext">The function f is given by {m:f(x)=x-frac(3, x)}. {m:f(1)=-2} and {m:f(2)=0.5}. Solve {m:f(x)=0} for the root between 1 and 2. Give your answer to 3 significant figures.</p>
@@ -593,7 +593,7 @@
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">The function f is given by {m:f(x)=frac(1, (x-2)(x-5))}. For how many values of x is f not defined?</p>
-      <ol class="ladder"><li>A fraction is not defined when its bottom is 0.</li><li>The bottom is a product. A product is 0 when one of its brackets is 0.</li></ol>
+      <ol class="ladder"><li>A fraction is not defined when its denominator is 0.</li><li>The denominator is a product. A product is 0 when one of its brackets is 0.</li></ol>
       <ul class="wrong"><li data-if="1">You found only one value. Both {m:(x-2)} and {m:(x-5)} can be 0, so there are two values.</li></ul>
       <div class="solution"><p>{m:(x-2)(x-5)=0} when {m:x=2} or {m:x=5}. So f is not defined at 2 values of x.</p></div>
     </div>
@@ -604,8 +604,8 @@
         <li data-why="The interval includes x = 3, where 1/(x &minus; 3) is not defined. So f is not continuous on the interval.">2 &le; x &le; 4</li>
         <li data-why="The right-hand end, x = 3, is where 1/(x &minus; 3) is not defined. The test needs f to be defined at both ends and everywhere between.">0 &le; x &le; 3</li>
       </ul>
-      <ol class="ladder"><li>The break is where the bottom is 0. What is x there?</li><li>Which interval does not contain that value?</li></ol>
-      <div class="solution"><p>The bottom is 0 at {m:x=3}. The interval from 1 to 2 does not contain 3, so f is continuous there.</p></div>
+      <ol class="ladder"><li>The break is where the denominator is 0. What is x there?</li><li>Which interval does not contain that value?</li></ol>
+      <div class="solution"><p>The denominator is 0 at {m:x=3}. The interval from 1 to 2 does not contain 3, so f is continuous there.</p></div>
     </div>
   </div>
 </section>
@@ -1068,12 +1068,12 @@
     </div>
     <div class="q" data-answers="-1" data-mode="value" data-marks="3">
       <p class="qtext">[3 marks] The function f is given by {m:f(x)=frac(x+1, x-3)}. {m:f(2)=-3} and {m:f(4)=5}, so f changes sign between 2 and 4. Find the x-coordinate of the point where the graph of {m:y=f(x)} crosses the x-axis, and so decide whether there is a root between 2 and 4.</p>
-      <ol class="ladder"><li>A fraction is 0 when its top is 0 and its bottom is not 0.</li><li>Is f continuous between 2 and 4? Find where its bottom is 0.</li></ol>
-      <ul class="wrong"><li data-if="3">That is where the bottom is 0, where f has an asymptote. A fraction is 0 only when its top is 0.</li></ul>
+      <ol class="ladder"><li>A fraction is 0 when its numerator is 0 and its denominator is not 0.</li><li>Is f continuous between 2 and 4? Find where its denominator is 0.</li></ol>
+      <ul class="wrong"><li data-if="3">That is where the denominator is 0, where f has an asymptote. A fraction is 0 only when its numerator is 0.</li></ul>
       <div class="solution">
         <p>{m:f(x)=0} when {m:x+1=0}, so {m:x=-1}. This is not between 2 and 4, so there is no root between 2 and 4. The sign change is caused by the asymptote at {m:x=3}, where f is not continuous.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for setting the top equal to 0</li>
+          <li><b>M1</b> for setting the numerator equal to 0</li>
           <li><b>A1</b> for {m:x=-1}</li>
           <li><b>B1</b> for saying there is no root between 2 and 4, because the only root is {m:x=-1}. The sign change comes from the asymptote at {m:x=3}, where f is not continuous</li>
         </ul>
@@ -1118,7 +1118,7 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>A continuous graph cannot skip a height.</b> To get from below the x-axis to above it, a graph with no breaks must pass through height 0. That is why a sign change between two points gives a root. The words &ldquo;at least one&rdquo; are there because the graph may cross the axis more than once on the way.</li>
-      <li><b>A break lets the graph skip over the axis.</b> The graph of {m:frac(1, x-1)} is far below the axis close to the left of {m:x=1} and far above it close to the right of {m:x=1}. It never takes a value of 0, because the top of the fraction is 1. A jump does the same thing.</li>
+      <li><b>A break lets the graph skip over the axis.</b> The graph of {m:frac(1, x-1)} is far below the axis close to the left of {m:x=1} and far above it close to the right of {m:x=1}. It never takes a value of 0, because the numerator of the fraction is 1. A jump does the same thing.</li>
       <li><b>A squared factor never changes sign.</b> {m:(x-2)^2} is 0 at {m:x=2} and positive on both sides. So the root at 2 is a root with no sign change. The same is true of any factor with an even power.</li>
       <li><b>The test numbers sit half a unit of the last place either side.</b> To 2 decimal places, 1.32 stands for every number from 1.315 up to, but not including, 1.325. A sign change between those two numbers puts the root in that range, so it rounds to 1.32.</li>
       <li><b>A cubic has at most three roots.</b> Each root gives a linear factor, and a cubic has room for only three. So if a table finds three sign changes in a cubic, every root has been found.</li>

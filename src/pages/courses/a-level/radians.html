@@ -54,7 +54,7 @@
     <div class="q" data-answers="1/6" data-mode="value">
       <p class="qtext">What fraction of a full turn is an angle of 60&deg;? Type it like 3/8.</p>
       <ol class="ladder"><li>A full turn is 360&deg;.</li><li>Write 60 over 360, then simplify.</li></ol>
-      <ul class="wrong"><li data-if="6">You turned the fraction upside down. The angle goes on the top: {m:frac(60, 360)}.</li></ul>
+      <ul class="wrong"><li data-if="6">You turned the fraction upside down. The angle goes in the numerator: {m:frac(60, 360)}.</li></ul>
       <div class="solution"><p>{m:frac(60, 360)=frac(1, 6)}. An angle of 60&deg; is one sixth of a full turn.</p></div>
     </div>
     </details>
@@ -87,7 +87,7 @@
       <p>Write 150&deg; in radians, in terms of {m:pi}.</p>
       <ol class="steps">
         <li>Multiply by {m:frac(pi, 180)}. This is the same as dividing by 180 and then multiplying by {m:pi}.</li>
-        <li>{m:150*frac(pi, 180)=frac(150*pi, 180)=frac(5*pi, 6)}. Cancel 30 from the top and the bottom.</li>
+        <li>{m:150*frac(pi, 180)=frac(150*pi, 180)=frac(5*pi, 6)}. Cancel 30 from the numerator and the denominator.</li>
         <li>So {m:150deg=frac(5*pi, 6)} radians.</li>
         <li>Check: 150&deg; is a little less than 180&deg;, and {m:frac(5*pi, 6)} is a little less than {m:pi}.</li>
       </ol>
@@ -97,7 +97,7 @@
       <h3>Worked example: radians to degrees</h3>
       <p>Write {m:frac(3*pi, 4)} radians in degrees.</p>
       <ol class="steps">
-        <li>Multiply by {m:frac(180, pi)}. The {m:pi} on the top and the {m:pi} on the bottom cancel.</li>
+        <li>Multiply by {m:frac(180, pi)}. The {m:pi} in the numerator and the {m:pi} in the denominator cancel.</li>
         <li>{m:frac(3*pi, 4)*frac(180, pi)=frac(3*180, 4)=135}.</li>
         <li>So {m:frac(3*pi, 4)} radians is {m:135deg}.</li>
       </ol>
@@ -131,12 +131,12 @@
     <div class="q" data-answers="2pi/3;2&pi;/3;(2pi)/3;(2&pi;)/3;(2/3)pi;(2/3)&pi;;2pi/3rad;2pi/3radians;2&pi;/3rad;2&pi;/3radians;(2pi)/3rad;(2pi)/3radians;(2&pi;)/3rad;(2&pi;)/3radians;(2/3)pirad;(2/3)piradians;(2/3)&pi;rad;(2/3)&pi;radians" data-mode="exact">
       <p class="qtext">Write 120&deg; in radians, in terms of {m:pi}. Type it like 3pi/4.</p>
       <ol class="ladder"><li>Use {m:180deg=pi} radians. What fraction of 180&deg; is 120&deg;?</li><li>Multiply that fraction by {m:pi}.</li></ol>
-      <ul class="wrong"><li data-if="3pi/2;3&pi;/2;(3pi)/2;(3&pi;)/2;(3/2)pi;(3/2)&pi;">You used {m:frac(180, 120)}. Put the angle on the top: multiply by {m:frac(pi, 180)}.</li><li data-if="120pi;120&pi;">You multiplied by {m:pi} and did not divide by 180. Multiply the angle by {m:frac(pi, 180)}.</li><li data-if="2.09;2.094;2.0944">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
+      <ul class="wrong"><li data-if="3pi/2;3&pi;/2;(3pi)/2;(3&pi;)/2;(3/2)pi;(3/2)&pi;">You used {m:frac(180, 120)}. Put the angle in the numerator: multiply by {m:frac(pi, 180)}.</li><li data-if="120pi;120&pi;">You multiplied by {m:pi} and did not divide by 180. Multiply the angle by {m:frac(pi, 180)}.</li><li data-if="2.09;2.094;2.0944">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
       <div class="solution"><p>{m:120*frac(pi, 180)=frac(2*pi, 3)}. So {m:120deg=frac(2*pi, 3)} radians.</p></div>
     </div>
     <div class="q" data-answers="150" data-mode="value">
       <p class="qtext">Write {m:frac(5*pi, 6)} radians in degrees. Type only the number.</p>
-      <ol class="ladder"><li>Multiply by {m:frac(180, pi)}.</li><li>The {m:pi} on the top cancels the {m:pi} on the bottom.</li></ol>
+      <ol class="ladder"><li>Multiply by {m:frac(180, pi)}.</li><li>The {m:pi} in the numerator cancels the {m:pi} in the denominator.</li></ol>
       <ul class="wrong"><li data-if="2.62;2.618">That is {m:frac(5*pi, 6)} as a decimal. It is still in radians. Multiply by {m:frac(180, pi)} to get degrees.</li></ul>
       <div class="solution"><p>{m:frac(5*pi, 6)*frac(180, pi)=frac(5*180, 6)=150}. So the angle is {m:150deg}.</p></div>
     </div>
@@ -173,7 +173,7 @@
   <div class="wrap narrow">
     <h2>2. Exact values in radians</h2>
     <p>The {term:unit-circle|unit circle} works the same way as before. The point P at angle {m:theta} is {m:(cos theta, sin theta)}. Only the unit of the angle changes. Here are six angles marked in radians. Turn each one back into degrees to check: {m:frac(pi, 6)} is 30&deg;, {m:frac(pi, 4)} is 45&deg;, and so on.</p>
-    <figure class="figure-lg">{fig:radians-unit-circle}<figcaption>Look at the six marked points. They are at {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)} in the top right quarter, then {m:frac(pi, 2)} at the top, {m:pi} on the left and {m:frac(3*pi, 2)} at the bottom. The angle is measured anticlockwise from the positive x-axis.</figcaption></figure>
+    <figure class="figure-lg">{fig:radians-unit-circle}<figcaption>Look at the six marked points. They are at {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)} in the top right quarter, then {m:frac(pi, 2)} at the numerator, {m:pi} on the left and {m:frac(3*pi, 2)} at the denominator. The angle is measured anticlockwise from the positive x-axis.</figcaption></figure>
     <p>The {term:exact-value|exact values} are the ones you know, with the angles written in radians.</p>
     <table class="data">
       <thead><tr><th scope="col">Angle</th><th scope="col">{m:0}</th><th scope="col">{m:frac(pi, 6)}</th><th scope="col">{m:frac(pi, 4)}</th><th scope="col">{m:frac(pi, 3)}</th><th scope="col">{m:frac(pi, 2)}</th></tr></thead>
@@ -371,7 +371,7 @@
     </div>
     <div class="q" data-answers="4pi;4&pi;" data-mode="exact">
       <p class="qtext">A sector has radius 6 cm and angle {m:frac(2*pi, 3)}. Find the exact arc length, in cm. Type it like 5pi/2.</p>
-      <ol class="ladder"><li>Use {m:s=r theta}.</li><li>Cancel the 3 on the bottom with a factor of 3 in the radius.</li></ol>
+      <ol class="ladder"><li>Use {m:s=r theta}.</li><li>Cancel the 3 in the denominator with a factor of 3 in the radius.</li></ol>
       <ul class="wrong"><li data-if="2pi/3;2&pi;/3;(2pi)/3;(2&pi;)/3;(2/3)pi;(2/3)&pi;">That is the angle. Multiply it by the radius to get the arc length.</li><li data-if="12.6;12.57;12.566">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
       <div class="solution"><p>{m:s=6*frac(2*pi, 3)=4*pi}. The arc is {m:4*pi} cm long.</p></div>
     </div>
@@ -489,7 +489,7 @@
     </div>
     <div class="q" data-answers="6pi;6&pi;" data-mode="exact">
       <p class="qtext">A sector has radius 6 cm and angle {m:frac(pi, 3)}. Find its exact area, in cm&sup2;. Type it like 5pi/2.</p>
-      <ol class="ladder"><li>{m:A=frac(1, 2) r^2 theta}. Square the radius, then halve.</li><li>Cancel the 3 on the bottom with a factor of 3 in the top.</li></ol>
+      <ol class="ladder"><li>{m:A=frac(1, 2) r^2 theta}. Square the radius, then halve.</li><li>Cancel the 3 in the denominator with a factor of 3 in the numerator.</li></ol>
       <ul class="wrong"><li data-if="12pi;12&pi;">You left out the half. The area is {m:frac(1, 2) r^2 theta}.</li><li data-if="18.8;18.85;18.850">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
       <div class="solution"><p>{m:A=frac(1, 2)*36*frac(pi, 3)=6*pi}. The area is {m:6*pi} cm&sup2;.</p></div>
     </div>
@@ -842,8 +842,8 @@
     </div>
     <div class="q" data-answers="2/3" data-mode="value">
       <p class="qtext">For small {m:theta}, find the number that {m:frac(tan(2*theta), sin(3*theta))} is close to. Type it as a fraction like 3/7.</p>
-      <ol class="ladder"><li>Use an approximation on the top and on the bottom.</li><li>The tangent of a small angle is close to the angle, and so is the sine.</li></ol>
-      <ul class="wrong"><li data-if="3/2;1.5">You turned the fraction upside down. The tangent is on the top: {m:frac(2*theta, 3*theta)}.</li></ul>
+      <ol class="ladder"><li>Use an approximation in the numerator and in the denominator.</li><li>The tangent of a small angle is close to the angle, and so is the sine.</li></ol>
+      <ul class="wrong"><li data-if="3/2;1.5">You turned the fraction upside down. The tangent is in the numerator: {m:frac(2*theta, 3*theta)}.</li></ul>
       <div class="solution"><p>{m:tan(2*theta)~=2*theta} and {m:sin(3*theta)~=3*theta}. So the ratio is close to {m:frac(2*theta, 3*theta)=frac(2, 3)}. The {m:theta} cancels because {m:theta} is not 0.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1014,7 +1014,7 @@
     <div class="q" data-answers="2pi;2&pi;" data-mode="exact" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] The diagram shows a sector OAB of a circle with centre O and radius 12 cm. The angle AOB is {m:frac(pi, 6)} radians. The tangent to the circle at A meets OB extended at T. Find the exact length of the arc AB, in cm. Type it like 5pi/3.</p>
       <figure class="qfig-lg">{fig:radians-q-tangent}</figure>
-      <ol class="ladder"><li>Use {m:s=r theta}.</li><li>Cancel the 6 on the bottom with a factor of 6 in the radius.</li></ol>
+      <ol class="ladder"><li>Use {m:s=r theta}.</li><li>Cancel the 6 in the denominator with a factor of 6 in the radius.</li></ol>
       <ul class="wrong"><li data-if="pi/6;&pi;/6;(pi)/6;(&pi;)/6;(1/6)pi;(1/6)&pi;">That is the angle. Multiply it by the radius to get the arc length.</li><li data-if="6.28;6.283;6.2832">That is the decimal value. The question asks for an exact answer, in terms of {m:pi}.</li></ul>
       <div class="solution">
         <p>{m:s=r theta=12*frac(pi, 6)=2*pi}. The arc is {m:2*pi} cm long.</p>
@@ -1023,7 +1023,7 @@
     </div>
     <div class="q" data-answers="4sqrt(3);4sqrt3;4&radic;3;4*sqrt(3)" data-mode="exact" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Find the exact length of AT, in cm. Type it like 5sqrt(2).</p>
-      <ol class="ladder"><li>The tangent at A is at right angles to the radius OA. So OAT is a right-angled triangle.</li><li>Use the tangent ratio. Write the answer without a root on the bottom of a fraction.</li></ol>
+      <ol class="ladder"><li>The tangent at A is at right angles to the radius OA. So OAT is a right-angled triangle.</li><li>Use the tangent ratio. Write the answer without a root in the denominator of a fraction.</li></ol>
       <ul class="wrong"><li data-if="6">You used sine. AT is opposite the angle at O and OA is next to it, so the ratio is tangent.</li><li data-if="12sqrt(3);12sqrt3;12&radic;3">You used {m:tan(60deg)}. The angle at O is {m:frac(pi, 6)}, which is 30&deg;.</li><li data-if="6.93;6.928;6.9282">That is the decimal value. The question asks for an exact answer, with the root left in.</li></ul>
       <div class="solution">
         <p>{m:tan(frac(pi, 6))=frac(AT, 12)}, so {m:AT=12*frac(1, sqrt(3))=frac(12*sqrt(3), 3)=4*sqrt(3)}. The length AT is {m:4*sqrt(3)} cm.</p>
@@ -1059,10 +1059,10 @@
     </div>
     <div class="q" data-answers="2" data-mode="value" data-marks="4">
       <p class="qtext">[4 marks] For small {m:theta}, use the small-angle approximations to find the number that {m:frac(1-cos(2*theta), theta*tan theta)} is close to. Type only the number.</p>
-      <ol class="ladder"><li>Write {m:cos(2*theta)~=1-frac((2*theta)^2, 2)}. The angle in the cosine is {m:2*theta}.</li><li>Use {m:tan theta~=theta} on the bottom, then cancel.</li></ol>
+      <ol class="ladder"><li>Write {m:cos(2*theta)~=1-frac((2*theta)^2, 2)}. The angle in the cosine is {m:2*theta}.</li><li>Use {m:tan theta~=theta} in the denominator, then cancel.</li></ol>
       <ul class="wrong"><li data-if="0.5;1/2">You used {m:theta} instead of {m:2*theta} in the cosine. The angle in the cosine is {m:2*theta}, so square {m:2*theta}.</li><li data-if="4">You left out the half. The approximation is {m:1-frac(theta^2, 2)}, so {m:1-cos(2*theta)} is close to {m:frac((2*theta)^2, 2)}.</li></ul>
       <div class="solution">
-        <p>{m:cos(2*theta)~=1-frac((2*theta)^2, 2)=1-2*theta^2}, so {m:1-cos(2*theta)~=2*theta^2}. Also {m:tan theta~=theta}, so the bottom is close to {m:theta*theta=theta^2}. The ratio is close to {m:frac(2*theta^2, theta^2)=2}. The {m:theta^2} cancels because {m:theta} is not 0.</p>
+        <p>{m:cos(2*theta)~=1-frac((2*theta)^2, 2)=1-2*theta^2}, so {m:1-cos(2*theta)~=2*theta^2}. Also {m:tan theta~=theta}, so the denominator is close to {m:theta*theta=theta^2}. The ratio is close to {m:frac(2*theta^2, theta^2)=2}. The {m:theta^2} cancels because {m:theta} is not 0.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:cos(2*theta)~=1-frac((2*theta)^2, 2)}</li><li><b>A1</b> for {m:1-cos(2*theta)~=2*theta^2}</li><li><b>M1</b> for {m:tan theta~=theta}</li><li><b>A1</b> for 2</li></ul>
       </div>
     </div>

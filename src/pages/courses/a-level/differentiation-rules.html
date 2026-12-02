@@ -199,7 +199,7 @@
         </tbody>
       </table>
       <ul class="tick">
-        <li>For {m:ln u}, the derivative is the derivative of u divided by u. The top is the derivative of the bottom.</li>
+        <li>For {m:ln u}, the derivative is the derivative of u divided by u. The numerator is the derivative of the denominator.</li>
         <li>Some functions have three layers. Work from the outside in, and multiply the derivative of each layer: {m:frac(dy, dx)=frac(dy, du)*frac(du, dv)*frac(dv, dx)}.</li>
         <li>Leave the inside alone when you differentiate the outside. For {m:sin(x^2)} the outside gives {m:cos(x^2)}, not {m:cos(2x)}.</li>
       </ul>
@@ -264,7 +264,7 @@
     <div class="q" data-answers="(2x+4)/(x^2+4x);(4+2x)/(x^2+4x);(2x+4)/(4x+x^2);(4+2x)/(4x+x^2);(2x+4)/(x(x+4));(4+2x)/(x(x+4));2(x+2)/(x^2+4x);2(x+2)/(4x+x^2);2(x+2)/(x(x+4))" data-mode="exact">
       <p class="qtext">Differentiate {m:y=ln(x^2+4x)}, for {m:x>0}. Type it like (3x+1)/(x^2+x).</p>
       <ol class="ladder"><li>Let u be the expression inside the logarithm. Find {m:frac(du, dx)}.</li><li>The derivative of {m:ln u} is {m:frac(1, u)} times {m:frac(du, dx)}.</li></ol>
-      <ul class="wrong"><li data-if="2x+4;4+2x">You left out the division by the inside. The derivative of {m:ln u} is {m:frac(1, u)*frac(du, dx)}, so the top is divided by u.</li><li data-if="1/(x^2+4x);1/(4x+x^2)">You left out the derivative of the inside. Multiply {m:frac(1, u)} by {m:frac(du, dx)}.</li></ul>
+      <ul class="wrong"><li data-if="2x+4;4+2x">You left out the division by the inside. The derivative of {m:ln u} is {m:frac(1, u)*frac(du, dx)}, so the numerator is divided by u.</li><li data-if="1/(x^2+4x);1/(4x+x^2)">You left out the derivative of the inside. Multiply {m:frac(1, u)} by {m:frac(du, dx)}.</li></ul>
       <div class="solution"><p>Let {m:u=x^2+4x}. Then {m:frac(du, dx)=2x+4}, and {m:frac(dy, dx)=frac(2x+4, x^2+4x)}.</p></div>
     </div>
     <div class="q" data-answers="-2.33" data-mode="value">
@@ -400,13 +400,13 @@
 <section>
   <div class="wrap narrow">
     <h2>4. The quotient rule</h2>
-    <p>Now take a fraction in which the top and the bottom both contain x, such as {m:y=frac(ln x, x)}. You cannot differentiate the top and the bottom separately and divide. To see why, take {m:frac(x^2, x)=x}. It has derivative 1. But the derivatives of the top and bottom are {m:2x} and 1, and {m:frac(2x, 1)=2x}.</p>
+    <p>Now take a fraction in which the {term:numerator|numerator} and the {term:denominator|denominator} both contain x, such as {m:y=frac(ln x, x)}. You cannot differentiate the numerator and the denominator separately and divide. To see why, take {m:frac(x^2, x)=x}. It has derivative 1. But the derivatives of the numerator and denominator are {m:2x} and 1, and {m:frac(2x, 1)=2x}.</p>
     <div class="key">
       <p><b>Key idea:</b> the {term:quotient-rule|quotient rule}. <b>[Given]</b></p>
       <ul class="tick">
         <li>If {m:y=frac(u, v)}, where u and v are functions of x and {m:v != 0}, then {m:frac(dy, dx)=frac(v*frac(du, dx)-u*frac(dv, dx), v^2)}. Both u and v must be differentiable.</li>
-        <li>In words: the bottom times the derivative of the top, minus the top times the derivative of the bottom, all over the bottom squared.</li>
-        <li>The order matters. The bottom comes first. If you swap the two products, the answer has the wrong sign.</li>
+        <li>In words: the denominator times the derivative of the numerator, minus the numerator times the derivative of the denominator, all over the denominator squared.</li>
+        <li>The order matters. The denominator comes first. If you swap the two products, the answer has the wrong sign.</li>
         <li>You can also write {m:frac(u, v)} as {m:u*v^(-1)} and use the product rule and the chain rule. Both ways give the same answer.</li>
         <li>If the fraction cancels, simplify first. For {m:x != 0}, {m:frac(x^2+3x, x)=x+3}, which needs no rule.</li>
       </ul>
@@ -418,7 +418,7 @@
       <ol class="steps">
         <li>Let {m:u=x^2} and {m:v=x+3}. Then {m:frac(du, dx)=2x} and {m:frac(dv, dx)=1}.</li>
         <li>Put these in the rule: {m:frac(dy, dx)=frac((x+3)*2x-x^2*1, (x+3)^2)}.</li>
-        <li>Expand the top: {m:2x^2+6x-x^2=x^2+6x}.</li>
+        <li>Expand the numerator: {m:2x^2+6x-x^2=x^2+6x}.</li>
         <li>So {m:frac(dy, dx)=frac(x^2+6x, (x+3)^2)=frac(x(x+6), (x+3)^2)}.</li>
       </ol>
       <!-- No figure: this is a one-line differentiation. -->
@@ -435,13 +435,13 @@
       <!-- The figure above shows this curve and its flat tangent. -->
     </div>
     <div class="worked">
-      <h3>Worked example: a quotient whose top simplifies</h3>
+      <h3>Worked example: a quotient whose numerator simplifies</h3>
       <p>Differentiate {m:y=frac(2x+1, 3x-2)}, for {m:x != frac(2, 3)}.</p>
       <ol class="steps">
         <li>Let {m:u=2x+1} and {m:v=3x-2}. Then {m:frac(du, dx)=2} and {m:frac(dv, dx)=3}.</li>
-        <li>Put these in the rule. The top is {m:(3x-2)*2-(2x+1)*3}, and the bottom is {m:(3x-2)^2}.</li>
-        <li>The top is {m:6x-4-6x-3=-7}. So {m:frac(dy, dx)=-frac(7, (3x-2)^2)}.</li>
-        <li>The square on the bottom is positive wherever the function exists, so the gradient is negative at every point of the graph.</li>
+        <li>Put these in the rule. The numerator is {m:(3x-2)*2-(2x+1)*3}, and the denominator is {m:(3x-2)^2}.</li>
+        <li>The numerator is {m:6x-4-6x-3=-7}. So {m:frac(dy, dx)=-frac(7, (3x-2)^2)}.</li>
+        <li>The square in the denominator is positive wherever the function exists, so the gradient is negative at every point of the graph.</li>
       </ol>
       <!-- No figure: this is a one-line differentiation. -->
     </div>
@@ -449,7 +449,7 @@
       <h3>Worked example: a fraction that needs no rule</h3>
       <p>Differentiate {m:y=frac(x^2+3x, x)}, for {m:x != 0}.</p>
       <ol class="steps">
-        <li>Divide each term of the top by x: {m:y=x+3}, for {m:x != 0}.</li>
+        <li>Divide each term of the numerator by x: {m:y=x+3}, for {m:x != 0}.</li>
         <li>So {m:frac(dy, dx)=1}.</li>
         <li>Check with the rule: {m:frac(x(2x+3)-(x^2+3x)*1, x^2)=frac(x^2, x^2)=1}. The answers agree.</li>
       </ol>
@@ -461,7 +461,7 @@
       <ol class="steps">
         <li>Let {m:u=e^x} and {m:v=x}.</li>
         <li>Then {m:frac(du, dx)=}<span class="blank" data-answers="e^x;e^(x)">___</span> and {m:frac(dv, dx)=}<span class="blank" data-answers="1">___</span>.</li>
-        <li>The top of the rule is {m:v*frac(du, dx)-u*frac(dv, dx)=}<span class="blank" data-answers="xe^x-e^x;e^x(x-1);(x-1)e^x;-e^x+xe^x">___</span>. The bottom is {m:x^2}.</li>
+        <li>The numerator of the rule is {m:v*frac(du, dx)-u*frac(dv, dx)=}<span class="blank" data-answers="xe^x-e^x;e^x(x-1);(x-1)e^x;-e^x+xe^x">___</span>. The denominator is {m:x^2}.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dy, dx)=frac(x e^x-e^x, x^2)=frac((x-1)e^x, x^2)}.</p></details>
     </div>
@@ -473,29 +473,29 @@
     <h2>Check your knowledge: the quotient rule</h2>
     <div class="q" data-answers="-5/(x-1)^2;-5/(1-x)^2;-5(x-1)^-2;-5(x-1)^(-2);-5(1-x)^-2" data-mode="exact">
       <p class="qtext">Differentiate {m:y=frac(3x+2, x-1)}, for {m:x != 1}. Type it like 4/(x+2)^2.</p>
-      <ol class="ladder"><li>Let u be the top and v be the bottom. Write down {m:frac(du, dx)} and {m:frac(dv, dx)}.</li><li>Put the bottom first in the rule, then simplify the top.</li></ol>
-      <ul class="wrong"><li data-if="5/(x-1)^2;5/(1-x)^2">You swapped the two products in the top. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the bottom first.</li><li data-if="-5/(x-1);-5(x-1)^-1">You did not square the bottom. The rule divides by {m:v^2}.</li></ul>
+      <ol class="ladder"><li>Let u be the numerator and v be the denominator. Write down {m:frac(du, dx)} and {m:frac(dv, dx)}.</li><li>Put the denominator first in the rule, then simplify the numerator.</li></ol>
+      <ul class="wrong"><li data-if="5/(x-1)^2;5/(1-x)^2">You swapped the two products in the numerator. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the denominator first.</li><li data-if="-5/(x-1);-5(x-1)^-1">You did not square the denominator. The rule divides by {m:v^2}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac((x-1)*3-(3x+2)*1, (x-1)^2)=frac(3x-3-3x-2, (x-1)^2)=-frac(5, (x-1)^2)}.</p></div>
     </div>
     <div class="q" data-answers="0.604" data-mode="value">
       <p class="qtext">Find the gradient of {m:y=frac(e^x, x+2)} at {m:x=1}, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>Use the quotient rule with {m:u=e^x} and {m:v=x+2}.</li><li>Put in {m:x=1} at the end, and use the {m:e^x} key.</li></ol>
-      <ul class="wrong"><li data-if="1.81">You did not square the bottom. The rule divides by {m:v^2}, which is {m:(x+2)^2}.</li><li data-if="-0.604">You swapped the two products in the top. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the bottom first.</li></ul>
+      <ul class="wrong"><li data-if="1.81">You did not square the denominator. The rule divides by {m:v^2}, which is {m:(x+2)^2}.</li><li data-if="-0.604">You swapped the two products in the numerator. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the denominator first.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac((x+2)e^x-e^x*1, (x+2)^2)=frac((x+1)e^x, (x+2)^2)}. At {m:x=1} this is {m:frac(2e, 9)=0.604} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the derivative of {m:y=frac(cos x, x)}, for {m:x != 0}?</p>
       <ul class="options">
         <li data-correct>&minus;(x sin x + cos x) / x^2</li>
-        <li data-why="This divides the derivative of the top by the derivative of the bottom, which is not the quotient rule. The bottom must be squared and the rule has two products.">&minus;sin x</li>
-        <li data-why="This swaps the two products in the top. At x = pi/2 the gradient is -2/pi, which is negative, but this option gives a positive value.">(x sin x + cos x) / x^2</li>
+        <li data-why="This divides the derivative of the numerator by the derivative of the denominator, which is not the quotient rule. The denominator must be squared and the rule has two products.">&minus;sin x</li>
+        <li data-why="This swaps the two products in the numerator. At x = pi/2 the gradient is -2/pi, which is negative, but this option gives a positive value.">(x sin x + cos x) / x^2</li>
       </ul>
       <ol class="ladder"><li>Let {m:u=cos x} and {m:v=x}.</li><li>The derivative of {m:cos x} is {m:-sin x}.</li></ol>
       <div class="solution"><p>{m:frac(dy, dx)=frac(x*(-sin x)-cos x*1, x^2)=-frac(x sin x+cos x, x^2)}.</p></div>
     </div>
     <div class="q" data-answers="-2 or 2" data-mode="value">
       <p class="qtext">The curve {m:y=frac(x, x^2+4)} has two points where the gradient is 0. Find their x-coordinates. Type them like 1 or 5.</p>
-      <ol class="ladder"><li>Differentiate with the quotient rule. A fraction is 0 when its top is 0.</li><li>The bottom {m:(x^2+4)^2} is never 0.</li></ol>
+      <ol class="ladder"><li>Differentiate with the quotient rule. A fraction is 0 when its numerator is 0.</li><li>The denominator {m:(x^2+4)^2} is never 0.</li></ol>
       <ul class="wrong"><li data-if="2">That is one of the two solutions. The equation {m:x^2=4} has two solutions.</li><li data-if="-2">That is one of the two solutions. The equation {m:x^2=4} has two solutions.</li><li data-if="4">You found {m:x^2}. The question asks for x, so take the square root, and remember both signs.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac((x^2+4)*1-x*2x, (x^2+4)^2)=frac(4-x^2, (x^2+4)^2)}. This is 0 when {m:x^2=4}, so {m:x=-2} or {m:x=2}.</p></div>
     </div>
@@ -863,7 +863,7 @@
       <ol class="steps">
         <li>Let {m:u=ln x} and {m:v=x^2}. Then {m:frac(du, dx)=frac(1, x)} and {m:frac(dv, dx)=2x}.</li>
         <li>The quotient rule gives {m:frac(dy, dx)=frac(x^2*frac(1, x)-ln x*2x, x^4)=frac(x-2x ln x, x^4)}.</li>
-        <li>Divide the top and the bottom by x: {m:frac(dy, dx)=frac(1-2 ln x, x^3)}.</li>
+        <li>Divide the numerator and the denominator by x: {m:frac(dy, dx)=frac(1-2 ln x, x^3)}.</li>
       </ol>
       <!-- No figure: this is an algebra example. -->
     </div>
@@ -912,13 +912,13 @@
     <div class="q" data-answers="-1.74" data-mode="value">
       <p class="qtext">Find the gradient of {m:y=frac(sin(2x), x)} at {m:x=1}, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>The outermost operation is a quotient. Use the chain rule to differentiate {m:sin(2x)}.</li><li>Put your calculator in radians before you put in {m:x=1}.</li></ol>
-      <ul class="wrong"><li data-if="1.74">You swapped the two products in the top. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the bottom first.</li><li data-if="1.96">Your calculator was in degree mode. The rules need radians: switch so that RAD shows.</li><li data-if="-1.33">You left out the derivative of the inside of {m:sin(2x)}. The derivative of {m:sin(2x)} is {m:2 cos(2x)}, not {m:cos(2x)}.</li></ul>
+      <ul class="wrong"><li data-if="1.74">You swapped the two products in the numerator. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the denominator first.</li><li data-if="1.96">Your calculator was in degree mode. The rules need radians: switch so that RAD shows.</li><li data-if="-1.33">You left out the derivative of the inside of {m:sin(2x)}. The derivative of {m:sin(2x)} is {m:2 cos(2x)}, not {m:cos(2x)}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac(x*2 cos(2x)-sin(2x)*1, x^2)}. At {m:x=1}: {m:2 cos 2-sin 2=-0.832-0.909=-1.74} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="(-2,-2);-2,-2" data-mode="value">
       <p class="qtext">The curve {m:y=x sqrt(x+3)}, for {m:x>-3}, has one stationary point. Find its coordinates. Type them like (1, 5).</p>
-      <ol class="ladder"><li>Use the product rule. The chain rule gives the derivative of the square root.</li><li>Write the gradient function as one fraction. A fraction is 0 when its top is 0.</li></ol>
-      <ul class="wrong"><li data-if="(-3,0);-3,0">At {m:x=-3} the square root is 0, but the gradient function does not exist there. The gradient is 0 where its top is 0.</li><li data-if="(-2,2);-2,2">You lost the sign of y. At {m:x=-2}, {m:y=-2*sqrt(1)=-2}.</li></ul>
+      <ol class="ladder"><li>Use the product rule. The chain rule gives the derivative of the square root.</li><li>Write the gradient function as one fraction. A fraction is 0 when its numerator is 0.</li></ol>
+      <ul class="wrong"><li data-if="(-3,0);-3,0">At {m:x=-3} the square root is 0, but the gradient function does not exist there. The gradient is 0 where its numerator is 0.</li><li data-if="(-2,2);-2,2">You lost the sign of y. At {m:x=-2}, {m:y=-2*sqrt(1)=-2}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=sqrt(x+3)+frac(x, 2 sqrt(x+3))=frac(3x+6, 2 sqrt(x+3))}. This is 0 when {m:x=-2}. Then {m:y=-2 sqrt(1)=-2}. The point is {m:(-2, -2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -975,9 +975,9 @@
       <ul class="options">
         <li data-correct>ln(x^2 + 5)</li>
         <li data-why="The derivative of 2 ln(x^2 + 5) is 4x/(x^2 + 5), which is twice what you want.">2 ln(x^2 + 5)</li>
-        <li data-why="The derivative of 1/(x^2 + 5) is -2x/(x^2 + 5)^2, which has a squared bottom and a minus sign.">1 / (x^2 + 5)</li>
+        <li data-why="The derivative of 1/(x^2 + 5) is -2x/(x^2 + 5)^2, which has a squared denominator and a minus sign.">1 / (x^2 + 5)</li>
       </ul>
-      <ol class="ladder"><li>The top, {m:2x}, is the derivative of the bottom, {m:x^2+5}.</li><li>Which function has a derivative of the form {m:frac(du, dx)} divided by u?</li></ol>
+      <ol class="ladder"><li>The numerator, {m:2x}, is the derivative of the denominator, {m:x^2+5}.</li><li>Which function has a derivative of the form {m:frac(du, dx)} divided by u?</li></ol>
       <div class="solution"><p>The derivative of {m:ln u} is {m:frac(1, u)*frac(du, dx)}. With {m:u=x^2+5} this is {m:frac(2x, x^2+5)}.</p></div>
     </div>
   </div>
@@ -1010,11 +1010,11 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cam says:</b> &ldquo;{m:y=frac(x, x+1)}, so {m:frac(dy, dx)=frac(x*1-(x+1)*1, (x+1)^2)=-frac(1, (x+1)^2)}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>He put the products in the wrong order. The bottom comes first, and the answer is 1/(x+1)^2</li>
-        <li data-why="The quotient rule does divide by the bottom squared. The slip is in the order of the two products in the top.">He should not have squared the bottom</li>
+        <li data-correct>He put the products in the wrong order. The denominator comes first, and the answer is 1/(x+1)^2</li>
+        <li data-why="The quotient rule does divide by the denominator squared. The slip is in the order of the two products in the numerator.">He should not have squared the denominator</li>
         <li data-why="The function y = x/(x+1) is 0 at x = 0 and 0.5 at x = 1, so it is rising. A rising function has a positive gradient, but Cam's answer is negative.">Nothing: it is correct</li>
       </ul>
-      <ol class="ladder"><li>The rule is bottom times the derivative of the top, minus top times the derivative of the bottom.</li><li>Check the sign: is the function rising or falling?</li></ol>
+      <ol class="ladder"><li>The rule is denominator times the derivative of the numerator, minus numerator times the derivative of the denominator.</li><li>Check the sign: is the function rising or falling?</li></ol>
       <div class="solution"><p>{m:frac(dy, dx)=frac((x+1)*1-x*1, (x+1)^2)=frac(1, (x+1)^2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1052,19 +1052,19 @@
     <div class="q" data-answers="0.642" data-mode="value">
       <p class="qtext">Find the gradient of {m:y=ln(sin x)} at {m:x=1}, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>The inside is {m:sin x}. The derivative of {m:ln u} is {m:frac(1, u)*frac(du, dx)}.</li><li>Put your calculator in radians.</li></ol>
-      <ul class="wrong"><li data-if="57.3">Your calculator was in degree mode. The rules need radians: switch so that RAD shows.</li><li data-if="0.54;0.540">You left out the division by {m:sin x}. The derivative of {m:ln u} is {m:frac(1, u)} times {m:frac(du, dx)}, so the top {m:cos x} is divided by {m:sin x}.</li></ul>
+      <ul class="wrong"><li data-if="57.3">Your calculator was in degree mode. The rules need radians: switch so that RAD shows.</li><li data-if="0.54;0.540">You left out the division by {m:sin x}. The derivative of {m:ln u} is {m:frac(1, u)} times {m:frac(du, dx)}, so the numerator {m:cos x} is divided by {m:sin x}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac(cos x, sin x)=cot x}. At {m:x=1} this is {m:frac(0.5403, 0.8415)=0.642} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="5/16;0.3125" data-mode="value">
       <p class="qtext">Find the gradient of {m:y=frac(x, sqrt(x+1))} at {m:x=3}. Type it like 3/8.</p>
-      <ol class="ladder"><li>Use the quotient rule. The bottom needs the chain rule.</li><li>The root of {m:x+1} at {m:x=3} is a whole number.</li></ol>
-      <ul class="wrong"><li data-if="1/8;0.125">You used {m:frac(1, sqrt(x+1))} for the derivative of the bottom. It is {m:frac(1, 2sqrt(x+1))}: the power {m:frac(1, 2)} comes down.</li><li data-if="-1/4;-0.25">You used 1 for the derivative of the bottom. The derivative of {m:sqrt(x+1)} is {m:frac(1, 2sqrt(x+1))}, from the chain rule.</li></ul>
+      <ol class="ladder"><li>Use the quotient rule. The denominator needs the chain rule.</li><li>The root of {m:x+1} at {m:x=3} is a whole number.</li></ol>
+      <ul class="wrong"><li data-if="1/8;0.125">You used {m:frac(1, sqrt(x+1))} for the derivative of the denominator. It is {m:frac(1, 2sqrt(x+1))}: the power {m:frac(1, 2)} comes down.</li><li data-if="-1/4;-0.25">You used 1 for the derivative of the denominator. The derivative of {m:sqrt(x+1)} is {m:frac(1, 2sqrt(x+1))}, from the chain rule.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac(sqrt(x+1)*1-x*frac(1, 2sqrt(x+1)), x+1)}. At {m:x=3}: {m:frac(2-frac(3, 4), 4)=frac(5, 16)}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">The curve {m:y=frac(e^x, x^3)}, for {m:x>0}, has one stationary point. Find its x-coordinate. Type only the number.</p>
-      <ol class="ladder"><li>Use the quotient rule, and take out the common factor {m:e^x} from the top.</li><li>The bottom {m:x^6} is never 0 for {m:x>0}.</li></ol>
-      <ul class="wrong"><li data-if="1">You used {m:x^2} for the derivative of {m:x^3}. It is {m:3x^2}, so the top is {m:x^3 e^x-3x^2 e^x}.</li><li data-if="0">The function does not exist at {m:x=0}, because the bottom {m:x^3} would be 0. Set the top of the gradient function equal to 0, with {m:x>0}.</li></ul>
+      <ol class="ladder"><li>Use the quotient rule, and take out the common factor {m:e^x} from the numerator.</li><li>The denominator {m:x^6} is never 0 for {m:x>0}.</li></ol>
+      <ul class="wrong"><li data-if="1">You used {m:x^2} for the derivative of {m:x^3}. It is {m:3x^2}, so the numerator is {m:x^3 e^x-3x^2 e^x}.</li><li data-if="0">The function does not exist at {m:x=0}, because the denominator {m:x^3} would be 0. Set the numerator of the gradient function equal to 0, with {m:x>0}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac(x^3 e^x-e^x*3x^2, x^6)=frac(e^x(x-3), x^4)}. This is 0 when {m:x=3}.</p></div>
     </div>
   </div>
@@ -1094,28 +1094,28 @@
       </div>
     </div>
     <div class="q" data-answers="(2-2x-x^2)/(x^2+2)^2;(2-2x-x^2)/(2+x^2)^2;(-x^2-2x+2)/(x^2+2)^2;(-x^2-2x+2)/(2+x^2)^2;(2-x^2-2x)/(x^2+2)^2;(2-x^2-2x)/(2+x^2)^2;(-2x-x^2+2)/(x^2+2)^2;(-2x-x^2+2)/(2+x^2)^2;(-2x+2-x^2)/(x^2+2)^2;(-2x+2-x^2)/(2+x^2)^2;(-x^2+2-2x)/(x^2+2)^2;(-x^2+2-2x)/(2+x^2)^2;(-(x^2+2x-2))/(x^2+2)^2;(-(x^2+2x-2))/(2+x^2)^2" data-mode="exact" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=frac(x+1, x^2+2)}. The curve meets the y-axis at the point P. Find {m:frac(dy, dx)}. Simplify the top. Type it like (3-x)/(x^2+1)^2.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=frac(x+1, x^2+2)}. The curve meets the y-axis at the point P. Find {m:frac(dy, dx)}. Simplify the numerator. Type it like (3-x)/(x^2+1)^2.</p>
       <figure class="qfig-lg">{fig:differentiation-rules-q-fraction}</figure>
-      <ol class="ladder"><li>Use the quotient rule with {m:u=x+1} and {m:v=x^2+2}.</li><li>Expand the top and collect the terms.</li></ol>
-      <ul class="wrong"><li data-if="(x^2+2x-2)/(x^2+2)^2;(x^2+2x-2)/(2+x^2)^2;(2x+x^2-2)/(x^2+2)^2;(2x+x^2-2)/(2+x^2)^2;(x^2-2+2x)/(x^2+2)^2;(x^2-2+2x)/(2+x^2)^2;(2x-2+x^2)/(x^2+2)^2;(2x-2+x^2)/(2+x^2)^2;(-2+2x+x^2)/(x^2+2)^2;(-2+2x+x^2)/(2+x^2)^2;(-2+x^2+2x)/(x^2+2)^2;(-2+x^2+2x)/(2+x^2)^2;(2x(x+1)-(x^2+2))/(x^2+2)^2;(2x(x+1)-(x^2+2))/(2+x^2)^2;(2x(x+1)-x^2-2)/(x^2+2)^2;(2x(x+1)-x^2-2)/(2+x^2)^2">You swapped the two products in the top. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the bottom first.</li><li data-if="(2-2x-x^2)/(x^2+2);(2-2x-x^2)/(2+x^2);(-x^2-2x+2)/(x^2+2);(-x^2-2x+2)/(2+x^2);(2-x^2-2x)/(x^2+2);(2-x^2-2x)/(2+x^2);(-2x-x^2+2)/(x^2+2);(-2x-x^2+2)/(2+x^2);(-2x+2-x^2)/(x^2+2);(-2x+2-x^2)/(2+x^2);(-x^2+2-2x)/(x^2+2);(-x^2+2-2x)/(2+x^2);(-(x^2+2x-2))/(x^2+2);(-(x^2+2x-2))/(2+x^2);(x^2+2-2x(x+1))/(x^2+2);(x^2+2-2x(x+1))/(2+x^2);((x^2+2)-2x(x+1))/(x^2+2);((x^2+2)-2x(x+1))/(2+x^2)">You did not square the bottom. The rule divides by {m:v^2}.</li></ul>
+      <ol class="ladder"><li>Use the quotient rule with {m:u=x+1} and {m:v=x^2+2}.</li><li>Expand the numerator and collect the terms.</li></ol>
+      <ul class="wrong"><li data-if="(x^2+2x-2)/(x^2+2)^2;(x^2+2x-2)/(2+x^2)^2;(2x+x^2-2)/(x^2+2)^2;(2x+x^2-2)/(2+x^2)^2;(x^2-2+2x)/(x^2+2)^2;(x^2-2+2x)/(2+x^2)^2;(2x-2+x^2)/(x^2+2)^2;(2x-2+x^2)/(2+x^2)^2;(-2+2x+x^2)/(x^2+2)^2;(-2+2x+x^2)/(2+x^2)^2;(-2+x^2+2x)/(x^2+2)^2;(-2+x^2+2x)/(2+x^2)^2;(2x(x+1)-(x^2+2))/(x^2+2)^2;(2x(x+1)-(x^2+2))/(2+x^2)^2;(2x(x+1)-x^2-2)/(x^2+2)^2;(2x(x+1)-x^2-2)/(2+x^2)^2">You swapped the two products in the numerator. The rule is {m:v*frac(du, dx)-u*frac(dv, dx)}, with the denominator first.</li><li data-if="(2-2x-x^2)/(x^2+2);(2-2x-x^2)/(2+x^2);(-x^2-2x+2)/(x^2+2);(-x^2-2x+2)/(2+x^2);(2-x^2-2x)/(x^2+2);(2-x^2-2x)/(2+x^2);(-2x-x^2+2)/(x^2+2);(-2x-x^2+2)/(2+x^2);(-2x+2-x^2)/(x^2+2);(-2x+2-x^2)/(2+x^2);(-x^2+2-2x)/(x^2+2);(-x^2+2-2x)/(2+x^2);(-(x^2+2x-2))/(x^2+2);(-(x^2+2x-2))/(2+x^2);(x^2+2-2x(x+1))/(x^2+2);(x^2+2-2x(x+1))/(2+x^2);((x^2+2)-2x(x+1))/(x^2+2);((x^2+2)-2x(x+1))/(2+x^2)">You did not square the denominator. The rule divides by {m:v^2}.</li></ul>
       <div class="solution">
         <p>Let {m:u=x+1} and {m:v=x^2+2}. Then {m:frac(du, dx)=1} and {m:frac(dv, dx)=2x}. So {m:frac(dy, dx)=frac((x^2+2)*1-(x+1)*2x, (x^2+2)^2)=frac(2-2x-x^2, (x^2+2)^2)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:(x^2+2)*1-(x+1)*2x} in the top and {m:(x^2+2)^2} on the bottom</li><li><b>A1</b> for {m:frac(2-2x-x^2, (x^2+2)^2)}</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for {m:(x^2+2)*1-(x+1)*2x} in the numerator and {m:(x^2+2)^2} in the denominator</li><li><b>A1</b> for {m:frac(2-2x-x^2, (x^2+2)^2)}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.732" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] The gradient of the curve C in part (a) is 0 at two points. Find the x-coordinate of the point where {m:x>0}, to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>A fraction is 0 when its top is 0. Write the top as a quadratic equation.</li><li>Use the quadratic formula, or complete the square. Choose the positive solution.</li></ol>
-      <ul class="wrong"><li data-if="1.46">You did not divide by 2 in the quadratic formula. The formula divides the whole top, {m:-b+-sqrt(b^2-4a c)}, by {m:2a}.</li><li data-if="2.73">You solved {m:x^2-2x-2=0}. The top {m:2-2x-x^2=0} gives {m:x^2+2x-2=0}.</li></ul>
+      <ol class="ladder"><li>A fraction is 0 when its numerator is 0. Write the numerator as a quadratic equation.</li><li>Use the quadratic formula, or complete the square. Choose the positive solution.</li></ol>
+      <ul class="wrong"><li data-if="1.46">You did not divide by 2 in the quadratic formula. The formula divides the whole numerator, {m:-b+-sqrt(b^2-4a c)}, by {m:2a}.</li><li data-if="2.73">You solved {m:x^2-2x-2=0}. The numerator {m:2-2x-x^2=0} gives {m:x^2+2x-2=0}.</li></ul>
       <div class="solution">
         <p>The gradient is 0 when {m:2-2x-x^2=0}, which is {m:x^2+2x-2=0}. Then {m:x=frac(-2+-sqrt(12), 2)=-1+-sqrt(3)}. The positive solution is {m:x=-1+sqrt(3)=0.732} to 3 significant figures.</p>
-        <ul class="markscheme"><li><b>M1</b> for setting the top equal to 0: {m:x^2+2x-2=0}</li><li><b>M1</b> for a correct method for solving the quadratic</li><li><b>A1</b> for 0.732</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for setting the numerator equal to 0: {m:x^2+2x-2=0}</li><li><b>M1</b> for a correct method for solving the quadratic</li><li><b>A1</b> for 0.732</li></ul>
       </div>
     </div>
     <div class="q" data-answers="x/2+1/2;1/2+x/2;(x+1)/2;(1+x)/2;1/2(x+1);(1/2)(x+1);0.5(x+1);1/2(1+x);(1/2)(1+x);0.5(1+x);1/2x+1/2;(1/2)x+1/2;0.5x+0.5;0.5x+1/2;x/2+0.5;0.5+0.5x;0.5+x/2;1/2+1/2x;1/2+(1/2)x" data-mode="exact" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] Find the equation of the tangent to the curve C at the point P. Type it like y=3x+2.</p>
       <ol class="ladder"><li>P is where {m:x=0}. Put {m:x=0} into the equation of the curve and into your answer to part (a).</li><li>The tangent has the gradient of the curve at P, and passes through P.</li></ol>
-      <ul class="wrong"><li data-if="-x/2+1/2;1/2-x/2;-0.5x+0.5;0.5-0.5x;(1-x)/2;1/2(1-x);(1/2)(1-x)">You used the gradient {m:-frac(1, 2)}, which comes from swapping the two products in the top. Use the bottom first in the quotient rule.</li><li data-if="x+1/2;1/2+x;x+0.5;0.5+x">You used the gradient 1, which comes from not squaring the bottom. At P the bottom is {m:(0+2)^2=4}, not 2.</li></ul>
+      <ul class="wrong"><li data-if="-x/2+1/2;1/2-x/2;-0.5x+0.5;0.5-0.5x;(1-x)/2;1/2(1-x);(1/2)(1-x)">You used the gradient {m:-frac(1, 2)}, which comes from swapping the two products in the numerator. Use the denominator first in the quotient rule.</li><li data-if="x+1/2;1/2+x;x+0.5;0.5+x">You used the gradient 1, which comes from not squaring the denominator. At P the denominator is {m:(0+2)^2=4}, not 2.</li></ul>
       <div class="solution">
         <p>At P, {m:x=0}, so {m:y=frac(1, 2)}. From part (a), the gradient at P is {m:frac(2, 4)=frac(1, 2)}. The tangent is {m:y-frac(1, 2)=frac(1, 2)x}, which is {m:y=frac(x, 2)+frac(1, 2)}.</p>
         <ul class="markscheme"><li><b>B1</b> for {m:y=frac(1, 2)} and the gradient {m:frac(1, 2)} at P</li><li><b>M1</b> for {m:y-frac(1, 2)=m*(x-0)} with your gradient m</li><li><b>A1</b> for {m:y=frac(x, 2)+frac(1, 2)}</li></ul>
@@ -1202,10 +1202,10 @@
     <ul class="tick traps">
       <li>Differentiating the outside and forgetting to multiply by the derivative of the inside. The derivative of {m:(6x+5)^3} is {m:18(6x+5)^2}, not {m:3(6x+5)^2}.</li>
       <li>Multiplying the derivatives of the two factors in a product. The product rule adds two products.</li>
-      <li>Dividing the derivative of the top by the derivative of the bottom in a quotient. Use the quotient rule.</li>
-      <li>Putting the two products in the top of the quotient rule in the wrong order. The bottom comes first.</li>
-      <li>Forgetting to square the bottom in the quotient rule.</li>
-      <li>Writing {m:frac(d, dx)(ln u)=frac(1, u)}. The derivative of u must be on top: {m:frac(1, u)*frac(du, dx)}.</li>
+      <li>Dividing the derivative of the numerator by the derivative of the denominator in a quotient. Use the quotient rule.</li>
+      <li>Putting the two products in the numerator of the quotient rule in the wrong order. The denominator comes first.</li>
+      <li>Forgetting to square the denominator in the quotient rule.</li>
+      <li>Writing {m:frac(d, dx)(ln u)=frac(1, u)}. The derivative of u must be in the numerator: {m:frac(1, u)*frac(du, dx)}.</li>
       <li>Using the product rule when one factor is only a constant, or forgetting that a power of a bracket needs the chain rule inside the product rule.</li>
       <li>Leaving the inverse rule as {m:frac(dx, dy)}. {m:frac(dy, dx)} is 1 divided by {m:frac(dx, dy)}, and it is written in terms of y.</li>
       <li>Putting numbers into a formula before differentiating it. In a connected-rates question, differentiate first, then put in the values.</li>
@@ -1221,7 +1221,7 @@
     <ul class="checklist" data-checklist="differentiation-rules">
       <li><label><input type="checkbox"> use the chain rule to differentiate a function of a function, with a power, an exponential, a logarithm or a trigonometric function</label></li>
       <li><label><input type="checkbox"> use the product rule when two functions of x are multiplied, and say when it is not needed</label></li>
-      <li><label><input type="checkbox"> use the quotient rule, with the bottom first and the bottom squared, and say when the fraction can be simplified instead</label></li>
+      <li><label><input type="checkbox"> use the quotient rule, with the denominator first and the denominator squared, and say when the fraction can be simplified instead</label></li>
       <li><label><input type="checkbox"> differentiate sec x, cosec x and cot x, and the same functions of kx, in radians</label></li>
       <li><label><input type="checkbox"> use dy/dx = 1/(dx/dy) when x is given in terms of y, and say where the tangent is vertical</label></li>
       <li><label><input type="checkbox"> use the chain rule to link rates of change, and give the units</label></li>

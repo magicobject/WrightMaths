@@ -530,7 +530,7 @@
         <li>Axes: the curve cannot meet the y-axis, because {m:ln x} needs {m:x>0}. It meets the x-axis when {m:ln x=0}, so at {m:(1, 0)}. As x gets close to 0 from above, {m:ln x} falls without limit and {m:x^2} is small, so y falls without limit: the y-axis is a vertical asymptote. For large x, {m:x^2} grows much faster than {m:ln x}, so y gets close to 0 from above.</li>
         <li>Quotient rule with {m:u=ln x} and {m:v=x^2}: {m:frac(dy, dx)=frac(x^2*frac(1, x)-ln x*2x, x^4)=frac(x-2x ln x, x^4)=frac(1-2 ln x, x^3)}.</li>
         <li>This is 0 when {m:ln x=frac(1, 2)}, so {m:x=e^(frac(1, 2))=sqrt(e)}. Then {m:y=frac(frac(1, 2), e)=frac(1, 2e)}.</li>
-        <li>Quotient rule again with {m:u=1-2 ln x} and {m:v=x^3}. The top is {m:x^3*(-frac(2, x))-(1-2 ln x)*3x^2=x^2(6 ln x-5)}. So {m:frac(d^2y, dx^2)=frac(x^2(6 ln x-5), x^6)=frac(6 ln x-5, x^4)}. At {m:x=sqrt(e)} this is {m:frac(3-5, e^2)=-frac(2, e^2)}, which is negative. So the point is a maximum.</li>
+        <li>Quotient rule again with {m:u=1-2 ln x} and {m:v=x^3}. The numerator is {m:x^3*(-frac(2, x))-(1-2 ln x)*3x^2=x^2(6 ln x-5)}. So {m:frac(d^2y, dx^2)=frac(x^2(6 ln x-5), x^6)=frac(6 ln x-5, x^4)}. At {m:x=sqrt(e)} this is {m:frac(3-5, e^2)=-frac(2, e^2)}, which is negative. So the point is a maximum.</li>
         <li>{m:frac(d^2y, dx^2)=0} when {m:ln x=frac(5, 6)}, so {m:x=e^(frac(5, 6))}, which is about 2.30. The numerator {m:6 ln x-5} increases with x, so it changes from negative to positive. There is a point of inflection there, at about {m:(2.30, 0.16)}.</li>
       </ol>
       <!-- The figure above is this sketch. -->
@@ -832,7 +832,7 @@
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">Find the positive x-coordinate of the point of inflection of {m:y=ln(x^2+4)}. Type only the number.</p>
-      <ol class="ladder"><li>Use the chain rule for the first derivative, then the quotient rule for the second.</li><li>The bottom of the second derivative is a square that is never 0. Solve the top equal to 0.</li></ol>
+      <ol class="ladder"><li>Use the chain rule for the first derivative, then the quotient rule for the second.</li><li>The denominator of the second derivative is a square that is never 0. Solve the numerator equal to 0.</li></ol>
       <ul class="wrong"><li data-if="0">That is where the first derivative is 0. A point of inflection needs the second derivative to be 0.</li><li data-if="4">You solved {m:x^2=4} and stopped. The values of x are the square roots of 4.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac(2x, x^2+4)}. By the quotient rule, {m:frac(d^2y, dx^2)=frac(2(x^2+4)-2x*2x, (x^2+4)^2)=frac(8-2x^2, (x^2+4)^2)}. This is 0 when {m:x^2=4}, so {m:x=+-2}. The positive value is 2, and the sign changes there.</p></div>
     </div>
@@ -901,7 +901,7 @@
     </div>
     <div class="q" data-answers="sqrt(e);e^(1/2);e^(0.5)" data-mode="value" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] The curve D has equation {m:y=frac(ln x, x^2)}, for {m:x>0}. Find the exact x-coordinate of the stationary point of D. Type it like sqrt(3).</p>
-      <ol class="ladder"><li>Use the quotient rule, and simplify the top by taking out a common factor.</li><li>Set the derivative equal to 0. Solve for {m:ln x} first.</li></ol>
+      <ol class="ladder"><li>Use the quotient rule, and simplify the numerator by taking out a common factor.</li><li>Set the derivative equal to 0. Solve for {m:ln x} first.</li></ol>
       <ul class="wrong"><li data-if="e">You solved {m:ln x=frac(1, 2)} as {m:x=e}. Raise e to the power {m:frac(1, 2)} instead.</li><li data-if="1/2;0.5">That is the value of {m:ln x}, not of x. Find x by raising e to that power.</li></ul>
       <div class="solution">
         <p>Let {m:u=ln x} and {m:v=x^2}. Then {m:frac(dy, dx)=frac(x^2*frac(1, x)-ln x*2x, x^4)=frac(1-2 ln x, x^3)}. This is 0 when {m:1-2 ln x=0}, so {m:ln x=frac(1, 2)} and {m:x=e^(frac(1, 2))=sqrt(e)}.</p>
@@ -919,7 +919,7 @@
     </div>
     <div class="q" data-answers="e^(5/6)" data-mode="value" data-marks="4">
       <p class="qtext"><b>(c)</b> [4 marks] The curve D has one point of inflection. Find the exact x-coordinate of this point. Type it like e^(2/3).</p>
-      <ol class="ladder"><li>Set the second derivative equal to 0. The bottom, {m:x^4}, is never 0 for {m:x>0}.</li><li>Solve for {m:ln x}, then write x as a power of e. Check that the sign of the second derivative changes.</li></ol>
+      <ol class="ladder"><li>Set the second derivative equal to 0. The denominator, {m:x^4}, is never 0 for {m:x>0}.</li><li>Solve for {m:ln x}, then write x as a power of e. Check that the sign of the second derivative changes.</li></ol>
       <ul class="wrong"><li data-if="5/6;0.833">That is the value of {m:ln x}, not of x. Find x by raising e to that power.</li><li data-if="e^(6/5);e^(1.2)">You turned the fraction upside down. {m:6 ln x-5=0} gives {m:ln x=frac(5, 6)}.</li></ul>
       <div class="solution">
         <p>The second derivative is 0 when {m:6 ln x-5=0}, because {m:x^4} is positive. So {m:ln x=frac(5, 6)} and {m:x=e^(frac(5, 6))}. The numerator {m:6 ln x-5} increases with x and is 0 at this value, so it changes from negative to positive: the sign of the second derivative changes.</p>

@@ -17,7 +17,7 @@
     {prereqs}
     {words}
     <div class="key"><p>This page builds on two earlier pages. <a href="integration-standard.html">Integrating standard functions</a>: the integrals of {m:e^(k x)}, {m:frac(1, x)}, sine and cosine, and the reverse chain rule by inspection. <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>: differentiating a function of a function. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Reminders.</b> A formula marked <b>[Learn]</b> is one to remember: your specification lists it as something you must know without the formula sheet. A formula marked <b>[Given]</b> is in the AQA and OCR formula booklets, so you must know how to use it. Check your own board&rsquo;s booklet to see what it gives you. A formula marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from one you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. A definite integral has no + c. Where a bracket is positive, you may leave the bars out of a logarithm and type ln(x+1). Put brackets round the bottom of a fraction and round the argument of a logarithm or a root when it has more than one symbol. Some boards give you the substitution in the question, and some leave you to choose it. The lessons teach both.</p></div>
+    <div class="key"><p><b>Reminders.</b> A formula marked <b>[Learn]</b> is one to remember: your specification lists it as something you must know without the formula sheet. A formula marked <b>[Given]</b> is in the AQA and OCR formula booklets, so you must know how to use it. Check your own board&rsquo;s booklet to see what it gives you. A formula marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from one you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. A definite integral has no + c. Where a bracket is positive, you may leave the bars out of a logarithm and type ln(x+1). Put brackets round the {term:denominator|denominator} of a fraction and round the argument of a logarithm or a root when it has more than one symbol. Some boards give you the substitution in the question, and some leave you to choose it. The lessons teach both.</p></div>
   </div>
 </section>
 
@@ -50,8 +50,8 @@
     </div>
     <div class="q" data-answers="ln(x^2+4)+c;ln|x^2+4|+c" data-mode="exact">
       <p class="qtext">Find {m:int() frac(2x, x^2+4) dx}. Include + c. Type it like 3ln(x^2+1)+c.</p>
-      <ol class="ladder"><li>The top is the derivative of the bottom. See <a href="integration-standard.html">Integrating standard functions</a>.</li><li>The bottom {m:x^2+4} is always positive, so no modulus is needed.</li></ol>
-      <ul class="wrong"><li data-if="(1/2)ln(x^2+4)+c;(1/2)ln|x^2+4|+c;1/2ln(x^2+4)+c;1/2ln|x^2+4|+c;ln(x^2+4)/2+c;ln|x^2+4|/2+c">You divided by 2. The top {m:2x} is already exactly the derivative of the bottom, so nothing is divided.</li><li data-if="2ln(x^2+4)+c;2ln|x^2+4|+c;ln(x^2+4)*2+c;ln|x^2+4|*2+c">You multiplied by 2. The top is the derivative of the bottom, so no multiplier is needed.</li><li data-if="ln(x^2+4);ln|x^2+4|">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <ol class="ladder"><li>The numerator is the derivative of the denominator. See <a href="integration-standard.html">Integrating standard functions</a>.</li><li>The denominator {m:x^2+4} is always positive, so no modulus is needed.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)ln(x^2+4)+c;(1/2)ln|x^2+4|+c;1/2ln(x^2+4)+c;1/2ln|x^2+4|+c;ln(x^2+4)/2+c;ln|x^2+4|/2+c">You divided by 2. The numerator {m:2x} is already exactly the derivative of the denominator, so nothing is divided.</li><li data-if="2ln(x^2+4)+c;2ln|x^2+4|+c;ln(x^2+4)*2+c;ln|x^2+4|*2+c">You multiplied by 2. The numerator is the derivative of the denominator, so no multiplier is needed.</li><li data-if="ln(x^2+4);ln|x^2+4|">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
       <div class="solution"><p>{m:int() frac(2x, x^2+4) dx=ln(x^2+4)+c}, because {m:2x} is the derivative of {m:x^2+4}.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
@@ -187,7 +187,7 @@
     <div class="key">
       <p><b>Key idea:</b> the method of substitution. <b>[Rebuild]</b></p>
       <ul class="tick">
-        <li>Choose u. It is usually the inside of a bracket, a root or a power, or the bottom of a fraction.</li>
+        <li>Choose u. It is usually the inside of a bracket, a root or a power, or the denominator of a fraction.</li>
         <li>Differentiate: find {m:frac(du, dx)}, then write {m:du} in terms of {m:dx}. For {m:u=g(x)}, {m:du=g'(x) dx}.</li>
         <li>Replace every x and the dx. {m:int() f(g(x)) g'(x) dx=int() f(u) du}. No x may be left. If one is left, see lesson 3.</li>
         <li>Integrate with respect to u. Then replace u with its expression in x. Add + c.</li>
@@ -271,11 +271,11 @@
       <p class="qtext">Which substitution makes {m:int() frac(x^2, x^3+1) dx} simplest?</p>
       <ul class="options">
         <li data-correct>u = x^3 + 1</li>
-        <li data-why="Then du = 2x dx. The x^2 on top cannot be turned into du, and the bottom x^3 + 1 cannot be written in u.">u = x^2</li>
+        <li data-why="Then du = 2x dx. The x^2 in the numerator cannot be turned into du, and the denominator x^3 + 1 cannot be written in u.">u = x^2</li>
         <li data-why="Then du = dx, so nothing in the integral changes. The substitution does not simplify anything.">u = x</li>
       </ul>
-      <ol class="ladder"><li>Look at the bottom of the fraction. Differentiate it.</li><li>Its derivative should match the top, up to a number.</li></ol>
-      <div class="solution"><p>With {m:u=x^3+1}, {m:du=3x^2 dx}. The top {m:x^2 dx} becomes {m:frac(1, 3) du}, and the integral is {m:frac(1, 3) int() frac(1, u) du}.</p></div>
+      <ol class="ladder"><li>Look at the denominator of the fraction. Differentiate it.</li><li>Its derivative should match the numerator, up to a number.</li></ol>
+      <div class="solution"><p>With {m:u=x^3+1}, {m:du=3x^2 dx}. The numerator {m:x^2 dx} becomes {m:frac(1, 3) du}, and the integral is {m:frac(1, 3) int() frac(1, u) du}.</p></div>
     </div>
   </div>
 </section>
@@ -354,7 +354,7 @@
     <div class="q" data-answers="(4/3)(x+4)^(3/2)-16(x+4)^(1/2)+c;(4/3)(x+4)^1.5-16(x+4)^0.5+c" data-mode="exact">
       <p class="qtext">Find {m:int() frac(2x, sqrt(x+4)) dx}, with {m:u=x+4}. Include + c. Type it like 4(x+1)^(1/2)+c.</p>
       <ol class="ladder"><li>Write the integrand as {m:frac(2(u-4), u^(1/2))=2u^(1/2)-8u^(-1/2)}.</li><li>Add 1 to each power, and divide by the new power.</li></ol>
-      <ul class="wrong"><li data-if="(2/3)(x+4)^(3/2)-8(x+4)^(1/2)+c">You left out the factor 2 from the top. The top is {m:2x}, which is {m:2(u-4)}.</li><li data-if="(4/3)(x+4)^(3/2)+16(x+4)^(1/2)+c">You lost a minus sign. The term {m:-8u^(-1/2)} integrates to {m:-16u^(1/2)}.</li><li data-if="(4/3)(x+4)^(3/2)-16(x+4)^(1/2);(4/3)(x+4)^1.5-16(x+4)^0.5">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <ul class="wrong"><li data-if="(2/3)(x+4)^(3/2)-8(x+4)^(1/2)+c">You left out the factor 2 from the numerator. The numerator is {m:2x}, which is {m:2(u-4)}.</li><li data-if="(4/3)(x+4)^(3/2)+16(x+4)^(1/2)+c">You lost a minus sign. The term {m:-8u^(-1/2)} integrates to {m:-16u^(1/2)}.</li><li data-if="(4/3)(x+4)^(3/2)-16(x+4)^(1/2);(4/3)(x+4)^1.5-16(x+4)^0.5">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
       <div class="solution"><p>{m:x=u-4}, so {m:frac(2x, sqrt(x+4))=frac(2(u-4), u^(1/2))=2u^(1/2)-8u^(-1/2)}. The integral is {m:frac(4, 3) u^(3/2)-16u^(1/2)+c}. Change back by replacing u with {m:x+4}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -400,7 +400,7 @@
       <p>Find the exact value of {m:int(0, 3) frac(x, sqrt(x+1)) dx}. This is the shaded area in the picture.</p>
       <ol class="steps">
         <li>Let {m:u=x+1}. Then {m:du=dx}, and {m:x=u-1}. New limits: when {m:x=0}, {m:u=1}. When {m:x=3}, {m:u=4}.</li>
-        <li>Replace: {m:int(1, 4) frac(u-1, u^(1/2)) du}. Split the top: {m:frac(u-1, u^(1/2))=u^(1/2)-u^(-1/2)}.</li>
+        <li>Replace: {m:int(1, 4) frac(u-1, u^(1/2)) du}. Split the numerator: {m:frac(u-1, u^(1/2))=u^(1/2)-u^(-1/2)}.</li>
         <li>An integral is {m:G(u)=frac(2, 3) u^(3/2)-2u^(1/2)}. {m:G(4)=frac(16, 3)-4=frac(4, 3)} and {m:G(1)=frac(2, 3)-2=-frac(4, 3)}.</li>
         <li>So the area is {m:G(4)-G(1)=frac(4, 3)+frac(4, 3)=frac(8, 3)}.</li>
       </ol>
@@ -476,9 +476,9 @@
     <div class="key">
       <p><b>Key idea:</b> choosing u. <b>[Rebuild]</b></p>
       <ul class="tick">
-        <li>Try u as the bracket in {m:(g(x))^n}, the expression under a root, the power of e in {m:e^(g(x))}, or the bottom of a fraction.</li>
+        <li>Try u as the bracket in {m:(g(x))^n}, the expression under a root, the power of e in {m:e^(g(x))}, or the denominator of a fraction.</li>
         <li>Try u as {m:cos(x)} when {m:sin(x)} is a factor, and {m:sin(x)} when {m:cos(x)} is a factor. Mind that the derivative of {m:cos(x)} is {m:-sin(x)}.</li>
-        <li>A fraction {m:frac(e^x, e^x+2)} has the bottom {m:u=e^x+2}, because {m:du=e^x dx} is on the top.</li>
+        <li>A fraction {m:frac(e^x, e^x+2)} has the denominator {m:u=e^x+2}, because {m:du=e^x dx} is in the numerator.</li>
         <li>A root such as {m:sqrt(x)} may be chosen as part of u, as in {m:u=1+sqrt(x)}. Then {m:x=(u-1)^2}, and {m:dx=2(u-1) du}.</li>
         <li>Some integrals do not yield to a substitution. {m:int() x e^x dx} is one: no choice of u removes both the x and the {m:e^x}. A different method, integration by parts, is for those.</li>
       </ul>
@@ -487,8 +487,8 @@
       <h3>Worked example: a fraction with e</h3>
       <p>Find {m:int() frac(e^x, e^x+2) dx}.</p>
       <ol class="steps">
-        <li>The bottom is {m:u=e^x+2}. Then {m:frac(du, dx)=e^x}, so {m:du=e^x dx}, and the top {m:e^x dx} is exactly {m:du}.</li>
-        <li>Replace: {m:int() frac(1, u) du=ln(u)+c}. The bottom is always positive, so no modulus is needed.</li>
+        <li>The denominator is {m:u=e^x+2}. Then {m:frac(du, dx)=e^x}, so {m:du=e^x dx}, and the numerator {m:e^x dx} is exactly {m:du}.</li>
+        <li>Replace: {m:int() frac(1, u) du=ln(u)+c}. The denominator is always positive, so no modulus is needed.</li>
         <li>Change back: {m:ln(e^x+2)+c}.</li>
       </ol>
       <!-- No figure: this is a one-line integration. -->
@@ -530,8 +530,8 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: choosing the substitution</h2>
     <div class="q" data-answers="(1/2)ln(e^(2x)+1)+c;(1/2)ln|e^(2x)+1|+c;ln(e^(2x)+1)/2+c;ln|e^(2x)+1|/2+c;1/2ln(e^(2x)+1)+c;1/2ln|e^(2x)+1|+c;0.5ln(e^(2x)+1)+c;0.5ln|e^(2x)+1|+c" data-mode="exact">
-      <p class="qtext">Find {m:int() frac(e^(2x), e^(2x)+1) dx}. The bottom is positive, so leave out the bars. Include + c. Type it like 3ln(e^x+4)+c.</p>
-      <ol class="ladder"><li>Let {m:u=e^(2x)+1}. Then {m:du=2e^(2x) dx}.</li><li>The top is {m:e^(2x) dx}, which is {m:frac(1, 2) du}.</li></ol>
+      <p class="qtext">Find {m:int() frac(e^(2x), e^(2x)+1) dx}. The denominator is positive, so leave out the bars. Include + c. Type it like 3ln(e^x+4)+c.</p>
+      <ol class="ladder"><li>Let {m:u=e^(2x)+1}. Then {m:du=2e^(2x) dx}.</li><li>The numerator is {m:e^(2x) dx}, which is {m:frac(1, 2) du}.</li></ol>
       <ul class="wrong"><li data-if="ln(e^(2x)+1)+c;ln|e^(2x)+1|+c">You left out the factor {m:frac(1, 2)}. From {m:du=2e^(2x) dx} you get {m:e^(2x) dx=frac(1, 2) du}.</li><li data-if="(1/2)ln(e^(2x)+1);(1/2)ln|e^(2x)+1|;ln(e^(2x)+1)/2;ln|e^(2x)+1|/2;1/2ln(e^(2x)+1);1/2ln|e^(2x)+1|;0.5ln(e^(2x)+1);0.5ln|e^(2x)+1|">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
       <div class="solution"><p>{m:u=e^(2x)+1} gives {m:e^(2x) dx=frac(1, 2) du}. So {m:frac(1, 2) int() frac(1, u) du=frac(1, 2) ln(u)+c=frac(1, 2) ln(e^(2x)+1)+c}.</p></div>
     </div>
@@ -552,7 +552,7 @@
       <ul class="options">
         <li data-correct>the integral of x e^x</li>
         <li data-why="The power of e is x^2. With u = x^2, du = 2x dx, and the x in front is used up by du. A substitution works.">the integral of x e^(x^2)</li>
-        <li data-why="With u = e^x + 1, du = e^x dx, and the top is exactly du. A substitution works.">the integral of e^x / (e^x + 1)</li>
+        <li data-why="With u = e^x + 1, du = e^x dx, and the numerator is exactly du. A substitution works.">the integral of e^x / (e^x + 1)</li>
       </ul>
       <ol class="ladder"><li>For each one, choose u and differentiate it. Does the whole integrand turn into u and du?</li><li>In one, no choice of u removes both a factor x and a factor e^x.</li></ol>
       <div class="solution"><p>For {m:x e^x}, {m:u=e^x} gives {m:du=e^x dx}, but an x is left over, and {m:x=ln(u)} does not make the integral simpler. Integration by parts is the method for this one.</p></div>
@@ -603,7 +603,7 @@
       <p class="qtext">Which integral has the answer {m:ln(x^2+5)+c}?</p>
       <ul class="options">
         <li data-correct>the integral of 2x/(x^2 + 5)</li>
-        <li data-why="The derivative of ln(x^2 + 5) is 2x/(x^2 + 5). Without the 2x on top, the integral is not a logarithm.">the integral of 1/(x^2 + 5)</li>
+        <li data-why="The derivative of ln(x^2 + 5) is 2x/(x^2 + 5). Without the 2x in the numerator, the integral is not a logarithm.">the integral of 1/(x^2 + 5)</li>
         <li data-why="The derivative of ln(x^2 + 5) is 2x/(x^2 + 5), not x/(x^2 + 5). That integral gives half the logarithm.">the integral of x/(x^2 + 5)</li>
       </ul>
       <ol class="ladder"><li>Differentiate {m:ln(x^2+5)}.</li><li>The chain rule gives {m:frac(1, x^2+5)} times the derivative of {m:x^2+5}.</li></ol>
@@ -665,9 +665,9 @@
       <div class="solution"><p>{m:u=x^3+1}: {m:x=0} gives {m:u=1}, and {m:x=1} gives {m:u=2}. So {m:frac(1, 3) int(1, 2) frac(1, u) du=frac(1, 3)(ln 2-ln 1)=frac(1, 3) ln 2}.</p></div>
     </div>
     <div class="q" data-answers="2ln(1+sin(x))+c;2ln(sin(x)+1)+c;ln(1+sin(x))*2+c" data-mode="exact">
-      <p class="qtext">Find {m:int() frac(2cos(x), 1+sin(x)) dx}, for {m:-frac(pi, 2)<x<frac(pi, 2)}. The bottom is positive, so leave out the bars. Include + c. Type it like 5ln(2+cos(x))+c.</p>
-      <ol class="ladder"><li>Let {m:u=1+sin(x)}. Then {m:du=cos(x) dx}.</li><li>The top has a factor 2.</li></ol>
-      <ul class="wrong"><li data-if="ln(1+sin(x))+c;ln(sin(x)+1)+c">You left out the factor 2 on the top. The integral is {m:2 int() frac(1, u) du}.</li><li data-if="2ln(1+sin(x));2ln(sin(x)+1);ln(1+sin(x))*2">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <p class="qtext">Find {m:int() frac(2cos(x), 1+sin(x)) dx}, for {m:-frac(pi, 2)<x<frac(pi, 2)}. The denominator is positive, so leave out the bars. Include + c. Type it like 5ln(2+cos(x))+c.</p>
+      <ol class="ladder"><li>Let {m:u=1+sin(x)}. Then {m:du=cos(x) dx}.</li><li>The numerator has a factor 2.</li></ol>
+      <ul class="wrong"><li data-if="ln(1+sin(x))+c;ln(sin(x)+1)+c">You left out the factor 2 in the numerator. The integral is {m:2 int() frac(1, u) du}.</li><li data-if="2ln(1+sin(x));2ln(sin(x)+1);ln(1+sin(x))*2">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
       <div class="solution"><p>{m:u=1+sin(x)} gives {m:cos(x) dx=du}. So {m:2 int() frac(1, u) du=2 ln(u)+c=2 ln(1+sin(x))+c}.</p></div>
     </div>
     <div class="q" data-answers="428/15" data-mode="value">
@@ -700,7 +700,7 @@
     <div class="q" data-answers="ln13;ln(13);ln 13" data-mode="value" data-marks="4">
       <p class="qtext"><b>(a)</b> [4 marks] The diagram shows the curve D with equation {m:y=frac(6x, 3x^2+1)}, for {m:x>=0}. The shaded region R is bounded by D, the x-axis and the line {m:x=2}. Use the substitution {m:u=3x^2+1} to find the exact area of R. Give your answer as a single logarithm. Type it like ln 5.</p>
       <figure class="qfig-lg">{fig:integration-substitution-q-region-b}</figure>
-      <ol class="ladder"><li>Then {m:du=6x dx}. Find the u-limits.</li><li>The top {m:6x dx} is exactly {m:du}.</li></ol>
+      <ol class="ladder"><li>Then {m:du=6x dx}. Find the u-limits.</li><li>The numerator {m:6x dx} is exactly {m:du}.</li></ol>
       <ul class="wrong"><li data-if="ln12;ln(12);ln 12">You subtracted the numbers inside the logarithms. The quotient law says {m:ln a-ln b=ln(frac(a, b))}: divide, do not subtract.</li></ul>
       <div class="solution"><p>{m:u=3x^2+1} gives {m:du=6x dx}. The limits are {m:u=1} and {m:u=13}. The area is {m:int(1, 13) frac(1, u) du=ln 13-ln 1=ln 13}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:du=6x dx}</li><li><b>M1</b> for the new limits 1 and 13</li><li><b>M1</b> for {m:ln 13-ln 1}</li><li><b>A1</b> for {m:ln 13}</li></ul></div>
@@ -714,7 +714,7 @@
     </div>
     <div class="q" data-answers="(u+2)/sqrt(u);(u+2)/u^(1/2);u^(1/2)+2u^(-1/2);(u+2)u^(-1/2);(2+u)/sqrt(u);(2+u)/u^(1/2);2u^(-1/2)+u^(1/2)" data-mode="exact" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Use the substitution {m:u=x-2} to write {m:frac(x, sqrt(x-2))} in terms of u. Type it as one expression in u, like (u+5)/sqrt(u).</p>
-      <ol class="ladder"><li>From {m:u=x-2} write x in terms of u.</li><li>Replace both the x on top and the x under the root.</li></ol>
+      <ol class="ladder"><li>From {m:u=x-2} write x in terms of u.</li><li>Replace both the x in the numerator and the x under the root.</li></ol>
       <ul class="wrong"><li data-if="(u-2)/sqrt(u);(u-2)/u^(1/2);u^(1/2)-2u^(-1/2);(u-2)u^(-1/2)">You took {m:x=u-2}. From {m:u=x-2} you get {m:x=u+2}.</li></ul>
       <div class="solution"><p>{m:x=u+2} and {m:sqrt(x-2)=sqrt(u)}, so {m:frac(x, sqrt(x-2))=frac(u+2, sqrt(u))=u^(1/2)+2u^(-1/2)}.</p>
         <ul class="markscheme"><li><b>B1</b> for {m:x=u+2}</li><li><b>B1</b> for {m:frac(u+2, sqrt(u))}</li></ul></div>

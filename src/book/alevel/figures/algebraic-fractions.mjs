@@ -8,7 +8,7 @@
 // A picture of this topic has three kinds of marking:
 //   point   a filled dot with its coordinates beside it;
 //   hole    an open circle: a point the curve would pass through if the fraction were defined there;
-//   vline   a vertical dashed line, drawn at x = (a value that makes the bottom of the fraction 0), with its equation.
+//   vline   a vertical dashed line, drawn at x = (a value that makes the denominator of the fraction 0), with its equation.
 //
 // test/alevel-algebraic-fractions.spec.ts reads GEOM, CURVES and ITEMS to check each curve, each marked point and each guide
 // line against the page's own numbers, and checks that every label is nearest its own item.
@@ -179,7 +179,7 @@ const three = (x) => (12 * x - 6) / ((x + 4) * (x + 1) * (x - 2));
 const repeated = (x) => (9 * x + 9) / ((x - 1) * (x + 2) ** 2);
 
 export const FIGURES = {
-  // ---- 1. a fraction that simplifies to a line, with a gap where the bottom is 0 ----
+  // ---- 1. a fraction that simplifies to a line, with a gap where the denominator is 0 ----
   'algebraic-fractions-hole': () => {
     const id = 'algebraic-fractions-hole';
     const p = sketch(id, { xmin: -5, xmax: 5, ymin: -4, ymax: 8, rows: 2, height: 560 });
@@ -190,7 +190,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graph of y = (x squared minus 4) over (x minus 2): a straight line with one point missing',
-      desc: 'A straight line that slopes up to the right, the line y = x + 2. It has an open circle at the point (2, 4). The open circle means the point is not on the graph: when x = 2 the bottom of the fraction is 0, so the fraction has no value there. At every other value of x the graph is the line y = x + 2.',
+      desc: 'A straight line that slopes up to the right, the line y = x + 2. It has an open circle at the point (2, 4). The open circle means the point is not on the graph: when x = 2 the denominator of the fraction is 0, so the fraction has no value there. At every other value of x the graph is the line y = x + 2.',
     });
   },
 
@@ -220,7 +220,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graph of y = (5x + 1) over (x minus 1)(x + 2), with its two vertical asymptotes',
-      desc: 'A curve in three separate pieces. Two dashed vertical lines, the asymptotes x = -2 and x = 1, divide the picture into three parts. Each piece of the curve runs up or down beside an asymptote and never touches it. The asymptotes are at the two values of x that make the bottom of the fraction 0.',
+      desc: 'A curve in three separate pieces. Two dashed vertical lines, the asymptotes x = -2 and x = 1, divide the picture into three parts. Each piece of the curve runs up or down beside an asymptote and never touches it. The asymptotes are at the two values of x that make the denominator of the fraction 0.',
     });
   },
 
@@ -237,7 +237,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The graph of y = (12x - 6) over (x + 4)(x + 1)(x minus 2), with its three vertical asymptotes',
-      desc: 'A curve in four separate pieces. Three dashed vertical lines, the asymptotes x = -4, x = -1 and x = 2, divide the picture into four parts. The curve runs up or down beside each asymptote and never touches it. The asymptotes are at the three values of x that make the bottom of the fraction 0.',
+      desc: 'A curve in four separate pieces. Three dashed vertical lines, the asymptotes x = -4, x = -1 and x = 2, divide the picture into four parts. The curve runs up or down beside each asymptote and never touches it. The asymptotes are at the three values of x that make the denominator of the fraction 0.',
     });
   },
 

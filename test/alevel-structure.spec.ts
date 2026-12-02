@@ -166,7 +166,7 @@ test('the rationalising exam question is 14 over 3 minus root 2, its key is 6 + 
   const slips = [...q![2].matchAll(/<li data-if="([^"]*)">([\s\S]*?)<\/li>/g)].map((m) => ({ forms: m[1].replace(/&radic;/g, 'sqrt').split(';'), msg: m[2] }));
   expect(slips.length).toBe(6);
   const kinds: { name: RegExp; equal: boolean; want?: number }[] = [
-    { name: /^That is the right number, but divide the top and the bottom by 7/, equal: true },
+    { name: /^That is the right number, but divide the numerator and the denominator by 7/, equal: true },
     { name: /conjugate has the opposite sign/, equal: false, want: 14 / (3 + Math.SQRT2) },
     { name: /but the question asks for the form[\s\S]*Expand the bracket/, equal: true },
     { name: /^That is the right number\. Divide 14 by 7 first/, equal: true },

@@ -54,7 +54,7 @@
     </div>
     <div class="q" data-answers="sqrt(6)/4;sqrt6/4;&radic;6/4;(1/4)sqrt(6);(1/4)sqrt6" data-mode="exact">
       <p class="qtext">Find the exact value of {m:frac(sqrt(2), 2)*frac(sqrt(3), 2)}. Type it like 3sqrt(5)/7.</p>
-      <ol class="ladder"><li>Multiply the tops, then multiply the bottoms.</li><li>For roots, {m:sqrt(a)*sqrt(b)=sqrt(a*b)} when a and b are not negative.</li></ol>
+      <ol class="ladder"><li>Multiply the numerators, then multiply the denominators.</li><li>For roots, {m:sqrt(a)*sqrt(b)=sqrt(a*b)} when a and b are not negative.</li></ol>
       <ul class="wrong"><li data-if="sqrt(5)/4;sqrt5/4;&radic;5/4">You added the numbers under the roots. Multiply them: {m:sqrt(2)*sqrt(3)=sqrt(6)}.</li></ul>
       <div class="solution"><p>{m:frac(sqrt(2), 2)*frac(sqrt(3), 2)=frac(sqrt(2)*sqrt(3), 4)=frac(sqrt(6), 4)}.</p></div>
     </div>
@@ -76,7 +76,7 @@
         <li>{m:tan(A+B)=frac(tan A+tan B, 1-tan A tan B)}</li>
         <li>{m:tan(A-B)=frac(tan A-tan B, 1+tan A tan B)}</li>
         <li>The four sine and cosine formulae are true for all angles A and B. The two tangent formulae are true when {m:tan A}, {m:tan B} and the tangent of the combined angle all exist. That means none of A, B, {m:A+B} (or {m:A-B}) is {m:90deg+180deg*n}, where n is a whole number.</li>
-        <li>In the sine formulae the sign in the middle matches the sign in the bracket. In the cosine formulae it is the opposite sign. In the tangent formulae the top matches the bracket and the bottom is the opposite.</li>
+        <li>In the sine formulae the sign in the middle matches the sign in the bracket. In the cosine formulae it is the opposite sign. In the tangent formulae the numerator matches the bracket and the denominator is the opposite.</li>
         <li>A formula for a sum needs two angles whose sine, cosine and tangent you know. To find an exact value, write the angle as a sum or difference of two angles whose exact values you know, such as {m:75deg=45deg+30deg} and {m:15deg=45deg-30deg}. Use the formulae also to find {m:sin(A+B)} when you are given values for A and B.</li>
       </ul>
     </div>
@@ -92,11 +92,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: an exact tangent</h3>
-      <p>Find the exact value of {m:tan(15deg)}. Write it without a root on the bottom of a fraction.</p>
+      <p>Find the exact value of {m:tan(15deg)}. Write it without a root in the {term:denominator|denominator} of a fraction.</p>
       <ol class="steps">
         <li>Write {m:15deg=45deg-30deg}, with {m:tan(45deg)=1} and {m:tan(30deg)=frac(1, sqrt(3))}. Then {m:tan(15deg)=frac(1-frac(1, sqrt(3)), 1+frac(1, sqrt(3)))}.</li>
-        <li>Multiply the top and the bottom by {m:sqrt(3)}: {m:tan(15deg)=frac(sqrt(3)-1, sqrt(3)+1)}.</li>
-        <li>Multiply the top and the bottom by {m:sqrt(3)-1}: {m:frac((sqrt(3)-1)^2, 3-1)=frac(4-2 sqrt(3), 2)=2-sqrt(3)}. Check: this is 0.268 to 3 decimal places, and {m:tan(15deg)=0.268}.</li>
+        <li>Multiply the numerator and the denominator by {m:sqrt(3)}: {m:tan(15deg)=frac(sqrt(3)-1, sqrt(3)+1)}.</li>
+        <li>Multiply the numerator and the denominator by {m:sqrt(3)-1}: {m:frac((sqrt(3)-1)^2, 3-1)=frac(4-2 sqrt(3), 2)=2-sqrt(3)}. Check: this is 0.268 to 3 decimal places, and {m:tan(15deg)=0.268}.</li>
       </ol>
       <!-- No figure: this is an exact-value calculation with no natural diagram. -->
     </div>
@@ -140,8 +140,8 @@
     </div>
     <div class="q" data-answers="2+sqrt(3);2+sqrt3;2+&radic;3;sqrt(3)+2;sqrt3+2;&radic;3+2" data-mode="exact">
       <p class="qtext">Find the exact value of {m:tan(75deg)}. Type it like 5+sqrt(2).</p>
-      <ol class="ladder"><li>Write {m:75deg=45deg+30deg} and use the formula for {m:tan(A+B)}.</li><li>Take care with the sign on the bottom of the fraction. Then remove the root from the bottom.</li></ol>
-      <ul class="wrong"><li data-if="1">The bottom of the formula for {m:tan(A+B)} is {m:1-tan A tan B}, with a minus. You used a plus, so the top and the bottom were equal.</li><li data-if="3.73;3.732;3.7321">That is the decimal value. The question asks for an exact answer, with the root left in.</li></ul>
+      <ol class="ladder"><li>Write {m:75deg=45deg+30deg} and use the formula for {m:tan(A+B)}.</li><li>Take care with the sign in the denominator of the fraction. Then remove the root from the denominator.</li></ol>
+      <ul class="wrong"><li data-if="1">The denominator of the formula for {m:tan(A+B)} is {m:1-tan A tan B}, with a minus. You used a plus, so the numerator and the denominator were equal.</li><li data-if="3.73;3.732;3.7321">That is the decimal value. The question asks for an exact answer, with the root left in.</li></ul>
       <div class="solution"><p>{m:tan(75deg)=frac(1+frac(1, sqrt(3)), 1-frac(1, sqrt(3)))=frac(sqrt(3)+1, sqrt(3)-1)=frac((sqrt(3)+1)^2, 3-1)=frac(4+2 sqrt(3), 2)=2+sqrt(3)}.</p></div>
     </div>
     <div class="q" data-answers="-33/65" data-mode="value">
@@ -152,8 +152,8 @@
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">The acute angles A and B satisfy {m:tan A=frac(1, 2)} and {m:tan B=frac(1, 3)}. Find {m:tan(A+B)}. Type only the number.</p>
-      <ol class="ladder"><li>Use the formula for {m:tan(A+B)}. Work out the top and the bottom separately.</li><li>Both tangents exist, and {m:1-tan A tan B} is not 0, so the formula applies.</li></ol>
-      <ul class="wrong"><li data-if="5/7">You used a plus on the bottom. The bottom of the formula for {m:tan(A+B)} is {m:1-tan A tan B}.</li><li data-if="5/6">That is the top of the fraction. Divide it by {m:1-tan A tan B}.</li></ul>
+      <ol class="ladder"><li>Use the formula for {m:tan(A+B)}. Work out the numerator and the denominator separately.</li><li>Both tangents exist, and {m:1-tan A tan B} is not 0, so the formula applies.</li></ol>
+      <ul class="wrong"><li data-if="5/7">You used a plus in the denominator. The denominator of the formula for {m:tan(A+B)} is {m:1-tan A tan B}.</li><li data-if="5/6">That is the numerator of the fraction. Divide it by {m:1-tan A tan B}.</li></ul>
       <div class="solution"><p>{m:tan(A+B)=frac(frac(1, 2)+frac(1, 3), 1-frac(1, 2)*frac(1, 3))=frac(5/6, 5/6)=1}. So {m:A+B=45deg}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -193,7 +193,7 @@
         <li><b>{m:cos(A+B)}.</b> Replace B by {m:-B}: {m:cos(A+B)=cos A cos(-B)+sin A sin(-B)=cos A cos B-sin A sin B}.</li>
         <li><b>{m:sin(A+B)}.</b> Write {m:sin(A+B)=cos(90deg-A-B)=cos((90deg-A)-B)}. The formula for {m:cos(A-B)} with {m:90deg-A} in place of A gives {m:cos(90deg-A)cos B+sin(90deg-A)sin B=sin A cos B+cos A sin B}.</li>
         <li><b>{m:sin(A-B)}.</b> Replace B by {m:-B} in the formula for {m:sin(A+B)}.</li>
-        <li><b>{m:tan(A+B)}.</b> Write {m:tan(A+B)=frac(sin(A+B), cos(A+B))}. Divide the top and the bottom by {m:cos A cos B}, which is allowed when {m:cos A cos B != 0}. This gives {m:frac(tan A+tan B, 1-tan A tan B)}. The formula for {m:tan(A-B)} follows in the same way.</li>
+        <li><b>{m:tan(A+B)}.</b> Write {m:tan(A+B)=frac(sin(A+B), cos(A+B))}. Divide the numerator and the denominator by {m:cos A cos B}, which is allowed when {m:cos A cos B != 0}. This gives {m:frac(tan A+tan B, 1-tan A tan B)}. The formula for {m:tan(A-B)} follows in the same way.</li>
       </ol>
     </div>
     <div class="worked">
@@ -261,14 +261,14 @@
       <div class="solution"><p>{m:cos(A+B)=cos A cos B-sin A sin B=0.3-0.2=0.1}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">To prove the formula for {m:tan(A+B)}, you divide the top and the bottom of {m:frac(sin(A+B), cos(A+B))} by {m:cos A cos B}. What does the bottom, {m:cos A cos B-sin A sin B}, become?</p>
+      <p class="qtext">To prove the formula for {m:tan(A+B)}, you divide the numerator and the denominator of {m:frac(sin(A+B), cos(A+B))} by {m:cos A cos B}. What does the denominator, {m:cos A cos B-sin A sin B}, become?</p>
       <ul class="options">
         <li data-correct>1 &minus; tan A tan B</li>
         <li data-why="Dividing by cos A cos B does not change the sign between the terms. The minus stays a minus.">1 + tan A tan B</li>
         <li data-why="sin A sin B divided by cos A cos B is (sin A / cos A) times (sin B / cos B), which is tan A times tan B. It is a product, not a quotient.">1 &minus; tan A / tan B</li>
       </ul>
-      <ol class="ladder"><li>Divide each term of the bottom separately.</li><li>{m:frac(sin A, cos A)=tan A}.</li></ol>
-      <div class="solution"><p>{m:frac(cos A cos B, cos A cos B)=1} and {m:frac(sin A sin B, cos A cos B)=tan A tan B}. So the bottom becomes {m:1-tan A tan B}.</p></div>
+      <ol class="ladder"><li>Divide each term of the denominator separately.</li><li>{m:frac(sin A, cos A)=tan A}.</li></ol>
+      <div class="solution"><p>{m:frac(cos A cos B, cos A cos B)=1} and {m:frac(sin A sin B, cos A cos B)=tan A tan B}. So the denominator becomes {m:1-tan A tan B}.</p></div>
     </div>
   </div>
 </section>
@@ -349,8 +349,8 @@
     </div>
     <div class="q" data-answers="3/4" data-mode="value">
       <p class="qtext">Given that {m:tan A=frac(1, 3)}, find {m:tan 2A}. Type it like 7/3.</p>
-      <ol class="ladder"><li>Use the formula for {m:tan 2A}. Work out the top and the bottom separately.</li><li>The bottom has {m:tan^2 A}, so square first.</li></ol>
-      <ul class="wrong"><li data-if="2/3">That is the top of the fraction. Divide it by {m:1-tan^2 A}.</li><li data-if="3/5">You used a plus on the bottom. The bottom of the formula is {m:1-tan^2 A}.</li></ul>
+      <ol class="ladder"><li>Use the formula for {m:tan 2A}. Work out the numerator and the denominator separately.</li><li>The denominator has {m:tan^2 A}, so square first.</li></ol>
+      <ul class="wrong"><li data-if="2/3">That is the numerator of the fraction. Divide it by {m:1-tan^2 A}.</li><li data-if="3/5">You used a plus in the denominator. The denominator of the formula is {m:1-tan^2 A}.</li></ul>
       <div class="solution"><p>{m:tan 2A=frac(2*frac(1, 3), 1-frac(1, 9))=frac(2/3, 8/9)=frac(3, 4)}.</p></div>
     </div>
     <div class="q" data-answers="20/29" data-mode="value">
@@ -396,7 +396,7 @@
       <h3>Worked example: a quotient</h3>
       <p>Prove that {m:frac(1-cos 2x, sin 2x)=tan x}, for values of x where {m:sin 2x != 0}.</p>
       <ol class="steps">
-        <li>Start with the left-hand side. Use {m:1-cos 2x=2 sin^2 x} on the top and {m:sin 2x=2 sin x cos x} on the bottom.</li>
+        <li>Start with the left-hand side. Use {m:1-cos 2x=2 sin^2 x} in the numerator and {m:sin 2x=2 sin x cos x} in the denominator.</li>
         <li>{m:frac(1-cos 2x, sin 2x)=frac(2 sin^2 x, 2 sin x cos x)}.</li>
         <li>Cancel {m:2 sin x}, which is not 0 here. This leaves {m:frac(sin x, cos x)=tan x}, the right-hand side. The identity is proved.</li>
       </ol>
@@ -408,7 +408,7 @@
       <ol class="steps">
         <li>Start with the left-hand side. Write each term with sine and cosine: {m:tan x+cot x=frac(sin x, cos x)+frac(cos x, sin x)}.</li>
         <li>Use a common denominator: {m:frac(sin^2 x+cos^2 x, sin x cos x)=frac(1, sin x cos x)}.</li>
-        <li>Multiply the top and the bottom by 2: {m:frac(2, 2 sin x cos x)=frac(2, sin 2x)=2 cosec 2x}. This is the right-hand side.</li>
+        <li>Multiply the numerator and the denominator by 2: {m:frac(2, 2 sin x cos x)=frac(2, sin 2x)=2 cosec 2x}. This is the right-hand side.</li>
       </ol>
       <!-- No figure: this is an algebra proof. -->
     </div>
@@ -426,7 +426,7 @@
       <h3>Now you finish it</h3>
       <p>Simplify {m:frac(2 tan x, 1+tan^2 x)}, for values of x where {m:tan x} exists.</p>
       <ol class="steps">
-        <li>The bottom is {m:1+tan^2 x=}<span class="blank" data-answers="sec^2x;sec^2(x);(secx)^2;sec^2 x">___</span>.</li>
+        <li>The denominator is {m:1+tan^2 x=}<span class="blank" data-answers="sec^2x;sec^2(x);(secx)^2;sec^2 x">___</span>.</li>
         <li>Dividing by that is the same as multiplying by {m:cos^2 x}. So the fraction is {m:2 tan x*cos^2 x=2*frac(sin x, cos x)*cos^2 x=}<span class="blank" data-answers="2sinxcosx;2cosxsinx;2sin(x)cos(x);2cos(x)sin(x)">___</span>.</li>
         <li>This is a double-angle formula. So the fraction equals {m:sin}<span class="blank" data-answers="2x;(2x);2*x">___</span>.</li>
       </ol>
@@ -451,7 +451,7 @@
         <li data-why="At x = 45&deg;, the expression is sin 90&deg; / (1 + cos 90&deg;) = 1, but sin 45&deg; = 0.71.">sin x</li>
         <li data-why="At x = 30&deg;, the expression is sin 60&deg; / (1 + cos 60&deg;) = 0.58, but cot 30&deg; = 1.73.">cot x</li>
       </ul>
-      <ol class="ladder"><li>Use {m:sin 2x=2 sin x cos x} on the top and {m:1+cos 2x=2 cos^2 x} on the bottom.</li><li>Cancel the common factor, then use {m:tan x=frac(sin x, cos x)}.</li></ol>
+      <ol class="ladder"><li>Use {m:sin 2x=2 sin x cos x} in the numerator and {m:1+cos 2x=2 cos^2 x} in the denominator.</li><li>Cancel the common factor, then use {m:tan x=frac(sin x, cos x)}.</li></ol>
       <div class="solution"><p>{m:frac(2 sin x cos x, 2 cos^2 x)=frac(sin x, cos x)=tan x}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
@@ -674,7 +674,7 @@
     <div class="q" data-answers="61.9" data-mode="value">
       <p class="qtext">{m:8 cos theta+15 sin theta=R cos(theta-alpha)}, with {m:R>0} and {m:0deg<alpha<90deg}. Find {m:alpha} to 1 decimal place. Type only the number.</p>
       <ol class="ladder"><li>The form is {m:R cos(theta-alpha)=R cos alpha cos theta+R sin alpha sin theta}. Which number is {m:R cos alpha}?</li><li>{m:tan alpha} is {m:R sin alpha} divided by {m:R cos alpha}.</li></ol>
-      <ul class="wrong"><li data-if="28.1;28.07">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:sin theta}, which is 15, so it goes on the top.</li></ul>
+      <ul class="wrong"><li data-if="28.1;28.07">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:sin theta}, which is 15, so it goes in the numerator.</li></ul>
       <div class="solution"><p>{m:tan alpha=frac(15, 8)}, so {m:alpha=tan^(-1)(frac(15, 8))=61.9deg}. The expression is {m:17 cos(theta-61.9deg)}.</p></div>
     </div>
     <div class="q" data-answers="3sqrt(2);3sqrt2;3&radic;2" data-mode="exact">
@@ -696,7 +696,7 @@
     <div class="q" data-answers="22.6" data-mode="value">
       <p class="qtext">{m:12 cos theta-5 sin theta=R cos(theta+alpha)}, with {m:R>0} and {m:0deg<alpha<90deg}. Find {m:alpha} to 1 decimal place. Type only the number.</p>
       <ol class="ladder"><li>Expand {m:R cos(theta+alpha)} and compare with the expression. Which number is {m:R cos alpha}, and which is {m:R sin alpha}?</li><li>Both are positive numbers, so {m:alpha} is acute.</li></ol>
-      <ul class="wrong"><li data-if="67.4;67.38">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:sin theta}, which is 5, so it goes on the top.</li></ul>
+      <ul class="wrong"><li data-if="67.4;67.38">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:sin theta}, which is 5, so it goes in the numerator.</li></ul>
       <div class="solution"><p>{m:R cos alpha=12} and {m:R sin alpha=5}, so {m:R=13} and {m:tan alpha=frac(5, 12)}. {m:alpha=22.6deg}, so the expression is {m:13 cos(theta+22.6deg)}.</p></div>
     </div>
     <div class="q" data-answers="4.78" data-mode="value">
@@ -720,7 +720,7 @@
         <li>So {m:a sin theta+b cos theta} takes every value from {m:-sqrt(a^2+b^2)} to {m:sqrt(a^2+b^2)}, and no value outside.</li>
         <li>To solve {m:a cos theta+b sin theta=c}, write it as {m:R cos(theta-alpha)=c}. Then {m:cos(theta-alpha)=frac(c, R)}. This has solutions only when {m:-R<=c<=R}.</li>
         <li>The interval for {m:theta-alpha} is the interval for {m:theta} moved by {m:alpha}. For {m:0deg<=theta<=360deg}, it is {m:-alpha<=theta-alpha<=360deg-alpha}. Find every angle in that interval, then add {m:alpha} to each.</li>
-        <li>The greatest value of {m:frac(1, k+R sin(theta+alpha))} is where the bottom is least, provided the bottom is always positive.</li>
+        <li>The greatest value of {m:frac(1, k+R sin(theta+alpha))} is where the denominator is least, provided the denominator is always positive.</li>
       </ul>
     </div>
     <div class="worked">
@@ -783,7 +783,7 @@
     <div class="q" data-answers="46.4" data-mode="value">
       <p class="qtext">{m:20 cos x+21 sin x=29 cos(x-alpha)}. Find the smallest value of x, with {m:x>=0deg}, where the expression is greatest. Give it to 1 decimal place. Type only the number.</p>
       <ol class="ladder"><li>The expression is greatest when the cosine is 1.</li><li>Find {m:alpha} from {m:tan alpha}, then say where {m:x-alpha} is zero.</li></ol>
-      <ul class="wrong"><li data-if="43.6;43.60">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:sin x}, which is 21, so it goes on the top.</li></ul>
+      <ul class="wrong"><li data-if="43.6;43.60">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:sin x}, which is 21, so it goes in the numerator.</li></ul>
       <div class="solution"><p>{m:tan alpha=frac(21, 20)}, so {m:alpha=46.4deg}. The cosine is 1 when {m:x-46.4deg=0deg}, so {m:x=46.4deg}.</p></div>
     </div>
     <div class="q" data-answers="0 or 90 or 360" data-mode="value">
@@ -845,8 +845,8 @@
     </div>
     <div class="q" data-answers="sqrt(3)/3;sqrt3/3;&radic;3/3;1/sqrt(3);1/sqrt3;1/&radic;3;(1/3)sqrt(3);(1/3)sqrt3" data-mode="exact">
       <p class="qtext">Find the exact value of {m:frac(tan(50deg)-tan(20deg), 1+tan(50deg)tan(20deg))}. Type it like sqrt(5)/3.</p>
-      <ol class="ladder"><li>Match the pattern with a tangent formula. The top has a minus.</li><li>Find the single angle, then write its exact tangent.</li></ol>
-      <ul class="wrong"><li data-if="2.75;2.747;2.7475">That is {m:tan(70deg)}. The minus on the top goes with {m:tan(A-B)}, so the angle is {m:50deg-20deg}.</li></ul>
+      <ol class="ladder"><li>Match the pattern with a tangent formula. The numerator has a minus.</li><li>Find the single angle, then write its exact tangent.</li></ol>
+      <ul class="wrong"><li data-if="2.75;2.747;2.7475">That is {m:tan(70deg)}. The minus in the numerator goes with {m:tan(A-B)}, so the angle is {m:50deg-20deg}.</li></ul>
       <div class="solution"><p>This is {m:tan(A-B)}, with {m:A=50deg} and {m:B=20deg}. So the value is {m:tan(30deg)=frac(1, sqrt(3))=frac(sqrt(3), 3)}.</p></div>
     </div>
   </div>
@@ -927,7 +927,7 @@
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">Given that {m:tan theta=frac(1, 2)}, find {m:tan(theta+45deg)}. Type only the number.</p>
       <ol class="ladder"><li>Use the formula for {m:tan(A+B)}, with {m:A=theta} and {m:B=45deg}.</li><li>What is {m:tan(45deg)}?</li></ol>
-      <ul class="wrong"><li data-if="1">You used a plus on the bottom. The bottom of the formula for {m:tan(A+B)} is {m:1-tan A tan B}.</li></ul>
+      <ul class="wrong"><li data-if="1">You used a plus in the denominator. The denominator of the formula for {m:tan(A+B)} is {m:1-tan A tan B}.</li></ul>
       <div class="solution"><p>{m:tan(theta+45deg)=frac(frac(1, 2)+1, 1-frac(1, 2)*1)=frac(3/2, 1/2)=3}.</p></div>
     </div>
     <div class="q" data-answers="161/289" data-mode="value">
@@ -974,7 +974,7 @@
     <div class="q" data-answers="41,12.7" data-mode="value" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Write {m:40 sin theta+9 cos theta} in the form {m:R sin(theta+alpha)}, with {m:R>0} and {m:0deg<alpha<90deg}. Give R and then {m:alpha} to 1 decimal place. Type them like 7, 12.3.</p>
       <ol class="ladder"><li>Expand {m:R sin(theta+alpha)} and compare the numbers in front of {m:sin theta} and {m:cos theta}.</li><li>{m:R sin alpha} is the number in front of {m:cos theta}.</li></ol>
-      <ul class="wrong"><li data-if="41,77.3">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:cos theta}, which is 9, so it goes on the top.</li><li data-if="49,12.7">You added the two numbers for R. {m:R=sqrt(a^2+b^2)}, so square each number first.</li></ul>
+      <ul class="wrong"><li data-if="41,77.3">You have {m:tan alpha} upside down. {m:R sin alpha} is the number in front of {m:cos theta}, which is 9, so it goes in the numerator.</li><li data-if="49,12.7">You added the two numbers for R. {m:R=sqrt(a^2+b^2)}, so square each number first.</li></ul>
       <div class="solution">
         <p>{m:R cos alpha=40} and {m:R sin alpha=9}. {m:R=sqrt(1600+81)=41} and {m:tan alpha=frac(9, 40)}, so {m:alpha=12.7deg}. So {m:40 sin theta+9 cos theta=41 sin(theta+12.7deg)}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:R cos alpha=40} and {m:R sin alpha=9}</li><li><b>A1</b> for {m:R=41}</li><li><b>A1</b> for {m:alpha=12.7deg}</li></ul>
@@ -992,10 +992,10 @@
     </div>
     <div class="q" data-answers="1/19" data-mode="value" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] Find the exact greatest value of {m:frac(1, 60+40 sin theta+9 cos theta)}. Type it like 3/8.</p>
-      <ol class="ladder"><li>The fraction is greatest when its bottom is least. Use the least value of {m:40 sin theta+9 cos theta}.</li><li>Check that the bottom is positive for every {m:theta}.</li></ol>
-      <ul class="wrong"><li data-if="1/101">You used the greatest value of the bottom. The fraction is greatest when the bottom is least.</li><li data-if="0.0526;0.053;0.05">That is the decimal value. The question asks for an exact answer, so give the fraction.</li></ul>
+      <ol class="ladder"><li>The fraction is greatest when its denominator is least. Use the least value of {m:40 sin theta+9 cos theta}.</li><li>Check that the denominator is positive for every {m:theta}.</li></ol>
+      <ul class="wrong"><li data-if="1/101">You used the greatest value of the denominator. The fraction is greatest when the denominator is least.</li><li data-if="0.0526;0.053;0.05">That is the decimal value. The question asks for an exact answer, so give the fraction.</li></ul>
       <div class="solution">
-        <p>The least value of {m:40 sin theta+9 cos theta} is {m:-41}, from part (a). The least value of the bottom is {m:60-41=19}, which is positive. So the greatest value of the fraction is {m:frac(1, 19)}.</p>
+        <p>The least value of {m:40 sin theta+9 cos theta} is {m:-41}, from part (a). The least value of the denominator is {m:60-41=19}, which is positive. So the greatest value of the fraction is {m:frac(1, 19)}.</p>
         <ul class="markscheme"><li><b>M1</b> for the least value {m:60-41}</li><li><b>A1</b> for {m:frac(1, 19)}</li></ul>
       </div>
     </div>
@@ -1010,8 +1010,8 @@
     </div>
     <div class="q" data-answers="2-sqrt(3);2-sqrt3;2-&radic;3;-sqrt(3)+2;-sqrt3+2;-&radic;3+2" data-mode="exact" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Hence find the exact value of {m:frac(sin(30deg), 1+cos(30deg))}. Type it like 5-sqrt(2).</p>
-      <ol class="ladder"><li>Use part (a) on the bottom, with {m:2x=30deg}. Use {m:sin 2x=2 sin x cos x} on the top.</li><li>Cancel, then use {m:tan x=frac(sin x, cos x)}. Finish with the exact value of {m:tan(15deg)}.</li></ol>
-      <ul class="wrong"><li data-if="0.268;0.2679;0.27">That is the decimal value. The question asks for an exact answer, with the root left in.</li><li data-if="2+sqrt(3);2+sqrt3;2+&radic;3;sqrt(3)+2;sqrt3+2;&radic;3+2">That is the fraction turned upside down. The sine is on the top and the answer is {m:tan(15deg)}, which is less than 1.</li></ul>
+      <ol class="ladder"><li>Use part (a) in the denominator, with {m:2x=30deg}. Use {m:sin 2x=2 sin x cos x} in the numerator.</li><li>Cancel, then use {m:tan x=frac(sin x, cos x)}. Finish with the exact value of {m:tan(15deg)}.</li></ol>
+      <ul class="wrong"><li data-if="0.268;0.2679;0.27">That is the decimal value. The question asks for an exact answer, with the root left in.</li><li data-if="2+sqrt(3);2+sqrt3;2+&radic;3;sqrt(3)+2;sqrt3+2;&radic;3+2">That is the fraction turned upside down. The sine is in the numerator and the answer is {m:tan(15deg)}, which is less than 1.</li></ul>
       <div class="solution">
         <p>{m:frac(sin(30deg), 1+cos(30deg))=frac(2 sin(15deg)cos(15deg), 2 cos^2(15deg))=tan(15deg)=2-sqrt(3)}, using the exact value of {m:tan(15deg)} from lesson 1.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:1+cos(30deg)=2 cos^2(15deg)}</li><li><b>M1</b> for {m:sin(30deg)=2 sin(15deg)cos(15deg)}</li><li><b>A1</b> for {m:2-sqrt(3)}</li></ul>
@@ -1073,14 +1073,14 @@
     <ul class="tick traps">
       <li>Writing {m:sin(A+B)=sin A+sin B}. The sine of a sum needs the two products.</li>
       <li>Getting the sign wrong in the cosine formulae. {m:cos(A+B)} has a minus and {m:cos(A-B)} has a plus.</li>
-      <li>Using {m:1+tan A tan B} on the bottom of {m:tan(A+B)}. The bottom has the opposite sign to the bracket.</li>
+      <li>Using {m:1+tan A tan B} in the denominator of {m:tan(A+B)}. The denominator has the opposite sign to the bracket.</li>
       <li>Writing {m:sin 2A=2 sin A} or {m:cos 2A=2 cos A}. The double-angle formulae have products and squares.</li>
       <li>Using a form of {m:cos 2A} that does not match the rest of the equation, and ending with sine and cosine in the same quadratic.</li>
       <li>Dividing both sides by {m:sin x} or {m:cos x} and losing the solutions where it is 0.</li>
       <li>Forgetting that the interval for {m:2x} is twice as long as the interval for x.</li>
       <li>Taking the sign of {m:cos A} or {m:sin A} wrongly for an obtuse angle, before using a double-angle formula.</li>
       <li>Starting an identity by working on both sides. Change one side only, until it matches the other.</li>
-      <li>Putting {m:tan alpha=frac(a, b)} the wrong way up in the R-form. {m:R sin alpha} is the number in front of the <em>other</em> function, and it goes on the top.</li>
+      <li>Putting {m:tan alpha=frac(a, b)} the wrong way up in the R-form. {m:R sin alpha} is the number in front of the <em>other</em> function, and it goes in the numerator.</li>
       <li>Missing solutions at the ends of the interval, such as {m:x=0deg} and {m:x=360deg}.</li>
       <li>Trying to solve {m:a cos x+b sin x=c} when {m:c} is bigger than R in size. There are no solutions.</li>
       <li>Having the calculator in radian mode when the question uses degrees.</li>
