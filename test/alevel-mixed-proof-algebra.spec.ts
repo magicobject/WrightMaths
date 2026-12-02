@@ -82,6 +82,6 @@ test('7: u1 = 1, u(n+1) = u(n) + 2n + 1 gives u10 = 100', () => {
 test('8 (challenge): n^3 - n is a multiple of 6 for every n from 1 to 100', () => {
   const all = Array.from({ length: 100 }, (_, i) => i + 1);
   expectKeysToBe(8, all.filter((n) => (n ** 3 - n) % 6 === 0).length);
-  expectSlip(8, '50', all.filter((n) => n % 2 === 0).length, /even values of n/);
-  expectSlip(8, '33', all.filter((n) => n % 3 === 0).length, /multiples of 3/);
+  expectSlip(8, '50', all.filter((n) => n % 2 === 0).length, /Test an odd value of n/);
+  expectSlip(8, '33', all.filter((n) => n % 3 === 0).length, /not a multiple of 3/);
 });

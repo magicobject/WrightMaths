@@ -289,6 +289,20 @@ export function registerMixedStructureTests({ file, heading, count, exampleQuest
     }
   });
 
+  test(`${file}: the typing box and every "Type it like" example read on screen exactly as written (no < or > swallowed as a tag)`, async ({ page }) => {
+    const squashed = (html: string) => plain(html).replace(/\s+/g, '');
+    const boxSource = /<b>How to type your answers\.<\/b>([\s\S]*?)<\/p>/.exec(source)![1];
+    await page.goto(route);
+    const rendered = (await page.locator('.key', { hasText: 'How to type your answers.' }).innerText()).replace(/\s+/g, '');
+    expect(rendered).toContain(squashed(boxSource));
+    for (const q of questions.filter((x) => x.type !== 'mc')) {
+      const example = /Type it like (\S+?)\.?(?:\s|$)/.exec(q.plain)?.[1];
+      if (!example) continue;
+      const stem = (await page.locator('.q').nth(q.number - 1).locator('.qtext').innerText()).replace(/\s+/g, '');
+      expect(stem, `question ${q.number}: the example "${example}"`).toContain(`Typeitlike${example}`);
+    }
+  });
+
   test(`${file}: built, numbered for progress, and a slip then a key typed in the browser are marked as they should be`, async ({ page }) => {
     await page.goto(route);
     await expect(page.locator('h1')).toHaveText(heading);

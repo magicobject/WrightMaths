@@ -1,10 +1,10 @@
 import { test, expect } from './support/fixtures';
-import { loadMixedPage, registerMixedStructureTests, derivative, integral, roots } from './support/mixed-page';
+import { loadMixedPage, registerMixedStructureTests, derivative, integral, roots, round } from './support/mixed-page';
 
 // Mixed problems: numerical methods and calculus. Every key and slip is recomputed here with the methods the page teaches,
 // but written separately: a root scan, a Newton step with a numerical derivative, a trapezium sum, an iteration, Simpson's rule.
 const FILE = 'mixed-numerical-calculus.html';
-const { expectKeysToBe, expectSlip, question } = loadMixedPage(FILE);
+const { expectKeysToBe, expectSlip, question, source } = loadMixedPage(FILE);
 
 registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: numerical methods and calculus', count: 8, exampleQuestions: [], topicLines: 7, mcQuestions: [6] });
 
@@ -74,6 +74,10 @@ test('7: one Newton-Raphson step on x - cos x from 1 gives 0.750', () => {
   expectKeysToBe(7, newtonStep(f, 1), 3);
   expectSlip(7, '1.25', 1 + f(1) / derivative(f, 1), /added it/, 3);
   expectSlip(7, '0.46', f(1), /f\(1\)/, 3);
+  // the calculator left in degrees: cos and sin of 1 degree, and the same step
+  const degrees = (1 * Math.PI) / 180;
+  const inDegrees = 1 - (1 - Math.cos(degrees)) / (1 + Math.sin(degrees));
+  expectSlip(7, '1', inDegrees, /calculator was in degrees/, 4);
 });
 
 test('8 (challenge): e^x = 3x has the larger root 1.512 and the smaller root 0.619', () => {
@@ -85,4 +89,14 @@ test('8 (challenge): e^x = 3x has the larger root 1.512 and the smaller root 0.6
   let x = 1.5; // the iteration the solution uses
   for (let i = 0; i < 30; i += 1) x = Math.log(3 * x);
   expect(x).toBeCloseTo(found[1], 6);
+  // the values the solution prints are the values the iteration gives
+  const printed = (name: string) => Number(new RegExp(`${name}=(\\d\\.\\d+)`).exec(source.slice(source.indexOf('Taking logarithms of')))![1]);
+  let value = 1.5;
+  const values: number[] = [value];
+  for (let i = 1; i <= 14; i += 1) { value = Math.log(3 * value); values.push(value); }
+  expect(printed('x_1')).toBeCloseTo(round(values[1], 4), 4);
+  expect(printed('x_2')).toBeCloseTo(round(values[2], 4), 4);
+  expect(printed('x_3')).toBeCloseTo(round(values[3], 4), 4);
+  expect(printed('x_\\(11\\)')).toBeCloseTo(round(values[11], 4), 4);
+  for (const n of [11, 12, 13]) expect(round(values[n], 3), `x_${n} to 3 decimal places`).toBe(1.512);
 });

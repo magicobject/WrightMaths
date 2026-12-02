@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Mixed problems &middot; Year 2</span>
       <h1>Mixed problems: proof and algebra</h1>
-      <p class="lead">Proof questions are set on algebra: a counterexample, a divisibility argument, a polynomial, an inequality. Each question here asks for a number you can only reach by taking the proof idea seriously. These seven questions and one challenge each use two or more topics, so you practise choosing the method as well as using it.</p>
+      <p class="lead">Proof questions are set on algebra: a counterexample, a divisibility argument, a polynomial, an inequality. Each question asks for one number, such as a counterexample or the value that makes a statement true. These seven questions and one challenge each use two or more topics, so you practise choosing the method as well as using it.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -25,7 +25,7 @@
       </ul>
     </details></div>
     <div class="key"><p><b>Formulae used here.</b> Even number: {m:2n}. Odd number: {m:2n+1}. Remainder theorem: the remainder when {m:p(x)} is divided by {m:(x-a)} is {m:p(a)}. Discriminant of {m:a x^2+b x+c}: {m:b^2-4 a c}; there are no real roots when it is negative. Check your own board&rsquo;s booklet to see which of these it prints.</p></div>
-    <div class="key"><p><b>How to type your answers.</b> Type a whole number like 12. Type a range of values like 1<k<5, and a pair of ranges with the word or between them, like k<1 or k>5.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> Type a whole number like 12. Type a range of values like 1&lt;k&lt;5, and a pair of ranges with the word or between them, like k&lt;1 or k&gt;5.</p></div>
   </div>
 </section>
 
@@ -36,7 +36,7 @@
 
     <div class="q" data-answers="40" data-mode="value" data-marks="3">
       <p class="qtext"><b>1.</b> [3 marks] Zara claims that {m:n^2+n+41} is a prime number for every positive integer n. Find the smallest value of n that is a counterexample to her claim. <span class="uses"><b>Uses:</b> <a href="proof-methods.html">Proof: direct, exhaustion, counterexample</a>.</span></p>
-      <ol class="ladder"><li>A counterexample is one value of n for which the number is not prime. See <a href="proof-methods.html">Proof: direct, exhaustion, counterexample</a>.</li><li>The expression has the factor 41 in it. Look for a value of n that makes all three terms share a factor.</li></ol>
+      <ol class="ladder"><li>A counterexample is one value of n for which the number is not prime. See <a href="proof-methods.html">Proof: direct, exhaustion, counterexample</a>.</li><li>The expression has the factor 41 in it. Look for a value of n that makes {m:n^2+n} a multiple of 41.</li></ol>
       <ul class="wrong"><li data-if="41">That value of n does work as a counterexample, but a smaller one does too. The question asks for the smallest.</li><li data-if="1681">That is the value of the expression. The question asks for the value of n.</li></ul>
       <div class="solution">
         <p>For {m:n=40}: {m:40^2+40+41=1600+81=1681=41^2}, which is not prime. For {m:n=1} to {m:n=39} the expression is prime. (For {m:n=41}: {m:41^2+41+41=41*43}, a larger counterexample.) The smallest counterexample is {m:n=40}.</p>
@@ -72,7 +72,7 @@
         <li data-why="The statement is about even integers, so its opposite must be about even integers as well.">Assume that there is a largest odd integer N</li>
         <li data-why="That is the statement that is being proved, not its opposite. A proof by contradiction assumes the opposite.">Assume that every even integer has a larger even integer</li>
       </ul>
-      <ol class="ladder"><li>The opposite of &ldquo;there is no largest&rdquo; is a statement about one particular number. See <a href="proof-contradiction.html">Proof by contradiction</a>.</li><li>The assumption must be about the same kind of number as the claim.</li></ol>
+      <ol class="ladder"><li>Write down the opposite of the claim &ldquo;there is no largest even integer&rdquo;. See <a href="proof-contradiction.html">Proof by contradiction</a>.</li><li>A proof by contradiction assumes the opposite of the claim, and then shows that this leads to something impossible.</li></ol>
       <div class="solution"><p>The claim is &ldquo;there is no largest even integer&rdquo;. Its opposite is &ldquo;there is a largest even integer&rdquo;. Call it N. Then {m:N+2} is even and larger, which is a contradiction.</p></div>
     </div>
 
@@ -87,7 +87,7 @@
     </div>
 
     <div class="q" data-answers="-4&lt;k&lt;4" data-mode="value" data-marks="4">
-      <p class="qtext"><b>6.</b> [4 marks] The equation {m:x^2+k x+4=0} has no real roots. Find the set of possible values of k. Type it like 1<k<5. <span class="uses"><b>Uses:</b> <a href="inequalities.html">Inequalities</a>, <a href="quadratics.html">Quadratics</a>.</span></p>
+      <p class="qtext"><b>6.</b> [4 marks] The equation {m:x^2+k x+4=0} has no real roots. Find the set of possible values of k. Type it like 1&lt;k&lt;5. <span class="uses"><b>Uses:</b> <a href="inequalities.html">Inequalities</a>, <a href="quadratics.html">Quadratics</a>.</span></p>
       <ol class="ladder"><li>No real roots means the discriminant is negative. See <a href="quadratics.html">Quadratics</a>.</li><li>Write the discriminant as an inequality in k and solve it. See <a href="inequalities.html">Inequalities</a>.</li></ol>
       <ul class="wrong"><li data-if="k&gt;4 or k&lt;-4;k&lt;-4 or k&gt;4">That is the set of values with real roots. No real roots needs the discriminant to be negative, not positive.</li><li data-if="-2&lt;k&lt;2">Check the value of {m:4 a c}. Here a is 1 and c is 4.</li></ul>
       <div class="solution">
@@ -115,7 +115,7 @@
     <div class="q" data-answers="100" data-mode="value" data-marks="6">
       <p class="qtext"><b>8.</b> [6 marks] For how many of the integers n from 1 to 100 is {m:n^3-n} a multiple of 6? <span class="uses"><b>Uses:</b> <a href="proof-methods.html">Proof: direct, exhaustion, counterexample</a>, <a href="polynomials.html">Polynomials and the factor theorem</a>.</span></p>
       <ol class="ladder"><li>Look at the expression as a product of simpler factors.</li><li>Think about what is always true of any three consecutive whole numbers.</li></ol>
-      <ul class="wrong"><li data-if="50">You have counted only the even values of n. The product is even for every n.</li><li data-if="33">You have counted only the multiples of 3. The product is a multiple of 3 for every n.</li></ul>
+      <ul class="wrong"><li data-if="50">Test an odd value of n, such as {m:n=3}, in the expression.</li><li data-if="33">Test a value of n that is not a multiple of 3, such as {m:n=2}, in the expression.</li></ul>
       <div class="solution">
         <p>{m:n^3-n=n(n-1)(n+1)}, the product of three consecutive integers. One of them is even, and one of them is a multiple of 3, so the product is a multiple of 6 for every positive integer n. All 100 values work.</p>
         <ul class="markscheme"><li><b>M1</b> for factorising</li><li><b>A1</b> for {m:(n-1) n (n+1)}</li><li><b>B1</b> for one of three consecutive integers is even</li><li><b>B1</b> for one of three consecutive integers is a multiple of 3</li><li><b>M1</b> for combining the two facts</li><li><b>A1</b> for 100</li></ul>

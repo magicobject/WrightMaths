@@ -98,7 +98,7 @@
     <div class="q" data-answers="A=1,B=-2;A=1, B=-2;(1,-2)" data-mode="exact" data-marks="4">
       <p class="qtext"><b>7.</b> [4 marks] A curve has parametric equations {m:x=sin t}, {m:y=cos(2t)}. The Cartesian equation of the curve is {m:y=A+B x^2}. Find the values of A and B. Type it like A=3,B=-4. <span class="uses"><b>Uses:</b> <a href="parametric.html">Parametric equations</a>, <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>.</span></p>
       <ol class="ladder"><li>Write {m:cos(2t)} using a double-angle formula that contains only {m:sin t}. See <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>.</li><li>Then replace {m:sin t} with x. See <a href="parametric.html">Parametric equations</a>.</li></ol>
-      <ul class="wrong"><li data-if="A=1,B=-1;A=1, B=-1;(1,-1)">Check the double-angle formula. The term in {m:sin^2 t} has a factor 2.</li><li data-if="A=-1,B=2;A=-1, B=2;(-1,2)">Check the double-angle formula. You used the form that goes with {m:cos^2 t}, with the signs reversed.</li></ul>
+      <ul class="wrong"><li data-if="A=1,B=-1;A=1, B=-1;(1,-1)">Check the double-angle formula. The term in {m:sin^2 t} has a different coefficient.</li><li data-if="A=-1,B=2;A=-1, B=2;(-1,2)">Check the signs in the double-angle formula. You have {m:1-2 sin^2 t} with both signs reversed.</li></ul>
       <div class="solution">
         <p>{m:cos(2t)=1-2 sin^2 t}. Since {m:x=sin t}, {m:y=1-2x^2}. So {m:A=1} and {m:B=-2}.</p>
         <ul class="markscheme"><li><b>M1</b> for a double-angle formula in {m:sin t}</li><li><b>A1</b> for {m:1-2 sin^2 t}</li><li><b>M1</b> for replacing {m:sin t} with x</li><li><b>A1</b> for {m:A=1} and {m:B=-2}</li></ul>
@@ -116,7 +116,7 @@
       <ol class="ladder"><li>A curve that is symmetrical can be dealt with one part at a time.</li><li>The integral of a squared sine or cosine needs an identity first.</li></ol>
       <ul class="wrong"><li data-if="3pi">You found the area above the x-axis only. Check how much of the curve the integral covers.</li><li data-if="12pi">Check the integral of {m:sin^2 t}. Written with a double-angle formula, it has a factor of one half that you may have missed.</li></ul>
       <div class="solution">
-        <p>By symmetry the area is 4 times the area of the part in the first quarter, {m:0<=t<=frac(pi, 2)}. There {m:y frac(dx, dt)} is {m:2 sin t*(-3 sin t)}, so the area of the quarter is {m:int(0, frac(pi, 2)) 6 sin^2 t dt=int(0, frac(pi, 2)) 3(1-cos(2t)) dt=[3t-frac(3, 2) sin(2t)]_0^(pi/2)=frac(3 pi, 2)}. The whole area is {m:4*frac(3 pi, 2)=6 pi}.</p>
+        <p>By symmetry the area is 4 times the area of the part in the first quarter, {m:0<=t<=frac(pi, 2)}. There {m:y frac(dx, dt)} is {m:2 sin t*(-3 sin t)}, so the area of the quarter is, taking the positive value because x decreases as t increases, {m:int(0, frac(pi, 2)) 6 sin^2 t dt=int(0, frac(pi, 2)) 3(1-cos(2t)) dt=[3t-frac(3, 2) sin(2t)]_0^(pi/2)=frac(3 pi, 2)}. The whole area is {m:4*frac(3 pi, 2)=6 pi}.</p>
         <ul class="markscheme"><li><b>M1</b> for the area as an integral of {m:y frac(dx, dt)} and a use of symmetry</li><li><b>A1</b> for {m:6 sin^2 t}</li><li><b>M1</b> for {m:sin^2 t=frac(1-cos(2t), 2)}</li><li><b>A1</b> for the integral {m:3t-frac(3, 2) sin(2t)}</li><li><b>M1</b> for the limits and the factor 4</li><li><b>A1</b> for {m:6 pi}</li></ul>
       </div>
     </div>
