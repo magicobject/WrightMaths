@@ -25,6 +25,7 @@ export const EXTENSIONS = {
 <p>There are infinitely many {term:pythagorean-triple|Pythagorean triples}, but no positive whole numbers fit a&sup3; + b&sup3; = c&sup3;, or any whole-number power above 2. That is Fermat's Last Theorem: it took more than 350 years to prove, until Andrew Wiles finished the proof in 1994.</p>`,
     next: {
       trigonometry: 'the same right-angled triangles, with the angles brought in.',
+      solids: 'the slant height of a cone comes from a right-angled triangle inside it.',
     },
     also: [
       { id: 'sine-cosine-rules', why: 'the cosine rule is Pythagoras for any triangle; at 90 degrees its extra term is zero.' },

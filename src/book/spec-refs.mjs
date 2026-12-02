@@ -95,6 +95,10 @@ export const SPEC_REFS = {
     "G17",
     "G18"
   ],
+  "solids": [
+    "G12",
+    "G17"
+  ],
   "probability-basics": [
     "P6",
     "P7",
@@ -215,6 +219,7 @@ export const SPEC_STATEMENTS = {
   "G8": "Combinations of rotations, reflections and translations",
   "G9": "Circle definitions and properties",
   "G10": "Apply and prove standard circle theorems",
+  "G12": "Faces, surfaces, edges and vertices of 3D solids; nets",
   "G15": "Measure lines and angles; maps, scale drawings, bearings",
   "G16": "Area of triangles, parallelograms, trapezia; volume of prisms",
   "G17": "Circle formulae; composite shapes; spheres, pyramids, cones",

@@ -45,6 +45,7 @@ export const BOOK_TOPICS: BookPage[] = [
   { path: '/courses/gcse/histograms-cumulative-frequency.html', titleContains: 'Histograms, cumulative frequency and box plots', heading: /^Histograms,\ cumulative\ frequency\ and\ box\ plots$/ },
   { path: '/courses/gcse/area-perimeter.html', titleContains: 'Area and perimeter', heading: /^Area and perimeter$/ },
   { path: '/courses/gcse/circles.html', titleContains: 'Circles', heading: /^Circles$/ },
+  { path: '/courses/gcse/solids.html', titleContains: '3D solids', heading: /^3D solids: pyramids, cones and spheres$/ },
   { path: '/courses/gcse/probability-basics.html', titleContains: 'Probability', heading: /^Probability$/ },
   { path: '/courses/gcse/averages.html', titleContains: 'Averages and spread', heading: /^Averages and spread$/ },
   { path: '/courses/gcse/sequences.html', titleContains: 'Sequences', heading: /^Sequences$/ },
