@@ -867,8 +867,9 @@ export const GLOSSARY = [
   {
     id: 'frustum', term: 'Frustum', strand: 'g', level: 'H',
     def: 'What is left of a cone or pyramid when the top is removed by a cut parallel to the base.',
-    example: 'A lampshade or a flowerpot.',
-    see: ['similar-shapes'],
+    example: 'A lampshade or a flowerpot. Volume of a frustum = volume of the whole cone minus volume of the small cone that was cut off.',
+    watch: 'The small cone that was cut off is similar to the whole cone, so its lengths are in the same ratio.',
+    see: ['cone', 'pyramid', 'similar-shapes'],
   },
   {
     id: 'included-angle', term: 'Included angle', strand: 'g', level: 'H',
@@ -3250,5 +3251,67 @@ export const GLOSSARY = [
       "histogram",
       "frequency-table"
     ]
+  },
+  // Solids: faces, edges, vertices, nets, pyramids, cones and spheres (the "solids" topic).
+  {
+    id: 'face', term: 'Face', strand: 'g', level: 'F',
+    def: 'A flat or curved surface of a solid.',
+    example: ['A cube has 6 faces, and every one is a square.', 'A cone has 2 faces: a flat circle at the base and a curved surface.'],
+    watch: 'On a 2D shape the word "side" is used. On a solid the flat surfaces are faces, and the lines where two faces meet are edges.',
+    see: ['edge', 'vertex', 'net'],
+  },
+  {
+    id: 'edge', term: 'Edge', strand: 'g', level: 'F',
+    def: 'A line where two faces of a solid meet.',
+    example: ['A cube has 12 edges.', 'A square-based pyramid has 8 edges: 4 round the base and 4 sloping up to the point.'],
+    see: ['face', 'vertex'],
+  },
+  {
+    id: 'vertex', term: 'Vertex', strand: 'g', level: 'F', aka: ['vertices corner'],
+    def: 'A corner of a solid, where edges meet. The plural is vertices.',
+    example: ['A cuboid has 8 vertices.', 'A cone has 1 vertex, at its point.'],
+    see: ['face', 'edge'],
+  },
+  {
+    id: 'net', term: 'Net', strand: 'g', level: 'F',
+    def: 'A flat pattern of connected shapes that folds up to make a solid.',
+    example: ['The net of a cube is six squares joined edge to edge, such as a row of four with one more above and one below.', 'The area of a net is the surface area of the solid.'],
+    watch: 'Not every arrangement of six squares folds into a cube. Check that no two squares end up on the same face.',
+    see: ['face', 'surface-area', 'prism'],
+  },
+  {
+    id: 'pyramid', term: 'Pyramid', strand: 'g', level: 'F',
+    def: 'A solid with a flat base and triangular faces that rise to a single point, called the apex.',
+    example: ['A square-based pyramid has a square base and 4 triangular faces.', 'Volume of a pyramid = {frac:1/3} &times; base area &times; height.'],
+    watch: 'The height is measured straight up at a right angle to the base, not along a sloping face.',
+    flip: 'From the volume to the height: multiply the volume by 3, then divide by the base area.',
+    see: ['volume', 'cone', 'prism'],
+  },
+  {
+    id: 'cone', term: 'Cone', strand: 'g', level: 'F',
+    def: 'A solid with a flat circular base and a curved surface that rises to a single point.',
+    example: ['Volume = {frac:1/3}&pi;r&sup2;h. Radius 3 cm and height 4 cm: volume = {frac:1/3} &times; &pi; &times; 9 &times; 4 = 12&pi; cm&sup3;.', 'Curved surface area = &pi;rl, where l is the slant height.'],
+    flip: 'From the volume to the height or the radius: undo the formula one step at a time.',
+    see: ['slant-height', 'pyramid', 'cylinder', 'pi'],
+  },
+  {
+    id: 'slant-height', term: 'Slant height', strand: 'g', level: 'F',
+    def: 'The length from the point of a cone to the edge of its base, measured along the sloping surface.',
+    example: ['A cone has radius 3 cm and height 4 cm. The slant height is the square root of 3&sup2; + 4&sup2;, which is 5 cm.'],
+    watch: 'The slant height is longer than the vertical height. The volume uses the vertical height. The curved surface area uses the slant height.',
+    see: ['cone', 'hypotenuse', 'pythagoras-theorem'],
+  },
+  {
+    id: 'sphere', term: 'Sphere', strand: 'g', level: 'F',
+    def: 'A perfectly round solid, like a ball. Every point on its surface is the same distance from the centre.',
+    example: ['Volume = {frac:4/3}&pi;r&sup3;. Surface area = 4&pi;r&sup2;.', 'Radius 6 cm: volume = {frac:4/3} &times; &pi; &times; 216 = 288&pi; cm&sup3;, and surface area = 4 &times; &pi; &times; 36 = 144&pi; cm&sup2;.'],
+    watch: 'The radius is cubed in the volume and squared in the surface area.',
+    see: ['hemisphere', 'radius', 'pi'],
+  },
+  {
+    id: 'hemisphere', term: 'Hemisphere', strand: 'g', level: 'F',
+    def: 'Half of a sphere, cut straight through the centre.',
+    example: ['A bowl is a hemisphere. Its volume is half the volume of the sphere.', 'Total surface area = curved part 2&pi;r&sup2; + flat circle &pi;r&sup2; = 3&pi;r&sup2;.'],
+    see: ['sphere', 'volume'],
   },
 ];
