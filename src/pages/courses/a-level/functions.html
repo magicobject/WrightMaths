@@ -222,8 +222,8 @@
       <h3>Worked example: a fraction</h3>
       <p>The function f is given by {m:f(x)=frac(1, x-2)}. Find the largest possible domain and the range.</p>
       <ol class="steps">
-        <li>The bottom {m:x-2} is 0 when {m:x=2}. So the domain is {m:x != 2}.</li>
-        <li>The top is 1, so the fraction is never 0. The output 0 is not in the range.</li>
+        <li>The denominator {m:x-2} is 0 when {m:x=2}. So the domain is {m:x != 2}.</li>
+        <li>The numerator is 1, so the fraction is never 0. The output 0 is not in the range.</li>
         <li>Every other output happens. For any number {m:k != 0}, the input {m:x=2+frac(1, k)} gives {m:f(x)=k}.</li>
         <li>The range is {m:f(x) != 0}.</li>
       </ol>
@@ -244,7 +244,7 @@
       <p>Find the largest possible domain of {m:f(x)=frac(sqrt(x+3), x-1)}.</p>
       <ol class="steps">
         <li>The root needs {m:x+3 >= 0}, so {m:x >= -3}.</li>
-        <li>The bottom must not be 0: {m:x-1 != 0}, so {m:x != 1}.</li>
+        <li>The denominator must not be 0: {m:x-1 != 0}, so {m:x != 1}.</li>
         <li>Both must hold. The domain is {m:x >= -3} with {m:x != 1}. In words: every number from {m:-3} upwards, except 1.</li>
       </ol>
       <!-- No figure: this example is about combining two conditions. -->
@@ -295,7 +295,7 @@
     </div>
     <div class="q" data-answers="x!=2;x&ne;2" data-mode="exact">
       <p class="qtext">Find the largest possible domain of {m:f(x)=frac(3, 2x-4)}. Type it like x!=7.</p>
-      <ol class="ladder"><li>A fraction is not defined when its bottom is 0.</li><li>Solve {m:2x-4=0}.</li></ol>
+      <ol class="ladder"><li>A fraction is not defined when its denominator is 0.</li><li>Solve {m:2x-4=0}.</li></ol>
       <ul class="wrong"><li data-if="x!=-2;x&ne;-2">You changed the sign. {m:2x-4=0} gives {m:2x=4}, so {m:x=2}.</li></ul>
       <div class="solution"><p>{m:2x-4=0} gives {m:x=2}. The domain is every real number except 2: {m:x != 2}.</p></div>
     </div>
@@ -303,11 +303,11 @@
       <p class="qtext">The function f is given by {m:f(x)=frac(1, sqrt(x-4))}. What is its largest possible domain?</p>
       <ul class="options">
         <li data-correct>x &gt; 4</li>
-        <li data-why="At x = 4 the root is 0, and then the fraction would have a bottom of 0. So 4 is not allowed, and the sign must be strict.">x &ge; 4</li>
+        <li data-why="At x = 4 the root is 0, and then the fraction would have a denominator of 0. So 4 is not allowed, and the sign must be strict.">x &ge; 4</li>
         <li data-why="Taking 4 out is not enough. For x less than 4 the number under the root is negative, and there is no real square root.">x &ne; 4</li>
       </ul>
-      <ol class="ladder"><li>The root needs {m:x-4 >= 0}.</li><li>The root is on the bottom of the fraction, so it must not be 0 either.</li></ol>
-      <div class="solution"><p>The root needs {m:x-4 >= 0}, and it is on the bottom, so {m:sqrt(x-4) != 0}. Together they give {m:x-4 > 0}, so {m:x > 4}.</p></div>
+      <ol class="ladder"><li>The root needs {m:x-4 >= 0}.</li><li>The root is in the denominator of the fraction, so it must not be 0 either.</li></ol>
+      <div class="solution"><p>The root needs {m:x-4 >= 0}, and it is in the denominator, so {m:sqrt(x-4) != 0}. Together they give {m:x-4 > 0}, so {m:x > 4}.</p></div>
     </div>
     <div class="q" data-answers="f(x)&gt;=3;y&gt;=3;3&lt;=f(x);f&gt;=3" data-mode="exact">
       <p class="qtext">The function f is given by {m:f(x)=x^2+3} for all real x. Find the range of f. Type it like f(x)&gt;1 or f(x)&gt;=1.</p>
@@ -505,7 +505,7 @@
         <li>Write {m:y=frac(x+1, x-2)}. Multiply by {m:x-2}: {m:y(x-2)=x+1}. Expand: {m:xy-2y=x+1}.</li>
         <li>Collect the x terms on one side: {m:xy-x=2y+1}. Factorise: {m:x(y-1)=2y+1}.</li>
         <li>So {m:x=frac(2y+1, y-1)}, and {m:f^(-1)(x)=frac(2x+1, x-1)}.</li>
-        <li>The domain of {m:f^(-1)} is the range of f. Write {m:f(x)=1+frac(3, x-2)}, which never equals 1. So the domain of {m:f^(-1)} is {m:x != 1}, which matches the bottom of {m:f^(-1)(x)}.</li>
+        <li>The domain of {m:f^(-1)} is the range of f. Write {m:f(x)=1+frac(3, x-2)}, which never equals 1. So the domain of {m:f^(-1)} is {m:x != 1}, which matches the denominator of {m:f^(-1)(x)}.</li>
       </ol>
       <!-- No figure: this example is about the algebra. -->
     </div>
@@ -977,9 +977,9 @@
     </div>
     <div class="q" data-answers="x!=-2;x&ne;-2" data-mode="exact">
       <p class="qtext">The functions f and g are given by {m:f(x)=frac(1, x)} for {m:x != 0}, and {m:g(x)=x+2} for all real x. Find the largest possible domain of {m:fg(x)}. Type it like x!=5.</p>
-      <ol class="ladder"><li>First write {m:fg(x)=f(g(x))} as one expression.</li><li>The bottom of the fraction cannot be 0.</li></ol>
-      <ul class="wrong"><li data-if="x!=0;x&ne;0">That is the condition for f alone. In {m:fg(x)}, the bottom is {m:g(x)=x+2}, and it must not be 0.</li></ul>
-      <div class="solution"><p>{m:fg(x)=frac(1, x+2)}. The bottom is 0 when {m:x=-2}, so the domain is {m:x != -2}.</p></div>
+      <ol class="ladder"><li>First write {m:fg(x)=f(g(x))} as one expression.</li><li>The denominator of the fraction cannot be 0.</li></ol>
+      <ul class="wrong"><li data-if="x!=0;x&ne;0">That is the condition for f alone. In {m:fg(x)}, the denominator is {m:g(x)=x+2}, and it must not be 0.</li></ul>
+      <div class="solution"><p>{m:fg(x)=frac(1, x+2)}. The denominator is 0 when {m:x=-2}, so the domain is {m:x != -2}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">The function f is given by {m:f(x)=frac(x+1, x-3)} for {m:x != 3}. Find {m:f^(-1)(2)}.</p>

@@ -197,7 +197,7 @@ const CASES: Case[] = [
   fnc('Use cos(2x)=1-2 sin^2 x to write', sin2, XS, [S('(1+cos(2x))/2', cos2, /That is cos\^2 x/), S('1-cos(2x)', (x) => 1 - Math.cos(2 * x), /left out the division by 2/)]),
   // ----- lesson 1: e^(kx) -----
   anti('Find int() 12e^(4x) dx', (x) => 12 * Math.exp(4 * x), XS, [S('48e^(4x)+c', (x) => 48 * Math.exp(4 * x), /multiplied by k/), S('12e^(4x)+c', (x) => 12 * Math.exp(4 * x), /did not divide the multiplier 12 by k/), S('3e^(4x)', (x) => 3 * Math.exp(4 * x), /left out \+ c/, { noC: true })]),
-  anti('Find int() e^(x/2) dx', (x) => Math.exp(x / 2), XS, [S('(1/2)e^(x/2)+c', (x) => 0.5 * Math.exp(x / 2), /divided by 2, the number on the bottom/), S('e^(x/2)+c', (x) => Math.exp(x / 2), /did not divide by k/)]),
+  anti('Find int() e^(x/2) dx', (x) => Math.exp(x / 2), XS, [S('(1/2)e^(x/2)+c', (x) => 0.5 * Math.exp(x / 2), /divided by 2, the number in the denominator/), S('e^(x/2)+c', (x) => Math.exp(x / 2), /did not divide by k/)]),
   num('Find the exact value of int(0, ln 3) 4e^(2x) dx', I((x) => 4 * Math.exp(2 * x), 0, ln(3)), [N('18', 2 * Math.exp(2 * ln(3)), /left out the value at the lower limit/), N('32', 4 * Math.exp(2 * ln(3)) - 4, /did not divide the multiplier 4 by k = 2/)]),
   fnc('and passes through the point (0, 3). Find the equation of the curve', through((x) => 4 * Math.exp(2 * x), 0, 3), XS, [S('2e^(2x)+3', (x) => 2 * Math.exp(2 * x) + 3, /used c = 3/), S('2e^(2x)', (x) => 2 * Math.exp(2 * x), /left out the constant/)]),
   // ----- lesson 2: 1/x -----
@@ -219,7 +219,7 @@ const CASES: Case[] = [
   fnc('A curve has gradient frac(dy, dx)=3+frac(4, x)', through((x) => 3 + 4 / x, 1, 5), [0.5, 1.5, 2.7], [S('3x+4ln(x)+5', (x) => 3 * x + 4 * ln(x) + 5, /used c = 5/), S('3x+4ln(x)-2', (x) => 3 * x + 4 * ln(x) - 2, /used ln 1=1/)]),
   num('int(frac(pi, 6), frac(pi, 3)) 2 sin x dx', I((x) => 2 * Math.sin(x), PI / 6, PI / 3), [N('0.73', 2 * (Math.cos(PI / 6) - Math.cos(PI / 3)), /That is the decimal value/), N('sqrt(3)+1', 2 * (Math.cos(PI / 6) + Math.cos(PI / 3)), /added the two cosines/), N('1-sqrt(3)', -2 * (Math.cos(PI / 6) - Math.cos(PI / 3)), /subtracted the wrong way round/)]),
   // ----- lesson 6: f'/f -----
-  anti('Find int() frac(4x^3, x^4+1) dx', (x) => (4 * x ** 3) / (x ** 4 + 1), [-1.2, 0.5, 1.7], [S('ln(4x^3)+c', (x) => ln(4 * x ** 3), /took the logarithm of the top/, { undefinedAt: [-1.2] }), S('4ln(x^4+1)+c', (x) => 4 * ln(x ** 4 + 1), /exactly the derivative of the bottom/), S('ln(x^4+1)', (x) => ln(x ** 4 + 1), /left out \+ c/, { noC: true })]),
+  anti('Find int() frac(4x^3, x^4+1) dx', (x) => (4 * x ** 3) / (x ** 4 + 1), [-1.2, 0.5, 1.7], [S('ln(4x^3)+c', (x) => ln(4 * x ** 3), /took the logarithm of the numerator/, { undefinedAt: [-1.2] }), S('4ln(x^4+1)+c', (x) => 4 * ln(x ** 4 + 1), /exactly the derivative of the denominator/), S('ln(x^4+1)', (x) => ln(x ** 4 + 1), /left out \+ c/, { noC: true })]),
   anti('Find int() frac(x^2, x^3+5) dx', (x) => x * x / (x ** 3 + 5), [0.5, 1.4, 2.2], [S('ln(x^3+5)+c', (x) => ln(x ** 3 + 5), /left out the factor/), S('3ln(x^3+5)+c', (x) => 3 * ln(x ** 3 + 5), /multiplied by 3 instead of dividing/)]),
   num('int(0, 1) frac(2x, x^2+3) dx', I((x) => (2 * x) / (x * x + 3), 0, 1), [N('ln4', ln(4), /left out the value at the lower limit/), N('ln(3/4)', ln(3 / 4), /subtracted the wrong way round/), N('0.29', ln(4 / 3), /That is the decimal value/)]),
   anti('Find int() tan(2x) dx', (x) => Math.tan(2 * x), [0.2, 0.45, 0.7], [S('(1/2)ln(cos(2x))+c', (x) => 0.5 * ln(Math.cos(2 * x)), /lost the minus sign/), S('-ln(cos(2x))+c', (x) => -ln(Math.cos(2 * x)), /left out the factor frac\(1, 2\)/)]),
@@ -719,7 +719,7 @@ test('the page has the questions, sets, figures and sections the book asks for',
   expect(qs.length).toBeLessThanOrEqual(70);
   expect(CASES.length + 15).toBe(qs.length);
   expect((SOURCE.match(/<h2>\d\. /g) ?? []).length).toBe(7);
-  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. Integrating e to the power kx', '2. Integrating 1/x', '3. Integrating sine and cosine', '4. Integrating secant squared', '5. Putting the standard integrals together', '6. When the top is the derivative of the bottom', '7. Squares of sine and cosine']);
+  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. Integrating e to the power kx', '2. Integrating 1/x', '3. Integrating sine and cosine', '4. Integrating secant squared', '5. Putting the standard integrals together', '6. When the numerator is the derivative of the denominator', '7. Squares of sine and cosine']);
   expect((SOURCE.match(/<section class="ckw">/g) ?? []).length).toBeGreaterThanOrEqual(8);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
   expect((SOURCE.match(/class="worked faded"/g) ?? []).length).toBe(7);
@@ -1321,7 +1321,7 @@ test('the wording the reviews asked for is on the page', () => {
   expect(SOURCE).toContain('on an interval where {m:cos(kx) != 0}');
   expect(SOURCE).toContain('on an interval where {m:f(x) != 0}');
   expect(SOURCE).toContain('must not run across {m:x=0}');
-  expect(SOURCE).toContain('If the bottom is always positive, such as {m:x^2+1}, you may write {m:ln(f(x))} with no modulus.');
+  expect(SOURCE).toContain('If the denominator is always positive, such as {m:x^2+1}, you may write {m:ln(f(x))} with no modulus.');
   expect(SOURCE).toContain('A reflection in the y-axis changes the sign of a gradient.');
   expect(SOURCE).toContain('The integral is a signed area.');
   expect(SOURCE).toContain('The case {m:k=0} is left out, because dividing by 0 is not possible.');
@@ -1343,7 +1343,7 @@ test('the wording the reviews asked for is on the page', () => {
   for (const x of [0.3, 0.9, 1.3]) expect(D((t) => Math.tan(t) - t, x)).toBeCloseTo(Math.tan(x) ** 2, 5);
   for (const x of [0.5, 1.7]) expect(sec(x) ** 2 - 1).toBeCloseTo(Math.tan(x) ** 2, 12);
   expect(4 ** (1 / 3)).toBeCloseTo(1.5874, 4);
-  expect(SOURCE).toContain('The top must be the derivative of the bottom, or a constant multiple of it.');
+  expect(SOURCE).toContain('The numerator must be the derivative of the denominator, or a constant multiple of it.');
   // the page does not use a method that its prerequisites do not teach
   expect(SOURCE).not.toMatch(/product rule|quotient rule|integration by parts is used|substitution is used/i);
   // the exact-value questions say how to type the answer; the decimal slips say why they are wrong

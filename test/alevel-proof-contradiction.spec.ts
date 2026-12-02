@@ -124,7 +124,7 @@ const CHECKS: Check[] = [
     { value: '0', says: /fraction would equal sqrt\(2\)/, check: () => 577 ** 2 !== 2 * 408 ** 2 },
     { value: '-1', says: /subtracted the other way round/, check: () => 2 * 408 ** 2 - 577 ** 2 === -1 },
   ] },
-  { find: 'Write frac(84, 126) in lowest terms. What is the bottom number?', answer: String(126 / gcd(84, 126)), slips: [
+  { find: 'Write frac(84, 126) in lowest terms. What is the denominator?', answer: String(126 / gcd(84, 126)), slips: [
     { value: '63', says: /42, 63\)|frac\(42, 63\)/, check: () => gcd(42, 63) !== 1 && 126 / 2 === 63 },
     { value: '21', says: /frac\(14, 21\)|14, 21/, check: () => gcd(14, 21) !== 1 && 126 / 6 === 21 && 84 / 6 === 14 },
   ] },
@@ -448,7 +448,7 @@ test('the page states the conditions on each general rule, and each rule is true
   expect(primes(15).every((p) => range(1, 40).every((a) => range(1, 40).every((b) => (a * b) % p !== 0 || a % p === 0 || b % p === 0)))).toBe(true);
   expect((2 * 2) % 4 === 0 && 2 % 4 !== 0).toBe(true);
   // lowest terms always exist
-  expect(text).toContain('Any fraction can be cancelled until the top and bottom have no common factor.');
+  expect(text).toContain('Any fraction can be cancelled until the numerator and denominator have no common factor.');
   expect(range(1, 60).every((a) => range(1, 60).every((b) => { const g = gcd(a, b); return gcd(a / g, b / g) === 1 && Math.abs(a / g / (b / g) - a / b) < 1e-12; }))).toBe(true);
   // rational and irrational: with exact fractions
   expect(text).toContain('For a rational number r and an irrational number x: r+x is irrational. If r is not 0, r*x is irrational.');

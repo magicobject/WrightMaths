@@ -133,9 +133,9 @@
     </div>
     <div class="q" data-answers="sqrt(2);sqrt2;&radic;2;2/sqrt(2);2/sqrt2;2/&radic;2" data-mode="exact">
       <p class="qtext">Find the exact value of {m:cosec(45deg)}. Type it like 1/sqrt(3).</p>
-      <ol class="ladder"><li>Cosecant is the reciprocal of sine. Write down {m:sin(45deg)} exactly.</li><li>Divide 1 by that value. A root on the bottom of a fraction can be removed by multiplying top and bottom by the root.</li></ol>
+      <ol class="ladder"><li>Cosecant is the reciprocal of sine. Write down {m:sin(45deg)} exactly.</li><li>Divide 1 by that value. A root in the denominator of a fraction can be removed by multiplying the numerator and denominator by the root.</li></ol>
       <ul class="wrong"><li data-if="1/sqrt(2);1/sqrt2;sqrt(2)/2;sqrt2/2;&radic;2/2">That is {m:sin(45deg)}. The cosecant is the reciprocal: 1 divided by it.</li><li data-if="1.41;1.414;1.4142">That is the decimal value. The question asks for an exact answer, with the root left in.</li></ul>
-      <div class="solution"><p>{m:sin(45deg)=frac(sqrt(2), 2)}, so {m:cosec(45deg)=frac(2, sqrt(2))=sqrt(2)}. Multiply the top and the bottom by {m:sqrt(2)} to see that {m:frac(2, sqrt(2))=frac(2*sqrt(2), 2)=sqrt(2)}.</p></div>
+      <div class="solution"><p>{m:sin(45deg)=frac(sqrt(2), 2)}, so {m:cosec(45deg)=frac(2, sqrt(2))=sqrt(2)}. Multiply the numerator and the denominator by {m:sqrt(2)} to see that {m:frac(2, sqrt(2))=frac(2*sqrt(2), 2)=sqrt(2)}.</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="value">
       <p class="qtext">Find the exact value of {m:cot(135deg)}. Type only the number.</p>
@@ -251,7 +251,7 @@
     </div>
     <div class="q" data-answers="90" data-mode="value">
       <p class="qtext">The graph of {m:y=cot x} crosses the x-axis once between {m:x=0deg} and {m:x=180deg}. Write down the value of x, in degrees. Type only the number.</p>
-      <ol class="ladder"><li>Use {m:cot x=frac(cos x, sin x)}. A fraction is 0 when its top is 0 and its bottom is not.</li><li>Check that your angle is not an asymptote.</li></ol>
+      <ol class="ladder"><li>Use {m:cot x=frac(cos x, sin x)}. A fraction is 0 when its numerator is 0 and its denominator is not.</li><li>Check that your angle is not an asymptote.</li></ol>
       <ul class="wrong"><li data-if="0">There is an asymptote at {m:x=0deg}, because {m:sin(0deg)=0}. The graph does not cross the axis there.</li><li data-if="180">There is an asymptote at {m:x=180deg}, because {m:sin(180deg)=0}. The graph does not cross the axis there.</li><li data-if="45">That is where {m:cot x=1}, not 0. At 45&deg; the sine and the cosine are equal, so the ratio is 1.</li></ul>
       <div class="solution"><p>{m:cot x=frac(cos x, sin x)=0} where {m:cos x=0} and {m:sin x != 0}. That is {m:x=90deg}, and the graph crosses the axis at {m:(90deg, 0)}.</p></div>
     </div>
@@ -940,9 +940,9 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="2sqrt(3)/3;2/sqrt(3);2/sqrt3;2/&radic;3;(2sqrt(3))/3;(2/3)sqrt(3);2sqrt3/3;2&radic;3/3" data-mode="exact">
       <p class="qtext">Find the exact value of {m:cosec(60deg)}. Type it like 5sqrt(2)/3.</p>
-      <ol class="ladder"><li>Cosecant is the reciprocal of sine. Write {m:sin(60deg)} exactly.</li><li>Divide 1 by that value. You can remove the root from the bottom if you wish.</li></ol>
+      <ol class="ladder"><li>Cosecant is the reciprocal of sine. Write {m:sin(60deg)} exactly.</li><li>Divide 1 by that value. You can remove the root from the denominator if you wish.</li></ol>
       <ul class="wrong"><li data-if="sqrt(3)/2;sqrt3/2;&radic;3/2;0.866">That is {m:sin(60deg)}. The cosecant is the reciprocal: 1 divided by it.</li><li data-if="1.155;1.1547;1.15">That is the decimal value. The question asks for an exact answer, with the root left in.</li></ul>
-      <div class="solution"><p>{m:sin(60deg)=frac(sqrt(3), 2)}, so {m:cosec(60deg)=frac(2, sqrt(3))=frac(2*sqrt(3), 3)}. Multiply the top and the bottom by {m:sqrt(3)} to see it.</p></div>
+      <div class="solution"><p>{m:sin(60deg)=frac(sqrt(3), 2)}, so {m:cosec(60deg)=frac(2, sqrt(3))=frac(2*sqrt(3), 3)}. Multiply the numerator and the denominator by {m:sqrt(3)} to see it.</p></div>
     </div>
     <div class="q" data-answers="135 or 315" data-mode="value">
       <p class="qtext">Solve {m:cot x=-1} for {m:0deg<=x<=360deg}. Type your answers like 11 or 22.</p>

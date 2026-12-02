@@ -51,14 +51,14 @@
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">For a small angle {m:theta}, in radians, use a small-angle approximation to find the number that {m:frac(sin(8*theta), 2*theta)} is close to. Type only the number.</p>
       <ol class="ladder"><li>Replace {m:sin(8*theta)} using the approximation for sine. See <a href="radians.html">Radians, arcs and sectors</a>.</li><li>The angle {m:8*theta} is also small. Then cancel {m:theta}.</li></ol>
-      <ul class="wrong"><li data-if="1">That is the value of {m:frac(sin theta, theta)}. Here the angle inside the sine is {m:8*theta}, so the top is about {m:8*theta}.</li><li data-if="0.25;1/4">You turned the fraction upside down. The top is {m:sin(8*theta)}, which is about {m:8*theta}, and the bottom is {m:2*theta}.</li></ul>
+      <ul class="wrong"><li data-if="1">That is the value of {m:frac(sin theta, theta)}. Here the angle inside the sine is {m:8*theta}, so the numerator is about {m:8*theta}.</li><li data-if="0.25;1/4">You turned the fraction upside down. The numerator is {m:sin(8*theta)}, which is about {m:8*theta}, and the denominator is {m:2*theta}.</li></ul>
       <div class="solution"><p>{m:sin(8*theta)~=8*theta}, so {m:frac(sin(8*theta), 2*theta)~=frac(8*theta, 2*theta)=4}.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="e^(-3x);e^(-3*x)" data-mode="exact">
       <p class="qtext">Write {m:frac(1, e^(3x))} as a power of e. Type it like e^(2x).</p>
       <ol class="ladder"><li>Use {m:frac(1, a^n)=a^(-n)}.</li><li>The power 3x becomes a negative power.</li></ol>
-      <ul class="wrong"><li data-if="e^(3x)">That leaves the power with the same sign. A fraction with the power on the bottom has a negative power: {m:frac(1, a^n)=a^(-n)}.</li></ul>
+      <ul class="wrong"><li data-if="e^(3x)">That leaves the power with the same sign. A fraction with the power in the denominator has a negative power: {m:frac(1, a^n)=a^(-n)}.</li></ul>
       <div class="solution"><p>{m:frac(1, e^(3x))=e^(-3x)}, by the law {m:frac(1, a^n)=a^(-n)}.</p></div>
     </div>
     <div class="q" data-answers="ln12;ln(12);ln 12" data-mode="value">
@@ -383,7 +383,7 @@
       <p class="qtext">Which is the derivative of {m:y=ln(x^2)}, for {m:x>0}?</p>
       <ul class="options">
         <li data-correct>2/x</li>
-        <li data-why="This puts x squared on the bottom of 1/x. The rule is not 1/(inside). Write ln(x^2) = 2 ln x first.">1/x^2</li>
+        <li data-why="This puts x squared in the denominator of 1/x. The rule is not 1/(inside). Write ln(x^2) = 2 ln x first.">1/x^2</li>
         <li data-why="This is the derivative of x^2 alone. The logarithm is still there, so write ln(x^2) = 2 ln x and differentiate that.">2x</li>
       </ul>
       <ol class="ladder"><li>Use a law of logarithms to bring the power to the front.</li><li>Then differentiate a multiple of {m:ln x}.</li></ol>
@@ -391,7 +391,7 @@
     </div>
     <div class="q" data-answers="1/8;0.125" data-mode="value">
       <p class="qtext">On the curve {m:y=ln x}, the gradient is 8 at one point. Find the x-coordinate of the point. Type it like 3/4.</p>
-      <ol class="ladder"><li>Write the gradient function, then set it equal to the given gradient.</li><li>The unknown is on the bottom of a fraction.</li></ol>
+      <ol class="ladder"><li>Write the gradient function, then set it equal to the given gradient.</li><li>The unknown is in the denominator of a fraction.</li></ol>
       <ul class="wrong"><li data-if="8">You set x equal to the gradient. The gradient is {m:frac(1, x)}, so the equation is {m:frac(1, x)=8}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=frac(1, x)=8}, so {m:x=frac(1, 8)}.</p></div>
     </div>
@@ -521,7 +521,7 @@
   <div class="wrap narrow">
     <h2>5. Sine and cosine from first principles</h2>
     <p>In Differentiation from first principles you found the derivative as a limit. For {m:f(x)=x^2} the chord gradient simplified to {m:2x+h}, and you let h shrink to 0. Sine and cosine need one more tool: the addition formula for {m:sin(x+h)} and {m:cos(x+h)}. You also need two limits, and the picture shows both.</p>
-    <figure class="figure-lg">{fig:differentiation-standard-limits}<figcaption>Look at the two open points. As h gets close to 0 from either side, the solid curve, sin(h) / h, gets close to 1. The dashed curve, (cos(h) &minus; 1) / h, gets close to 0. Neither curve exists at h = 0 itself, because the bottom would be 0. Here h is in radians.</figcaption></figure>
+    <figure class="figure-lg">{fig:differentiation-standard-limits}<figcaption>Look at the two open points. As h gets close to 0 from either side, the solid curve, sin(h) / h, gets close to 1. The dashed curve, (cos(h) &minus; 1) / h, gets close to 0. Neither curve exists at h = 0 itself, because the denominator would be 0. Here h is in radians.</figcaption></figure>
     <p>This table shows the same thing with numbers. Each value is to 5 decimal places, and h is in radians.</p>
     <table class="data">
       <thead><tr><th scope="col">{m:h}</th><th scope="col">{m:frac(sin(h), h)}</th><th scope="col">{m:frac(cos(h)-1, h)}</th></tr></thead>
@@ -590,7 +590,7 @@
         <li>As {m:h -> 0}, the angle {m:10h} also heads to 0, so {m:frac(sin(10h), 10h) -> }<span class="blank" data-answers="1">___</span>.</li>
         <li>So the limit is {m:frac(10, 4)} times that number, which is <span class="blank" data-answers="5/2;2.5">___</span>.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The limit is {m:frac(10, 4)=frac(5, 2)}. The idea is to make the angle inside the sine match the bottom.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>The limit is {m:frac(10, 4)=frac(5, 2)}. The idea is to make the angle inside the sine match the denominator.</p></details>
     </div>
   </div>
 </section>
@@ -601,7 +601,7 @@
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">In the first-principles proof for {m:sin x}, the gradient of the chord is {m:sin x*A+cos x*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. What number does B head towards as {m:h -> 0}, for h in radians? Type only the number.</p>
       <ol class="ladder"><li>Use the small-angle approximation for {m:sin(h)}.</li><li>Then cancel h.</li></ol>
-      <ul class="wrong"><li data-if="0">That is the number that A heads towards. For B, the top {m:sin(h)} is close to h, so {m:frac(sin(h), h)} is close to {m:frac(h, h)}.</li></ul>
+      <ul class="wrong"><li data-if="0">That is the number that A heads towards. For B, the numerator {m:sin(h)} is close to h, so {m:frac(sin(h), h)} is close to {m:frac(h, h)}.</li></ul>
       <div class="solution"><p>{m:sin(h)~=h}, so {m:frac(sin(h), h)~=1}. B heads towards 1.</p></div>
     </div>
     <div class="q" data-answers="cos(x);cosx;cos x" data-mode="exact">
@@ -612,14 +612,14 @@
     </div>
     <div class="q" data-answers="-0.907" data-mode="value">
       <p class="qtext">Use radians. Find the gradient of the chord of {m:y=cos x} from {m:x=2} to {m:x=2.01}, that is {m:frac(cos(2.01)-cos 2, 0.01)}, to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>Put the calculator in radians and keep every digit until the end.</li><li>The top is a small number, so use all of the digits that the calculator shows.</li></ol>
+      <ol class="ladder"><li>Put the calculator in radians and keep every digit until the end.</li><li>The numerator is a small number, so use all of the digits that the calculator shows.</li></ol>
       <ul class="wrong"><li data-if="-0.909">That is the exact gradient of the curve, {m:-sin 2}. The chord gradient with {m:h=0.01} is a little different.</li><li data-if="0.907">You lost the sign. The curve {m:y=cos x} is falling at {m:x=2}, so the chord gradient is negative.</li></ul>
-      <div class="solution"><p>{m:cos(2.01)=-0.4252189} and {m:cos 2=-0.4161468}, to 7 decimal places. The top is {m:-0.0090721}, so the chord gradient is {m:frac(-0.0090721, 0.01)=-0.907} to 3 significant figures.</p></div>
+      <div class="solution"><p>{m:cos(2.01)=-0.4252189} and {m:cos 2=-0.4161468}, to 7 decimal places. The numerator is {m:-0.0090721}, so the chord gradient is {m:frac(-0.0090721, 0.01)=-0.907} to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="7/2;3.5" data-mode="value">
       <p class="qtext">For h in radians, find the number that {m:frac(sin(7h), 2h)} heads towards as {m:h -> 0}. Type it like 5/6.</p>
-      <ol class="ladder"><li>Write the fraction as a number times {m:frac(sin(7h), 7h)}.</li><li>The angle inside the sine matches the bottom of that second fraction.</li></ol>
-      <ul class="wrong"><li data-if="7">You forgot the 2 on the bottom. {m:frac(sin(7h), 2h)=frac(7, 2)*frac(sin(7h), 7h)}.</li><li data-if="2/7">You turned the fraction upside down. The 7 comes from the angle on the top, and the 2 is on the bottom.</li></ul>
+      <ol class="ladder"><li>Write the fraction as a number times {m:frac(sin(7h), 7h)}.</li><li>The angle inside the sine matches the denominator of that second fraction.</li></ol>
+      <ul class="wrong"><li data-if="7">You forgot the 2 in the denominator. {m:frac(sin(7h), 2h)=frac(7, 2)*frac(sin(7h), 7h)}.</li><li data-if="2/7">You turned the fraction upside down. The 7 comes from the angle in the numerator, and the 2 is in the denominator.</li></ul>
       <div class="solution"><p>{m:frac(sin(7h), 2h)=frac(7, 2)*frac(sin(7h), 7h)}, and {m:frac(sin(7h), 7h) -> 1}. So the limit is {m:frac(7, 2)}.</p></div>
     </div>
     <div class="q" data-type="mc">

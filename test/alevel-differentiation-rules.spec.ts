@@ -219,15 +219,15 @@ const ECHECKS: ECheck[] = [
   { find: 'y=ln(x^2+4x)', f: (x) => D((t) => ln(t * t + 4 * t), x), slips: [{ typed: '2x+4', g: (x) => 2 * x + 4, says: /left out the division by the inside/ }, { typed: '1/(x^2+4x)', g: (x) => 1 / (x * x + 4 * x), says: /left out the derivative of the inside/ }] },
   { find: 'y=(ln x)^3', f: (x) => D((t) => ln(t) ** 3, x), slips: [{ typed: '3(ln(x))^2', g: (x) => 3 * ln(x) ** 2, says: /left out the derivative of the inside/ }, { typed: '(ln(x))^2/x', g: (x) => ln(x) ** 2 / x, says: /left out the 3/ }] },
   { find: 'y=x^3 e^(2x)', f: (x) => D((t) => t ** 3 * ex(2 * t), x), slips: [{ typed: '3x^2e^(2x)', g: (x) => 3 * x * x * ex(2 * x), says: /found only one term/ }, { typed: '6x^2e^(2x)', g: (x) => 6 * x * x * ex(2 * x), says: /multiplied the two derivatives/ }] },
-  { find: 'y=frac(3x+2, x-1)', f: (x) => D((t) => (3 * t + 2) / (t - 1), x), xs: [2, 3, 4.5, 6], slips: [{ typed: '5/(x-1)^2', g: (x) => 5 / (x - 1) ** 2, says: /swapped the two products/ }, { typed: '-5/(x-1)', g: (x) => -5 / (x - 1), says: /did not square the bottom/ }] },
+  { find: 'y=frac(3x+2, x-1)', f: (x) => D((t) => (3 * t + 2) / (t - 1), x), xs: [2, 3, 4.5, 6], slips: [{ typed: '5/(x-1)^2', g: (x) => 5 / (x - 1) ** 2, says: /swapped the two products/ }, { typed: '-5/(x-1)', g: (x) => -5 / (x - 1), says: /did not square the denominator/ }] },
   { find: 'x=y^3+2y. Find', f: (x) => 1 / D((t) => t ** 3 + 2 * t, x), slips: [{ typed: '3y^2+2', g: (x) => 3 * x * x + 2, says: /That is frac\(dx, dy\)/ }, { typed: '1/(3y^2)', g: (x) => 1 / (3 * x * x), says: /left out the derivative of the term/ }] },
   { find: 'y=2 cosec(3x)', f: (x) => D((t) => 2 * cosec(3 * t), x), xs: [0.3, 0.6, 0.9, 1.2], slips: [{ typed: '6cosec(3x)cot(3x)', g: (x) => 6 * cosec(3 * x) * cot(3 * x), says: /lost the minus sign/ }, { typed: '-2cosec(3x)cot(3x)', g: (x) => -2 * cosec(3 * x) * cot(3 * x), says: /left out the factor k = 3/ }, { typed: '-6cosec^2(3x)', g: (x) => -6 * cosec(3 * x) ** 2, says: /derivative of cot\(3x\)/ }] },
   { find: 'Differentiate y=x e^(-x^2)', f: (x) => D((t) => t * ex(-t * t), x), slips: [{ typed: '(1-2x)e^(-x^2)', g: (x) => (1 - 2 * x) * ex(-x * x), says: /left out the first factor x/ }, { typed: '-2x^2e^(-x^2)', g: (x) => -2 * x * x * ex(-x * x), says: /only one term/ }] },
   { find: '8x(x^2-3)^3. Write', f: (x) => x, slips: [{ typed: '(x^2-3)^3', g: (x) => 6 * x * (x * x - 3) ** 2, says: /power is too low/ }, { typed: '2(x^2-3)^4', g: (x) => 16 * x * (x * x - 3) ** 3, says: /doubles the derivative/ }] },
   { find: '3x^2 e^(x^3). Write', f: (x) => x, slips: [{ typed: 'x^3e^(x^3)', g: (x) => 3 * x * x * ex(x ** 3) + 3 * x ** 5 * ex(x ** 3), says: /product rule/ }] },
   { find: 'y=e^(2x) sin x, for', f: (x) => D(wave, x), slips: [{ typed: 'e^(2x)(sin(x)+cos(x))', g: (x) => ex(2 * x) * (Math.sin(x) + Math.cos(x)), says: /left out the factor k = 2/ }, { typed: '2e^(2x)cos(x)', g: (x) => 2 * ex(2 * x) * Math.cos(x), says: /multiplied the two derivatives/ }] },
-  { find: 'y=frac(x+1, x^2+2). The curve', f: (x) => D(frac2, x), slips: [{ typed: '(x^2+2x-2)/(x^2+2)^2', g: (x) => (x * x + 2 * x - 2) / (x * x + 2) ** 2, says: /swapped the two products/ }, { typed: '(2-2x-x^2)/(x^2+2)', g: (x) => (2 - 2 * x - x * x) / (x * x + 2), says: /did not square the bottom/ }] },
-  { find: 'tangent to the curve C at the point P', f: tanLine(frac2, 0), slips: [{ typed: '-x/2+1/2', g: (x) => -x / 2 + 0.5, says: /swapping the two products/ }, { typed: 'x+1/2', g: (x) => x + 0.5, says: /not squaring the bottom/ }] },
+  { find: 'y=frac(x+1, x^2+2). The curve', f: (x) => D(frac2, x), slips: [{ typed: '(x^2+2x-2)/(x^2+2)^2', g: (x) => (x * x + 2 * x - 2) / (x * x + 2) ** 2, says: /swapped the two products/ }, { typed: '(2-2x-x^2)/(x^2+2)', g: (x) => (2 - 2 * x - x * x) / (x * x + 2), says: /did not square the denominator/ }] },
+  { find: 'tangent to the curve C at the point P', f: tanLine(frac2, 0), slips: [{ typed: '-x/2+1/2', g: (x) => -x / 2 + 0.5, says: /swapping the two products/ }, { typed: 'x+1/2', g: (x) => x + 0.5, says: /not squaring the denominator/ }] },
   { find: 'x=3e^(2y)-y. Find', f: (x) => 1 / D((t) => 3 * ex(2 * t) - t, x), slips: [{ typed: '6e^(2y)-1', g: (x) => 6 * ex(2 * x) - 1, says: /That is frac\(dx, dy\)/ }, { typed: '1/(3e^(2y)-1)', g: (x) => 1 / (3 * ex(2 * x) - 1), says: /left out the factor 2/ }] },
   { find: 'tangent to the curve D at P', f: (x) => (x - 3) / 5, xs: [0.3, 1, 2, 4], slips: [{ typed: '5x-15', g: (x) => 5 * x - 15, says: /gradient 5/ }, { typed: '(x+3)/5', g: (x) => (x + 3) / 5, says: /wrong sign for the x-coordinate/ }] },
 ];
@@ -247,7 +247,7 @@ const NCHECKS: NCheck[] = [
   { find: 'y=cos(x^2) at x=1.5', answer: sf(D((t) => Math.cos(t * t), 1.5)), slips: [{ typed: '-0.118', calc: -3 * Math.sin(2.25 * RAD), says: /degree mode/ }, { typed: '-0.778', calc: -Math.sin(2.25), says: /left out the derivative of the inside/ }, { typed: '2.33', calc: -D((t) => Math.cos(t * t), 1.5), says: /lost the minus sign/ }] },
   { find: 'y=x^3 ln x at x=2', answer: sf(D((t) => t ** 3 * ln(t), 2)), slips: [{ typed: '8.32', calc: 12 * ln(2), says: /found only the first term/ }, { typed: '4', calc: 4, says: /found only the second term/ }, { typed: '6', calc: 6, says: /multiplied the two derivatives/ }] },
   { find: 'y=x e^(-2x) has one point', answer: sols((x) => D((t) => t * ex(-2 * t), x), -3, 3), slips: [{ typed: '1', calc: 1, says: /left out the factor 2/ }, { typed: '-1/2', calc: -0.5, says: /lost the minus sign/ }] },
-  { find: 'y=frac(e^x, x+2) at x=1', answer: sf(D((t) => ex(t) / (t + 2), 1)), slips: [{ typed: '1.81', calc: (2 * E) / 3, says: /did not square the bottom/ }, { typed: '-0.604', calc: -D((t) => ex(t) / (t + 2), 1), says: /swapped the two products/ }] },
+  { find: 'y=frac(e^x, x+2) at x=1', answer: sf(D((t) => ex(t) / (t + 2), 1)), slips: [{ typed: '1.81', calc: (2 * E) / 3, says: /did not square the denominator/ }, { typed: '-0.604', calc: -D((t) => ex(t) / (t + 2), 1), says: /swapped the two products/ }] },
   { find: 'y=frac(x, x^2+4) has two points', answer: sols((x) => D((t) => t / (t * t + 4), x), -5, 5), slips: [{ typed: '2', calc: 2, says: /one of the two solutions/ }, { typed: '-2', calc: -2, says: /one of the two solutions/ }, { typed: '4', calc: 4, says: /found x\^2/ }] },
   { find: 'y=cosec x at x=frac(pi, 6)', answer: D(cosec, PI / 6), slips: [{ typed: '2sqrt(3)', calc: 2 * Math.sqrt(3), says: /lost the minus sign/ }, { typed: '-2', calc: -2, says: /used cot\(frac\(pi, 6\)\)=1/ }] },
   { find: 'y=2 cot(frac(x, 2)) at x=frac(pi, 2)', answer: D((t) => 2 * cot(t / 2), PI / 2), slips: [{ typed: '-4', calc: -4, says: /left out the factor k = 1\/2/ }, { typed: '2', calc: 2, says: /lost the minus sign/ }, { typed: '-1', calc: -1, says: /cosec\^2\(frac\(pi, 4\)\)=1/ }] },
@@ -372,7 +372,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   // Cam: x/(x+1) is rising: y(0) = 0, y(1) = 0.5, gradient 1/(x+1)^2
   for (const x of xs) expect(D((t) => t / (t + 1), x)).toBeCloseTo(1 / (x + 1) ** 2, 6);
   expect(1 / 2).toBe(0.5);
-  expect(correctText('Cam says')).toBe('He put the products in the wrong order. The bottom comes first, and the answer is 1/(x+1)^2');
+  expect(correctText('Cam says')).toBe('He put the products in the wrong order. The denominator comes first, and the answer is 1/(x+1)^2');
   // Dee: ln(x^3+2) has gradient 3x^2/(x^3+2): 1 at x = 1, where her answer gives 1/3
   for (const x of xs) expect(D((t) => ln(t ** 3 + 2), x)).toBeCloseTo((3 * x * x) / (x ** 3 + 2), 6);
   expect(D((t) => ln(t ** 3 + 2), 1)).toBeCloseTo(1, 6);
@@ -800,7 +800,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(SOURCE).toContain('the {term:derivative-of-inverse|inverse rule}. <b>[Rebuild]</b>');
   expect(SOURCE).not.toContain('inverse rule}. <b>[Learn]</b>');
   expect(SOURCE).toContain('The OCR, Edexcel and MEI specifications expect you to use this relation; check your own specification.');
-  expect(SOURCE).toContain('Simplify the top. Type it like (3-x)/(x^2+1)^2.');
+  expect(SOURCE).toContain('Simplify the numerator. Type it like (3-x)/(x^2+1)^2.');
   expect(SOURCE).toContain('Write down one such function as a single power of a bracket, with no constant added.');
   expect(SOURCE).toContain('Write down one such function as a single power of e, with no constant added.');
   expect(SOURCE).toContain('The booklet gives these for x.');

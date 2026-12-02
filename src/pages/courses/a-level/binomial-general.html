@@ -92,7 +92,7 @@
       <p><b>Key idea:</b> the expansion of {m:(1+x)^n}. <b>[Given]</b></p>
       {md:(1+x)^n=1+nx+frac(n(n-1), 2!) x^2+frac(n(n-1)(n-2), 3!) x^3+frac(n(n-1)(n-2)(n-3), 4!) x^4+"..."}
       <ul class="tick">
-        <li>The coefficient of {m:x^r} is {m:frac(n(n-1)(n-2)"..."(n-r+1), r!)}. There are r factors on the top, starting at n and going down by 1 each time.</li>
+        <li>The coefficient of {m:x^r} is {m:frac(n(n-1)(n-2)"..."(n-r+1), r!)}. There are r factors in the numerator, starting at n and going down by 1 each time.</li>
         <li>This page is about a power n that is negative, or a fraction. Then no factor {m:(n-r)} is ever 0, so the terms never stop.</li>
         <li>When n is a positive whole number, the factor {m:(n-n)=0} appears and the expansion stops at the term in {m:x^n}. It is then true for every x. These are the expansions from Year 1.</li>
         <li>For a negative or fractional n, the expansion is only true for some values of x. Lesson 2 shows which ones: {m:abs(x) < 1}.</li>
@@ -162,21 +162,21 @@
     <h2>Check your knowledge: the rule for (1 + x) to the power n</h2>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">Find the coefficient of {m:x^2} in the expansion of {m:(1+x)^(-3)}.</p>
-      <ol class="ladder"><li>Use {m:frac(n(n-1), 2!)} with {m:n=-3}.</li><li>Work out the top first. Two negative numbers multiplied give a positive number.</li></ol>
+      <ol class="ladder"><li>Use {m:frac(n(n-1), 2!)} with {m:n=-3}.</li><li>Work out the numerator first. Two negative numbers multiplied give a positive number.</li></ol>
       <ul class="wrong">
         <li data-if="6x^2;(6)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
-        <li data-if="12">You left out the {m:2!} on the bottom. Divide your answer by 2.</li>
+        <li data-if="12">You left out the {m:2!} in the denominator. Divide your answer by 2.</li>
         <li data-if="-3">That is the coefficient of x, which is n. The coefficient of {m:x^2} is {m:frac(n(n-1), 2!)}.</li>
       </ul>
       <div class="solution"><p>{m:frac((-3)(-4), 2!)=frac(12, 2)=6}. The expansion is {m:1-3x+6x^2-10x^3+"..."}, valid for {m:abs(x) < 1}.</p></div>
     </div>
     <div class="q" data-answers="1/16" data-mode="value">
       <p class="qtext">Find the coefficient of {m:x^3} in the expansion of {m:(1+x)^(1/2)}. Type it like 3/5.</p>
-      <ol class="ladder"><li>Use {m:frac(n(n-1)(n-2), 3!)} with {m:n=frac(1, 2)}.</li><li>Count the minus signs on the top. {m:n-1} and {m:n-2} are both negative.</li><li>{m:3! =6}.</li></ol>
+      <ol class="ladder"><li>Use {m:frac(n(n-1)(n-2), 3!)} with {m:n=frac(1, 2)}.</li><li>Count the minus signs in the numerator. {m:n-1} and {m:n-2} are both negative.</li><li>{m:3! =6}.</li></ol>
       <ul class="wrong">
         <li data-if="1/16x^3;(1/16)x^3">Type only the number in front of {m:x^3}, without the letter.</li>
-        <li data-if="-1/16">Two of the three factors on the top are negative, so the top is positive.</li>
-        <li data-if="3/8">That is the top, before you divide by {m:3! =6}.</li>
+        <li data-if="-1/16">Two of the three factors in the numerator are negative, so the numerator is positive.</li>
+        <li data-if="3/8">That is the numerator, before you divide by {m:3! =6}.</li>
       </ul>
       <div class="solution"><p>{m:frac(frac(1, 2)(-frac(1, 2))(-frac(3, 2)), 6)=frac(frac(3, 8), 6)=frac(1, 16)}. This is valid for {m:abs(x) < 1}.</p></div>
     </div>
@@ -184,7 +184,7 @@
       <p class="qtext">Expand {m:(1+x)^(-2)} up to and including the term in {m:x^3}. Type it like 1+x-2x^2+3x^3.</p>
       <ol class="ladder"><li>The coefficients are n, then {m:frac(n(n-1), 2!)}, then {m:frac(n(n-1)(n-2), 3!)}, with {m:n=-2}.</li><li>Check one of them: put {m:x=0.1} into the original and into your expansion.</li><li>Type the terms, without the dots.</li></ol>
       <ul class="wrong">
-        <li data-if="1-2x+6x^2-24x^3">You left out the factorials. The terms in {m:x^2} and {m:x^3} need {m:2!} and {m:3!} on the bottom.</li>
+        <li data-if="1-2x+6x^2-24x^3">You left out the factorials. The terms in {m:x^2} and {m:x^3} need {m:2!} and {m:3!} in the denominator.</li>
         <li data-if="1+2x+3x^2+4x^3">That is the expansion of {m:(1-x)^(-2)}. In {m:(1+x)^(-2)} the first coefficient is {m:-2}, and the signs alternate.</li>
       </ul>
       <div class="solution"><p>{m:1+(-2)x+frac((-2)(-3), 2)x^2+frac((-2)(-3)(-4), 6)x^3=1-2x+3x^2-4x^3}. Valid for {m:abs(x) < 1}.</p></div>
@@ -206,8 +206,8 @@
         <li data-why="The size of the power does not decide it. A positive whole number power such as 3 is bigger than 1/2 and it stops, because a factor n - 3 = 0 appears. A negative power such as -1 is smaller than 1/2 and it never stops.">Because the power 1/2 is smaller than 1</li>
         <li data-why="The value of x does not decide it. The coefficients n(n - 1)(n - 2)/3! and so on are numbers that never reach 0, whatever x is.">Because x is smaller than 1</li>
       </ul>
-      <ol class="ladder"><li>The top of the coefficient of {m:x^r} contains the factor {m:(n-r+1)}.</li><li>Could that factor ever be 0 when {m:n=frac(1, 2)}?</li></ol>
-      <div class="solution"><p>The factors on the top are {m:frac(1, 2)}, {m:-frac(1, 2)}, {m:-frac(3, 2)}, and so on. None of them is 0, so no coefficient is 0 and the terms never stop. For {m:n=3} the factor {m:3-3} would be 0.</p></div>
+      <ol class="ladder"><li>The numerator of the coefficient of {m:x^r} contains the factor {m:(n-r+1)}.</li><li>Could that factor ever be 0 when {m:n=frac(1, 2)}?</li></ol>
+      <div class="solution"><p>The factors in the numerator are {m:frac(1, 2)}, {m:-frac(1, 2)}, {m:-frac(3, 2)}, and so on. None of them is 0, so no coefficient is 0 and the terms never stop. For {m:n=3} the factor {m:3-3} would be 0.</p></div>
     </div>
   </div>
 </section>
@@ -583,9 +583,9 @@
     <div class="key">
       <p><b>Key idea:</b> one term of the expansion, for a negative or fractional n.</p>
       <ul class="tick">
-        <li>In {m:(1+bx)^n}, the term in {m:x^r} is {m:frac(n(n-1)(n-2)"..."(n-r+1), r!)} multiplied by {m:b^r x^r}. There are r factors on the top, and {m:r!} on the bottom.</li>
+        <li>In {m:(1+bx)^n}, the term in {m:x^r} is {m:frac(n(n-1)(n-2)"..."(n-r+1), r!)} multiplied by {m:b^r x^r}. There are r factors in the numerator, and {m:r!} in the denominator.</li>
         <li>In {m:(a+bx)^n}, with a positive, the term in {m:x^r} is {m:frac(n(n-1)(n-2)"..."(n-r+1), r!)} multiplied by {m:a^(n-r) b^r x^r}. The power of a is {m:n-r}, which is negative or a fraction, so work it out with care.</li>
-        <li>Count the factors on the top. For {m:x^4} there are four of them: n, {m:n-1}, {m:n-2} and {m:n-3}.</li>
+        <li>Count the factors in the numerator. For {m:x^4} there are four of them: n, {m:n-1}, {m:n-2} and {m:n-3}.</li>
         <li>For an unknown number, write the given coefficient as an equation in the unknown, then solve it. Check every solution against what the question says, such as &ldquo;k is positive&rdquo;.</li>
         <li>State the range of validity when you give an expansion, or a term of one.</li>
       </ul>
@@ -615,7 +615,7 @@
       <h3>Worked example: a bracket that does not start with 1</h3>
       <p>Find the coefficient of {m:x^3} in the expansion of {m:(3+2x)^(-2)}.</p>
       <ol class="steps">
-        <li>{m:a=3}, {m:b=2}, {m:n=-2} and {m:r=3}. The three factors on the top are {m:-2}, {m:-3} and {m:-4}, and {m:frac((-2)(-3)(-4), 3!)=frac(-24, 6)=-4}.</li>
+        <li>{m:a=3}, {m:b=2}, {m:n=-2} and {m:r=3}. The three factors in the numerator are {m:-2}, {m:-3} and {m:-4}, and {m:frac((-2)(-3)(-4), 3!)=frac(-24, 6)=-4}.</li>
         <li>The power of a is {m:n-r=-5}: {m:3^(-5)=frac(1, 243)}.</li>
         <li>The power of b is {m:b^3=2^3=8}.</li>
         <li>Multiply: {m:-4*frac(1, 243)*8=-frac(32, 243)}.</li>
@@ -659,11 +659,11 @@
     <h2>Check your knowledge: one term, or an unknown number</h2>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">Find the coefficient of {m:x^4} in the expansion of {m:(1+x)^(-2)}.</p>
-      <ol class="ladder"><li>There are four factors on the top: n, {m:n-1}, {m:n-2} and {m:n-3}.</li><li>Divide by {m:4!}.</li></ol>
+      <ol class="ladder"><li>There are four factors in the numerator: n, {m:n-1}, {m:n-2} and {m:n-3}.</li><li>Divide by {m:4!}.</li></ol>
       <ul class="wrong">
         <li data-if="5x^4;(5)x^4">Type only the number in front of {m:x^4}, without the letter.</li>
-        <li data-if="-5">Count the minus signs. All four factors on the top are negative, and four negative numbers multiply to a positive number.</li>
-        <li data-if="120">That is the top, before you divide by {m:4! =24}.</li>
+        <li data-if="-5">Count the minus signs. All four factors in the numerator are negative, and four negative numbers multiply to a positive number.</li>
+        <li data-if="120">That is the numerator, before you divide by {m:4! =24}.</li>
       </ul>
       <div class="solution"><p>{m:frac((-2)(-3)(-4)(-5), 4!)=frac(120, 24)=5}. The expansion is {m:1-2x+3x^2-4x^3+5x^4-"..."}, valid for {m:abs(x) < 1}.</p></div>
     </div>
@@ -845,7 +845,7 @@
 <section>
   <div class="wrap narrow">
     <h2>7. Fractions and products</h2>
-    <p>A fraction such as {m:frac(x+4, (1+x)(1-2x))} has two brackets in its bottom. You cannot expand it in one step. First split it into {term:partial-fractions|partial fractions}, as in <a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>. Each piece is a single bracket to a negative power. Expand each piece with the rules of lessons 3 and 4, then add.</p>
+    <p>A fraction such as {m:frac(x+4, (1+x)(1-2x))} has two brackets in its {term:denominator|denominator}. You cannot expand it in one step. First split it into {term:partial-fractions|partial fractions}, as in <a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>. Each piece is a single bracket to a negative power. Expand each piece with the rules of lessons 3 and 4, then add.</p>
     <div class="key">
       <p><b>Key idea:</b> expanding a fraction, and the range that goes with it.</p>
       <ul class="tick">
@@ -1069,9 +1069,9 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ali says:</b> the coefficient of {m:x^2} in {m:(1+x)^(-2)} is {m:(-2)(-3)=6}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>He left out the 2! on the bottom of n(n &minus; 1)/2!</li>
-        <li data-why="The top is right: (-2)(-3) = 6. The missing piece is the 2! on the bottom.">(&minus;2)(&minus;3) is not 6</li>
-        <li data-why="The power is -2, so n = -2, and this is what Ali used. The missing piece is the 2! on the bottom.">He should have used n = 2</li>
+        <li data-correct>He left out the 2! in the denominator of n(n &minus; 1)/2!</li>
+        <li data-why="The numerator is right: (-2)(-3) = 6. The missing piece is the 2! in the denominator.">(&minus;2)(&minus;3) is not 6</li>
+        <li data-why="The power is -2, so n = -2, and this is what Ali used. The missing piece is the 2! in the denominator.">He should have used n = 2</li>
       </ul>
       <ol class="ladder"><li>Write out the formula for the coefficient of {m:x^2}.</li><li>Compare it with what Ali wrote.</li></ol>
       <div class="solution"><p>The coefficient is {m:frac(n(n-1), 2!)=frac(6, 2)=3}. The expansion is {m:1-2x+3x^2-"..."}, valid for {m:abs(x) < 1}.</p></div>
@@ -1138,7 +1138,7 @@
       <ol class="ladder"><li>Use {m:frac(n(n-1), 2!)} with {m:n=-frac(1, 3)}.</li><li>{m:n-1=-frac(4, 3)}.</li></ol>
       <ul class="wrong">
         <li data-if="2/9x^2;(2/9)x^2">Type only the number in front of {m:x^2}, without the letter.</li>
-        <li data-if="4/9">That is the top, before you divide by {m:2! =2}.</li>
+        <li data-if="4/9">That is the numerator, before you divide by {m:2! =2}.</li>
         <li data-if="-2/9">Two negative factors multiply to a positive number, so the coefficient is positive.</li>
       </ul>
       <div class="solution"><p>{m:frac((-frac(1, 3))(-frac(4, 3)), 2)=frac(frac(4, 9), 2)=frac(2, 9)}. The expansion is valid for {m:abs(x) < 1}.</p></div>
@@ -1168,7 +1168,7 @@
         <li data-why="For a negative power, no factor n - r is ever 0, so the terms never stop.">(1 + x) to the power &minus;5, a negative whole number power</li>
         <li data-why="1/5 is not a whole number, so no factor n - r is ever 0, and the terms never stop.">(1 + x) to the power 1/5, a fraction power</li>
       </ul>
-      <ol class="ladder"><li>The terms stop when a factor on the top of the coefficient is 0.</li></ol>
+      <ol class="ladder"><li>The terms stop when a factor in the numerator of the coefficient is 0.</li></ol>
       <div class="solution"><p>For {m:n=5}, the factor {m:(n-5)=0} appears in the term in {m:x^6}, so every term from {m:x^6} on is 0. For the other two powers no factor is ever 0. The expansion of {m:(1+x)^5} is true for every x. The other two are valid only for {m:abs(x) < 1}.</p></div>
     </div>
     <div class="q" data-answers="1.0582" data-mode="value">
@@ -1338,7 +1338,7 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>The same pattern, carried on.</b> For a positive whole number n, the coefficient of {m:x^r} in {m:(1+x)^n} is {m:frac(n!, r!(n-r)!)}. Cancel {m:(n-r)!} and it becomes {m:frac(n(n-1)"..."(n-r+1), r!)}. This product makes sense for any number n. The page uses it as the pattern for other n. Showing that it really gives {m:(1+x)^n} needs calculus: it comes with Maclaurin series in Further Pure.</li>
-      <li><b>Why a whole number power stops.</b> When n is a positive whole number, the factor {m:(n-n)=0} is on the top of every coefficient from {m:x^(n+1)} on. For a negative or fractional n, the factors {m:n}, {m:n-1}, {m:n-2} and so on are never 0.</li>
+      <li><b>Why a whole number power stops.</b> When n is a positive whole number, the factor {m:(n-n)=0} is in the numerator of every coefficient from {m:x^(n+1)} on. For a negative or fractional n, the factors {m:n}, {m:n-1}, {m:n-2} and so on are never 0.</li>
       <li><b>Why the range is {m:abs(x) < 1}.</b> Take {m:n=-1}. Multiply {m:(1+x)} by {m:1-x+x^2-"..."+(-x)^k}, which is the expansion stopped after the term in {m:x^k}. The answer is {m:1-(-x)^(k+1)}. So {m:frac(1, 1+x)} minus the stopped expansion is {m:frac((-x)^(k+1), 1+x)}, for {m:x != -1}. When {m:abs(x) < 1}, the power {m:(-x)^(k+1)} gets as close to 0 as you like as k grows, and the stopped expansion gets as close as you like to {m:frac(1, 1+x)}. When {m:abs(x) > 1}, the power {m:abs(x)^(k+1)} grows, so the expansion does not settle.</li>
       <li><b>Why you take out a.</b> For {m:a > 0}, {m:(a+bx)^n=(a(1+frac(b, a)x))^n=a^n(1+frac(b, a)x)^n}. The power of a product is the product of the powers when each factor is positive, and {m:a^n} is a number that multiplies the whole expansion.</li>
       <li><b>Why the range is {m:abs(frac(bx, a)) < 1}.</b> After you take out a, the expansion is in the variable {m:X=frac(bx, a)}. The range {m:abs(X) < 1} is the range for X.</li>
@@ -1352,7 +1352,7 @@
       <li>Forgetting that {m:a^n} multiplies every term. In {m:(4+x)^(1/2)}, the first term is 2, not 1.</li>
       <li>Putting b in the bracket instead of {m:frac(b, a)}. In {m:(2+x)^(-1)}, the bracket is {m:(1+frac(x, 2))^(-1)}.</li>
       <li>Using the nCr button. It only works for a positive whole number n.</li>
-      <li>Leaving out the factorials, or counting the wrong number of factors on the top. The term in {m:x^r} has r factors on the top and {m:r!} on the bottom.</li>
+      <li>Leaving out the factorials, or counting the wrong number of factors in the numerator. The term in {m:x^r} has r factors in the numerator and {m:r!} in the denominator.</li>
       <li>Losing a sign. Count the negative factors, and keep the sign of b inside the bracket: {m:(-2x)^2=4x^2}, but {m:(-2x)^3=-8x^3}.</li>
       <li>Adding two ranges of validity. Both pieces must be valid at once, so use the values that satisfy every condition.</li>
       <li>Putting a value of x into the expansion that is outside the range of validity.</li>

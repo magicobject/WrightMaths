@@ -10,7 +10,7 @@
 //   hguide   a dashed horizontal line from the y-axis, with its equation ("y = 4") left of the axis;
 //   region   a shaded region between two curves, with a letter (A, B) inside it where the page refers to it.
 //
-// Every curve in this topic is a fraction with a straight-line bottom, so a dashed vertical line marks a value of x that the bottom cannot take.
+// Every curve in this topic is a fraction with a straight-line denominator, so a dashed vertical line marks a value of x that the denominator cannot take.
 //
 // test/alevel-integration-fractions.spec.ts reads GEOM, CURVES and ITEMS to check each curve, each region and each marked
 // point against the page's own numbers, and checks that every label is nearest its own item, off every curve and every line,
@@ -346,7 +346,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The area under the curve y = (3x squared + 9x - 3) over (x - 1)(x + 2) squared, from x = 2 to x = 4',
-      desc: 'The curve falls from the top left, close to a dashed vertical line at x = 1 where the bottom of the fraction is 0, and then flattens out towards the x-axis. A dashed vertical line marks x = 1. The curve passes through the marked points (2, 27/16) and (4, 3/4). The region under the curve, above the x-axis and between x = 2 and x = 4, is shaded.',
+      desc: 'The curve falls from the top left, close to a dashed vertical line at x = 1 where the denominator of the fraction is 0, and then flattens out towards the x-axis. A dashed vertical line marks x = 1. The curve passes through the marked points (2, 27/16) and (4, 3/4). The region under the curve, above the x-axis and between x = 2 and x = 4, is shaded.',
     });
   },
 
@@ -398,7 +398,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'The curve D and the shaded region R, which is between the curve, the x-axis and two vertical lines',
-      desc: 'The curve D climbs very steeply beside the y-axis, where the bottom of the fraction is 0, comes down quickly, and then flattens out towards the x-axis. Two dashed vertical lines mark x = 1 and x = 3. The region R is shaded and labelled R. It is bounded by the curve above, the x-axis below, and the two dashed lines.',
+      desc: 'The curve D climbs very steeply beside the y-axis, where the denominator of the fraction is 0, comes down quickly, and then flattens out towards the x-axis. Two dashed vertical lines mark x = 1 and x = 3. The region R is shaded and labelled R. It is bounded by the curve above, the x-axis below, and the two dashed lines.',
     });
   },
 };

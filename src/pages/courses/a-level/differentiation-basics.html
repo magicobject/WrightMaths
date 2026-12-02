@@ -34,7 +34,7 @@
     <details class="recap"><summary>Quick recap of the algebra you need (skip if you are happy)</summary>
     <div class="q" data-answers="x^(-2);x^-2" data-mode="exact">
       <p class="qtext">Write {m:frac(1, x^2)} as a power of x. Type it like x^(-5).</p>
-      <ol class="ladder"><li>A negative power means one over the positive power. For example {m:x^(-1)=frac(1, x)}.</li><li>Which power of x is on the bottom of the fraction?</li><li>Write that power with a minus sign.</li></ol>
+      <ol class="ladder"><li>A negative power means one over the positive power. For example {m:x^(-1)=frac(1, x)}.</li><li>Which power of x is in the denominator of the fraction?</li><li>Write that power with a minus sign.</li></ol>
       <ul class="wrong"><li data-if="x^2;x^(2)">That is x squared, not one over x squared. The power must be negative.</li><li data-if="-x^2">The minus sign belongs in the power, not in front of the x.</li></ul>
       <div class="solution"><p>{m:frac(1, x^2)=x^(-2)}, because a negative power means one over the positive power.</p></div>
     </div>
@@ -213,7 +213,7 @@
     <h2>3. Limits, and differentiation from first principles</h2>
     <h3>The limit idea</h3>
     <p>Look again at the chord from A (1, 1) to a point B on {m:y=x^2}. Give B the x-coordinate {m:1+h}. The number h is the run: how far B is to the right of A. (If h is negative, B is to the left. The algebra works for either sign.) So B is the point {m:(1+h, (1+h)^2)}.</p>
-    <p>The rise is {m:(1+h)^2-1=2h+h^2}. The gradient of the chord is {m:frac(2h+h^2, h)}. We may divide the top and the bottom by h, because h is not 0. If h were 0, B would be A and there would be no chord. So for every h that is not 0, the gradient of the chord is {m:2+h}.</p>
+    <p>The rise is {m:(1+h)^2-1=2h+h^2}. The gradient of the chord is {m:frac(2h+h^2, h)}. We may divide the {term:numerator|numerator} and the {term:denominator|denominator} by h, because h is not 0. If h were 0, B would be A and there would be no chord. So for every h that is not 0, the gradient of the chord is {m:2+h}.</p>
     <figure class="figure-lg">{fig:differentiation-basics-limit-open-point}<figcaption>The gradient of the chord, {m:2+h}, plotted against h. There is a gap in the graph at {m:h=0}, because there is no chord when h is 0. The line gets close to the height 2.</figcaption></figure>
     <p>As h gets closer to 0, {m:2+h} gets closer to 2. We say that 2 is the {term:limit} of {m:2+h} as h tends to 0 (h gets close to 0), and write</p>
     {md:lim(h -> 0) (2+h)=2}
@@ -403,7 +403,7 @@
     <ul>
       <li>A {term:negative-index|negative power} means one over the positive power: {m:frac(1, x)=x^(-1)}, {m:frac(1, x^2)=x^(-2)} and {m:frac(3, x^2)=3x^(-2)}.</li>
       <li>A {term:fractional-index|fractional power} is a root: {m:sqrt(x)=x^(1/2)}, {m:root(3, x)=x^(1/3)} and {m:frac(1, sqrt(x))=x^(-1/2)}.</li>
-      <li>A number on the bottom of a fraction is a constant multiplier: {m:frac(x^2, 3)=frac(1, 3)x^2}.</li>
+      <li>A number in the denominator of a fraction is a constant multiplier: {m:frac(x^2, 3)=frac(1, 3)x^2}.</li>
     </ul>
     <p>Then use the same two moves: bring the power down, then take 1 off. Take care with the arithmetic. {m:-2-1=-3}, and {m:frac(1, 2)-1=-frac(1, 2)}.</p>
     <div class="key">
@@ -438,8 +438,8 @@
     <h2>Check your knowledge: negative and fractional powers</h2>
     <div class="q" data-answers="5x^(-3);5x^-3" data-mode="exact">
       <p class="qtext">Write {m:frac(5, x^3)} as a number times a power of x. Type it like 7x^(-2).</p>
-      <ol class="ladder"><li>The 5 is on top, so it stays as a multiplier.</li><li>The {m:x^3} is on the bottom. What does that do to the sign of the power?</li></ol>
-      <ul class="wrong"><li data-if="5x^3;5x^(3)">The x is on the bottom of the fraction, so the power is negative: {m:frac(1, x^3)=x^(-3)}.</li></ul>
+      <ol class="ladder"><li>The 5 is in the numerator, so it stays as a multiplier.</li><li>The {m:x^3} is in the denominator. What does that do to the sign of the power?</li></ol>
+      <ul class="wrong"><li data-if="5x^3;5x^(3)">The x is in the denominator of the fraction, so the power is negative: {m:frac(1, x^3)=x^(-3)}.</li></ul>
       <div class="solution"><p>{m:frac(5, x^3)=5*frac(1, x^3)=5x^(-3)}.</p></div>
     </div>
     <div class="q" data-answers="-2x^(-3);-2x^-3;-2/x^3" data-mode="exact">
@@ -482,32 +482,32 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Expand or split before you differentiate</h2>
-    <p>The power rule works on a number times a power of x. A product of brackets, or a fraction with several terms on top, is not in that form. Rewrite it first: expand the brackets, and divide each term on top by the term on the bottom. We call this splitting the fraction.</p>
+    <p>The power rule works on a number times a power of x. A product of brackets, or a fraction with several terms in the numerator, is not in that form. Rewrite it first: expand the brackets, and divide each term in the numerator by the term in the denominator. We call this splitting the fraction.</p>
     <ul>
       <li>{m:x(x-3)=x^2-3x}.</li>
       <li>{m:(x+2)^2=x^2+4x+4}. This is not {m:x^2+4}: the two middle terms count.</li>
-      <li>{m:frac(x^2+4x+4, x)=x+4+4x^(-1)}. Divide every term on top by x.</li>
+      <li>{m:frac(x^2+4x+4, x)=x+4+4x^(-1)}. Divide every term in the numerator by x.</li>
       <li>{m:x sqrt(x)=x^1*x^(1/2)=x^(3/2)}. Add the powers when you multiply.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> the power rule works on a number times a power of x. If the expression is a product of brackets, or a fraction with several terms on top, rewrite it first: expand the brackets, and divide every term on top by the bottom. Then differentiate each term. Do not differentiate the factors of a product one at a time.</p>
+      <p><b>Key idea:</b> the power rule works on a number times a power of x. If the expression is a product of brackets, or a fraction with several terms in the numerator, rewrite it first: expand the brackets, and divide every term in the numerator by the denominator. Then differentiate each term. Do not differentiate the factors of a product one at a time.</p>
     </div>
     <figure class="figure-lg">{fig:differentiation-basics-split-then-differentiate}<figcaption>Expand and split first. Then differentiate each term with the power rule.</figcaption></figure>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Find {m:frac(dy, dx)} when {m:y=frac((x+2)^2, x)}.</p>
       <ol class="steps">
-        <li>Expand the top: {m:(x+2)^2=x^2+4x+4}.</li>
+        <li>Expand the numerator: {m:(x+2)^2=x^2+4x+4}.</li>
         <li>Divide each term by x: {m:y=x+4+4x^(-1)}.</li>
         <li>Differentiate each term: {m:frac(dy, dx)=1+0-4x^(-2)=1-frac(4, x^2)}. At {m:x=1} the gradient is {m:1-4=-3}.</li>
       </ol>
-      <p><b>Take care.</b> Do not differentiate the top and the bottom separately and divide. That would give {m:frac(2x+4, 1)=2x+4}, which is wrong.</p>
+      <p><b>Take care.</b> Do not differentiate the numerator and the denominator separately and divide. That would give {m:frac(2x+4, 1)=2x+4}, which is wrong.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find {m:frac(dy, dx)} when {m:y=frac(x^3+5x, x^2)}.</p>
       <ol class="steps">
-        <li>Divide each term on top by {m:x^2}: {m:frac(x^3, x^2)=}<span class="blank" data-mode="exact" data-answers="x">___</span> and {m:frac(5x, x^2)=}<span class="blank" data-mode="exact" data-answers="5x^(-1);5x^-1;5/x">___</span>.</li>
+        <li>Divide each term in the numerator by {m:x^2}: {m:frac(x^3, x^2)=}<span class="blank" data-mode="exact" data-answers="x">___</span> and {m:frac(5x, x^2)=}<span class="blank" data-mode="exact" data-answers="5x^(-1);5x^-1;5/x">___</span>.</li>
         <li>So {m:y=x+5x^(-1)}.</li>
         <li>{m:frac(dy, dx)=1+5*(-1)x^(-2)=}<span class="blank" data-mode="exact" data-answers="1-5x^(-2);1-5x^-2;1-5/x^2">___</span>.</li>
       </ol>
@@ -533,8 +533,8 @@
     </div>
     <div class="q" data-answers="1-x^(-2);1-x^-2;1-1/x^2;-x^(-2)+1;-x^-2+1;-1/x^2+1" data-mode="exact">
       <p class="qtext">Find {m:frac(dy, dx)} when {m:y=frac(x^2+1, x)}. Type it like 5x^(-3)+2, or like 5/x^3+2.</p>
-      <ol class="ladder"><li>Divide each term on top by x.</li><li>You should get {m:y=x+x^(-1)}. Differentiate each term.</li></ol>
-      <ul class="wrong"><li data-if="2x">You differentiated the top and the bottom separately. Divide each term on top by x first.</li><li data-if="1+x^(-2);1+x^-2;1+1/x^2;x^(-2)+1">The power of {m:x^(-1)} is {m:-1}, so its derivative is {m:-1*x^(-2)}: keep the minus sign.</li></ul>
+      <ol class="ladder"><li>Divide each term in the numerator by x.</li><li>You should get {m:y=x+x^(-1)}. Differentiate each term.</li></ol>
+      <ul class="wrong"><li data-if="2x">You differentiated the numerator and the denominator separately. Divide each term in the numerator by x first.</li><li data-if="1+x^(-2);1+x^-2;1+1/x^2;x^(-2)+1">The power of {m:x^(-1)} is {m:-1}, so its derivative is {m:-1*x^(-2)}: keep the minus sign.</li></ul>
       <div class="solution"><p>{m:y=x+x^(-1)}, so {m:frac(dy, dx)=1-x^(-2)=1-frac(1, x^2)}.</p></div>
     </div>
     <div class="q" data-answers="(3/2)x^(1/2);3/2x^(1/2);1.5x^(1/2);0.5*3x^(1/2);x^(1/2)*3/2;(3/2)sqrt(x);3/2sqrt(x);1.5sqrt(x);3sqrt(x)/2;1.5x^0.5;(3/2)x^0.5" data-mode="exact">
@@ -547,10 +547,10 @@
       <p class="qtext">Which of these is {m:frac(dy, dx)} when {m:y=frac(x+5, x)}?</p>
       <ul class="options">
         <li data-correct>It is {m:-frac(5, x^2)}</li>
-        <li data-why="You differentiated the top and the bottom separately and divided: 1 over 1. That does not work.">It is 1</li>
+        <li data-why="You differentiated the numerator and the denominator separately and divided: 1 over 1. That does not work.">It is 1</li>
         <li data-why="Rewrite as 1 plus 5 times x to the power -1. The term 5x to the -1 gives -5x to the -2, so the power goes down by 1.">It is {m:-frac(5, x)}</li>
       </ul>
-      <ol class="ladder"><li>Divide each term on top by x: {m:y=1+5x^(-1)}.</li><li>The constant 1 gives 0. Differentiate {m:5x^(-1)}.</li></ol>
+      <ol class="ladder"><li>Divide each term in the numerator by x: {m:y=1+5x^(-1)}.</li><li>The constant 1 gives 0. Differentiate {m:5x^(-1)}.</li></ol>
       <div class="solution"><p>{m:y=1+5x^(-1)}, so {m:frac(dy, dx)=0-5x^(-2)=-frac(5, x^2)}.</p></div>
     </div>
   </div>
@@ -964,7 +964,7 @@
         <li data-why="Dividing by h is allowed: on a chord h is not 0. Dividing is exactly what turns the rise into a gradient.">She should not have divided by h</li>
         <li data-why="The curve y = x squared is not flat everywhere. At x = 1 its gradient is 2.">Nothing, f dash of x is 0 because the curve is flat</li>
       </ul>
-      <ol class="ladder"><li>Is it allowed to put {m:h=0} into a fraction that has h on the bottom?</li><li>Simplify the fraction while h is not 0. What do you get?</li></ol>
+      <ol class="ladder"><li>Is it allowed to put {m:h=0} into a fraction that has h in the denominator?</li><li>Simplify the fraction while h is not 0. What do you get?</li></ol>
       <div class="solution"><p>While h is not 0, {m:frac(2xh+h^2, h)=2x+h}. As h tends to 0 this tends to {m:2x}, so {m:f'(x)=2x}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1015,8 +1015,8 @@
     </div>
     <div class="q" data-answers="3+x^(-2);3+x^-2;3+1/x^2;x^(-2)+3;x^-2+3;1/x^2+3" data-mode="exact">
       <p class="qtext">Find {m:frac(dy, dx)} when {m:y=frac(3x^2-1, x)}. Type it like 5+x^(-3), or like 5+1/x^3.</p>
-      <ol class="ladder"><li>Divide each term on top by x.</li><li>{m:y=3x-x^(-1)}. Differentiate each term.</li></ol>
-      <ul class="wrong"><li data-if="6x">You differentiated the top and the bottom separately. Divide each term on top by x first.</li><li data-if="3-x^(-2);3-x^-2;3-1/x^2">The term is {m:-x^(-1)}. Its derivative is {m:-1*(-1)x^(-2)=+x^(-2)}: two minus signs make a plus.</li></ul>
+      <ol class="ladder"><li>Divide each term in the numerator by x.</li><li>{m:y=3x-x^(-1)}. Differentiate each term.</li></ol>
+      <ul class="wrong"><li data-if="6x">You differentiated the numerator and the denominator separately. Divide each term in the numerator by x first.</li><li data-if="3-x^(-2);3-x^-2;3-1/x^2">The term is {m:-x^(-1)}. Its derivative is {m:-1*(-1)x^(-2)=+x^(-2)}: two minus signs make a plus.</li></ul>
       <div class="solution"><p>{m:y=3x-x^(-1)}, so {m:frac(dy, dx)=3+x^(-2)=3+frac(1, x^2)}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
@@ -1056,7 +1056,7 @@
     <div class="q" data-answers="4-9x^(-2);4-9x^-2;4-9/x^2;-9x^(-2)+4;-9x^-2+4;-9/x^2+4" data-mode="exact" data-marks="3">
       <ul class="facts"><li>{m:y=frac((2x+3)^2, x)}, for {m:x>0}.</li></ul>
       <p class="qtext"><b>(a)</b> [3 marks] Find {m:frac(dy, dx)}. Type it like 5-3x^(-2), or like 5-3/x^2.</p>
-      <ol class="ladder"><li>Expand the top first. Then divide each term by x.</li><li>{m:(2x+3)^2=4x^2+12x+9}. You should get three terms, each a power of x.</li><li>Differentiate each term.</li></ol>
+      <ol class="ladder"><li>Expand the numerator first. Then divide each term by x.</li><li>{m:(2x+3)^2=4x^2+12x+9}. You should get three terms, each a power of x.</li><li>Differentiate each term.</li></ol>
       <ul class="wrong"><li data-if="4+9x^(-2);4+9x^-2;4+9/x^2">The term {m:9x^(-1)} has the power {m:-1}, so its derivative is {m:-9x^(-2)}. Keep the minus sign.</li><li data-if="4">The term {m:9x^(-1)} also differentiates, to {m:-9x^(-2)}. It does not disappear.</li></ul>
       <div class="solution">
         <p>{m:y=frac(4x^2+12x+9, x)=4x+12+9x^(-1)}. So {m:frac(dy, dx)=4+0-9x^(-2)=4-frac(9, x^2)}.</p>
@@ -1141,7 +1141,7 @@
       <li>Bringing the power down but not taking 1 off it, or taking 1 off but not bringing it down.</li>
       <li>Leaving a constant term in the derivative. It differentiates to 0.</li>
       <li>Differentiating {m:frac(1, x^2)} or {m:sqrt(x)} without rewriting them as powers first.</li>
-      <li>Differentiating the top and the bottom of a fraction separately, or multiplying the derivatives of two factors.</li>
+      <li>Differentiating the numerator and the denominator of a fraction separately, or multiplying the derivatives of two factors.</li>
       <li>Losing a minus sign when the power is negative: {m:-2*(-3)=+6}.</li>
       <li>Putting the x-value into the original function instead of into the derivative.</li>
       <li>Reading {m:frac(d^2y, dx^2)} as {m:(frac(dy, dx))^2}.</li>

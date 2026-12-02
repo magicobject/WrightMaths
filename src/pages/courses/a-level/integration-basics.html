@@ -41,7 +41,7 @@
     <div class="q" data-answers="x^(-2);x^-2" data-mode="exact">
       <p class="qtext">Write {m:frac(1, x^2)} as a power of x. Type your answer like x^3.</p>
       <ol class="ladder"><li>You want one power of x, with no fraction.</li><li>{m:x^(-1)} means {m:frac(1, x)}. Use the same pattern.</li><li>Put the minus sign in the power.</li></ol>
-      <ul class="wrong"><li data-if="x^2">{m:x^2} is x squared. A power on the bottom of a fraction becomes a negative power.</li><li data-if="-x^2">The minus sign belongs in the power, not in front. {m:frac(1, x^2)} is positive.</li></ul>
+      <ul class="wrong"><li data-if="x^2">{m:x^2} is x squared. A power in the denominator of a fraction becomes a negative power.</li><li data-if="-x^2">The minus sign belongs in the power, not in front. {m:frac(1, x^2)} is positive.</li></ul>
       <div class="solution"><p>{m:frac(1, x^n)=x^(-n)}, so {m:frac(1, x^2)=x^(-2)}.</p></div>
     </div>
     <div class="q" data-answers="x^(1/2);x^0.5" data-mode="exact">
@@ -421,12 +421,12 @@
       <details class="check-line"><summary>Check my answer</summary><p>{m:(x+3)(x+3)=x^2+6x+9}. Then {m:6x} integrates to {m:frac(6x^2, 2)=3x^2} and 9 integrates to {m:9x}.</p></details>
     </div>
     <h3>Fractions: divide each term first</h3>
-    <p>If the bottom of a fraction is a single term, divide each term on the top by it. Then use the laws of indices. This is allowed because {m:frac(a+b, c)=frac(a, c)+frac(b, c)}. Dividing each term is not allowed when the bottom has two terms.</p>
+    <p>If the {term:denominator|denominator} of a fraction is a single term, divide each term in the {term:numerator|numerator} by it. Then use the laws of indices. This is allowed because {m:frac(a+b, c)=frac(a, c)+frac(b, c)}. Dividing each term is not allowed when the denominator has two terms.</p>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Find {m:int() frac(x^3+4, x^2) dx}.</p>
       <ol class="steps">
-        <li>Divide each term on the top by {m:x^2}: {m:frac(x^3, x^2)+frac(4, x^2)=x+4x^(-2)}.</li>
+        <li>Divide each term in the numerator by {m:x^2}: {m:frac(x^3, x^2)+frac(4, x^2)=x+4x^(-2)}.</li>
         <li>Integrate {m:x}: {m:frac(x^2, 2)}. Integrate {m:4x^(-2)}: the new power is {m:-1}, so {m:frac(4x^(-1), -1)=-4x^(-1)}.</li>
         <li>Write {m:-4x^(-1)} as {m:-frac(4, x)}.</li>
         <li>{m:int() frac(x^3+4, x^2) dx=frac(x^2, 2)-frac(4, x)+c}.</li>
@@ -487,7 +487,7 @@
     </div>
     <div class="q" data-answers="x^2/2-4/x+c;(1/2)x^2-4/x+c;x^2/2-4x^(-1)+c;(1/2)x^2-4x^(-1)+c;-4/x+x^2/2+c;-4x^(-1)+x^2/2+c;c+x^2/2-4/x" data-mode="exact">
       <p class="qtext">Find {m:int() frac(x^3+4, x^2) dx}. Divide first. Use the letter c for the constant. Type your answer like x^2/2+3/x+c.</p>
-      <ol class="ladder"><li>The bottom is one term, so divide each term on top by {m:x^2}.</li><li>{m:frac(x^3+4, x^2)=x+4x^(-2)}. Integrate each term.</li><li>The power {m:-2} becomes {m:-1}. Divide by {m:-1}.</li></ol>
+      <ol class="ladder"><li>The denominator is one term, so divide each term in the numerator by {m:x^2}.</li><li>{m:frac(x^3+4, x^2)=x+4x^(-2)}. Integrate each term.</li><li>The power {m:-2} becomes {m:-1}. Divide by {m:-1}.</li></ol>
       <ul class="wrong"><li data-if="x^2/2+4/x+c;x^2/2+4x^(-1)+c">Check the sign of the second term. Dividing by the new power, {m:-1}, makes {m:4x^(-2)} integrate to {m:-4x^(-1)}.</li><li data-if="x^2/2-4/x;x^2/2-4x^(-1)">Right, but you need {m:+c}.</li></ul>
       <div class="solution"><p>{m:frac(x^3+4, x^2)=x+4x^(-2)}. {m:x} gives {m:frac(x^2, 2)}. {m:4x^(-2)} gives {m:frac(4x^(-1), -1)=-4x^(-1)}. So the integral is {m:frac(x^2, 2)-frac(4, x)+c}.</p></div>
     </div>
@@ -679,7 +679,7 @@
     <figure class="figure-lg">{fig:integration-basics-linear-inside}<figcaption>Treat the bracket like x. Then divide by the number in front of x as well.</figcaption></figure>
     <h3>Why you divide by a</h3>
     <p>Test the rule on {m:(2x+1)^2}. Expand first: {m:(2x+1)^2=4x^2+4x+1}. Integrate each term: {m:frac(4x^3, 3)+2x^2+x+c}.</p>
-    <p>Now use the rule with {m:a=2} and {m:n=2}. It gives {m:frac((2x+1)^3, 6)+c}. Expand the top: {m:frac(8x^3+12x^2+6x+1, 6)=frac(4x^3, 3)+2x^2+x+frac(1, 6)}. This matches the expanded method. The two answers differ only by a constant, and c can be any number, so they agree. The 6 on the bottom is {m:a(n+1)=2*3}.</p>
+    <p>Now use the rule with {m:a=2} and {m:n=2}. It gives {m:frac((2x+1)^3, 6)+c}. Expand the numerator: {m:frac(8x^3+12x^2+6x+1, 6)=frac(4x^3, 3)+2x^2+x+frac(1, 6)}. This matches the expanded method. The two answers differ only by a constant, and c can be any number, so they agree. The 6 in the denominator is {m:a(n+1)=2*3}.</p>
     <p>Differentiating {m:frac((2x+1)^3, 6)} needs the chain rule, which comes in Year 2. For now, check by expanding, as above.</p>
     <p>For brackets like {m:(x+2)^2}, where {m:a=1}, the rule gives {m:frac((x+2)^3, 3)+c}. The two answers differ only by a constant, so they agree.</p>
     <div class="worked">
@@ -824,7 +824,7 @@
         <li data-why="&minus;3 + 1 = &minus;2, so the new power is right.">She added 1 to the power wrongly</li>
         <li data-why="Negative powers can be integrated. The rule works for every power except &minus;1.">Negative powers cannot be integrated</li>
       </ul>
-      <ol class="ladder"><li>Differentiate Cara's answer: {m:frac(x^(-2), 2)}.</li><li>The power {m:-2} comes down in front, and the 2 on the bottom cancels part of it. What sign do you get?</li><li>What should she divide by?</li></ol>
+      <ol class="ladder"><li>Differentiate Cara's answer: {m:frac(x^(-2), 2)}.</li><li>The power {m:-2} comes down in front, and the 2 in the denominator cancels part of it. What sign do you get?</li><li>What should she divide by?</li></ol>
       <div class="solution"><p>The derivative of {m:frac(x^(-2), 2)} is {m:frac(-2x^(-3), 2)=-x^(-3)}. It has the wrong sign. The new power is {m:-2}, so she should divide by {m:-2}. The correct integral is {m:-frac(x^(-2), 2)+c}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -872,7 +872,7 @@
         <li data-correct><span class="sr-only">the integral of x cubed plus 4x, all over x squared, with respect to x</span><span aria-hidden="true">{m:int() frac(x^3+4x, x^2) dx}</span></li>
         <li data-why="This tidies to x + 4, and the rule works on both terms."><span class="sr-only">the integral of x cubed plus 4x squared, all over x squared, with respect to x</span><span aria-hidden="true">{m:int() frac(x^3+4x^2, x^2) dx}</span></li>
       </ul>
-      <ol class="ladder"><li>Divide each term on the top by {m:x^2} in all three options.</li><li>Look for a term that becomes {m:x^(-1)}, which is {m:frac(1, x)}.</li><li>The rule cannot integrate {m:x^(-1)}.</li></ol>
+      <ol class="ladder"><li>Divide each term in the numerator by {m:x^2} in all three options.</li><li>Look for a term that becomes {m:x^(-1)}, which is {m:frac(1, x)}.</li><li>The rule cannot integrate {m:x^(-1)}.</li></ol>
       <div class="solution"><p>{m:frac(x^3+4x, x^2)=x+frac(4, x)=x+4x^(-1)}. The term {m:4x^(-1)} has {m:n=-1}, so the rule cannot integrate it. The other two options tidy to powers other than {m:-1}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">

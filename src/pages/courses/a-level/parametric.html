@@ -171,7 +171,7 @@
         <li>If t appears squared, as in {m:x=t^2}, then {m:t=+-sqrt(x)} has two signs. Use the other equation instead if it has t on its own.</li>
         <li>The parametric curve has only the points that the range of the parameter gives. Write the limits on x or y beside the Cartesian equation.</li>
         <li>To find the limits on x, put the ends of the range into {m:x(t)}. If {m:x(t)} turns round between the ends, such as {m:t^2} at {m:t=0}, put that value in too.</li>
-        <li>If t cannot be 0, because it is on the bottom of a fraction, a value of x or y that comes only from {m:t=0} is also missing. For {m:x=2t}, the value {m:x=0} comes only from {m:t=0}, so {m:x != 0}.</li>
+        <li>If t cannot be 0, because it is in the denominator of a fraction, a value of x or y that comes only from {m:t=0} is also missing. For {m:x=2t}, the value {m:x=0} comes only from {m:t=0}, so {m:x != 0}.</li>
         <li>The exponential {m:e^t} is greater than 0 for every real t. So if {m:x=e^t} with no limit on t, the curve has {m:x>0}.</li>
       </ul>
     </div>
@@ -233,7 +233,7 @@
     <div class="q" data-answers="(x+2)^2/9;((x+2)/3)^2;(x^2+4x+4)/9;x^2/9+4x/9+4/9" data-mode="exact">
       <p class="qtext">A curve has {m:x=3t-2} and {m:y=t^2}. Find y in terms of x. Type only the equation, like y=(x+1)^2/5.</p>
       <ol class="ladder"><li>Make t the subject of the equation for x.</li><li>Put it into {m:y=t^2}. The whole of t is squared, including the number under the fraction.</li></ol>
-      <ul class="wrong"><li data-if="(x-2)^2/9;((x-2)/3)^2">You wrote {m:t=frac(x-2, 3)}. From {m:x=3t-2}, add 2 to both sides to get {m:3t=x+2}.</li><li data-if="(x+2)^2/3">You squared the top but not the 3. The square of {m:frac(x+2, 3)} has {m:3^2=9} on the bottom.</li></ul>
+      <ul class="wrong"><li data-if="(x-2)^2/9;((x-2)/3)^2">You wrote {m:t=frac(x-2, 3)}. From {m:x=3t-2}, add 2 to both sides to get {m:3t=x+2}.</li><li data-if="(x+2)^2/3">You squared the numerator but not the 3. The square of {m:frac(x+2, 3)} has {m:3^2=9} in the denominator.</li></ul>
       <div class="solution"><p>{m:3t=x+2}, so {m:t=frac(x+2, 3)}. Then {m:y=(frac(x+2, 3))^2=frac((x+2)^2, 9)}.</p></div>
     </div>
     <div class="q" data-answers="3x+13;13+3x" data-mode="exact">
@@ -245,7 +245,7 @@
     <div class="q" data-answers="10/x" data-mode="exact">
       <p class="qtext">A curve has {m:x=5t} and {m:y=frac(2, t)}, with {m:t != 0}. Find y in terms of x. Type only the equation, like y=7/x.</p>
       <ol class="ladder"><li>Find t from the equation for x.</li><li>Dividing by a fraction is the same as multiplying by its flip.</li></ol>
-      <ul class="wrong"><li data-if="2/(5x)">You used {m:t=5x}. From {m:x=5t}, {m:t=frac(x, 5)}, so {m:frac(2, x/5)=frac(10, x)}.</li><li data-if="2x/5">That is {m:2t}, not {m:frac(2, t)}. The equation has t on the bottom of the fraction.</li></ul>
+      <ul class="wrong"><li data-if="2/(5x)">You used {m:t=5x}. From {m:x=5t}, {m:t=frac(x, 5)}, so {m:frac(2, x/5)=frac(10, x)}.</li><li data-if="2x/5">That is {m:2t}, not {m:frac(2, t)}. The equation has t in the denominator of the fraction.</li></ul>
       <div class="solution"><p>{m:t=frac(x, 5)}. {m:y=frac(2, x/5)=frac(10, x)}. The curve is {m:y=frac(10, x)} for {m:x != 0}.</p></div>
     </div>
     <div class="q" data-answers="4/x" data-mode="exact">
@@ -263,7 +263,7 @@
     <div class="q" data-answers="y^2/9;(y/3)^2" data-mode="exact">
       <p class="qtext">A curve has {m:x=t^2} and {m:y=3t}, for every real t. Write x in terms of y. Type only the equation, like x=y^2/5.</p>
       <ol class="ladder"><li>Use the equation where t is not squared.</li><li>Put {m:t=frac(y, 3)} into x. The 3 is squared too.</li></ol>
-      <ul class="wrong"><li data-if="y^2/3">You squared y but not the 3. The square of {m:frac(y, 3)} has {m:3^2} on the bottom.</li></ul>
+      <ul class="wrong"><li data-if="y^2/3">You squared y but not the 3. The square of {m:frac(y, 3)} has {m:3^2} in the denominator.</li></ul>
       <div class="solution"><p>{m:t=frac(y, 3)}, so {m:x=(frac(y, 3))^2=frac(y^2, 9)}. Here t can be any real number, so y can be too, and the whole curve is traced.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -387,7 +387,7 @@
     </div>
     <div class="q" data-answers="9-x^2;-x^2+9" data-mode="exact">
       <p class="qtext">A curve has {m:x=3 sin t} and {m:y=9 cos^2 t}. Find y in terms of x. Type only the equation, like y=4-x^2.</p>
-      <ol class="ladder"><li>Find {m:sin t} in terms of x, then use {m:cos^2 t=1-sin^2 t}.</li><li>The number in front of {m:sin t} is on the bottom of {m:sin t}.</li></ol>
+      <ol class="ladder"><li>Find {m:sin t} in terms of x, then use {m:cos^2 t=1-sin^2 t}.</li><li>The number in front of {m:sin t} is in the denominator of {m:sin t}.</li></ol>
       <ul class="wrong"><li data-if="9-9x^2;-9x^2+9">You wrote {m:sin t=x}. From {m:x=3 sin t}, {m:sin t=frac(x, 3)}, so {m:sin^2 t=frac(x^2, 9)}.</li><li data-if="9+x^2;x^2+9">The identity gives {m:cos^2 t=1-sin^2 t}, with a minus.</li></ul>
       <div class="solution"><p>{m:sin t=frac(x, 3)}. {m:y=9(1-frac(x^2, 9))=9-x^2}. The limits on x are {m:-3<=x<=3}.</p></div>
     </div>
@@ -416,7 +416,7 @@
     <div class="q" data-answers="x^2/25+y^2/4=1;y^2/4+x^2/25=1;1=x^2/25+y^2/4;1=y^2/4+x^2/25" data-mode="exact">
       <p class="qtext"><b>Extra.</b> A curve has {m:x=5 cos t} and {m:y=2 sin t} for {m:0deg<=t<360deg}. Find its Cartesian equation. Type only the equation, like x^2/9+y^2/16=1.</p>
       <ol class="ladder"><li>Write {m:cos t} and {m:sin t} in terms of x and y.</li><li>Use {m:sin^2 t+cos^2 t=1}. Leave the fractions as they are.</li></ol>
-      <ul class="wrong"><li data-if="x^2/5+y^2/2=1;y^2/2+x^2/5=1">You did not square the 5 and the 2. The square of {m:frac(x, 5)} has {m:5^2} on the bottom.</li></ul>
+      <ul class="wrong"><li data-if="x^2/5+y^2/2=1;y^2/2+x^2/5=1">You did not square the 5 and the 2. The square of {m:frac(x, 5)} has {m:5^2} in the denominator.</li></ul>
       <div class="solution"><p>{m:cos t=frac(x, 5)} and {m:sin t=frac(y, 2)}. So {m:frac(x^2, 25)+frac(y^2, 4)=1}, an ellipse.</p></div>
     </div>
   </div>
@@ -1076,7 +1076,7 @@
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Making t the subject with the wrong sign, such as {m:t=x-1} from {m:x=t-1}. Test your t with a number.</li>
-      <li>Squaring only part of an expression: {m:(frac(x+2, 3))^2} has 9 on the bottom, not 3.</li>
+      <li>Squaring only part of an expression: {m:(frac(x+2, 3))^2} has 9 in the denominator, not 3.</li>
       <li>Forgetting the range of the parameter, so the Cartesian equation is given for the whole curve when only part of it is traced.</li>
       <li>Giving the values of t when the question asks for the coordinates, or the other way round.</li>
       <li>Keeping a solution for t that is outside the range, or dropping a second solution that is inside it.</li>

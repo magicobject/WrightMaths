@@ -17,7 +17,7 @@
     {prereqs}
     {words}
     <div class="key"><p>This page builds on two earlier pages. <a href="integration-substitution.html">Integration by substitution</a>: integrals such as {m:int() x e^(x^2) dx} appear when you separate the variables. <a href="exp-modelling.html">Exponential modelling</a>: the model {m:y=A e^(k x)} and what A and k mean. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Reminders.</b> A method marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from ideas you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. A first-order equation has one constant, so a general solution has one arbitrary constant. Where a bracket is positive, you may leave the bars out of a logarithm. Put brackets round the bottom of a fraction and round the power of e when it has more than one symbol. Type a power of e like e^(5x). Your specification may call the work &ldquo;solving a differential equation by separating the variables&rdquo;.</p></div>
+    <div class="key"><p><b>Reminders.</b> A method marked <b>[Rebuild]</b> is not in this book&rsquo;s list of formulae to learn or to be given: you can rebuild it from ideas you know. Every integral without limits ends in + c, and the questions say &ldquo;Include + c&rdquo; where you must type it. A first-order equation has one constant, so a general solution has one arbitrary constant. Where a bracket is positive, you may leave the bars out of a logarithm. Put brackets round the {term:denominator|denominator} of a fraction and round the power of e when it has more than one symbol. Type a power of e like e^(5x). Your specification may call the work &ldquo;solving a differential equation by separating the variables&rdquo;.</p></div>
   </div>
 </section>
 
@@ -34,9 +34,9 @@
     </div>
     <div class="q" data-answers="(1/2)ln(y^2+4)+c;(1/2)ln|y^2+4|+c;1/2ln(y^2+4)+c;1/2ln|y^2+4|+c;ln(y^2+4)/2+c;ln|y^2+4|/2+c;0.5ln(y^2+4)+c" data-mode="exact">
       <p class="qtext">Find {m:int() frac(y, y^2+4) dy}. Include + c. Type it like (1/3)ln(y^2+1)+c.</p>
-      <ol class="ladder"><li>Differentiate the bottom. Compare it with the top. See <a href="integration-substitution.html">Integration by substitution</a>.</li><li>The derivative of {m:y^2+4} is {m:2y}. The top is {m:y}, which is half of that.</li></ol>
-      <ul class="wrong"><li data-if="ln(y^2+4)+c;ln|y^2+4|+c">You left out the factor one half. The top {m:y} is half of {m:2y}, the derivative of the bottom.</li><li data-if="2ln(y^2+4)+c;2ln|y^2+4|+c">You doubled. The top {m:y} is half of {m:2y}, so you multiply by one half, not by 2.</li></ul>
-      <div class="solution"><p>{m:int() frac(y, y^2+4) dy=frac(1, 2) int() frac(2y, y^2+4) dy=frac(1, 2) ln(y^2+4)+c}. The bottom is always positive, so no bars are needed.</p></div>
+      <ol class="ladder"><li>Differentiate the denominator. Compare it with the numerator. See <a href="integration-substitution.html">Integration by substitution</a>.</li><li>The derivative of {m:y^2+4} is {m:2y}. The numerator is {m:y}, which is half of that.</li></ol>
+      <ul class="wrong"><li data-if="ln(y^2+4)+c;ln|y^2+4|+c">You left out the factor one half. The numerator {m:y} is half of {m:2y}, the derivative of the denominator.</li><li data-if="2ln(y^2+4)+c;2ln|y^2+4|+c">You doubled. The numerator {m:y} is half of {m:2y}, so you multiply by one half, not by 2.</li></ul>
+      <div class="solution"><p>{m:int() frac(y, y^2+4) dy=frac(1, 2) int() frac(2y, y^2+4) dy=frac(1, 2) ln(y^2+4)+c}. The denominator is always positive, so no bars are needed.</p></div>
     </div>
     <div class="q" data-answers="1.10" data-mode="value">
       <p class="qtext">A model is {m:y=A e^(k x)}. The value of y is 4 when {m:x=0}, and 36 when {m:x=2}. Find k to 3 significant figures. Type only the number.</p>
@@ -60,7 +60,7 @@
     <div class="q" data-answers="ln(y-3)+c;ln|y-3|+c" data-mode="exact">
       <p class="qtext">Find {m:int() frac(1, y-3) dy}, for {m:y>3}. Include + c. Type it like ln(y-1)+c.</p>
       <ol class="ladder"><li>The integral of {m:frac(1, u)} is {m:ln u}. See <a href="integration-standard.html">Integrating standard functions</a>.</li><li>The derivative of {m:y-3} is 1, so nothing else is needed.</li></ol>
-      <ul class="wrong"><li data-if="ln(y)+c;ln|y|+c">You took the logarithm of y only. The bottom of the fraction is {m:y-3}, so the logarithm is of {m:y-3}.</li><li data-if="ln(y-3);ln|y-3|">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
+      <ul class="wrong"><li data-if="ln(y)+c;ln|y|+c">You took the logarithm of y only. The denominator of the fraction is {m:y-3}, so the logarithm is of {m:y-3}.</li><li data-if="ln(y-3);ln|y-3|">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
       <div class="solution"><p>{m:int() frac(1, y-3) dy=ln(y-3)+c}, because {m:y>3} makes {m:y-3} positive.</p></div>
     </div>
     </details>
@@ -357,7 +357,7 @@
     <div class="q" data-answers="16" data-mode="value">
       <p class="qtext">Given that {m:frac(dy, dx)=3 sqrt(y)} and {m:y=1} when {m:x=0}, find the value of y when {m:x=2}. Type only the number.</p>
       <ol class="ladder"><li>Separate: {m:y^(-1/2) dy=3 dx}. The integral of {m:y^(-1/2)} has a factor from the new power.</li><li>You get {m:2 sqrt(y)=3x+c}. Find c, then put in {m:x=2}.</li></ol>
-      <ul class="wrong"><li data-if="49">You integrated {m:y^(-1/2)} as {m:y^(1/2)}, with no factor 2. The new power is one half, so you divide by one half.</li><li data-if="32">You squared only the top of {m:sqrt(y)=frac(3x+2, 2)}. The bottom 2 must be squared too.</li></ul>
+      <ul class="wrong"><li data-if="49">You integrated {m:y^(-1/2)} as {m:y^(1/2)}, with no factor 2. The new power is one half, so you divide by one half.</li><li data-if="32">You squared only the numerator of {m:sqrt(y)=frac(3x+2, 2)}. The denominator 2 must be squared too.</li></ul>
       <div class="solution"><p>{m:2 sqrt(y)=3x+c}. With {m:x=0}, {m:y=1}: {m:2=c}. So {m:sqrt(y)=frac(3x+2, 2)}. At {m:x=2}, {m:sqrt(y)=4}, so {m:y=16}.</p></div>
     </div>
     <div class="q" data-answers="10" data-mode="value">
@@ -722,7 +722,7 @@
     <div class="q" data-answers="(3x^2+4)^2/4;(1/4)(3x^2+4)^2;((3x^2+4)/2)^2;(3x^2/2+2)^2;(1.5x^2+2)^2;9x^4/4+6x^2+4;(9/4)x^4+6x^2+4;2.25x^4+6x^2+4" data-mode="exact" data-marks="5">
       <p class="qtext"><b>(a)</b> [5 marks] The curve C satisfies {m:frac(dy, dx)=6x sqrt(y)}, for {m:y>0}, and passes through the point {m:(0, 4)}. Find y in terms of x. Type it like (2x^2+1)^2/9.</p>
       <ol class="ladder"><li>Separate: {m:y^(-1/2) dy=6x dx}. Integrate both sides, then use the point to find the constant.</li><li>The left side gives {m:2 sqrt(y)}. At {m:x=0}, {m:sqrt(y)=2}.</li></ol>
-      <ul class="wrong"><li data-if="(3x^2+2)^2">You integrated {m:y^(-1/2)} as {m:y^(1/2)}, with no factor 2. The new power is one half, so you divide by one half.</li><li data-if="(3x^2+4)^2/2">You squared only the top. Square the whole of your expression for {m:sqrt(y)}, bottom included.</li></ul>
+      <ul class="wrong"><li data-if="(3x^2+2)^2">You integrated {m:y^(-1/2)} as {m:y^(1/2)}, with no factor 2. The new power is one half, so you divide by one half.</li><li data-if="(3x^2+4)^2/2">You squared only the numerator. Square the whole of your expression for {m:sqrt(y)}, denominator included.</li></ul>
       <div class="solution"><p>{m:y^(-1/2) dy=6x dx} gives {m:2 sqrt(y)=3x^2+c}. At {m:(0, 4)}: {m:4=c}. So {m:sqrt(y)=frac(3x^2+4, 2)} and {m:y=frac((3x^2+4)^2, 4)}.</p>
         <ul class="markscheme"><li><b>M1</b> for separating the variables</li><li><b>M1</b> for integrating both sides</li><li><b>A1</b> for {m:2 sqrt(y)=3x^2+c}</li><li><b>M1</b> for using {m:(0, 4)} to find c</li><li><b>A1</b> for {m:y=frac((3x^2+4)^2, 4)}</li></ul></div>
     </div>
@@ -772,7 +772,7 @@
       <li>Putting a constant on both sides, or forgetting it. Put one constant on one side, after you integrate.</li>
       <li>Writing {m:y=e^(k x)+c} instead of {m:y=A e^(k x)}. The constant is a factor.</li>
       <li>Using the condition before you integrate. Find the general solution first.</li>
-      <li>Taking a logarithm of y when the bottom of the fraction is {m:y-3} or {m:theta-20}. The logarithm is of the whole bracket.</li>
+      <li>Taking a logarithm of y when the denominator of the fraction is {m:y-3} or {m:theta-20}. The logarithm is of the whole bracket.</li>
       <li>Forgetting the factor from the number in front of x or y, such as the {m:frac(1, 2)} in {m:int() frac(1, 2x+1) dx}.</li>
       <li>Getting the sign of the rate wrong. A decrease is a negative rate: write {m:-k P} with {m:k>0}.</li>
       <li>Rounding in the middle of a calculation. Keep k as an exact logarithm or on your calculator, and round at the end.</li>

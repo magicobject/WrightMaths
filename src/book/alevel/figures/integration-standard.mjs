@@ -354,7 +354,7 @@ export const FIGURES = {
     });
   },
 
-  // ---- 6. 2x/(x^2+1): the top is the derivative of the bottom ----
+  // ---- 6. 2x/(x^2+1): the numerator is the derivative of the denominator ----
   'integration-standard-ratio-area': () => {
     const id = 'integration-standard-ratio-area';
     const fn = (x) => (2 * x) / (x * x + 1);

@@ -48,8 +48,8 @@
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="1/32" data-mode="value">
       <p class="qtext">Work out {m:(frac(1, 2))^5}. Give your answer as a fraction.</p>
-      <ol class="ladder"><li>The power 5 applies to the top and to the bottom of the fraction. The topic <a href="indices-surds.html">Indices and surds</a> has the rules.</li><li>{m:2^5} means 2 multiplied by itself 5 times.</li></ol>
-      <ul class="wrong"><li data-if="1/10">You worked out {m:2*5} on the bottom. The power 5 means 5 factors of {m:frac(1, 2)}, so the bottom is {m:2^5}.</li><li data-if="5/2;2.5">You multiplied {m:frac(1, 2)} by 5. A power is repeated multiplication of the fraction by itself.</li></ul>
+      <ol class="ladder"><li>The power 5 applies to the numerator and to the denominator of the fraction. The topic <a href="indices-surds.html">Indices and surds</a> has the rules.</li><li>{m:2^5} means 2 multiplied by itself 5 times.</li></ol>
+      <ul class="wrong"><li data-if="1/10">You worked out {m:2*5} in the denominator. The power 5 means 5 factors of {m:frac(1, 2)}, so the denominator is {m:2^5}.</li><li data-if="5/2;2.5">You multiplied {m:frac(1, 2)} by 5. A power is repeated multiplication of the fraction by itself.</li></ul>
       <div class="solution"><p>{m:(frac(1, 2))^5=frac(1^5, 2^5)=frac(1, 32)}.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
@@ -192,7 +192,7 @@
     </div>
     <div class="q" data-answers="1/3" data-mode="value">
       <p class="qtext">Find the common ratio of the geometric sequence 18, 6, 2, &hellip; Give your answer as a fraction.</p>
-      <ol class="ladder"><li>Divide a term by the one before it.</li><li>Put the later term on the top of the fraction.</li></ol>
+      <ol class="ladder"><li>Divide a term by the one before it.</li><li>Put the later term in the numerator of the fraction.</li></ol>
       <ul class="wrong">
         <li data-if="-12">You subtracted: {m:6-18=-12}. That is a difference. The ratio comes from dividing.</li>
         <li data-if="3">You divided the wrong way round: {m:frac(18, 6)=3}. The ratio is the later term divided by the earlier term.</li>
@@ -273,7 +273,7 @@
     <div class="key">
       <p><b>Key idea:</b> the sum of the first n terms of a geometric series is {m:S_n=frac(a(1-r^n), 1-r)}, for {m:r != 1}. <b>[Given]</b></p>
       <ul class="tick">
-        <li>The same value is {m:S_n=frac(a(r^n-1), r-1)}. Use the form with a positive bottom: {m:frac(a(1-r^n), 1-r)} when {m:r < 1}, and {m:frac(a(r^n-1), r-1)} when {m:r > 1}.</li>
+        <li>The same value is {m:S_n=frac(a(r^n-1), r-1)}. Use the form with a positive denominator: {m:frac(a(1-r^n), 1-r)} when {m:r < 1}, and {m:frac(a(r^n-1), r-1)} when {m:r > 1}.</li>
         <li>If {m:r=1}, every term is a and the formula cannot be used, because {m:1-r=0}. Then {m:S_n=n*a}.</li>
         <li>The sum of the terms from the pth to the qth, for {m:2 <= p <= q}, is {m:S_q-S_(p-1)}. Take away {m:S_(p-1)}, not {m:S_p}, so that the pth term stays in.</li>
         <li>If a question gives a sum, put the known values into the formula and solve for the unknown. For an unknown n you need logarithms, which lesson 4 covers.</li>
@@ -356,7 +356,7 @@
       <ol class="steps">
         <li>Here {m:r > 1}. Work out {m:r^6}, which is {m:2^6}: <span class="blank" data-answers="64">___</span>.</li>
         <li>Subtract 1 from your answer to the last step: <span class="blank" data-answers="63">___</span>.</li>
-        <li>Multiply by a. The bottom of the fraction is {m:r-1}, which is 1. So {m:S_6=}<span class="blank" data-answers="315">___</span>.</li>
+        <li>Multiply by a. The denominator of the fraction is {m:r-1}, which is 1. So {m:S_6=}<span class="blank" data-answers="315">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:S_6=frac(5(2^6-1), 2-1)=5*63=315}. Check by adding: {m:5+10+20+40+80+160=315}.</p></details>
     </div>
@@ -370,8 +370,8 @@
       <p class="qtext">Find the sum of the first 5 terms of the geometric series with first term 2 and common ratio 3.</p>
       <ol class="ladder"><li>Use the form with {m:r^n-1}, because r is bigger than 1.</li><li>Work out {m:3^5} first. Then subtract 1, multiply by a, and divide by {m:r-1}.</li></ol>
       <ul class="wrong">
-        <li data-if="484">You did not divide by {m:r-1}. Here {m:r-1=2}, and the fraction needs it on the bottom.</li>
-        <li data-if="-242">You mixed the two forms. The top {m:1-r^n} goes with the bottom {m:1-r}, and the top {m:r^n-1} goes with the bottom {m:r-1}.</li>
+        <li data-if="484">You did not divide by {m:r-1}. Here {m:r-1=2}, and the fraction needs it in the denominator.</li>
+        <li data-if="-242">You mixed the two forms. The numerator {m:1-r^n} goes with the denominator {m:1-r}, and the numerator {m:r^n-1} goes with the denominator {m:r-1}.</li>
       </ul>
       <div class="solution"><p>{m:S_5=frac(2(3^5-1), 3-1)=frac(2*242, 2)=242}. Check by adding: {m:2+6+18+54+162=242}.</p></div>
     </div>
@@ -402,12 +402,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">For which value of r can you <b>not</b> use the formula {m:S_n=frac(a(1-r^n), 1-r)}?</p>
       <ul class="options">
-        <li data-correct>r = 1, because the bottom of the fraction would be 0</li>
-        <li data-why="The formula works for r = -1. The bottom is 1 - (-1) = 2, and the sum is a when n is odd and 0 when n is even.">r = -1, because the terms alternate in sign</li>
-        <li data-why="The formula works for fractions. For r = 0.5 the bottom is 1 - 0.5 = 0.5, which is not 0.">r = 0.5, because it is not a whole number</li>
+        <li data-correct>r = 1, because the denominator of the fraction would be 0</li>
+        <li data-why="The formula works for r = -1. The denominator is 1 - (-1) = 2, and the sum is a when n is odd and 0 when n is even.">r = -1, because the terms alternate in sign</li>
+        <li data-why="The formula works for fractions. For r = 0.5 the denominator is 1 - 0.5 = 0.5, which is not 0.">r = 0.5, because it is not a whole number</li>
       </ul>
-      <ol class="ladder"><li>Look at the bottom of the fraction.</li><li>A fraction cannot have a bottom of 0.</li></ol>
-      <div class="solution"><p>When {m:r=1}, the bottom {m:1-r} is 0, so the formula cannot be used. In that case every term is a, and {m:S_n=n*a}.</p></div>
+      <ol class="ladder"><li>Look at the denominator of the fraction.</li><li>A fraction cannot have a denominator of 0.</li></ol>
+      <div class="solution"><p>When {m:r=1}, the denominator {m:1-r} is 0, so the formula cannot be used. In that case every term is a, and {m:S_n=n*a}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">A geometric series has first term 3 and {m:S_3=21}. Find the positive value of r.</p>
@@ -424,7 +424,7 @@
     <div class="q" data-answers="2138.4" data-mode="value">
       <p class="qtext">A geometric series has {m:a=100} and {m:r=1.1}. Find {m:S_12}. Give your answer to 1 decimal place.</p>
       <ol class="ladder"><li>Here {m:r > 1}. Use the form {m:frac(a(r^n-1), r-1)}, and a calculator for the power.</li><li>Do not round {m:1.1^12} until the end.</li></ol>
-      <ul class="wrong"><li data-if="3138.4">You forgot to subtract 1 from {m:r^n}. The top of the fraction is {m:a(r^n-1)}.</li></ul>
+      <ul class="wrong"><li data-if="3138.4">You forgot to subtract 1 from {m:r^n}. The numerator of the fraction is {m:a(r^n-1)}.</li></ul>
       <div class="solution"><p>{m:1.1^12=3.1384"..."}, so {m:S_12=frac(100(3.1384"..."-1), 0.1)=2138.4} to 1 decimal place.</p></div>
     </div>
   </div>
@@ -558,22 +558,22 @@
       <ol class="ladder"><li>Find a and r. Check that {m:abs(r) < 1}.</li><li>Put the values into {m:frac(a, 1-r)}.</li></ol>
       <ul class="wrong">
         <li data-if="1/2;0.5">That is the value of r, and also of {m:1-r}. The formula divides a by {m:1-r}, so work out {m:1 / frac(1, 2)}.</li>
-        <li data-if="2/3">You added r to 1. The bottom of the formula is {m:1-r}, which is {m:1-frac(1, 2)}.</li>
+        <li data-if="2/3">You added r to 1. The denominator of the formula is {m:1-r}, which is {m:1-frac(1, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:a=1} and {m:r=frac(1, 2)}, and {m:abs(r) < 1}. {m:S_(infinity)=frac(1, 1-frac(1, 2))=frac(1, 1/2)=2}.</p></div>
     </div>
     <div class="q" data-answers="24" data-mode="value">
       <p class="qtext">A geometric series has {m:a=6} and {m:r=0.75}. Find its sum to infinity.</p>
-      <ol class="ladder"><li>Check that {m:abs(r) < 1}.</li><li>The bottom of the formula is {m:1-r}.</li></ol>
+      <ol class="ladder"><li>Check that {m:abs(r) < 1}.</li><li>The denominator of the formula is {m:1-r}.</li></ol>
       <ul class="wrong">
         <li data-if="8">You divided a by r. The formula divides by {m:1-r}.</li>
-        <li data-if="24/7">You added r to 1. The bottom of the formula is {m:1-r}, which is {m:1-0.75}.</li>
+        <li data-if="24/7">You added r to 1. The denominator of the formula is {m:1-r}, which is {m:1-0.75}.</li>
       </ul>
       <div class="solution"><p>{m:abs(0.75) < 1}, so {m:S_(infinity)=frac(6, 1-0.75)=frac(6, 0.25)=24}.</p></div>
     </div>
     <div class="q" data-answers="27/2;13.5" data-mode="value">
       <p class="qtext">Find the sum to infinity of {m:18-6+2-"..."}</p>
-      <ol class="ladder"><li>Find r by dividing the second term by the first. Its sign matters.</li><li>The bottom of the formula is {m:1-r}. Subtracting a negative number adds.</li></ol>
+      <ol class="ladder"><li>Find r by dividing the second term by the first. Its sign matters.</li><li>The denominator of the formula is {m:1-r}. Subtracting a negative number adds.</li></ol>
       <ul class="wrong"><li data-if="27">You took r as {m:+frac(1, 3)}. The terms alternate in sign, so {m:r=-frac(1, 3)} and {m:1-r=frac(4, 3)}.</li></ul>
       <div class="solution"><p>{m:r=frac(-6, 18)=-frac(1, 3)}, and {m:abs(r) < 1}. {m:S_(infinity)=frac(18, 1-(-frac(1, 3)))=frac(18, 4/3)=frac(27, 2)}, which is 13.5.</p></div>
     </div>
@@ -626,7 +626,7 @@
       <ol class="ladder"><li>Read two neighbouring terms from the graph, and divide the later one by the earlier one to find r.</li><li>Check that {m:abs(r) < 1}, and then use {m:frac(a, 1-r)}.</li></ol>
       <ul class="wrong">
         <li data-if="30">That is the sum of the four terms in the picture. The series goes on for ever, and the question asks for the sum to infinity.</li>
-        <li data-if="32/3">You added r to 1. The bottom of the formula is {m:1-r}.</li>
+        <li data-if="32/3">You added r to 1. The denominator of the formula is {m:1-r}.</li>
       </ul>
       <div class="solution"><p>The first term is 16, and {m:r=frac(8, 16)=frac(1, 2)}. Check: {m:frac(4, 8)=frac(1, 2)}. {m:abs(r) < 1}, so {m:S_(infinity)=frac(16, 1-frac(1, 2))=32}.</p></div>
     </div>
@@ -778,7 +778,7 @@
       <ul class="options">
         <li data-correct>n &gt; ln 0.01 &divide; ln 0.5, because ln 0.5 is negative, so dividing by it flips the inequality</li>
         <li data-why="Dividing by a negative number flips the inequality. Test it: n = 1 gives 0.5, which is not less than 0.01, but 1 is below 6.64, so this option would wrongly accept it.">n &lt; ln 0.01 &divide; ln 0.5, because taking logarithms never changes the direction</li>
-        <li data-why="The logarithms are the wrong way round. From n ln 0.5 &lt; ln 0.01, you divide both sides by ln 0.5, so ln 0.5 goes on the bottom.">n &gt; ln 0.5 &divide; ln 0.01, because the base goes on the top</li>
+        <li data-why="The logarithms are the wrong way round. From n ln 0.5 &lt; ln 0.01, you divide both sides by ln 0.5, so ln 0.5 goes in the denominator.">n &gt; ln 0.5 &divide; ln 0.01, because the base goes in the numerator</li>
       </ul>
       <ol class="ladder"><li>Take ln of both sides, and use the power law on the left.</li><li>Then divide by {m:ln 0.5}. Is {m:ln 0.5} positive or negative?</li></ol>
       <div class="solution"><p>{m:n ln 0.5 < ln 0.01}. {m:ln 0.5} is negative, so {m:n > frac(ln 0.01, ln 0.5)=6.64}. So the smallest whole number is 7. Check: {m:0.5^6=0.0156} and {m:0.5^7=0.0078}.</p></div>
@@ -1021,7 +1021,7 @@
       <ul class="options">
         <li data-correct>The ratio is 3, which is not between &minus;1 and 1, so the series has no sum to infinity</li>
         <li data-why="The arithmetic is right: 1 divided by (1 - 3) is -1/2. The mistake is to use the formula at all, because the formula needs the size of r to be less than 1.">The arithmetic is wrong, because 1 &divide; (1 &minus; 3) is not &minus;1/2</li>
-        <li data-why="Changing the sign does not help. The formula is a divided by (1 - r), and here r = 3, which is not between -1 and 1, so the series has no sum to infinity at all.">The bottom should be 1 + 3, so the sum to infinity is 1/4</li>
+        <li data-why="Changing the sign does not help. The formula is a divided by (1 - r), and here r = 3, which is not between -1 and 1, so the series has no sum to infinity at all.">The denominator should be 1 + 3, so the sum to infinity is 1/4</li>
       </ul>
       <ol class="ladder"><li>Work out r and check the condition for the formula.</li><li>Work out the first few sums: 1, 4, 13, &hellip;</li></ol>
       <div class="solution"><p>{m:r=3} and {m:abs(r)=3}, which is not less than 1. The sums 1, 4, 13, 40, &hellip; grow without limit, so the series is divergent and has no sum to infinity.</p></div>
@@ -1033,7 +1033,7 @@
         <li data-why="Check the power: 2 to the power 6 is 64, so 1 - 64 is -63. That part of the working is right.">2 to the power 6 is not 64</li>
         <li data-why="The formula is right for r = 2. Using the other form, 4(2^6 - 1) divided by (2 - 1), also gives 252.">The formula cannot be used when r is bigger than 1</li>
       </ul>
-      <ol class="ladder"><li>Check each part of the fraction. Look at the bottom.</li><li>The sum of six positive terms cannot be negative.</li></ol>
+      <ol class="ladder"><li>Check each part of the fraction. Look at the denominator.</li><li>The sum of six positive terms cannot be negative.</li></ol>
       <div class="solution"><p>{m:1-r=1-2=-1}. So {m:S_6=frac(4*(-63), -1)=252}. Check by adding: {m:4+8+16+32+64+128=252}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1142,17 +1142,17 @@
     </div>
     <div class="q" data-answers="16+16sqrt(3);16sqrt(3)+16;16(1+sqrt(3));16(sqrt(3)+1)" data-mode="exact" data-marks="4">
       <p class="qtext">[4 marks] A geometric series has first term 4 and common ratio {m:sqrt(3)}. Find the sum of the first 4 terms. Give your answer in the form {m:p+q*sqrt(3)}, where p and q are integers. Type it like 5+2sqrt(3).</p>
-      <ol class="ladder"><li>Use the form {m:frac(a(r^n-1), r-1)}. Work out {m:r^4} first.</li><li>The bottom has a surd. Rationalise it by multiplying top and bottom by the conjugate. See <a href="indices-surds.html">Indices and surds</a>.</li></ol>
+      <ol class="ladder"><li>Use the form {m:frac(a(r^n-1), r-1)}. Work out {m:r^4} first.</li><li>The denominator has a surd. Rationalise it by multiplying the numerator and denominator by the conjugate. See <a href="indices-surds.html">Indices and surds</a>.</li></ol>
       <ul class="wrong">
-        <li data-if="32+32sqrt(3);32sqrt(3)+32">{m:(sqrt(3)-1)(sqrt(3)+1)=3-1=2}, so the top is divided by 2. You divided by 1.</li>
-        <li data-if="-16-16sqrt(3);-16sqrt(3)-16">You used the bottom {m:1-sqrt(3)} with the top {m:r^n-1}. The bottom of {m:frac(a(1-r^n), 1-r)} goes with the top {m:1-r^n}, and a mixed pair changes the sign.</li>
+        <li data-if="32+32sqrt(3);32sqrt(3)+32">{m:(sqrt(3)-1)(sqrt(3)+1)=3-1=2}, so the numerator is divided by 2. You divided by 1.</li>
+        <li data-if="-16-16sqrt(3);-16sqrt(3)-16">You used the denominator {m:1-sqrt(3)} with the numerator {m:r^n-1}. The denominator of {m:frac(a(1-r^n), 1-r)} goes with the numerator {m:1-r^n}, and a mixed pair changes the sign.</li>
         <li class="rounded" data-if="43.7;43.71">That is the right size, but the question asks for the exact form {m:p+q*sqrt(3)}. Leave the surd in your answer.</li>
       </ul>
       <div class="solution">
-        <p>{m:r^4=(sqrt(3))^4=9}. {m:S_4=frac(4(9-1), sqrt(3)-1)=frac(32, sqrt(3)-1)}. Multiply top and bottom by {m:sqrt(3)+1}: {m:frac(32(sqrt(3)+1), (sqrt(3))^2-1)=frac(32(sqrt(3)+1), 2)=16+16sqrt(3)}.</p>
+        <p>{m:r^4=(sqrt(3))^4=9}. {m:S_4=frac(4(9-1), sqrt(3)-1)=frac(32, sqrt(3)-1)}. Multiply the numerator and denominator by {m:sqrt(3)+1}: {m:frac(32(sqrt(3)+1), (sqrt(3))^2-1)=frac(32(sqrt(3)+1), 2)=16+16sqrt(3)}.</p>
         <ul class="markscheme">
           <li><b>M1</b> for {m:frac(4(9-1), sqrt(3)-1)} or an equivalent</li>
-          <li><b>M1</b> for multiplying top and bottom by {m:sqrt(3)+1}</li>
+          <li><b>M1</b> for multiplying the numerator and denominator by {m:sqrt(3)+1}</li>
           <li><b>A1</b> for a denominator of 2</li>
           <li><b>A1</b> for {m:16+16sqrt(3)}</li>
         </ul>
@@ -1236,8 +1236,8 @@
       <li>Raising the product to the power: {m:a*r^(n-1)} is not {m:(a*r)^(n-1)}.</li>
       <li>Forgetting that a negative ratio makes the signs alternate, and that {m:(-2)^3} is negative.</li>
       <li>Losing a solution when {m:r^2=c}. There are two values, {m:r=sqrt(c)} and {m:r=-sqrt(c)}, unless the question rules one out.</li>
-      <li>Using the wrong form of the formula, such as the top {m:1-r^n} with the bottom {m:r-1}.</li>
-      <li>Using {m:frac(a(1-r^n), 1-r)} when {m:r=1}. The bottom is 0, so use {m:n*a}.</li>
+      <li>Using the wrong form of the formula, such as the numerator {m:1-r^n} with the denominator {m:r-1}.</li>
+      <li>Using {m:frac(a(1-r^n), 1-r)} when {m:r=1}. The denominator is 0, so use {m:n*a}.</li>
       <li>Taking away {m:S_p} instead of {m:S_(p-1)} when summing the pth to the qth terms.</li>
       <li>Using {m:S_(infinity)=frac(a, 1-r)} without checking {m:abs(r) < 1}.</li>
       <li>Forgetting to flip the inequality when you divide by {m:ln r} and r is between 0 and 1.</li>

@@ -147,7 +147,7 @@ const CHECKS: Check[] = [
   val('u_1=3 and u_(n+1)=2u_n. Work out u_4', s(CH(3, 2, 4)), [{ value: s(CH(3, 2, 3)), says: /That is u_3/ }]),
   val('u_n=2n^2. Find u_5', s(2 * 5 ** 2), [{ value: s((2 * 5) ** 2), says: /squared 2n.*\(2\*5\)\^2/ }]),
   val('u_(n+1)=0.5u_n+2 and is convergent', s(fixedPoint((u) => 0.5 * u + 2)), [{ value: s(2), says: /value of 0\.5L/ }]),
-  val('Work out (frac(1, 2))^5', '1/32', [{ value: '1/10', says: /worked out 2\*5 on the bottom/ }, { value: s(5 * 0.5), says: /multiplied frac\(1, 2\) by 5/ }]),
+  val('Work out (frac(1, 2))^5', '1/32', [{ value: '1/10', says: /worked out 2\*5 in the denominator/ }, { value: s(5 * 0.5), says: /multiplied frac\(1, 2\) by 5/ }]),
   val('Simplify frac(2^(n+3), 2^n)', s(Math.round(2 ** (7 + 3) / 2 ** 7)), [{ value: s(3), says: /index that is left over/ }]),
   val('Solve 3^x=50', s(round(Math.log(50) / Math.log(3), 2)), [{ value: s(round(Math.log(50), 2)), says: /That is ln 50/ }, { value: s(round(50 / 3, 1)), says: /divided 50 by 3/ }]),
   val('Solve n^2-7n+12=0', typedList(solve((n) => n * n - 7 * n + 12)), [{ value: typedList(solve((n) => n * n - 7 * n + 12).map((r) => -r)), says: /opposite sign to the number in its bracket/ }]),
@@ -409,7 +409,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(correctText('Priya says')).toContain('The ratio is 3');
   expect(options('Priya says')[1].why).toContain('1 divided by (1 - 3) is -1/2');
   expect(1 / (1 + 3)).toBe(0.25);
-  expect(options('Priya says')[2].text).toBe('The bottom should be 1 + 3, so the sum to infinity is 1/4');
+  expect(options('Priya says')[2].text).toBe('The denominator should be 1 + 3, so the sum to infinity is 1/4');
   expect(options('Priya says')[2].why).toContain('here r = 3, which is not between -1 and 1');
   // Sam: S_6 of 4 + 8 + 16 + ... is 252; 1 - 2 = -1; 2^6 = 64
   expect(sumTo(4, 2, 6)).toBe(252);

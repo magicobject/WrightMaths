@@ -863,6 +863,26 @@ export const TERMS = [
   },
   // ---------- Algebraic fractions ----------
   {
+    id: 'numerator',
+    term: 'numerator',
+    strand: 'al-algebra',
+    level: 'Y1',
+    def: 'The part of a fraction above the fraction line. It counts how many parts you have.',
+    example: ['In {m:frac(3, 8)} the numerator is 3.', 'In {m:frac(x+1, x^2-4)} the numerator is {m:x+1}.'],
+    watch: 'When you cancel, divide the whole numerator and the whole denominator. You cannot cancel a part of either one that is added or subtracted.',
+    see: ['denominator', 'algebraic-fraction'],
+  },
+  {
+    id: 'denominator',
+    term: 'denominator',
+    strand: 'al-algebra',
+    level: 'Y1',
+    def: 'The part of a fraction below the fraction line. It shows how many equal parts the whole is split into. It can never be 0.',
+    example: ['In {m:frac(3, 8)} the denominator is 8.', 'In {m:frac(x+1, x^2-4)} the denominator is {m:x^2-4}, which is 0 when {m:x=2} or {m:x=-2}.'],
+    watch: 'A fraction has no value when its denominator is 0, so state the values of x that make it 0.',
+    see: ['numerator', 'algebraic-fraction', 'lowest-common-denominator', 'rationalise-denominator'],
+  },
+  {
     id: 'algebraic-fraction',
     term: 'algebraic fraction',
     strand: 'al-algebra',
