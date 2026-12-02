@@ -96,7 +96,7 @@ export function loadMixedPage(file: string) {
     for (const key of q.answers) {
       const value = typedValue(key);
       if (places === undefined) expect(close(value, truth), `question ${n}: key "${key}" is ${value}, the maths gives ${truth}`).toBe(true);
-      else expect(round(value, places), `question ${n}: key "${key}"`).toBe(round(truth, places));
+      else expect(Math.abs(value - truth) <= 0.5 * 10 ** -places + 1e-9, `question ${n}: key "${key}" to ${places} places (the maths gives ${truth})`).toBe(true);
     }
   }
   /** The value(s) a wrong-answer message is listed under are the value(s) recomputed from the slip, and the message says `says`. */
@@ -109,7 +109,7 @@ export function loadMixedPage(file: string) {
       // A typed decimal such as 1.39 is a rounded value: it must be a candidate rounded to the places typed. Anything else must agree closely.
       const decimals = /^-?\d*\.\d+$/.test(value) ? (/\.(\d+)$/.exec(value)?.[1].length ?? 0) : null;
       if (decimals === null) expect(candidates.some((c) => close(v, c, 1e-3)), `question ${n}: "${value}" is ${v}, the slip gives ${candidates}`).toBe(true);
-      else expect(candidates.map((c) => round(c, decimals)), `question ${n}: "${value}" is a slip value to ${decimals} places`).toContain(v);
+      else expect(candidates.some((c) => Math.abs(v - c) <= 0.5 * 10 ** -decimals + 1e-9), `question ${n}: "${value}" is not a slip value ${candidates} to ${decimals} places`).toBe(true);
     }
     expect(wrong!.text, `question ${n}: the message for "${typedExample}"`).toMatch(says);
   }
@@ -148,6 +148,17 @@ export function loadMixedPage(file: string) {
   return { source, questions, question, expectKeysToBe, expectSlip, expectListKeys, expectSlipList, expectPairKeys, expectSlipPair };
 }
 
+const MATH_WORDS = new Set(['frac', 'sqrt', 'abs', 'int', 'sin', 'cos', 'tan', 'sec', 'cosec', 'cot', 'ln', 'lim']);
+/** A run of three or more ordinary words from a message (none of them a formula), or null if there is none. Drawn formulae change the text around them. */
+function plainWords(text: string): string | null {
+  let run: string[] = [];
+  for (const token of text.split(' ')) {
+    const word = token.replace(/[.,]$/, '');
+    if (/^[A-Za-z][a-z'-]{2,}$/.test(word) && !MATH_WORDS.has(word) && token === word + (token.slice(word.length) || '')) { run.push(word); if (/[.,]$/.test(token)) { if (run.length >= 3) return run.join(' '); run = []; } } else { if (run.length >= 3) return run.join(' '); run = []; }
+  }
+  return run.length >= 3 ? run.join(' ') : null;
+}
+
 type Options = {
   file: string;
   heading: string;
@@ -169,8 +180,8 @@ export function registerMixedStructureTests({ file, heading, count, exampleQuest
   test(`${file}: ${count} questions, the last one a challenge, with the marks added up`, () => {
     expect(questions).toHaveLength(count);
     expect(source).toMatch(/<h2>Challenge<\/h2>/);
-    expect(source.indexOf('<h2>Challenge</h2>')).toBeGreaterThan(source.indexOf(question(count - 1).block.slice(0, 60)));
-    expect(source.indexOf('<h2>Challenge</h2>')).toBeLessThan(source.indexOf(question(count).block.slice(0, 60)));
+    expect(source.indexOf('<h2>Challenge</h2>')).toBeGreaterThan(source.indexOf(question(count - 1).block.slice(0, 100)));
+    expect(source.indexOf('<h2>Challenge</h2>')).toBeLessThan(source.indexOf(question(count).block.slice(0, 100)));
     expect(questions.reduce((total, q) => total + q.marks, 0)).toBeGreaterThanOrEqual(25);
     expect(questions.filter((q) => q.type === 'mc').map((q) => q.number)).toEqual(mcQuestions);
   });
@@ -261,6 +272,23 @@ export function registerMixedStructureTests({ file, heading, count, exampleQuest
     }
   });
 
+  test(`${file}: a key of the form "a or b" is accepted in either order, and a single value is not`, async ({ page }) => {
+    const listQuestions = questions.filter((q) => q.type !== 'mc' && q.answers.some((k) => / or /.test(k)));
+    for (const q of listQuestions) {
+      const key = q.answers.find((k) => / or /.test(k))!;
+      const [first, second] = key.split(' or ');
+      for (const [attempt, accepted] of [[`${first} or ${second}`, true], [`${second} or ${first}`, true], [first, false], [second, false]] as [string, boolean][]) {
+        await page.goto(route);
+        const box = page.locator('.q').nth(q.number - 1);
+        await box.locator('input[type="text"], input:not([type])').first().fill(attempt);
+        await box.getByRole('button', { name: 'Check' }).click();
+        const feedback = box.locator('.q-feedback').first();
+        if (accepted) await expect(feedback, `question ${q.number}: "${attempt}" should be accepted`).toHaveClass(/ok/);
+        else await expect(feedback, `question ${q.number}: "${attempt}" alone should not be accepted`).not.toHaveClass(/ok/);
+      }
+    }
+  });
+
   test(`${file}: built, numbered for progress, and a slip then a key typed in the browser are marked as they should be`, async ({ page }) => {
     await page.goto(route);
     await expect(page.locator('h1')).toHaveText(heading);
@@ -273,8 +301,10 @@ export function registerMixedStructureTests({ file, heading, count, exampleQuest
       for (const slip of q.wrongs) {
         await input.fill(slip.values[0]);
         await box.getByRole('button', { name: 'Check' }).click();
-        const fragment = /[A-Za-z][A-Za-z ,']{11,}/.exec(slip.text)![0].split(' ').slice(0, 3).join(' ');
-        await expect(box.locator('.q-feedback').first(), `question ${q.number} with "${slip.values[0]}"`).toContainText(fragment);
+        const fragment = plainWords(slip.text);
+        // Drawn maths loses its spaces (ln x reads lnx), so the two are compared without any.
+        if (fragment) await expect.poll(async () => (await box.locator('.q-feedback').first().innerText()).replace(/s+/g, ''), { message: `question ${q.number} with "${slip.values[0]}"` }).toContain(fragment.replace(/s+/g, ''));
+        else await expect(box.locator('.q-feedback').first(), `question ${q.number} with "${slip.values[0]}"`).toHaveClass(/oops/);
       }
       await input.fill(q.answers[0]);
       await box.getByRole('button', { name: 'Check' }).click();

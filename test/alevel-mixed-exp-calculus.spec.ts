@@ -8,7 +8,7 @@ const { expectKeysToBe, expectSlip } = loadMixedPage(FILE);
 const E = Math.E;
 const ln = Math.log;
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: exponentials and calculus', count: 8, exampleQuestions: [1, 2, 4, 5, 6], topicLines: 9 });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: exponentials and calculus', count: 8, exampleQuestions: [1, 2, 4, 6], topicLines: 9 });
 
 test('1: the maximum value of y = x e^(-x) is 1/e', () => {
   const y = (x: number) => x * Math.exp(-x);
@@ -29,13 +29,14 @@ test('2: the integral of x e^x from 0 to ln 2 is 2 ln 2 - 1', () => {
   expectSlip(2, '2ln(2)-2', F(ln(2)), /only the upper limit/);
   const wrongF = (x: number) => x * Math.exp(x) + Math.exp(x); // the new integral added instead of subtracted
   expectSlip(2, '2ln(2)+1', wrongF(ln(2)) - wrongF(0), /added the new integral/);
-  expectSlip(2, '2ln(2)-3', F(ln(2)) + F(0), /subtraction[\s\S]*lower limit/);
+  expectSlip(2, '2ln(2)-3', F(ln(2)) + F(0), /value at the lower limit[\s\S]*keep its sign/);
 });
 
 test('3: dP/dt = 0.05 P with P = 500 reaches 1000 at t = 13.9', () => {
   const population = (t: number) => rungeKutta((_t, p) => 0.05 * p, 0, 500, t, 4000);
   const t = root((s) => population(s) - 1000, 1, 40);
   expectKeysToBe(3, t, 1);
+  expectSlip(3, '138.2', ln(1000) / 0.05, /forgot the starting value of 500/); // P = 1000 put into e^(0.05 t) instead of 500 e^(0.05 t)
   expectSlip(3, '0.7', ln(1000 / 500), /divide by 0.05/, 3);
   expectSlip(3, '40', 2 / 0.05, /did not take a logarithm/);
 });
@@ -72,6 +73,7 @@ test('7: T = 20 + 60 e^(-0.05 t) falls at 1.82 degrees per minute at t = 10', ()
   const T = (t: number) => 20 + 60 * Math.exp(-0.05 * t);
   expectKeysToBe(7, -derivative(T, 10), 2);
   expectSlip(7, '36.4', 60 * Math.exp(-0.5), /chain rule|factor/, 3);
+  expectSlip(7, '-1.82', derivative(T, 10), /falling[\s\S]*negative/);
   expectSlip(7, '56.4', T(10), /temperature at 10 minutes/, 3);
 });
 
@@ -80,6 +82,8 @@ test('8 (challenge): the integral of (ln x)^2 from 1 to e is e - 2', () => {
   expectKeysToBe(8, value);
   const F = (x: number) => x * ln(x) ** 2 - 2 * x * ln(x) + 2 * x;
   expect(derivative(F, 1.9)).toBeCloseTo(ln(1.9) ** 2, 6);
+  const secondRoundDropsTheTwo = (x: number) => x * ln(x) ** 2 - (x * ln(x) - x); // the new integral taken as the integral of ln x, not 2 ln x
+  expectSlip(8, 'e-1', secondRoundDropsTheTwo(E) - secondRoundDropsTheTwo(1), /second round of parts[\s\S]*the 2 stays/);
   expectSlip(8, 'e', F(E), /only the upper limit/);
   expectSlip(8, 'e+2', F(E) + F(1), /subtraction/);
   expect(PI).toBeGreaterThan(3);

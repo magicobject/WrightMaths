@@ -15,6 +15,9 @@ test('1: g(f(x)) = 5 with f = 3x - 2 and g = x^2 + 1 has solutions 0 and 4/3', (
   const found = roots((x) => g(f(x)) - 5, -3, 3);
   expect(found).toHaveLength(2);
   expectListKeys(1, found);
+  // g applied first, then f: f(g(x)) = 3(x^2 + 1) - 2 = 5 has the solutions +-2/sqrt(3)
+  const fOfG = roots((x) => f(g(x)) - 5, -3, 3);
+  expectSlip(1, '2/sqrt(3)', fOfG, /f acts first/);
   expectSlip(1, '4/3', found[1], /positive and a negative/);
   expectSlip(1, '0', found[0], /positive and a negative/);
 });
@@ -24,6 +27,8 @@ test('2: the inverse of f(x) = (2x + 1)/(x - 3) sends 5 to 16/3', () => {
   const [x] = roots((t) => f(t) - 5, 3.0001, 100);
   expectKeysToBe(2, x);
   expect(question(2).answers).toContain('16/3');
+  const expandedWrongly = roots((t) => (2 * t + 1) - (5 * t + 15), -50, 50)[0]; // 5(x - 3) expanded as 5x + 15
+  expectSlip(2, '-14/3', expandedWrongly, /sign when you expand/);
   expectSlip(2, '11/2', f(5), /f\(5\)/);
 });
 
@@ -41,7 +46,7 @@ test('4: (5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) has A = 2 and B = 3',
   const B = (5 * -2 + 1) / (-2 - 1); // and at x = -2
   for (const x of [-4.5, -0.3, 0.4, 2.2, 7]) expect(close(whole(x), A / (x - 1) + B / (x + 2), 1e-9), `x = ${x}`).toBe(true);
   expectPairKeys(4, [A, B]);
-  expectSlipPair(4, 'A=3,B=2;A=3, B=2;(3,2)'.split(';')[0], [B, A], /swapped/);
+  expectSlipPair(4, 'A=3,B=2;A=3, B=2;(3,2)'.split(';')[0], [B, A], /which number belongs to which fraction/);
   expectSlipPair(4, 'A=2,B=-3', [A, -B], /signs/);
 });
 
@@ -65,14 +70,16 @@ test('6: p(x) = 2x^3 + kx^2 - 7x + 6 has the factor (x - 2) when k = -2', () => 
   const p = (x: number, k: number) => 2 * x ** 3 + k * x * x - 7 * x + 6;
   const [k] = roots((t) => p(2, t), -10, 10);
   expectKeysToBe(6, k);
-  expectSlip(6, '2', -k, /signs/);
+  expectSlip(6, '2', -k, /signs when you rearrange/);
+  expectSlip(6, '-1', roots((t) => p(-2, t), -10, 10)[0], /p\(-2\)/); // (x + 2) tested in place of (x - 2)
 });
 
 test('7: 2^(x+1) = 3^x at x = 1.71', () => {
   const [x] = roots((t) => 2 ** (t + 1) - 3 ** t, 0, 5);
   expectKeysToBe(7, x, 2);
+  expectSlip(7, '2.47', 1 / (Math.log(3) - Math.log(2)), /\(x\+1\) ln\(2\)/); // ln(2^(x+1)) taken as x ln 2 + 1
   expectSlip(7, '0.387', Math.log(2) / (Math.log(3) + Math.log(2)), /sign when you collect/, 3);
-  expectSlip(7, '0.631', Math.log(2) / Math.log(3), /lost a term/, 3);
+  expectSlip(7, '0.631', Math.log(2) / Math.log(3), /lost the x ln\(2\) term/, 3);
 });
 
 test('8 (challenge): |x^2 - 4| = 3x has solutions 1 and 4, and the slips are the unchecked cases', () => {

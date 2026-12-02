@@ -23,6 +23,7 @@ test('2: u2 = 2 and S-infinity = 9 give r = 1/3 or 2/3', () => {
   const found = roots(gap, 0.01, 0.99);
   expect(found).toHaveLength(2);
   expectListKeys(2, found);
+  expectSlip(2, '7/9', 1 - 2 / 9, /takes 2 as the first term/); // a = 2 in place of a r = 2: 2/(1 - r) = 9
   expectSlip(2, '1/3', found[0], /two solutions/);
   expectSlip(2, '2/3', found[1], /two solutions/);
 });
@@ -47,6 +48,7 @@ test('4: the first three terms of (1 + 2x)^(-1/2) at x = 0.02 give 0.9806', () =
   const estimate = 1 + c1 * 0.02 + c2 * 0.02 ** 2;
   expectKeysToBe(4, estimate, 4);
   expect(Math.abs(estimate - 1 / Math.sqrt(1.04))).toBeLessThan(1e-4); // it really does estimate the value asked for
+  expectSlip(4, '0.9802', 1 + c1 * 0.02 + (c2 / 4) * 0.02 ** 2, /\(2x\)\^2[\s\S]*squared as well/); // (2x)^2 taken as 2x^2: coefficient 3/8, not 3/2
   expectSlip(4, '1.0206', 1 - c1 * 0.02 + c2 * 0.02 ** 2, /sign of the second term/, 4);
   expectSlip(4, '0.98', 1 + c1 * 0.02, /two terms/, 2);
 });
@@ -73,6 +75,9 @@ test('7: 500 x 1.04^n first exceeds 1000 at n = 18', () => {
   let n = 0;
   while (500 * 1.04 ** n <= 1000) n += 1;
   expectKeysToBe(7, n);
+  let simpleYears = 0;
+  while (500 * (1 + 0.04 * simpleYears) <= 1000) simpleYears += 1;
+  expectSlip(7, '25', [simpleYears - 1, simpleYears], /simple interest/); // 500 + 20n: equal to 1000 at 25, more than 1000 at 26
   expectSlip(7, '17', n - 1, /Round up/);
   expect(500 * 1.04 ** (n - 1)).toBeLessThan(1000);
   expectSlip(7, '17.67', Math.log(2) / Math.log(1.04), /whole number/, 2);
@@ -83,5 +88,5 @@ test('8 (challenge): S(n) = 2^(n+1) - n - 2 has tenth term 1023', () => {
   expectKeysToBe(8, S(10) - S(9));
   expect(S(1)).toBe(1); // the first term is 1, as 2^1 - 1 says
   expectSlip(8, '2036', S(10), /sum of the first ten/);
-  expectSlip(8, '1024', S(10) - (2 ** 10 - 10 - 2), /whole of the second sum|minus signs/);
+  expectSlip(8, '1024', S(10) - (2 ** 10 - 10 - 2), /Put n-1 in place of n in every part/);
 });

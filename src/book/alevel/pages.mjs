@@ -66,6 +66,38 @@ export const ALEVEL_PAGES = [
     title: `Mixed problems: algebra and functions | ${TITLE_TAIL}`,
     description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
   },
+  {
+    slug: 'courses/a-level/mixed-vectors-geometry',
+    searchWords: 'mixed problems synoptic vectors geometry circles straight lines three dimensions triangles',
+    book: 'mixed',
+    questionIdPrefix: 'mixed-vectors-geometry',
+    title: `Mixed problems: vectors and geometry | ${TITLE_TAIL}`,
+    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+  },
+  {
+    slug: 'courses/a-level/mixed-parametric-calculus',
+    searchWords: 'mixed problems synoptic parametric equations implicit differentiation area tangent normal cartesian',
+    book: 'mixed',
+    questionIdPrefix: 'mixed-parametric-calculus',
+    title: `Mixed problems: parametric equations and calculus | ${TITLE_TAIL}`,
+    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+  },
+  {
+    slug: 'courses/a-level/mixed-proof-algebra',
+    searchWords: 'mixed problems synoptic proof algebra contradiction counterexample deduction inequalities polynomials',
+    book: 'mixed',
+    questionIdPrefix: 'mixed-proof-algebra',
+    title: `Mixed problems: proof and algebra | ${TITLE_TAIL}`,
+    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+  },
+  {
+    slug: 'courses/a-level/mixed-numerical-calculus',
+    searchWords: 'mixed problems synoptic numerical methods iteration newton raphson trapezium rule change of sign calculus',
+    book: 'mixed',
+    questionIdPrefix: 'mixed-numerical-calculus',
+    title: `Mixed problems: numerical methods and calculus | ${TITLE_TAIL}`,
+    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+  },
 ];
 
 // What each topic page gets in its title and description.
