@@ -123,17 +123,7 @@ const REPEATS_STILL_TO_FIX = {
   'conditional-probability.html': 2,
   'constructions-loci.html': 1,
   'direct-inverse-proportion.html': 3,
-  'four-operations.html': 4,
-  'indices.html': 2,
-  'negative-numbers.html': 3,
-  'order-of-operations.html': 1,
-  'percentages.html': 1,
-  'place-value.html': 1,
-  'quadratic-equations.html': 1,
-  'ratio.html': 1,
   'shapes-angles.html': 1,
-  'surds.html': 1,
-  'trigonometry.html': 2,
 };
 
 test('no page gets more check questions that repeat a worked example, and the known ones only go down', () => {
