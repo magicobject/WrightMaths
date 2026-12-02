@@ -33,7 +33,7 @@ test('the KS3 hub is public: in the sitemap, linked from Courses, indexable', as
 test('the hub: the "Parent, carer or teacher?" line sits in the page column, lined up with the legend', async ({ page }) => {
   await page.goto('/courses/ks3/');
   const adultsX = (await page.locator('#grown-ups').boundingBox())?.x;
-  const legendX = (await page.locator('.ks3-legend p').boundingBox())?.x;
+  const legendX = (await page.locator('.ks3-legend').boundingBox())?.x;
   expect(adultsX).toBeDefined();
   expect(Math.abs((adultsX ?? 0) - (legendX ?? -100))).toBeLessThan(2);
 });
