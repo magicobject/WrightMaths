@@ -207,3 +207,12 @@ test('stem-and-leaf keys, "given", m/s, km/h, typed powers and algebra p are rea
   assert.equal(toSpoken('It costs 85p.'), 'It costs eighty-five pence.');
   assert.equal(toSpoken('Density: g/cm³.'), 'Density: g per cm cubed.');
 });
+
+test('review fixes: nested n((A ∪ B)′), A′B′C′, plain sets, "|" only means given inside P( ), negative powers, m/min', () => {
+  assert.equal(toSpoken('Find n((A ∪ B)′).'), 'Find the number in eigh union B prime.');
+  assert.equal(toSpoken('Triangle ABC is mapped to A′B′C′.'), 'Triangle ABC is mapped to eigh prime B prime C prime.');
+  assert.equal(toSpoken('Let A be {2, 4, 6} and B be {4, 8}.'), 'Let eigh be the set two, four, six and B be the set four, eight.');
+  assert.doesNotMatch(toSpoken('press RAD in the DEG | RAD switch'), /given/);
+  assert.equal(toSpoken('Type it like 7^-3.'), 'Type it like seven to the power of minus three.');
+  assert.equal(toSpoken('5 m/min'), 'five metres per minute');
+});
