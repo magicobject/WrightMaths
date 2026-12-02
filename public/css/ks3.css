@@ -94,7 +94,7 @@ html.read-tint .ks3 { --ks3-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 .ks3 .ks3-filter[aria-pressed="true"], .ks3 .ks3-covers-toggle[aria-pressed="true"] { background: var(--ks3-ink); color: var(--ks3-paper); }
 .ks3 .ks3-filter[aria-pressed="true"]::before, .ks3 .ks3-covers-toggle[aria-pressed="true"]::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
 .ks3-filter-status { margin: .5rem 0 0; font-size: .95rem; }
-.ks3-adults { margin: .75rem 0 0; }
+.ks3 > .ks3-adults { max-width: 72rem; margin: .75rem auto 0; padding: 0 1rem; }
 
 /* ---- Tools (public/js/ks3.mjs). Buttons: ink text on paper with an accent border (both >= 4.5:1, docs/ks3-design.md). ---- */
 .ks3 .manip { margin: 1.25rem 0; padding: 1rem; border: 2px solid var(--acc); border-radius: .75rem; background: var(--tint); color: var(--ks3-ink); }
