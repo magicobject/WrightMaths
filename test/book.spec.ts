@@ -468,6 +468,8 @@ test.describe('display on a phone', () => {
     await expect(page.locator('.to-top')).toBeHidden();
     await page.evaluate(() => window.scrollTo(0, 3000));
     await expect(page.locator('.to-top')).toBeVisible();
+    // Park the pointer: after the scroll it can sit over a glossary word, whose pop-up would then cover the button.
+    await page.mouse.move(1, 1);
     await page.locator('.to-top').click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
   });
@@ -1874,5 +1876,43 @@ test.describe('"I want to know more" panels (pilot: pythagoras, fractions, seque
     await page.goto('/courses/gcse/pythagoras.html');
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('details.know-more')).toBeHidden();
+  });
+});
+
+test.describe('question figures keep their labels apart', () => {
+  // TODO: figures listed here were drawn before this check existed and still have labels that touch; redraw them, then delete the entry.
+  const KNOWN_OVERLAPS: string[] = [
+    'be8', 'be9', 'be10', 'be16', 'be15', 'be19', 'be20', 'cl1', 'cl2', 'cl3', 'cg6', 'fg17', 'fg18', 'fg2', 'fg9',
+    'fg12', 'fg14', 'ir4', 'ir6', 'ir7', 'ir8', 'ir10', 'ir11', 'ir12', 'ir14', 'ir15', 'it-4a', 'pv10', 'pv11',
+    'qe-ctsq1', 'sm-lq2', 'so12', 'tf6', 'tf8', 'tf11', 'tf12', 'tf13', 'tf14', 'tf15', 'tf16', 'tf17', 'tf22',
+    'tf23', 'tf29', 'tf35', 'tg-4c', 'tg-10a', 'tg3-1', 'tg3-2', 'tg3-3', 'tg3-5', 'tg3-6', 'tg3-7', 'tg3-8',
+    'tg3-9', 'tg3-10', 've15', 've16',
+  ];
+  const SRC = join(__dirname, '..', 'src', 'pages', 'courses', 'gcse');
+  const pagesWithFigures = readdirSync(SRC).filter((f) => f.endsWith('.html') && readFileSync(join(SRC, f), 'utf8').includes('class="figure qfig"'));
+
+  test('no two labels in a question figure overlap', async ({ page }) => {
+    const overlaps: string[] = [];
+    for (const file of pagesWithFigures) {
+      await page.goto(`/courses/gcse/${file}`);
+      const found = await page.evaluate(() => {
+        const problems: string[] = [];
+        for (const svg of Array.from(document.querySelectorAll<SVGSVGElement>('figure.qfig svg'))) {
+          const labels = Array.from(svg.querySelectorAll<SVGTextElement>('.svg-t')).map((text) => ({ text: text.textContent ?? '', box: text.getBBox() }));
+          for (let first = 0; first < labels.length; first++) {
+            for (let second = first + 1; second < labels.length; second++) {
+              const a = labels[first].box;
+              const b = labels[second].box;
+              const overlapWidth = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+              const overlapHeight = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+              if (overlapWidth > 1 && overlapHeight > 1) problems.push(`${svg.querySelector('title')?.id ?? '?'}: "${labels[first].text}" and "${labels[second].text}"`);
+            }
+          }
+        }
+        return problems;
+      });
+      overlaps.push(...found.filter((problem) => !KNOWN_OVERLAPS.some((id) => problem.startsWith(`${id}-t:`))).map((problem) => `${file} ${problem}`));
+    }
+    expect(overlaps).toEqual([]);
   });
 });

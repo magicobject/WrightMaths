@@ -11,7 +11,7 @@ const UNITS = /\s*(cm³|cm\^3|cm3|m³|m\^3|m3|mm³|mm\^3|mm3|mm²|mm\^2|mm2|km²
 
 // Spoken and compound units. They are only stripped from a plain number ("1.98 seconds", "7.5 hours",
 // "8.83 m/s", "84 pounds"), so an algebra answer such as 3h or 2s is never cut short.
-const SPOKEN_UNITS = /\s*([a-z]+\s+per\s+[a-z]+|g\/cm\^?3|g\/cm\u00b3|kg\/m\^?3|kg\/m\u00b3|m\/s\^?2|m\/s\u00b2|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:\u00b2|\^2)?|\s+u\u00b2|\s+u\^2|newtons?|m\s?s\^-1|ms\u207b\u00b9|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|years?|yrs?|months?|weeks?|wks?|days?|metres?|meters?|centimetres?|millimetres?|millilitres?|milliliters?|kilometres?|kilograms?|grams?|miles?|pence|p)$/;
+const SPOKEN_UNITS = /\s*([a-z]+\s+per\s+[a-z]+|g\/cm\^?3|g\/cm\u00b3|kg\/m\^?3|kg\/m\u00b3|m\/s\^?2|m\/s\u00b2|m\/s|km\/h|km\/hr|kmh|kph|mph|pounds?|quid|(?:(?:square|sq\.?)\s+)?units?(?:\u00b2|\^2)?|\s+u\u00b2|\s+u\^2|newtons?|m\s?s\^-1|ms\u207b\u00b9|seconds?|secs?|minutes?|mins?|hours?|hrs?|hr|h|s|years?|yrs?|months?|weeks?|wks?|days?|metres?|meters?|centimetres?|millimetres?|millilitres?|milliliters?|kilometres?|kilograms?|grams?|miles?|lbs?|ounces?|oz|inch(?:es)?|feet|foot|ft|gallons?|pints?|pence|p)$/;
 const PLAIN_NUMBER = /^-?[\d.,\s/]+%?$/;
 
 // "9th", "13th year", "year 13", "week 16": the number of a term, a year or a week.
@@ -275,7 +275,8 @@ export function textKey(raw) {
 // A typed unit is accepted only if the question (or its worked solution) uses a unit of the same kind:
 // "60 km" is not right where the question asks for metres. No unit typed is always fine.
 
-// [name, kind, spellings]: one-letter spellings only count in the question when a number sits just before them.
+// [name, kind, spellings, typedOnly]: one-letter spellings only count in the question when a number sits just before them.
+// typedOnly spellings ("in", "mi") are read in a typed answer but never looked for in the question, where "in" is an ordinary word.
 const UNIT_TABLE = [
   ['mm', 'length', 'mm,millimet(?:re|er)s?'], ['cm', 'length', 'cm,centimet(?:re|er)s?'],
   ['m', 'length', 'm,met(?:re|er)s?'], ['km', 'length', 'km,kilomet(?:re|er)s?'],
@@ -287,14 +288,18 @@ const UNIT_TABLE = [
   ['mm3', 'volume', 'mm3'], ['cm3', 'volume', 'cm3'], ['m3', 'volume', 'm3'],
   ['m/s', 'speed', 'm/s,ms-1,metres? per second'], ['km/h', 'speed', 'km/h,km/hr,kmh,kph,kilometres? per hour'], ['mph', 'speed', 'mph,miles per hour'],
   ['g/cm3', 'density', 'g/cm3'], ['kg/m3', 'density', 'kg/m3'],
-].map(([name, kind, spellings]) => {
+  // Imperial units have kinds of their own, so "33 kg" is wrong where the answer is in pounds and "64 miles" where it is in kilometres.
+  ['mile', 'imperial length', 'miles?', 'mi'], ['inch', 'imperial length', 'inch(?:es)?', 'ins?'], ['foot', 'imperial length', 'foot,feet,ft'],
+  ['pound', 'imperial mass', 'pounds?,lbs?'], ['ounce', 'imperial mass', 'ounces?,oz'],
+  ['gallon', 'imperial capacity', 'gallons?,gal'], ['pint', 'imperial capacity', 'pints?'],
+].map(([name, kind, spellings, typedOnly = '']) => {
   const spelt = spellings.split(',');
   const edge = '(?<![a-z/\'\\u2019])';
   const words = spelt.filter((x) => x.length > 1 || x.includes('(')).map((x) => `${edge}${x}(?![a-z0-9/])`);
   const letters = spelt.filter((x) => x.length === 1).map((x) => `(?<=\\d\\s?)${x}(?![a-z0-9/'\\u2019])`);
   return {
     name, kind,
-    typed: new RegExp(`^(?:${spelt.join('|')})$`),
+    typed: new RegExp(`^(?:${[...spelt, ...typedOnly.split(',').filter(Boolean)].join('|')})$`),
     inText: new RegExp([...words, ...letters].join('|'), 'g'),
   };
 });
@@ -311,12 +316,15 @@ export function unitMismatch(input, context) {
   const typedUnit = cleanParts(input).unit;
   if (typedUnit === '' || !context) return false;
   const typed = unitNamed(typedUnit);
-  if (!typed) return false; // "units", "degrees", pounds and the like are never wrong
+  if (!typed) return false; // "units", "degrees" and the like are never wrong
   const text = squash(context);
   // The unit the question asks for ("in square metres", "give your answer in cm3"): a different kind is wrong (200 metres for an area).
   const askedFor = /\bin\s+(m2|cm2|mm2|km2|m3|cm3|mm3)\b/.exec(text);
   if (askedFor && unitNamed(askedFor[1]) && unitNamed(askedFor[1]).kind !== typed.kind) return true;
-  const mentioned = UNIT_TABLE.filter((u) => text.search(u.inText) !== -1);
+  // "pounds" is also money: it is a unit of mass only where the question is about mass.
+  const isAboutMass = /\b(?:kg|kilograms?|grams?|ounces?|oz|lbs?|mass|weigh\w*)\b/.test(text);
+  if (typed.name === 'pound' && !isAboutMass) return false;
+  const mentioned = UNIT_TABLE.filter((u) => text.search(u.inText) !== -1 && (u.name !== 'pound' || isAboutMass));
   const sameKind = mentioned.filter((u) => u.kind === typed.kind);
   if (sameKind.length > 0 && !sameKind.includes(typed)) return true;
   if (typed.kind === 'time' && sameKind.length === 0) return true; // "8 days" where the question has no time in it
@@ -869,6 +877,8 @@ export function feedbackFor(input, answers, context = '') {
   const typed = String(input).trim();
   const typedValue = parseNumber(typed);
   const keyValues = list.map((a) => parseNumber(a)).filter((x) => x !== null);
+  // A time typed with a dot or a space ("18.15") where the key is written with a colon ("18:15"): a punctuation slip, not a size slip.
+  if (list.some((a) => String(a).includes(':')) && /^\d{1,2}[. ]\d{2}$/.test(typed)) return 'Use a colon between the hours and the minutes, like 07:30.';
   if (context && unitMismatch(typed, context) && typedValue !== null && keyValues.some((k) => close(typedValue, k))) return 'Check the unit. The number is right, but that unit does not fit the question.';
   // A right value under a name the question does not use ("S_9 = 1060" where S_10 is asked): say so, not "very near".
   if (nameOf(typed) !== '' && !namedValues(typed)) {
