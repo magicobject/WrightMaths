@@ -468,6 +468,8 @@ test.describe('display on a phone', () => {
     await expect(page.locator('.to-top')).toBeHidden();
     await page.evaluate(() => window.scrollTo(0, 3000));
     await expect(page.locator('.to-top')).toBeVisible();
+    // Park the pointer: after the scroll it can sit over a glossary word, whose pop-up would then cover the button.
+    await page.mouse.move(1, 1);
     await page.locator('.to-top').click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
   });
