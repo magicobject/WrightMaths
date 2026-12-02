@@ -269,7 +269,7 @@ const CASES: Case[] = [
   ] },
   { kind: 'fn', find: 'passes through the point (0, 4). Find y in terms of x', target: solved((x, y) => 6 * x * Math.sqrt(y), 0, 4), xs: [0, 0.4, 1], slips: [
     { typed: '(3x^2+2)^2', g: (x) => (3 * x * x + 2) ** 2, says: /no factor 2/ },
-    { typed: '(3x^2+4)^2/2', g: (x) => (3 * x * x + 4) ** 2 / 2, says: /squared only the top/ },
+    { typed: '(3x^2+4)^2/2', g: (x) => (3 * x * x + 4) ** 2 / 2, says: /Square the whole of your expression/ },
   ] },
   { kind: 'num', find: 'Find the gradient of the curve C in part (a) at the point where x=1', answer: 6 * 1 * Math.sqrt(rk4((x, y) => 6 * x * Math.sqrt(y), 0, 4, 1)), slips: [
     { typed: '42', calc: 6 * 7, says: /took sqrt\(y\) to be 7/ },
