@@ -93,3 +93,32 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 - Memory notes: the "draft PRs until gate passes" rule is recorded; record the new learnings (see `docs/alevel-book-authoring.md` and the Year 2 brief): hints never give answers, no practice number repeats a worked example, escape `<` `>` in `data-*`, value mode for keys with `ln`/`sin`/`e^`, the calculator is one floating icon.
 - The agents' common brief lives only in a scratch folder (`y2brief.txt`). Move it into `docs/` so a future session can use it. It already holds about 40 lessons from review rounds.
 - Review process: roughly every topic needed two independent review rounds, and the second round still found real errors (wrong claims, repeated numbers, wrong keys). Budget for it; the first-draft agents reach their turn limit before reporting, so ask for the report earlier.
+
+## GCSE: check questions that repeat a worked example (found 2 Dec 2026)
+
+The independent review found that fractions.html checked students on the same numbers as its worked examples. That page is fixed. 22 other GCSE pages have check questions whose first sentence is a worked example's problem line, word for word. Each needs a different problem of the same kind (new numbers, key, slips and recordings). `test-unit/book-review-fixes.test.mjs` holds the counts in `REPEATS_STILL_TO_FIX`; they may only go down, so lower each as it is fixed.
+
+| Page | Repeats |
+|---|---|
+| algebra-basics | 3 |
+| algebraic-fractions | 7 |
+| area-perimeter | 2 |
+| averages | 1 |
+| bearings | 2 |
+| bounds | 4 |
+| circles | 3 |
+| compound-measures | 2 |
+| conditional-probability | 2 |
+| constructions-loci | 1 |
+| direct-inverse-proportion | 3 |
+| four-operations | 4 |
+| indices | 2 |
+| negative-numbers | 3 |
+| order-of-operations | 1 |
+| percentages | 1 |
+| place-value | 1 |
+| quadratic-equations | 1 |
+| ratio | 1 |
+| shapes-angles | 1 |
+| surds | 1 |
+| trigonometry | 2 |

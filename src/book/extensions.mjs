@@ -50,7 +50,7 @@ export const EXTENSIONS = {
     deeper: `<p>Every fraction is a decimal that either stops or repeats for ever. 1/4 = 0.25 stops; 1/3 = 0.333... and 1/7 = 0.142857142857... repeat. A fraction in its simplest form gives a stopping decimal exactly when its denominator has no prime factors except 2 and 5.</p>
 <p>Some numbers cannot be written as a fraction at all. &radic;2 and &pi; are like this: their decimals go on for ever without repeating. They are called {term:irrational} numbers.</p>
 <p>Between any two different fractions there is always another one: their mean is halfway between them. So there is no "next" fraction after 1/2, unlike the whole numbers, where 3 comes straight after 2.</p>
-<p>The ancient Egyptians wrote fractions as sums of different unit fractions (fractions with 1 on top). For example, 3/4 = 1/2 + 1/4.</p>`,
+<p>The ancient Egyptians wrote fractions as sums of different unit fractions (fractions with a numerator of 1). For example, 3/4 = 1/2 + 1/4.</p>`,
     next: {
       percentages: 'a percentage is a fraction out of 100.',
       ratio: 'each part of a ratio is a fraction of the whole.',

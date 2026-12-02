@@ -335,7 +335,7 @@
 </div>
 <div class="q" data-type="mc">
   <p class="qtext">A scale of 1 : 200 means&hellip;</p>
-  <ul class="options"><li data-correct>1 cm on the drawing is 200 cm in real life</li><li data-why="That is backwards. The drawing is smaller than real life, so real lengths are 200 times the drawing.">200 cm on the drawing is 1 cm in real life</li><li data-why="The scale 1 : 200 uses the same unit on both sides. 1 cm on the drawing is 200 cm in real life.">1 cm on the drawing is 200 mm in real life, which is 20 cm</li></ul>
+  <ul class="options"><li data-correct>1 cm on the drawing is 200 cm in real life</li><li data-why="That is backwards. The drawing is smaller than real life, so the real length cannot be smaller than the drawing.">200 cm on the drawing is 1 cm in real life</li><li data-why="A scale uses the same unit on both sides, so the real length cannot be in millimetres when the drawing is in centimetres.">1 cm on the drawing is 200 mm in real life, which is 20 cm</li></ul>
   <ol class="ladder"><li>The drawing is smaller than the real thing.</li><li>The first number is the drawing and the second number is real life.</li></ol>
   <div class="solution"><p>In 1 : 200, 1 unit on the drawing stands for 200 of the same unit in real life. So 1 cm on the drawing is 200 cm (2 m) in real life.</p></div>
 </div>
@@ -399,7 +399,7 @@
 </div>
 <div class="q" data-answers="0.4" data-mode="value">
   <p class="qtext">The same two shapes: 8 cm (small) and 20 cm (big). What is the scale factor from the <b>big</b> shape to the <b>small</b> shape?</p>
-  <ol class="ladder"><li>This time the small shape is the new one.</li><li>New length divided by old length: which number goes on top?</li></ol>
+  <ol class="ladder"><li>This time the small shape is the new one.</li><li>New length divided by old length: which number is the numerator?</li></ol>
   <ul class="wrong"><li data-if="2.5">That looks like 20 &divide; 8, the scale factor from small to big. Here you are going from big to small.</li><li data-if="12">That looks like 20 &minus; 8. A scale factor is found by dividing.</li></ul>
   <div class="solution"><p>The small shape is the new one. Scale factor = new &divide; old = 8 &divide; 20 = 0.4. (That is 1 divided by 2.5.)</p></div>
 </div>
@@ -500,7 +500,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>6. Proving triangles congruent <span class="chip chip-higher">Higher</span></h2>
+    <h2>6. Congruent triangles</h2>
     <p>Two triangles are {term:congruent|congruent} when they are exactly the same size and shape. You do not need to check every side and angle. Any one of these four sets of facts is enough:</p>
     <h3>SSS: three sides</h3>
     <p>All three pairs of sides are equal.</p>
@@ -541,7 +541,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: congruent triangles <span class="chip chip-higher">Higher</span></h2>
+    <h2>Check your knowledge: congruent triangles</h2>
 <div class="q" data-type="mc">
   <p class="qtext">Which of these is <b>not</b> enough to prove two triangles congruent?</p>
   <ul class="options"><li data-correct>All three angles are equal</li><li data-why="This is SSS, and it is enough to prove congruence.">All three sides are equal</li><li data-why="This is SAS, and it is enough to prove congruence.">Two sides and the angle between them are equal</li><li data-why="This is ASA, and it is enough to prove congruence.">Two angles and the side between them are equal</li></ul>
@@ -750,7 +750,8 @@
       <li><label><input type="checkbox"> use a scale factor to find a missing side, going up or down in size</label></li>
       <li><label><input type="checkbox"> show two triangles are similar using their angles, and use them for shadows and parallel lines</label></li>
       <li><label><input type="checkbox"> use a scale on a drawing or map, and change units at the end</label></li>
-      <li><label><input type="checkbox"> (Higher) use k&sup2; for areas and k<sup>3</sup> for volumes, and prove triangles congruent with SSS, SAS, ASA or RHS</label></li>
+      <li><label><input type="checkbox"> use SSS, SAS, ASA and RHS to decide whether two triangles are congruent</label></li>
+      <li><label><input type="checkbox"> (Higher) use k&sup2; for areas and k<sup>3</sup> for volumes, and write a formal proof that triangles are congruent</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
