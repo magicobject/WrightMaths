@@ -106,14 +106,14 @@
       </ol>
       <p>Side <em>a</em> is shorter than side <em>b</em>, which fits: {m:40deg} is smaller than {m:65deg}. The larger angle is opposite the longer side.</p>
     </div>
-    <p>To find an <em>angle</em>, put the sines on top. Then take the inverse sine, {m:sin^(-1)}, at the end.</p>
+    <p>To find an <em>angle</em>, put the sines in the {term:numerator|numerator}. Then take the inverse sine, {m:sin^(-1)}, at the end.</p>
     <figure class="figure-lg">{fig:trig-triangles-sine-angle}<figcaption>Look at the 12 cm side and the {m:70deg} angle. They are a matching pair. The 9 cm side is opposite the angle marked &theta;.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: finding an angle</h3>
       <p>In triangle ABC, {m:a=12} cm, {m:A=70deg} and {m:b=9} cm. Find angle B, to 1 decimal place.</p>
       <ol class="steps">
         <li>The matching pairs are <em>a</em> with A, and <em>b</em> with B. You know <em>a</em>, A and <em>b</em>.</li>
-        <li>Put the sines on top: {m:frac(sin B, 9)=frac(sin(70deg), 12)}.</li>
+        <li>Put the sines in the numerator: {m:frac(sin B, 9)=frac(sin(70deg), 12)}.</li>
         <li>{m:sin B=frac(9 sin(70deg), 12)=0.7048}.</li>
         <li>{m:B=sin^(-1)(0.7048)=44.8deg} to 1 decimal place.</li>
       </ol>
@@ -159,14 +159,14 @@
       <ul class="options">
         <li data-why="This pairs the side c with sin B. Side c is opposite C, so it goes with sin C. Side b goes with sin B.">The line {m:b=frac(9 sin(48deg), sin(71deg))}</li>
         <li data-correct>The line {m:b=frac(9 sin(71deg), sin(48deg))}</li>
-        <li data-why="This multiplies by 9 and by the cosine. The sine rule uses only sines, and the sines go on top and bottom as a ratio.">The line {m:b=9 cos(71deg)*cos(48deg)}</li>
+        <li data-why="This multiplies by 9 and by the cosine. The sine rule uses only sines, and the sines go in the numerator and denominator as a ratio.">The line {m:b=9 cos(71deg)*cos(48deg)}</li>
       </ul>
       <ol class="ladder"><li>Side <em>c</em> and angle C are a matching pair. Side <em>b</em> and angle B are the other.</li><li>{m:frac(b, sin B)=frac(c, sin C)}. Multiply both sides by {m:sin B}.</li></ol>
       <div class="solution"><p>{m:frac(b, sin(71deg))=frac(9, sin(48deg))}, so {m:b=frac(9 sin(71deg), sin(48deg))}.</p></div>
     </div>
     <div class="q" data-answers="43.9" data-mode="value">
       <p class="qtext">In triangle ABC, {m:a=14} cm, {m:A=62deg} and {m:b=11} cm. Find angle B in degrees, to 1 decimal place. Type only the number.</p>
-      <ol class="ladder"><li>Put the sines on top: {m:frac(sin B, 11)=frac(sin(62deg), 14)}.</li><li>Find {m:sin B}, then use the inverse sine.</li><li>Side <em>b</em> is shorter than side <em>a</em>, so B is smaller than A.</li></ol>
+      <ol class="ladder"><li>Put the sines in the numerator: {m:frac(sin B, 11)=frac(sin(62deg), 14)}.</li><li>Find {m:sin B}, then use the inverse sine.</li><li>Side <em>b</em> is shorter than side <em>a</em>, so B is smaller than A.</li></ol>
       <ul class="wrong"><li data-if="136.1">That is {m:180-43.9}. Angle B is smaller than A, so it is the acute angle.</li></ul>
       <div class="solution"><p>{m:sin B=frac(11 sin(62deg), 14)=0.6937}, so {m:B=sin^(-1)(0.6937)=43.9deg}.</p></div>
     </div>
@@ -677,8 +677,8 @@
     <h2>Flip it: run it backwards</h2>
     <p>You have found a missing side, and a missing angle. Each is the reverse of the other. You also found an area from sides and an angle. You can find an angle from an area.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the angles and a side to a missing side. Put the sides on top: {m:frac(a, sin A)=frac(b, sin B)}. Multiply to get the side.</p><p>{m:a=9.5}, {m:A=38deg} and {m:B=71deg} give {m:b=frac(9.5 sin(71deg), sin(38deg))=14.6}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the sides to a missing angle. With a matching pair, put the sines on top and take the inverse sine. With all three sides, use the cosine rule, rearranged.</p><p>With the sides 5, 8 and 10: {m:cos C=frac(25+64-100, 80)=-0.1375}, so {m:C=97.9deg}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the angles and a side to a missing side. Put the sides in the numerator: {m:frac(a, sin A)=frac(b, sin B)}. Multiply to get the side.</p><p>{m:a=9.5}, {m:A=38deg} and {m:B=71deg} give {m:b=frac(9.5 sin(71deg), sin(38deg))=14.6}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the sides to a missing angle. With a matching pair, put the sines in the numerator and take the inverse sine. With all three sides, use the cosine rule, rearranged.</p><p>With the sides 5, 8 and 10: {m:cos C=frac(25+64-100, 80)=-0.1375}, so {m:C=97.9deg}.</p></div>
     </div>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From two sides and the angle between them to the area: {m:frac(1, 2)ab sin C}. One answer.</p></div>

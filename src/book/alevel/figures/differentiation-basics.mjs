@@ -178,16 +178,17 @@ function splitThenDifferentiate() {
   p.note(200, 76, '(x + 2)^2 / x', { anchor: 'middle' });
   p.note(200, 196, 'x + 4 + 4x^(-1)', { anchor: 'middle' });
   p.note(200, 316, '1 \u2212 4x^(-2)', { anchor: 'middle' });
-  p.note(385, 118, 'Step 1: expand the top,', { cls: 'alt' });
-  p.note(385, 150, 'then divide each', { cls: 'alt' });
-  p.note(385, 182, 'term by x.', { cls: 'alt' });
+  p.note(385, 118, 'Step 1: expand', { cls: 'alt' });
+  p.note(385, 150, 'the numerator, then', { cls: 'alt' });
+  p.note(385, 182, 'divide each term by x.', { cls: 'alt' });
   p.note(385, 252, 'Step 2: differentiate', { cls: 'alt' });
   p.note(385, 284, 'each term.', { cls: 'alt' });
-  p.note(40, 400, 'Never differentiate the top and bottom separately.', { cls: 'small' });
+  p.note(40, 396, 'Never differentiate the numerator and', { cls: 'small' });
+  p.note(40, 418, 'the denominator separately.', { cls: 'small' });
   return p.svg({
     id: `${P}split-then-differentiate`,
     title: 'Expand and split first, then differentiate term by term',
-    desc: 'Three boxes stacked from top to bottom joined by arrows. The first box holds (x plus 2) squared over x. The second holds x plus 4 plus 4 x to the power minus 1. The third holds 1 minus 4 x to the power minus 2. Step 1 is to expand the top, then divide each term by x. Step 2 is to differentiate each term. A note says never to differentiate the top and the bottom separately.',
+    desc: 'Three boxes stacked from top to bottom joined by arrows. The first box holds (x plus 2) squared over x. The second holds x plus 4 plus 4 x to the power minus 1. The third holds 1 minus 4 x to the power minus 2. Step 1 is to expand the numerator, then divide each term by x. Step 2 is to differentiate each term. A note says never to differentiate the numerator and the denominator separately.',
   });
 }
 

@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Integration &middot; Year 2</span>
       <h1>Integrating standard functions</h1>
-      <p class="lead">You can integrate powers of x. This page adds the functions that appear as derivatives on Differentiating standard functions: {m:e^(kx)}, {m:frac(1, x)}, {m:sin(kx)}, {m:cos(kx)} and {m:sec^2(kx)}. Each rule is an earlier derivative read backwards. You also meet a fraction whose top is the derivative of its bottom, and the squares of sine and cosine. Every rule is checked the same way: differentiate your answer and see whether you get back what you started with.</p>
+      <p class="lead">You can integrate powers of x. This page adds the functions that appear as derivatives on Differentiating standard functions: {m:e^(kx)}, {m:frac(1, x)}, {m:sin(kx)}, {m:cos(kx)} and {m:sec^2(kx)}. Each rule is an earlier derivative read backwards. You also meet a fraction whose {term:numerator|numerator} is the derivative of its {term:denominator|denominator}, and the squares of sine and cosine. Every rule is checked the same way: differentiate your answer and see whether you get back what you started with.</p>
       <p class="where-use"><b>Where you will use this:</b> in Integration by substitution, Integration by parts and Integrating with partial fractions, where these results often give the last step. They also give the exact values behind the trapezium rule estimates, and the solutions of differential equations.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -161,7 +161,7 @@
     <div class="q" data-answers="2e^(x/2)+c;2e^((1/2)x)+c;2e^(0.5x)+c;c+2e^(x/2);c+2e^((1/2)x);c+2e^(0.5x)" data-mode="value">
       <p class="qtext">Find {m:int() e^(x/2) dx}. Include + c. Type it like 4e^(3x)+c.</p>
       <ol class="ladder"><li>The power {m:frac(x, 2)} is {m:frac(1, 2) x}, so k is a fraction.</li><li>Dividing by a fraction means multiplying by its reciprocal.</li></ol>
-      <ul class="wrong"><li data-if="(1/2)e^(x/2)+c;e^(x/2)/2+c;1/2e^(x/2)+c;0.5e^(x/2)+c">You divided by 2, the number on the bottom of the fraction. Here {m:k=frac(1, 2)}, and dividing by {m:frac(1, 2)} is the same as multiplying by 2.</li><li data-if="e^(x/2)+c">You did not divide by k. Check by differentiating: {m:e^(x/2)} gives {m:frac(1, 2) e^(x/2)}.</li></ul>
+      <ul class="wrong"><li data-if="(1/2)e^(x/2)+c;e^(x/2)/2+c;1/2e^(x/2)+c;0.5e^(x/2)+c">You divided by 2, the number in the denominator of the fraction. Here {m:k=frac(1, 2)}, and dividing by {m:frac(1, 2)} is the same as multiplying by 2.</li><li data-if="e^(x/2)+c">You did not divide by k. Check by differentiating: {m:e^(x/2)} gives {m:frac(1, 2) e^(x/2)}.</li></ul>
       <div class="solution"><p>{m:k=frac(1, 2)}, so {m:int() e^(x/2) dx=frac(1, frac(1, 2)) e^(x/2)+c=2e^(x/2)+c}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -216,10 +216,10 @@
       <!-- No figure: this is a one-line integration. The figure above shows the idea. -->
     </div>
     <div class="worked">
-      <h3>Worked example: a linear bottom</h3>
+      <h3>Worked example: a linear denominator</h3>
       <p>Find {m:int() frac(1, 3x+2) dx}, on an interval where {m:3x+2 != 0}.</p>
       <ol class="steps">
-        <li>Compare the bottom with {m:a x+b}: here {m:a=3}.</li>
+        <li>Compare the denominator with {m:a x+b}: here {m:a=3}.</li>
         <li>Divide by a: {m:int() frac(1, 3x+2) dx=frac(1, 3) ln(abs(3x+2))+c}.</li>
         <li>Check: for {m:3x+2>0}, the derivative of {m:frac(1, 3) ln(3x+2)} is {m:frac(1, 3)*frac(3, 3x+2)=frac(1, 3x+2)}.</li>
       </ol>
@@ -259,9 +259,9 @@
       <h3>Now you finish it</h3>
       <p>Find {m:int() frac(6, 2x+1) dx}, on an interval where {m:2x+1>0}.</p>
       <ol class="steps">
-        <li>Compare the bottom with {m:a x+b}. The number a is <span class="blank" data-answers="2">___</span>.</li>
+        <li>Compare the denominator with {m:a x+b}. The number a is <span class="blank" data-answers="2">___</span>.</li>
         <li>Divide the multiplier 6 by a: {m:frac(6, a)=}<span class="blank" data-answers="3">___</span>.</li>
-        <li>The bottom is always positive on this interval, so no modulus is needed. The integral is <span class="blank" data-answers="3">___</span> times {m:ln(2x+1)}, plus c.</li>
+        <li>The denominator is always positive on this interval, so no modulus is needed. The integral is <span class="blank" data-answers="3">___</span> times {m:ln(2x+1)}, plus c.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:int() frac(6, 2x+1) dx=3 ln(2x+1)+c}. Differentiate it: {m:3*frac(2, 2x+1)=frac(6, 2x+1)}.</p></details>
     </div>
@@ -279,7 +279,7 @@
     </div>
     <div class="q" data-answers="(1/5)ln(5x-1)+c;ln(5x-1)/5+c;1/5ln(5x-1)+c;0.2ln(5x-1)+c;(1/5)ln|5x-1|+c;ln|5x-1|/5+c;1/5ln|5x-1|+c;0.2ln|5x-1|+c;c+(1/5)ln(5x-1);c+ln(5x-1)/5;c+1/5ln(5x-1);c+0.2ln(5x-1);c+(1/5)ln|5x-1|;c+ln|5x-1|/5;c+1/5ln|5x-1|;c+0.2ln|5x-1|" data-mode="value">
       <p class="qtext">Find {m:int() frac(1, 5x-1) dx}, for {m:x>1}. Include + c. Type it like (1/2)ln(2x+3)+c.</p>
-      <ol class="ladder"><li>Compare the bottom with {m:a x+b} and say what a is.</li><li>Divide by a. The bottom is positive for the values of x asked for.</li></ol>
+      <ol class="ladder"><li>Compare the denominator with {m:a x+b} and say what a is.</li><li>Divide by a. The denominator is positive for the values of x asked for.</li></ol>
       <ul class="wrong"><li data-if="ln(5x-1)+c;ln|5x-1|+c">You did not divide by a. Differentiate your answer: you get {m:frac(5, 5x-1)}, which is 5 times too big.</li><li data-if="5ln(5x-1)+c;5ln|5x-1|+c">You multiplied by a. The derivative of a logarithm of {m:5x-1} brings a factor 5 in, so divide by 5.</li><li data-if="(1/5)ln(5x-1);ln(5x-1)/5;1/5ln(5x-1)">You left out + c. An integral without limits always ends in + c.</li></ul>
       <div class="solution"><p>{m:a=5}, so {m:int() frac(1, 5x-1) dx=frac(1, 5) ln(5x-1)+c}.</p></div>
     </div>
@@ -576,7 +576,7 @@
       <h3>Worked example: split the fraction</h3>
       <p>Find {m:int() frac(x^2+4, x) dx}, for {m:x>0}.</p>
       <ol class="steps">
-        <li>Divide each term of the top by x: {m:frac(x^2+4, x)=x+frac(4, x)}.</li>
+        <li>Divide each term of the numerator by x: {m:frac(x^2+4, x)=x+frac(4, x)}.</li>
         <li>Integrate: {m:frac(x^2, 2)+4 ln x}.</li>
         <li>So the integral is {m:frac(x^2, 2)+4 ln x+c}.</li>
       </ol>
@@ -636,7 +636,7 @@
     </div>
     <div class="q" data-answers="(1/2)e^(2x)-2e^(-x)+c;e^(2x)/2-2e^(-x)+c;1/2e^(2x)-2e^(-x)+c;-2e^(-x)+(1/2)e^(2x)+c;-2e^(-x)+e^(2x)/2+c;-2e^(-x)+1/2e^(2x)+c;0.5e^(2x)-2e^(-x)+c;-2e^(-x)+0.5e^(2x)+c;c+(1/2)e^(2x)-2e^(-x);c+e^(2x)/2-2e^(-x);c+1/2e^(2x)-2e^(-x);c-2e^(-x)+(1/2)e^(2x);c-2e^(-x)+e^(2x)/2;c-2e^(-x)+1/2e^(2x);c+0.5e^(2x)-2e^(-x);c-2e^(-x)+0.5e^(2x)" data-mode="value">
       <p class="qtext">Write {m:frac(e^(3x)+2, e^x)} as a sum of two powers of e. Then find {m:int() frac(e^(3x)+2, e^x) dx}. Include + c. Type it like 2e^(3x)-5e^(-x)+c.</p>
-      <ol class="ladder"><li>Divide each term of the top by {m:e^x}.</li><li>The second power has a negative k. Divide by it, including its sign.</li></ol>
+      <ol class="ladder"><li>Divide each term of the numerator by {m:e^x}.</li><li>The second power has a negative k. Divide by it, including its sign.</li></ol>
       <ul class="wrong"><li data-if="(1/2)e^(2x)+2e^(-x)+c;e^(2x)/2+2e^(-x)+c;1/2e^(2x)+2e^(-x)+c;2e^(-x)+(1/2)e^(2x)+c;2e^(-x)+e^(2x)/2+c;2e^(-x)+1/2e^(2x)+c">You lost a minus sign. For {m:2e^(-x)}, {m:k=-1}, and dividing by {m:-1} changes the sign.</li><li data-if="e^(2x)-2e^(-x)+c;-2e^(-x)+e^(2x)+c">You did not divide the first term by k = 2. Differentiate your answer: the first term gives {m:2e^(2x)}.</li></ul>
       <div class="solution"><p>{m:frac(e^(3x)+2, e^x)=e^(2x)+2e^(-x)}. Then {m:int() e^(2x) dx=frac(1, 2) e^(2x)} and {m:int() 2e^(-x) dx=-2e^(-x)}. So the integral is {m:frac(1, 2) e^(2x)-2e^(-x)+c}.</p></div>
     </div>
@@ -667,44 +667,44 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>6. When the top is the derivative of the bottom</h2>
-    <p>Look at {m:frac(2x, x^2+1)}. The derivative of the bottom, {m:x^2+1}, is {m:2x}. That is exactly the top. A fraction like this integrates to a logarithm. Lesson 2 was the simplest case: the derivative of the bottom {m:x} is 1, and the top is 1.</p>
+    <h2>6. When the numerator is the derivative of the denominator</h2>
+    <p>Look at {m:frac(2x, x^2+1)}. The derivative of the denominator, {m:x^2+1}, is {m:2x}. That is exactly the numerator. A fraction like this integrates to a logarithm. Lesson 2 was the simplest case: the derivative of the denominator {m:x} is 1, and the numerator is 1.</p>
     <figure class="figure-lg">{fig:integration-standard-ratio-area}<figcaption>The curve y = 2x/(x^2 + 1) has a top at (1, 1) and passes through (2, 4/5). The shaded area is under the curve from x = 0 to x = 2. A worked example below finds its exact value.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> an integral of the form {m:frac(f'(x), f(x))}. <b>[Given]</b></p>
       <ul class="tick">
         <li>{m:int() frac(f'(x), f(x)) dx=ln(abs(f(x)))+c}, on an interval where {m:f(x) != 0}. This is the simplest case of the {term:reverse-chain-rule|reverse chain rule}.</li>
-        <li>If the bottom is always positive, such as {m:x^2+1}, you may write {m:ln(f(x))} with no modulus.</li>
-        <li>A constant multiple is carried through. If the top is {m:k f'(x)}, the integral is {m:k ln(abs(f(x)))+c}. So {m:int() frac(x, x^2+5) dx=frac(1, 2) ln(x^2+5)+c}, because {m:x} is half of {m:2x}, the derivative of the bottom.</li>
-        <li>Why: when x increases by a small amount h, the bottom f changes by about {m:f'(x) h}. So {m:ln f} changes by {m:ln(1+frac(f'(x) h, f(x)))}, which is about {m:frac(f'(x) h, f(x))}, because {m:ln(1+t)} is close to t for small t (the gradient of {m:y=ln x} at {m:x=1} is {m:frac(1, 1)=1}, and {m:ln 1=0}). The gradient of {m:ln f} is therefore {m:frac(f'(x), f(x))}. For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears. A full proof uses the chain rule, on a later page.</li>
-        <li>The top must be the derivative of the bottom, or a constant multiple of it. {m:int() frac(1, x^2+1) dx} is not {m:ln(x^2+1)}: the derivative of the bottom is {m:2x}, and the top is 1.</li>
+        <li>If the denominator is always positive, such as {m:x^2+1}, you may write {m:ln(f(x))} with no modulus.</li>
+        <li>A constant multiple is carried through. If the numerator is {m:k f'(x)}, the integral is {m:k ln(abs(f(x)))+c}. So {m:int() frac(x, x^2+5) dx=frac(1, 2) ln(x^2+5)+c}, because {m:x} is half of {m:2x}, the derivative of the denominator.</li>
+        <li>Why: when x increases by a small amount h, the denominator f changes by about {m:f'(x) h}. So {m:ln f} changes by {m:ln(1+frac(f'(x) h, f(x)))}, which is about {m:frac(f'(x) h, f(x))}, because {m:ln(1+t)} is close to t for small t (the gradient of {m:y=ln x} at {m:x=1} is {m:frac(1, 1)=1}, and {m:ln 1=0}). The gradient of {m:ln f} is therefore {m:frac(f'(x), f(x))}. For {m:f(x)<0}, use {m:-f(x)} in the same way, which is why the modulus appears. A full proof uses the chain rule, on a later page.</li>
+        <li>The numerator must be the derivative of the denominator, or a constant multiple of it. {m:int() frac(1, x^2+1) dx} is not {m:ln(x^2+1)}: the derivative of the denominator is {m:2x}, and the numerator is 1.</li>
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: the top is the derivative</h3>
+      <h3>Worked example: the numerator is the derivative</h3>
       <p>Find {m:int() frac(2x, x^2+1) dx}. Then find the exact value of {m:int(0, 2) frac(2x, x^2+1) dx}, the shaded area in the picture.</p>
       <ol class="steps">
-        <li>The bottom is {m:f(x)=x^2+1}, and {m:f'(x)=2x}, which is the top. So the integral is {m:ln(x^2+1)+c}. No modulus is needed, because {m:x^2+1} is always positive.</li>
+        <li>The denominator is {m:f(x)=x^2+1}, and {m:f'(x)=2x}, which is the numerator. So the integral is {m:ln(x^2+1)+c}. No modulus is needed, because {m:x^2+1} is always positive.</li>
         <li>The area is {m:ln 5-ln 1=ln 5}, because {m:x^2+1=5} at {m:x=2} and {m:x^2+1=1} at {m:x=0}.</li>
         <li>So the area is {m:ln 5}, about 1.61.</li>
       </ol>
       <!-- The figure above shows this area. -->
     </div>
     <div class="worked">
-      <h3>Worked example: a bottom that can be negative</h3>
+      <h3>Worked example: a denominator that can be negative</h3>
       <p>Find {m:int() frac(3x^2, x^3-4) dx}, on an interval where {m:x^3-4 != 0}.</p>
       <ol class="steps">
-        <li>The bottom is {m:f(x)=x^3-4}, and {m:f'(x)=3x^2}, which is the top.</li>
+        <li>The denominator is {m:f(x)=x^3-4}, and {m:f'(x)=3x^2}, which is the numerator.</li>
         <li>So the integral is {m:ln(abs(x^3-4))+c}. The modulus is needed, because {m:x^3-4} is negative for {m:x<root(3, 4)}.</li>
       </ol>
       <!-- No figure: this is a one-line integration. -->
     </div>
     <div class="worked">
-      <h3>Worked example: the top is a multiple of the derivative</h3>
+      <h3>Worked example: the numerator is a multiple of the derivative</h3>
       <p>Find {m:int() frac(x, x^2+5) dx}.</p>
       <ol class="steps">
-        <li>The bottom is {m:x^2+5}, and its derivative is {m:2x}. The top {m:x} is {m:frac(1, 2)} of that.</li>
-        <li>So the integral is {m:frac(1, 2) ln(x^2+5)+c}. The bottom is always positive.</li>
+        <li>The denominator is {m:x^2+5}, and its derivative is {m:2x}. The numerator {m:x} is {m:frac(1, 2)} of that.</li>
+        <li>So the integral is {m:frac(1, 2) ln(x^2+5)+c}. The denominator is always positive.</li>
         <li>Check: the derivative of {m:frac(1, 2) ln(x^2+5)} is {m:frac(1, 2)*frac(2x, x^2+5)=frac(x, x^2+5)}.</li>
       </ol>
       <!-- No figure: this is a one-line integration. -->
@@ -713,8 +713,8 @@
       <h3>Worked example: tan x</h3>
       <p>Find {m:int() tan x dx}, on an interval where {m:cos x != 0}.</p>
       <ol class="steps">
-        <li>Write {m:tan x=frac(sin x, cos x)}. The derivative of the bottom {m:cos x} is {m:-sin x}.</li>
-        <li>The top is minus that: {m:frac(sin x, cos x)=-frac(-sin x, cos x)}.</li>
+        <li>Write {m:tan x=frac(sin x, cos x)}. The derivative of the denominator {m:cos x} is {m:-sin x}.</li>
+        <li>The numerator is minus that: {m:frac(sin x, cos x)=-frac(-sin x, cos x)}.</li>
         <li>So {m:int() tan x dx=-ln(abs(cos x))+c}.</li>
       </ol>
       <!-- No figure: this is algebra followed by an integration. -->
@@ -723,7 +723,7 @@
       <h3>Worked example: a definite integral with an exponential</h3>
       <p>Find the exact value of {m:int(0, 1) frac(e^x, e^x+1) dx}.</p>
       <ol class="steps">
-        <li>The derivative of the bottom {m:e^x+1} is {m:e^x}, which is the top. The bottom is positive, so {m:F(x)=ln(e^x+1)}.</li>
+        <li>The derivative of the denominator {m:e^x+1} is {m:e^x}, which is the numerator. The denominator is positive, so {m:F(x)=ln(e^x+1)}.</li>
         <li>{m:F(1)-F(0)=ln(e+1)-ln 2=ln(frac(e+1, 2))}.</li>
         <li>This is about 0.620.</li>
       </ol>
@@ -733,8 +733,8 @@
       <h3>Now you finish it</h3>
       <p>Find {m:int() frac(4x, x^2-3) dx}, on an interval where {m:x^2-3>0}.</p>
       <ol class="steps">
-        <li>The derivative of the bottom is <span class="blank" data-answers="2x" data-mode="exact">___</span>.</li>
-        <li>The top is this many times that derivative: <span class="blank" data-answers="2">___</span>.</li>
+        <li>The derivative of the denominator is <span class="blank" data-answers="2x" data-mode="exact">___</span>.</li>
+        <li>The numerator is this many times that derivative: <span class="blank" data-answers="2">___</span>.</li>
         <li>So the integral is <span class="blank" data-answers="2">___</span> times {m:ln(x^2-3)}, plus c.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:int() frac(4x, x^2-3) dx=2 ln(x^2-3)+c}. Differentiate it: {m:2*frac(2x, x^2-3)=frac(4x, x^2-3)}.</p></details>
@@ -744,40 +744,40 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the top is the derivative of the bottom</h2>
+    <h2>Check your knowledge: the numerator is the derivative of the denominator</h2>
     <div class="q" data-answers="ln(x^4+1)+c;ln|x^4+1|+c;ln(1+x^4)+c;ln|1+x^4|+c;c+ln(x^4+1);c+ln|x^4+1|;c+ln(1+x^4);c+ln|1+x^4|" data-mode="value">
       <p class="qtext">Find {m:int() frac(4x^3, x^4+1) dx}. Include + c. Type it like ln(x^2+3)+c.</p>
-      <ol class="ladder"><li>Differentiate the bottom and compare with the top.</li><li>The logarithm is of the bottom. The bottom is always positive.</li></ol>
-      <ul class="wrong"><li data-if="ln(4x^3)+c">You took the logarithm of the top. The logarithm is of the bottom, and the top is the derivative.</li><li data-if="4ln(x^4+1)+c;4ln|x^4+1|+c">The top is already exactly the derivative of the bottom, which is {m:4x^3}. No extra factor is needed.</li><li data-if="ln(x^4+1);ln|x^4+1|">You left out + c. An integral without limits always ends in + c.</li></ul>
-      <div class="solution"><p>The derivative of {m:x^4+1} is {m:4x^3}, which is the top. So the integral is {m:ln(x^4+1)+c}.</p></div>
+      <ol class="ladder"><li>Differentiate the denominator and compare with the numerator.</li><li>The logarithm is of the denominator. The denominator is always positive.</li></ol>
+      <ul class="wrong"><li data-if="ln(4x^3)+c">You took the logarithm of the numerator. The logarithm is of the denominator, and the numerator is the derivative.</li><li data-if="4ln(x^4+1)+c;4ln|x^4+1|+c">The numerator is already exactly the derivative of the denominator, which is {m:4x^3}. No extra factor is needed.</li><li data-if="ln(x^4+1);ln|x^4+1|">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <div class="solution"><p>The derivative of {m:x^4+1} is {m:4x^3}, which is the numerator. So the integral is {m:ln(x^4+1)+c}.</p></div>
     </div>
     <div class="q" data-answers="(1/3)ln(x^3+5)+c;ln(x^3+5)/3+c;1/3ln(x^3+5)+c;(1/3)ln|x^3+5|+c;ln|x^3+5|/3+c;1/3ln|x^3+5|+c;c+(1/3)ln(x^3+5);c+ln(x^3+5)/3;c+1/3ln(x^3+5);c+(1/3)ln|x^3+5|;c+ln|x^3+5|/3;c+1/3ln|x^3+5|" data-mode="value">
       <p class="qtext">Find {m:int() frac(x^2, x^3+5) dx}, for {m:x>0}. Include + c. Type it like (1/4)ln(x^4+2)+c.</p>
-      <ol class="ladder"><li>The derivative of the bottom is a multiple of the top.</li><li>Write the top as a fraction of that derivative.</li></ol>
-      <ul class="wrong"><li data-if="ln(x^3+5)+c;ln|x^3+5|+c">You left out the factor. The derivative of the bottom is {m:3x^2}, and the top is only one third of that.</li><li data-if="3ln(x^3+5)+c;3ln|x^3+5|+c">You multiplied by 3 instead of dividing. The top is one third of the derivative of the bottom, so the factor is one third.</li></ul>
-      <div class="solution"><p>The derivative of the bottom is {m:3x^2}, so the top {m:x^2} is {m:frac(1, 3)} of it. The integral is {m:frac(1, 3) ln(x^3+5)+c}.</p></div>
+      <ol class="ladder"><li>The derivative of the denominator is a multiple of the numerator.</li><li>Write the numerator as a fraction of that derivative.</li></ol>
+      <ul class="wrong"><li data-if="ln(x^3+5)+c;ln|x^3+5|+c">You left out the factor. The derivative of the denominator is {m:3x^2}, and the numerator is only one third of that.</li><li data-if="3ln(x^3+5)+c;3ln|x^3+5|+c">You multiplied by 3 instead of dividing. The numerator is one third of the derivative of the denominator, so the factor is one third.</li></ul>
+      <div class="solution"><p>The derivative of the denominator is {m:3x^2}, so the numerator {m:x^2} is {m:frac(1, 3)} of it. The integral is {m:frac(1, 3) ln(x^3+5)+c}.</p></div>
     </div>
     <div class="q" data-answers="ln(4/3);ln4-ln3;ln(4)-ln(3)" data-mode="value">
       <p class="qtext">Find the exact value of {m:int(0, 1) frac(2x, x^2+3) dx} as a single logarithm. Type it like ln(5/2).</p>
-      <ol class="ladder"><li>Check the top against the derivative of the bottom. Then integrate.</li><li>Put in the limits, and combine with a log law.</li></ol>
-      <ul class="wrong"><li data-if="ln4;ln(4)">You left out the value at the lower limit. At {m:x=0} the bottom is 3, and {m:ln 3} is taken away.</li><li data-if="ln(3/4);ln3-ln4;ln(3)-ln(4)">You subtracted the wrong way round. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="0.29;0.288;0.2877">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li></ul>
-      <div class="solution"><p>The top is the derivative of the bottom, so {m:F(x)=ln(x^2+3)}. {m:F(1)-F(0)=ln 4-ln 3=ln(frac(4, 3))}, about 0.288.</p></div>
+      <ol class="ladder"><li>Check the numerator against the derivative of the denominator. Then integrate.</li><li>Put in the limits, and combine with a log law.</li></ol>
+      <ul class="wrong"><li data-if="ln4;ln(4)">You left out the value at the lower limit. At {m:x=0} the denominator is 3, and {m:ln 3} is taken away.</li><li data-if="ln(3/4);ln3-ln4;ln(3)-ln(4)">You subtracted the wrong way round. The integral is the value at the upper limit minus the value at the lower limit.</li><li data-if="0.29;0.288;0.2877">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li></ul>
+      <div class="solution"><p>The numerator is the derivative of the denominator, so {m:F(x)=ln(x^2+3)}. {m:F(1)-F(0)=ln 4-ln 3=ln(frac(4, 3))}, about 0.288.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these can be integrated with the rule for {m:frac(f'(x), f(x))}?</p>
       <ul class="options">
         <li data-correct>(2x + 3) / (x^2 + 3x)</li>
-        <li data-why="The bottom is squared, so its derivative is 4x(x^2 + 1). The top x is not a constant multiple of that.">x / (x^2 + 1)^2</li>
-        <li data-why="The derivative of the bottom 2x is 2. The top x^2 + 1 is not a constant multiple of 2.">(x^2 + 1) / (2x)</li>
+        <li data-why="The denominator is squared, so its derivative is 4x(x^2 + 1). The numerator x is not a constant multiple of that.">x / (x^2 + 1)^2</li>
+        <li data-why="The derivative of the denominator 2x is 2. The numerator x^2 + 1 is not a constant multiple of 2.">(x^2 + 1) / (2x)</li>
       </ul>
-      <ol class="ladder"><li>Differentiate each bottom.</li><li>Is the top a constant multiple of that derivative?</li></ol>
-      <div class="solution"><p>The derivative of {m:x^2+3x} is {m:2x+3}, which is the top. In the other two, the top is not a constant multiple of the derivative of the bottom.</p></div>
+      <ol class="ladder"><li>Differentiate each denominator.</li><li>Is the numerator a constant multiple of that derivative?</li></ol>
+      <div class="solution"><p>The derivative of {m:x^2+3x} is {m:2x+3}, which is the numerator. In the other two, the numerator is not a constant multiple of the derivative of the denominator.</p></div>
     </div>
     <div class="q" data-answers="-(1/2)ln(cos(2x))+c;-(1/2)ln(cos2x)+c;-(1/2)ln|cos(2x)|+c;-(1/2)ln|cos2x|+c;-1/2ln(cos(2x))+c;-1/2ln(cos2x)+c;-1/2ln|cos(2x)|+c;-1/2ln|cos2x|+c;-ln(cos(2x))/2+c;-ln(cos2x)/2+c;-ln|cos(2x)|/2+c;-ln|cos2x|/2+c;-0.5ln(cos(2x))+c;-0.5ln(cos2x)+c;-0.5ln|cos(2x)|+c;-0.5ln|cos2x|+c;(1/2)ln|sec(2x)|+c;1/2ln|sec2x|+c;(1/2)ln(sec(2x))+c;0.5ln|sec(2x)|+c;1/2ln(sec2x)+c;0.5ln(sec(2x))+c" data-mode="value">
       <p class="qtext">Find {m:int() tan(2x) dx}, for {m:0<x<frac(pi, 4)}. Include + c. Type it like (1/3)ln(cos(x))+c.</p>
-      <ol class="ladder"><li>Write tangent as sine over cosine, and differentiate the bottom.</li><li>The top is a constant multiple of that derivative. Say what the multiple is, with its sign.</li></ol>
-      <ul class="wrong"><li data-if="(1/2)ln(cos(2x))+c;(1/2)ln(cos2x)+c;1/2ln(cos(2x))+c;1/2ln(cos2x)+c;ln(cos(2x))/2+c;ln(cos2x)/2+c;0.5ln(cos(2x))+c;0.5ln(cos2x)+c">You lost the minus sign. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, and the top {m:sin(2x)} is {m:-frac(1, 2)} of that.</li><li data-if="-ln(cos(2x))+c;-ln(cos2x)+c;-ln|cos(2x)|+c;-ln|cos2x|+c">You left out the factor {m:frac(1, 2)}. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, so the top is {m:-frac(1, 2)} of it.</li></ul>
-      <div class="solution"><p>{m:tan(2x)=frac(sin(2x), cos(2x))}. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, so the top is {m:-frac(1, 2)} of it. The integral is {m:-frac(1, 2) ln(cos(2x))+c}. For {m:0<x<frac(pi, 4)} the cosine is positive, so no modulus is needed.</p></div>
+      <ol class="ladder"><li>Write tangent as sine over cosine, and differentiate the denominator.</li><li>The numerator is a constant multiple of that derivative. Say what the multiple is, with its sign.</li></ol>
+      <ul class="wrong"><li data-if="(1/2)ln(cos(2x))+c;(1/2)ln(cos2x)+c;1/2ln(cos(2x))+c;1/2ln(cos2x)+c;ln(cos(2x))/2+c;ln(cos2x)/2+c;0.5ln(cos(2x))+c;0.5ln(cos2x)+c">You lost the minus sign. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, and the numerator {m:sin(2x)} is {m:-frac(1, 2)} of that.</li><li data-if="-ln(cos(2x))+c;-ln(cos2x)+c;-ln|cos(2x)|+c;-ln|cos2x|+c">You left out the factor {m:frac(1, 2)}. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, so the numerator is {m:-frac(1, 2)} of it.</li></ul>
+      <div class="solution"><p>{m:tan(2x)=frac(sin(2x), cos(2x))}. The derivative of {m:cos(2x)} is {m:-2 sin(2x)}, so the numerator is {m:-frac(1, 2)} of it. The integral is {m:-frac(1, 2) ln(cos(2x))+c}. For {m:0<x<frac(pi, 4)} the cosine is positive, so no modulus is needed.</p></div>
     </div>
   </div>
 </section>
@@ -932,8 +932,8 @@
     </div>
     <div class="q" data-answers="2x/(x^2+6);(2x)/(x^2+6)" data-mode="exact">
       <p class="qtext">Given that {m:int() f(x) dx=ln(x^2+6)+c}, find {m:f(x)}. Type it like 3x/(x^2+4).</p>
-      <ol class="ladder"><li>The integral came from a fraction whose top is the derivative of the bottom.</li><li>Lesson 6 says which function is on the top.</li></ol>
-      <ul class="wrong"><li data-if="1/(x^2+6)">You left out the derivative of the inside. The derivative of {m:ln(x^2+6)} is {m:frac(2x, x^2+6)}: the top is the derivative of {m:x^2+6}.</li></ul>
+      <ol class="ladder"><li>The integral came from a fraction whose numerator is the derivative of the denominator.</li><li>Lesson 6 says which function is in the numerator.</li></ol>
+      <ul class="wrong"><li data-if="1/(x^2+6)">You left out the derivative of the inside. The derivative of {m:ln(x^2+6)} is {m:frac(2x, x^2+6)}: the numerator is the derivative of {m:x^2+6}.</li></ul>
       <div class="solution"><p>If {m:int() frac(f'(x), f(x)) dx=ln(f(x))+c}, then {m:ln(x^2+6)} has derivative {m:frac(2x, x^2+6)}. So {m:f(x)=frac(2x, x^2+6)}.</p></div>
     </div>
     <div class="q" data-answers="ln5;ln(5)" data-mode="value">
@@ -1004,7 +1004,7 @@
       <ul class="options">
         <li data-correct>He did not divide by a = 4. The answer is (1/4) ln|4x &minus; 3| + c</li>
         <li data-why="The factor is 1/a, not a. Differentiate 4 ln|4x &minus; 3| and you get 16/(4x &minus; 3), which is 16 times too big.">The answer should be 4 ln|4x &minus; 3| + c</li>
-        <li data-why="The integral of 1/(4x &minus; 3) is a logarithm of the whole bottom 4x &minus; 3, not of x on its own.">The answer should be ln|x| + c</li>
+        <li data-why="The integral of 1/(4x &minus; 3) is a logarithm of the whole denominator 4x &minus; 3, not of x on its own.">The answer should be ln|x| + c</li>
       </ul>
       <ol class="ladder"><li>Differentiate his answer. What do you get?</li><li>Compare with {m:frac(1, 4x-3)}.</li></ol>
       <div class="solution"><p>His answer differentiates to {m:frac(4, 4x-3)}, which is 4 times {m:frac(1, 4x-3)}. So divide by 4: {m:frac(1, 4) ln(abs(4x-3))+c}.</p></div>
@@ -1121,8 +1121,8 @@
     <div class="q" data-answers="3ln(x^2+4)+c;3ln(4+x^2)+c;3ln|x^2+4|+c;3ln|4+x^2|+c;c+3ln(x^2+4);c+3ln(4+x^2);c+3ln|x^2+4|;c+3ln|4+x^2|" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] The diagram shows the curve C with equation {m:y=frac(6x, x^2+4)}, for {m:x>=0}. The shaded region R is bounded by C, the x-axis and the line {m:x=2}. Find {m:int() frac(6x, x^2+4) dx}. Include + c. Type it like 2ln(x^2+9)+c.</p>
       <figure class="qfig-lg">{fig:integration-standard-q-ratio}</figure>
-      <ol class="ladder"><li>Differentiate the bottom and compare with the top.</li><li>The top is a constant multiple of that derivative.</li></ol>
-      <ul class="wrong"><li data-if="ln(x^2+4)+c;ln|x^2+4|+c;ln(4+x^2)+c;ln|4+x^2|+c">You left out the factor. The derivative of the bottom is {m:2x}, and the top {m:6x} is 3 times that.</li><li data-if="6ln(x^2+4)+c;6ln|x^2+4|+c">You used the multiplier 6 from the top. The top is 3 times the derivative of the bottom, so the factor is 3.</li><li data-if="3ln(x^2+4);3ln|x^2+4|;3ln(4+x^2)">You left out + c. An integral without limits always ends in + c.</li></ul>
+      <ol class="ladder"><li>Differentiate the denominator and compare with the numerator.</li><li>The numerator is a constant multiple of that derivative.</li></ol>
+      <ul class="wrong"><li data-if="ln(x^2+4)+c;ln|x^2+4|+c;ln(4+x^2)+c;ln|4+x^2|+c">You left out the factor. The derivative of the denominator is {m:2x}, and the numerator {m:6x} is 3 times that.</li><li data-if="6ln(x^2+4)+c;6ln|x^2+4|+c">You used the multiplier 6 from the numerator. The numerator is 3 times the derivative of the denominator, so the factor is 3.</li><li data-if="3ln(x^2+4);3ln|x^2+4|;3ln(4+x^2)">You left out + c. An integral without limits always ends in + c.</li></ul>
       <div class="solution">
         <p>The derivative of {m:x^2+4} is {m:2x}, and {m:6x=3*2x}. So the integral is {m:3 ln(x^2+4)+c}.</p>
         <ul class="markscheme"><li><b>M1</b> for a logarithm of {m:x^2+4}</li><li><b>A1</b> for {m:3 ln(x^2+4)+c}</li></ul>
@@ -1131,7 +1131,7 @@
     <div class="q" data-answers="3ln2;3ln(2);ln8;ln(8)" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Find the exact area of the region R. Type it like 5ln3.</p>
       <ol class="ladder"><li>Use your answer to part (a), without + c, and put in the limits.</li><li>Use a log law to combine the two logarithms.</li></ol>
-      <ul class="wrong"><li data-if="3ln8;3ln(8)">You left out the value at the lower limit. At {m:x=0} the bottom is 4, and {m:3 ln 4} is taken away.</li><li data-if="2.08;2.079;2.0794">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li></ul>
+      <ul class="wrong"><li data-if="3ln8;3ln(8)">You left out the value at the lower limit. At {m:x=0} the denominator is 4, and {m:3 ln 4} is taken away.</li><li data-if="2.08;2.079;2.0794">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li></ul>
       <div class="solution">
         <p>{m:F(x)=3 ln(x^2+4)}. {m:F(2)=3 ln 8} and {m:F(0)=3 ln 4}. So the area is {m:3 ln 8-3 ln 4=3 ln(frac(8, 4))=3 ln 2}, about 2.08.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:F(2)-F(0)=3 ln 8-3 ln 4}</li><li><b>M1</b> for using a log law: {m:3 ln(frac(8, 4))}</li><li><b>A1</b> for {m:3 ln 2}</li></ul>
@@ -1196,7 +1196,7 @@
       <li>Putting a minus sign in the integral of cosine. The minus sign belongs to the integral of sine.</li>
       <li>Using sine and cosine rules with the calculator in degree mode, or with x in degrees. The rules need radians.</li>
       <li>Putting the limits into {m:sec^2 x} instead of into its integral {m:tan x}. And crossing an asymptote such as {m:x=frac(pi, 2)}.</li>
-      <li>Using the rule for {m:frac(f'(x), f(x))} when the top is not a constant multiple of the derivative of the bottom. {m:int() frac(1, x^2+1) dx} is not {m:ln(x^2+1)}.</li>
+      <li>Using the rule for {m:frac(f'(x), f(x))} when the numerator is not a constant multiple of the derivative of the denominator. {m:int() frac(1, x^2+1) dx} is not {m:ln(x^2+1)}.</li>
       <li>Integrating {m:cos^2 x} as {m:frac(cos^3 x, 3)}. Use the double-angle formula instead.</li>
       <li>Subtracting inside a logarithm: {m:ln 8-ln 2} is {m:ln 4}, not {m:ln 6}.</li>
     </ul>

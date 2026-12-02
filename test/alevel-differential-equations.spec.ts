@@ -195,7 +195,7 @@ const CASES: Case[] = [
   ] },
   { kind: 'num', find: 'and y=1 when x=0, find the value of y when x=2', answer: rk4((_x, y) => 3 * Math.sqrt(y), 0, 1, 2), slips: [
     { typed: '49', calc: (3 * 2 + 1) ** 2, says: /no factor 2/ },
-    { typed: '32', calc: (3 * 2 + 2) ** 2 / 2, says: /squared only the top/ },
+    { typed: '32', calc: (3 * 2 + 2) ** 2 / 2, says: /squared only the numerator/ },
   ] },
   { kind: 'num', find: 'and y=6 when x=4, find the value of y when x=12', answer: rk4((x, y) => y / (2 * x + 1), 4, 6, 12), slips: [
     { typed: '50/3', calc: (6 / 9) * 25, says: /no factor one half/ },

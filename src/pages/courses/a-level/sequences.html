@@ -510,7 +510,7 @@
       <p><b>Key idea:</b> a sequence converges if its terms get as close as you like to one number. If a recurrence sequence converges, its limit satisfies an equation you can solve.</p>
       <ul class="tick">
         <li>Convergent: the terms get closer and closer to one number L, the limit. Divergent: not convergent. Growing without limit, or jumping about without settling, are both divergent.</li>
-        <li>For a rule in n, ask what happens to each part as n gets large. The fraction {m:frac(1, n)} gets close to 0, so {m:3+frac(4, n)} gets close to 3. For a fraction of two expressions in n, divide the top and the bottom by the highest power of n.</li>
+        <li>For a rule in n, ask what happens to each part as n gets large. The fraction {m:frac(1, n)} gets close to 0, so {m:3+frac(4, n)} gets close to 3. For a fraction of two expressions in n, divide the numerator and the denominator by the highest power of n.</li>
         <li>If {m:u_(n+1)=f(u_n)} converges to L, then {m:u_n} and {m:u_(n+1)} are both close to L. So L satisfies {m:L=f(L)}. A value that satisfies this equation is a {term:fixed-point|fixed point} of f.</li>
         <li>This equation only helps when the sequence does converge. It may have more than one solution, and a solution may not fit the terms. Check the first few terms.</li>
         <li>A periodic sequence is divergent unless every term is the same number.</li>
@@ -530,11 +530,11 @@
       <h3>Worked example: a fraction of two expressions in n</h3>
       <p>A sequence is given by {m:u_n=frac(2n+1, n+1)}. Is it convergent? What is the limit?</p>
       <ol class="steps">
-        <li>Divide the top and the bottom by n: {m:u_n=frac(2+frac(1, n), 1+frac(1, n))}.</li>
-        <li>As n gets large, {m:frac(1, n)} gets close to 0. The top gets close to 2 and the bottom gets close to 1.</li>
+        <li>Divide the numerator and the denominator by n: {m:u_n=frac(2+frac(1, n), 1+frac(1, n))}.</li>
+        <li>As n gets large, {m:frac(1, n)} gets close to 0. The numerator gets close to 2 and the denominator gets close to 1.</li>
         <li>So the sequence is convergent, with limit {m:frac(2, 1)=2}. Check: {m:u_100=frac(201, 101)} is about 1.99.</li>
       </ol>
-      <!-- No figure: this example is an algebra step, dividing the top and the bottom by n. -->
+      <!-- No figure: this example is an algebra step, dividing the numerator and the denominator by n. -->
     </div>
     <div class="worked">
       <h3>Worked example: three divergent sequences</h3>
@@ -638,9 +638,9 @@
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">A sequence is given by {m:u_n=frac(6n-1, 2n+3)}. Find the limit of the sequence.</p>
-      <ol class="ladder"><li>Divide the top and the bottom by n.</li><li>Then ask what each small fraction gets close to as n gets large.</li></ol>
-      <ul class="wrong"><li data-if="6">You used only the top, 6n. The bottom is also growing. Divide both by n: the top gets close to 6 and the bottom gets close to 2.</li></ul>
-      <div class="solution"><p>{m:u_n=frac(6-frac(1, n), 2+frac(3, n))}. As n gets large the top gets close to 6 and the bottom gets close to 2, so the limit is {m:frac(6, 2)=3}.</p></div>
+      <ol class="ladder"><li>Divide the numerator and the denominator by n.</li><li>Then ask what each small fraction gets close to as n gets large.</li></ol>
+      <ul class="wrong"><li data-if="6">You used only the numerator, 6n. The denominator is also growing. Divide both by n: the numerator gets close to 6 and the denominator gets close to 2.</li></ul>
+      <div class="solution"><p>{m:u_n=frac(6-frac(1, n), 2+frac(3, n))}. As n gets large the numerator gets close to 6 and the denominator gets close to 2, so the limit is {m:frac(6, 2)=3}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">A sequence has {m:u_1=1} and {m:u_(n+1)=sqrt(2u_n+3)}. Given that it is convergent, find its limit.</p>

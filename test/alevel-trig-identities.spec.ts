@@ -168,7 +168,7 @@ const CHECKS: Check[] = [
   { find: 'Solve cos 3x=-0.5', answer: listX((x) => C(3 * x) + 0.5, 0, 120), slips: [{ value: '120 or 240', says: /values of 3x.*divide each by 3/ }] },
   // ----- exam style -----
   { find: 'Find the exact value of cos theta', answer: String(-Math.sqrt(1 - (5 / 13) ** 2)), slips: [{ value: String(12 / 13), says: /size but not the sign.*cosine is negative/ }] },
-  { find: 'Using your answer to part (a)', answer: String(5 / 13 / -Math.sqrt(1 - (5 / 13) ** 2)), slips: [{ value: String(-12 / 5), says: /upside down.*sine goes on the top/ }] },
+  { find: 'Using your answer to part (a)', answer: String(5 / 13 / -Math.sqrt(1 - (5 / 13) ** 2)), slips: [{ value: String(-12 / 5), says: /upside down.*sine goes in the numerator/ }] },
   { find: 'Solve 6 cos^2 x+sin x-5=0', answer: list1((x) => 6 * C(x) ** 2 + S(x) - 5, 0, 360), slips: [{ value: '30 or 150', says: /only.*sin x=-frac\(1,3\)/ }] },
   { find: 'Solve cos(2x-40deg)=0.5', answer: listX((x) => C(2 * x - 40) - 0.5, 0, 180), slips: [{ value: '-10 or 50 or 170', says: /-10 is outside the interval/ }] },
   { find: 'Solve tan x=3 sin x', answer: list1((x) => T(x) - 3 * S(x), 0, 360), slips: [{ value: pairs(acosD(1 / 3), 360 - acosD(1 / 3)), says: /cancelled sin x.*loses the solutions/ }] },

@@ -358,7 +358,7 @@
       <h3>Worked example: why &ldquo;lowest terms&rdquo; matters</h3>
       <p>Why can the proof start by cancelling every common factor?</p>
       <ol class="steps">
-        <li>Any fraction can be cancelled until the top and bottom have no common factor. For example {m:frac(84, 126)=frac(2, 3)}.</li>
+        <li>Any fraction can be cancelled until the numerator and denominator have no common factor. For example {m:frac(84, 126)=frac(2, 3)}.</li>
         <li>So if {m:sqrt(2)} were a fraction at all, it would be a fraction in lowest terms. The assumption &ldquo;{m:sqrt(2)} is rational&rdquo; allows this form.</li>
         <li>In the proof, the contradiction is &ldquo;both are even&rdquo;. That only contradicts the assumption because the fraction is in lowest terms.</li>
       </ol>
@@ -386,7 +386,7 @@
         <li data-correct>&radic;2 = a/b for integers a and b with no common factor</li>
         <li data-why="This says nothing about a fraction for the square root of 2. The assumption has to be that the square root itself is a fraction.">a/b = 2</li>
       </ul>
-      <ol class="ladder"><li>The negation of &ldquo;irrational&rdquo; is &ldquo;rational&rdquo;.</li><li>Rational means a fraction. What must be true about the top and bottom?</li></ol>
+      <ol class="ladder"><li>The negation of &ldquo;irrational&rdquo; is &ldquo;rational&rdquo;.</li><li>Rational means a fraction. What must be true about the numerator and denominator?</li></ol>
       <div class="solution"><p>The assumption is that {m:sqrt(2)} is rational. So it equals a fraction {m:frac(a, b)} in lowest terms.</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="value">
@@ -422,13 +422,13 @@
       <div class="solution"><p>The decimal of a rational number repeats, but the repeat can be long. Only an argument that covers every fraction, like the proof by contradiction, shows that {m:sqrt(2)} is irrational.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Write {m:frac(84, 126)} in lowest terms. What is the bottom number?</p>
-      <ol class="ladder"><li>Find the largest number that divides both 84 and 126.</li><li>Divide the top and the bottom by it.</li></ol>
+      <p class="qtext">Write {m:frac(84, 126)} in lowest terms. What is the denominator?</p>
+      <ol class="ladder"><li>Find the largest number that divides both 84 and 126.</li><li>Divide the numerator and the denominator by it.</li></ol>
       <ul class="wrong">
         <li data-if="63">{m:frac(42, 63)} is the fraction after dividing by 2, but 42 and 63 still share a common factor. Keep cancelling.</li>
         <li data-if="21">{m:frac(14, 21)} still has the common factor 7. Cancel again.</li>
       </ul>
-      <div class="solution"><p>The largest common factor of 84 and 126 is 42. {m:84/42=2} and {m:126/42=3}. So {m:frac(84, 126)=frac(2, 3)}, and the bottom is 3.</p></div>
+      <div class="solution"><p>The largest common factor of 84 and 126 is 42. {m:84/42=2} and {m:126/42=3}. So {m:frac(84, 126)=frac(2, 3)}, and the denominator is 3.</p></div>
     </div>
   </div>
 </section>
@@ -485,9 +485,9 @@
       <ol class="steps">
         <li>Assume {m:4*sqrt(3)=frac(p, q)} for integers p and q, with q not 0.</li>
         <li>Divide by 4: {m:sqrt(3)=frac(p, kq)}, where k is <span class="blank" data-answers="4">___</span>.</li>
-        <li>The top and the bottom are integers, and the bottom is not 0. So {m:sqrt(3)} is rational. This contradicts what you know, so {m:4*sqrt(3)} is irrational.</li>
+        <li>The numerator and the denominator are integers, and the denominator is not 0. So {m:sqrt(3)} is rational. This contradicts what you know, so {m:4*sqrt(3)} is irrational.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:4*sqrt(3)=frac(p, q)} gives {m:sqrt(3)=frac(p, 4q)}. The bottom {m:4q} is a non-zero integer, because q is. So {m:sqrt(3)} would be rational, which it is not.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*sqrt(3)=frac(p, q)} gives {m:sqrt(3)=frac(p, 4q)}. The denominator {m:4q} is a non-zero integer, because q is. So {m:sqrt(3)} would be rational, which it is not.</p></details>
     </div>
     <h3>Extra: which square roots are irrational?</h3>
     <p><b>[Extra]</b> You do not need this proof for the exam. For a positive integer n, {m:sqrt(n)} is irrational if n is not a square number. If n is a square number, {m:sqrt(n)} is a whole number. A proof uses the prime factors of n. So from {m:sqrt(2)} to {m:sqrt(30)}, only the square numbers 4, 9, 16 and 25 give rational roots.</p>
@@ -525,7 +525,7 @@
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">Assume {m:3+sqrt(2)=frac(p, q)}. Then {m:sqrt(2)=frac(p-kq, q)}. Find k.</p>
-      <ol class="ladder"><li>Move the 3 to the other side of the equation.</li><li>Write {m:frac(p, q)-3} as a single fraction with bottom q.</li></ol>
+      <ol class="ladder"><li>Move the 3 to the other side of the equation.</li><li>Write {m:frac(p, q)-3} as a single fraction with denominator q.</li></ol>
       <ul class="wrong"><li data-if="-3">That makes {m:p-(-3)q=p+3q}, so you added 3. The 3 on the left is added to the root, so you subtract it from {m:frac(p, q)}.</li></ul>
       <div class="solution"><p>{m:sqrt(2)=frac(p, q)-3=frac(p, q)-frac(3q, q)=frac(p-3q, q)}. So {m:k=3}.</p></div>
     </div>
@@ -963,7 +963,7 @@
         <li data-why="Every integer is rational, so this does not cause a clash. The clash is between the form of the square root of 3 and its being irrational.">2 is an integer</li>
       </ul>
       <ol class="ladder"><li>Divide both sides by 2.</li></ol>
-      <div class="solution"><p>{m:sqrt(3)=frac(p, 2q)} has an integer on top and a non-zero integer on the bottom, so {m:sqrt(3)} would be rational. That contradicts section 4.</p></div>
+      <div class="solution"><p>{m:sqrt(3)=frac(p, 2q)} has an integer in the numerator and a non-zero integer in the denominator, so {m:sqrt(3)} would be rational. That contradicts section 4.</p></div>
     </div>
   </div>
 </section>
@@ -1013,11 +1013,11 @@
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Given that {m:sqrt(2)} is irrational, prove that {m:frac(1, sqrt(2)+1)} is irrational. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Rationalise the denominator first. Multiply top and bottom by {m:sqrt(2)-1}.</li><li>Then assume that the simplified number is rational, and write it as {m:frac(p, q)}.</li><li>Rearrange to find {m:sqrt(2)} in terms of p and q.</li></ol>
+      <ol class="ladder"><li>Rationalise the denominator first. Multiply the numerator and denominator by {m:sqrt(2)-1}.</li><li>Then assume that the simplified number is rational, and write it as {m:frac(p, q)}.</li><li>Rearrange to find {m:sqrt(2)} in terms of p and q.</li></ol>
       <div class="solution">
         <p>{m:frac(1, sqrt(2)+1)=frac(sqrt(2)-1, (sqrt(2)+1)(sqrt(2)-1))=frac(sqrt(2)-1, 1)=sqrt(2)-1}. Assume {m:sqrt(2)-1=frac(p, q)} for integers p and q, with q not 0. Then {m:sqrt(2)=frac(p, q)+1=frac(p+q, q)}. This makes {m:sqrt(2)} rational, which contradicts what is given. So {m:frac(1, sqrt(2)+1)} is irrational.</p>
         <ul class="markscheme">
-          <li><b>M1</b> for multiplying top and bottom by {m:sqrt(2)-1}</li>
+          <li><b>M1</b> for multiplying the numerator and denominator by {m:sqrt(2)-1}</li>
           <li><b>A1</b> for {m:sqrt(2)-1}</li>
           <li><b>M1</b> for assuming {m:sqrt(2)-1=frac(p, q)} and rearranging to {m:sqrt(2)=frac(p+q, q)}</li>
           <li><b>A1</b> for the contradiction with {m:sqrt(2)} irrational, and a conclusion</li>
@@ -1072,7 +1072,7 @@
     <ul class="tick">
       <li><b>A statement is true or false, never both.</b> If &ldquo;the statement is false&rdquo; leads to something impossible, then it cannot be false, so it is true.</li>
       <li><b>Valid steps keep the truth.</b> If the assumption were true, every correct step would give a true result. A false result such as &ldquo;1 is a multiple of 7&rdquo; can only come from a false assumption.</li>
-      <li><b>Lowest terms always exist.</b> Any fraction can be cancelled until the top and bottom share no factor. So &ldquo;{m:sqrt(2)} is a fraction&rdquo; means &ldquo;{m:sqrt(2)} is a fraction in lowest terms&rdquo;.</li>
+      <li><b>Lowest terms always exist.</b> Any fraction can be cancelled until the numerator and denominator share no factor. So &ldquo;{m:sqrt(2)} is a fraction&rdquo; means &ldquo;{m:sqrt(2)} is a fraction in lowest terms&rdquo;.</li>
       <li><b>Primes behave.</b> A prime that divides a product of two integers divides one of them. This is why &ldquo;{m:n^2} is a multiple of 2 or 3&rdquo; forces &ldquo;n is a multiple of 2 or 3&rdquo;. It is not true for 4, because 4 is not prime: 4 divides {m:2*2}, but it does not divide 2.</li>
       <li><b>Adding 1 breaks the list.</b> P is a multiple of every prime on the list, so {m:P+1} is one more than a multiple of each. So no prime on the list divides it.</li>
     </ul>

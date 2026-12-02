@@ -459,7 +459,7 @@
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: a positive number on top</h3>
+      <h3>Worked example: a positive number in the numerator</h3>
       <p>Sketch {m:y=frac(6, x-3)+1}. Mark where it crosses each axis.</p>
       <ol class="steps">
         <li>The bracket is {m:x-3}, which is 0 at {m:x=3}. The vertical asymptote is {m:x=3}. The horizontal asymptote is {m:y=1}.</li>
@@ -470,7 +470,7 @@
       <figure class="figure-lg">{fig:graph-transformations-recip-shift}<figcaption>Look at the two dashed lines. They are the asymptotes {m:x=3} and {m:y=1}. The dashed curve is the solid curve {m:y=frac(6, x)} moved 3 to the right and 1 up. The bottom left branch passes through {m:(-3, 0)} and {m:(0, -1)}.</figcaption></figure>
     </div>
     <div class="worked">
-      <h3>Worked example: a negative number on top</h3>
+      <h3>Worked example: a negative number in the numerator</h3>
       <p>Sketch {m:y=frac(-3, x+1)+1}. Mark where it crosses each axis.</p>
       <ol class="steps">
         <li>The bracket {m:x+1} is 0 at {m:x=-1}. The vertical asymptote is {m:x=-1}. The horizontal asymptote is {m:y=1}.</li>
@@ -517,12 +517,12 @@
     <h2>Check your knowledge: the reciprocal graph, moved</h2>
     <div class="q" data-answers="-5" data-mode="value">
       <p class="qtext">The graph of {m:y=frac(3, x+5)+1} has a vertical asymptote {m:x=k}. Find k.</p>
-      <ol class="ladder"><li>The vertical asymptote is where the bottom of the fraction is 0.</li><li>Solve {m:x+5=0}.</li></ol>
+      <ol class="ladder"><li>The vertical asymptote is where the denominator of the fraction is 0.</li><li>Solve {m:x+5=0}.</li></ol>
       <ul class="wrong">
         <li data-if="5">You copied the number from the bracket. {m:x+5=0} gives {m:x=-5}.</li>
         <li data-if="1">That is the horizontal asymptote, {m:y=1}. The question asks for the vertical one.</li>
       </ul>
-      <div class="solution"><p>The bottom is 0 when {m:x+5=0}, so {m:x=-5}. The vertical asymptote is {m:x=-5}.</p></div>
+      <div class="solution"><p>The denominator is 0 when {m:x+5=0}, so {m:x=-5}. The vertical asymptote is {m:x=-5}.</p></div>
     </div>
     <div class="q" data-answers="3,-2;3, -2" data-mode="exact">
       <p class="qtext">The asymptotes of {m:y=frac(4, x-3)-2} cross at a point. Find its coordinates. Type it like (2, 5).</p>
@@ -537,11 +537,11 @@
       <p class="qtext">Which description fits the graph of {m:y=frac(-4, x+2)+1}?</p>
       <ul class="options">
         <li data-correct>Branches in the top left and bottom right of the point (&minus;2, 1)</li>
-        <li data-why="A negative number on top puts the branches in the top left and the bottom right, as for y = &minus;4/x. Branches in the top right and bottom left need a positive number on top.">Branches in the top right and bottom left of the point (&minus;2, 1)</li>
+        <li data-why="A negative number in the numerator puts the branches in the top left and the bottom right, as for y = &minus;4/x. Branches in the top right and bottom left need a positive number in the numerator.">Branches in the top right and bottom left of the point (&minus;2, 1)</li>
         <li data-why="The asymptotes are x = &minus;2, because x + 2 = 0 there, and y = 1. They cross at (&minus;2, 1), not at (2, &minus;1).">Branches in the top left and bottom right of the point (2, &minus;1)</li>
       </ul>
-      <ol class="ladder"><li>Find the asymptotes first. Where do they cross?</li><li>Is the number on top positive or negative?</li></ol>
-      <div class="solution"><p>The asymptotes are {m:x=-2} and {m:y=1}, so they cross at {m:(-2, 1)}. The number on top is {m:-4}, which is negative. So the branches are in the top left and the bottom right.</p></div>
+      <ol class="ladder"><li>Find the asymptotes first. Where do they cross?</li><li>Is the number in the numerator positive or negative?</li></ol>
+      <div class="solution"><p>The asymptotes are {m:x=-2} and {m:y=1}, so they cross at {m:(-2, 1)}. The number in the numerator is {m:-4}, which is negative. So the branches are in the top left and the bottom right.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">The graph of {m:y=frac(6, x+3)-1} meets the y-axis at {m:(0, k)}. Find k.</p>
@@ -574,11 +574,11 @@
       <p class="qtext">Which statement is true of the graph of {m:y=frac(2, x-1)+1}?</p>
       <ul class="options">
         <li data-correct>The graph has no point with x = 1</li>
-        <li data-why="At x = &minus;1, y = 2/(&minus;2) + 1 = 0, so the point (&minus;1, 0) is on the graph. The x-value that is missing is 1, where the bottom is 0.">The graph has no point with x = &minus;1</li>
+        <li data-why="At x = &minus;1, y = 2/(&minus;2) + 1 = 0, so the point (&minus;1, 0) is on the graph. The x-value that is missing is 1, where the denominator is 0.">The graph has no point with x = &minus;1</li>
         <li data-why="y = 0 when x = &minus;1, so the graph crosses the x-axis there. The y-value that is never reached is 1, the horizontal asymptote.">The graph has no point with y = 0</li>
       </ul>
-      <ol class="ladder"><li>Which x-value makes the bottom of the fraction 0?</li><li>Put {m:x=-1} into the equation and see what y is.</li></ol>
-      <div class="solution"><p>When {m:x=1} the bottom is 0, so there is no point with {m:x=1}. When {m:x=-1}, {m:y=frac(2, -2)+1=0}, so the graph does cross the x-axis at {m:(-1, 0)}.</p></div>
+      <ol class="ladder"><li>Which x-value makes the denominator of the fraction 0?</li><li>Put {m:x=-1} into the equation and see what y is.</li></ol>
+      <div class="solution"><p>When {m:x=1} the denominator is 0, so there is no point with {m:x=1}. When {m:x=-1}, {m:y=frac(2, -2)+1=0}, so the graph does cross the x-axis at {m:(-1, 0)}.</p></div>
     </div>
   </div>
 </section>
@@ -941,7 +941,7 @@
       <figure class="qfig-lg">{fig:graph-transformations-q-recip}</figure>
       <ol class="ladder"><li>The vertical asymptote is {m:x=-b}. The horizontal asymptote is {m:y=c}.</li><li>Write the equation with those two numbers. Then put the marked point into it and solve for a.</li></ol>
       <ul class="wrong">
-        <li data-if="-8/(x-2)-1">With a negative number on top, the point {m:(0, -5)} does not fit: {m:frac(-8, -2)-1=3}. Put the point into {m:frac(a, x-2)-1} and solve for a.</li>
+        <li data-if="-8/(x-2)-1">With a negative number in the numerator, the point {m:(0, -5)} does not fit: {m:frac(-8, -2)-1=3}. Put the point into {m:frac(a, x-2)-1} and solve for a.</li>
         <li data-if="8/(x+2)-1">The vertical asymptote is {m:x=2}, so the bracket must be 0 when {m:x=2}: it is {m:(x-2)}.</li>
       </ul>
       <div class="solution"><p>The asymptotes are {m:x=2} and {m:y=-1}, so {m:y=frac(a, x-2)-1}. Put in {m:(0, -5)}: {m:-5=frac(a, -2)-1}. So {m:frac(a, -2)=-4} and {m:a=8}. The equation is {m:y=frac(8, x-2)-1}.</p></div>
@@ -995,11 +995,11 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Sam says:</b> the graph of {m:y=frac(3, x+2)} has the vertical asymptote {m:x=2}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The bottom is 0 when x + 2 = 0, which gives x = &minus;2. The asymptote is x = &minus;2</li>
+        <li data-correct>The denominator is 0 when x + 2 = 0, which gives x = &minus;2. The asymptote is x = &minus;2</li>
         <li data-why="A horizontal asymptote needs a number added outside the fraction, as in y = 3/(x + 2) &minus; 2. This graph has the horizontal asymptote y = 0.">The asymptote should be y = &minus;2</li>
-        <li data-why="At x = &minus;2 the bottom is 0, and you cannot divide by 0. So there is no point there, and the graph has a vertical asymptote.">The graph has no vertical asymptote</li>
+        <li data-why="At x = &minus;2 the denominator is 0, and you cannot divide by 0. So there is no point there, and the graph has a vertical asymptote.">The graph has no vertical asymptote</li>
       </ul>
-      <ol class="ladder"><li>The vertical asymptote is where the bottom of the fraction is 0.</li><li>Solve {m:x+2=0}.</li></ol>
+      <ol class="ladder"><li>The vertical asymptote is where the denominator of the fraction is 0.</li><li>Solve {m:x+2=0}.</li></ol>
       <div class="solution"><p>{m:x+2=0} gives {m:x=-2}. The graph has the vertical asymptote {m:x=-2}. It moved 2 to the left, as a number inside the bracket does.</p></div>
     </div>
   </div>
@@ -1163,7 +1163,7 @@
       <li>Changing the x-coordinate for {m:2f(x)}. The 2 is outside, so it changes the y-coordinate.</li>
       <li>Writing {m:f(2x)} for {m:x^2-5} as {m:2x^2-5}. Replace x by {m:2x} and square it: {m:(2x)^2=4x^2}.</li>
       <li>Forgetting that {m:-f(x)} changes every term, including the constant: {m:-(x^2+3)=-x^2-3}.</li>
-      <li>Reading the asymptote of {m:frac(3, x+2)} as {m:x=2}. It is {m:x=-2}, where the bottom is 0.</li>
+      <li>Reading the asymptote of {m:frac(3, x+2)} as {m:x=2}. It is {m:x=-2}, where the denominator is 0.</li>
       <li>Treating the number added at the end as the vertical asymptote. In {m:frac(a, x+b)+c} it gives the horizontal asymptote {m:y=c}.</li>
       <li>Breaking a bracket like {m:f(2x-4)} into a move of 4. Take out the 2 first: {m:f(2(x-2))} moves 2.</li>
       <li>Drawing a branch across an asymptote, or forgetting to label both asymptotes with their equations.</li>

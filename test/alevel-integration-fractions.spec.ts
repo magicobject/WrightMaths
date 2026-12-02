@@ -172,10 +172,10 @@ const CASES: Case[] = [
   num('Write 3 ln 2+ln 5 as a single logarithm', ln(40), [N('ln13', ln(13), /added the numbers inside/), N('ln30', ln(30), /wrote 3 ln 2 as ln 6/)]),
   anti('Find int() 6x^(-2) dx', (x) => 6 / (x * x), [0.5, 1.4, 2.6], [S('6/x+c', (x) => 6 / x, /lost the minus sign/), S('-6/x', (x) => -6 / x, /left out \+ c/, { noC: true })]),
   // ----- lesson 1 -----
-  anti('Find int() frac(6, 2x+7) dx', (x) => 6 / (2 * x + 7), [-1.2, 0.5, 2.7], [S('6ln(2x+7)+c', (x) => 6 * ln(2 * x + 7), /did not divide the top number 6 by p = 2/), S('12ln(2x+7)+c', (x) => 12 * ln(2 * x + 7), /multiplied by p/), S('3ln(2x+7)', (x) => 3 * ln(2 * x + 7), /left out \+ c/, { noC: true })]),
-  anti('Find int() frac(5, 2x-1) dx', (x) => 5 / (2 * x - 1), [0.8, 1.5, 3], [S('5ln(2x-1)+c', (x) => 5 * ln(2 * x - 1), /did not divide the top number 5 by p = 2/), S('(2/5)ln(2x-1)+c', (x) => 0.4 * ln(2 * x - 1), /divided p by A instead of A by p/)]),
-  anti('Find int() frac(8, 5-4x) dx', (x) => 8 / (5 - 4 * x), [-0.6, 0.2, 1.1], [S('2ln(5-4x)+c', (x) => 2 * ln(5 - 4 * x), /lost the minus sign/), S('-8ln(5-4x)+c', (x) => -8 * ln(5 - 4 * x), /did not divide the top number 8 by p/)]),
-  num('Find the exact value of int(1, 4) frac(6, 2x+1) dx', I((x) => 6 / (2 * x + 1), 1, 4), [N('6ln3', 6 * ln(3), /did not divide the top number 6 by p = 2/), N('3ln6', 3 * ln(6), /subtracted the numbers inside/)]),
+  anti('Find int() frac(6, 2x+7) dx', (x) => 6 / (2 * x + 7), [-1.2, 0.5, 2.7], [S('6ln(2x+7)+c', (x) => 6 * ln(2 * x + 7), /did not divide the numerator 6 by p = 2/), S('12ln(2x+7)+c', (x) => 12 * ln(2 * x + 7), /multiplied by p/), S('3ln(2x+7)', (x) => 3 * ln(2 * x + 7), /left out \+ c/, { noC: true })]),
+  anti('Find int() frac(5, 2x-1) dx', (x) => 5 / (2 * x - 1), [0.8, 1.5, 3], [S('5ln(2x-1)+c', (x) => 5 * ln(2 * x - 1), /did not divide the numerator 5 by p = 2/), S('(2/5)ln(2x-1)+c', (x) => 0.4 * ln(2 * x - 1), /divided p by A instead of A by p/)]),
+  anti('Find int() frac(8, 5-4x) dx', (x) => 8 / (5 - 4 * x), [-0.6, 0.2, 1.1], [S('2ln(5-4x)+c', (x) => 2 * ln(5 - 4 * x), /lost the minus sign/), S('-8ln(5-4x)+c', (x) => -8 * ln(5 - 4 * x), /did not divide the numerator 8 by p/)]),
+  num('Find the exact value of int(1, 4) frac(6, 2x+1) dx', I((x) => 6 / (2 * x + 1), 1, 4), [N('6ln3', 6 * ln(3), /did not divide the numerator 6 by p = 2/), N('3ln6', 3 * ln(6), /subtracted the numbers inside/)]),
   // ----- lesson 2 -----
   anti('Find int() frac(8, (2x+1)^2) dx', (x) => 8 / (2 * x + 1) ** 2, [-0.3, 0.3, 1.1, 2.4], [S('4/(2x+1)+c', (x) => 4 / (2 * x + 1), /lost the minus sign/), S('-8/(2x+1)+c', (x) => -8 / (2 * x + 1), /did not divide by p = 2/), S('4ln(2x+1)+c', (x) => 4 * ln(2 * x + 1), /used the logarithm rule/)]),
   anti('Find int() frac(3, (x-2)^2) dx', (x) => 3 / (x - 2) ** 2, [2.5, 3.4, 5], [S('3/(x-2)+c', (x) => 3 / (x - 2), /lost the minus sign/), S('-3/(x-2)', (x) => -3 / (x - 2), /left out \+ c/, { noC: true })]),
@@ -197,18 +197,18 @@ const CASES: Case[] = [
   num('Given that int(0, k) frac(6, 2x+1) dx=3 ln 7', bisect((k) => I((x) => 6 / (2 * x + 1), 0, k, 2000) - 3 * ln(7), 0.01, 10), [N('7', 7, /value of 2k\+1/), N('3.5', 3.5, /solved 2k=7/)]),
   num('Find the exact value of int(2, 5) frac(3, (x-1)(x+2)) dx', I((x) => 3 / ((x - 1) * (x + 2)), 2, 5), [N('ln(7/16)', ln(7 / 16), /subtracted the wrong way round/), N('ln(4/7)', ln(4 / 7), /put in only the upper limit/)]),
   // ----- lesson 6 -----
-  anti('Find int() frac(4x+2, x^2+x+7) dx', (x) => (4 * x + 2) / (x * x + x + 7), [-1, 0.5, 2], [S('ln(x^2+x+7)+c', (x) => ln(x * x + x + 7), /left out the multiple/), S('4ln(x^2+x+7)+c', (x) => 4 * ln(x * x + x + 7), /used the 4 from the top/)]),
-  anti('Find int() frac(7x+5, x^2+2x-3) dx', (x) => (7 * x + 5) / (x * x + 2 * x - 3), [1.4, 2.2, 5], [S('4ln(x-1)+3ln(x+3)+c', (x) => 4 * ln(x - 1) + 3 * ln(x + 3), /put the letters with the wrong brackets/), S('ln(x^2+2x-3)+c', (x) => ln(x * x + 2 * x - 3), /took the logarithm of the whole bottom/)]),
+  anti('Find int() frac(4x+2, x^2+x+7) dx', (x) => (4 * x + 2) / (x * x + x + 7), [-1, 0.5, 2], [S('ln(x^2+x+7)+c', (x) => ln(x * x + x + 7), /left out the multiple/), S('4ln(x^2+x+7)+c', (x) => 4 * ln(x * x + x + 7), /used the 4 from the numerator/)]),
+  anti('Find int() frac(7x+5, x^2+2x-3) dx', (x) => (7 * x + 5) / (x * x + 2 * x - 3), [1.4, 2.2, 5], [S('4ln(x-1)+3ln(x+3)+c', (x) => 4 * ln(x - 1) + 3 * ln(x + 3), /put the letters with the wrong brackets/), S('ln(x^2+2x-3)+c', (x) => ln(x * x + 2 * x - 3), /took the logarithm of the whole denominator/)]),
   anti('Find int() frac(8, x^2-4) dx', (x) => 8 / (x * x - 4), [2.5, 3.3, 6], [S('2ln(x-2)+2ln(x+2)+c', (x) => 2 * ln(x - 2) + 2 * ln(x + 2), /lost a minus sign when you found B/), S('8ln(x-2)-8ln(x+2)+c', (x) => 8 * ln(x - 2) - 8 * ln(x + 2), /did not divide by the other bracket/)]),
   anti('Find int() frac(3x+5, x^2) dx', (x) => (3 * x + 5) / (x * x), [0.5, 1.5, 3], [S('3ln(x)+5/x+c', (x) => 3 * ln(x) + 5 / x, /lost the minus sign on the fraction/), S('3ln(x)-5/x', (x) => 3 * ln(x) - 5 / x, /left out \+ c/, { noC: true })]),
   anti('Find int() frac(x^2+5x+4, x(x+2)) dx', (x) => (x * x + 5 * x + 4) / (x * (x + 2)), [0.4, 1.3, 3], [S('2ln(x)+ln(x+2)+c', (x) => 2 * ln(x) + ln(x + 2), /left out the whole part/), S('x+ln(x)+2ln(x+2)+c', (x) => x + ln(x) + 2 * ln(x + 2), /swapped the letters/)]),
   // ----- flip it -----
-  fnc('Given that int() f(x) dx=ln(x+3)+4 ln(x-2)+c', (x) => D((t) => ln(t + 3) + 4 * ln(t - 2), x), [2.5, 3.7, 6], [S('5/((x+3)(x-2))', (x) => 5 / ((x + 3) * (x - 2)), /did not multiply each top by the other bracket/), S('(2x+1)/((x+3)(x-2))', (x) => (2 * x + 1) / ((x + 3) * (x - 2)), /left out the multiplier 4/)]),
+  fnc('Given that int() f(x) dx=ln(x+3)+4 ln(x-2)+c', (x) => D((t) => ln(t + 3) + 4 * ln(t - 2), x), [2.5, 3.7, 6], [S('5/((x+3)(x-2))', (x) => 5 / ((x + 3) * (x - 2)), /did not multiply each numerator by the other bracket/), S('(2x+1)/((x+3)(x-2))', (x) => (2 * x + 1) / ((x + 3) * (x - 2)), /left out the multiplier 4/)]),
   fnc('Given that int() g(x) dx=ln(x+2)-frac(5, x+2)+c', (x) => D((t) => ln(t + 2) - 5 / (t + 2), x), [-1.5, 0.3, 2.2], [S('(x-3)/(x+2)^2', (x) => (x - 3) / (x + 2) ** 2, /lost a sign when you differentiated/)]),
   // ----- mixed review -----
   fnc('A curve has gradient frac(dy, dx)=frac(4, (2x+1)^2)', through((x) => 4 / (2 * x + 1) ** 2, 0, 3), [-0.3, 0.3, 1.2, 2.5], [S('-2/(2x+1)', (x) => -2 / (2 * x + 1), /left out the constant/), S('3-2/(2x+1)', (x) => 3 - 2 / (2 * x + 1), /used c = 3/)]),
   num('Find the exact value of int(1, 3) frac(2, x(x+2)) dx', I((x) => 2 / (x * (x + 2)), 1, 3), [N('ln(5/9)', ln(5 / 9), /subtracted the wrong way round/), N('ln(3/5)', ln(3 / 5), /put in only the upper limit/)]),
-  anti('Find int() frac(2x+1, x^2+x-6) dx', (x) => (2 * x + 1) / (x * x + x - 6), [2.5, 3.4, 6], [S('2ln(x^2+x-6)+c', (x) => 2 * ln(x * x + x - 6), /used the 2 from the top/), S('ln(x^2+x-6)', (x) => ln(x * x + x - 6), /left out \+ c/, { noC: true })]),
+  anti('Find int() frac(2x+1, x^2+x-6) dx', (x) => (2 * x + 1) / (x * x + x - 6), [2.5, 3.4, 6], [S('2ln(x^2+x-6)+c', (x) => 2 * ln(x * x + x - 6), /used the 2 from the numerator/), S('ln(x^2+x-6)', (x) => ln(x * x + x - 6), /left out \+ c/, { noC: true })]),
   num('Find the exact value of int(0, 2) frac(5x+2, (x+1)^2) dx', I((x) => (5 * x + 2) / (x + 1) ** 2, 0, 2), [N('5ln3+2', 5 * ln(3) + 2, /integrated/)]),
   // ----- exam style -----
   lst('Find the numbers A and B such that frac(3x+7, (x+1)(x+3))', [2, 1], [N('A=2,B=-1', [2, -1], /lost a minus sign when you found B/)]),
@@ -347,7 +347,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(close(ratios[0], ratios[1], 1e-6) && close(ratios[1], ratios[2], 1e-6)).toBe(false);
   for (const x of [0.5, 1.7, 3]) expect(-2 / (x + 1) + 5 / (x + 2)).toBeCloseTo((3 * x + 1) / ((x + 1) * (x + 2)), 9);
   expect(ln(6) + ln(2)).toBeCloseTo(ln(12), 12);
-  expect(correctText('What is wrong with this')).toBe('The top 3x + 1 is not the derivative of the bottom, so this rule does not apply');
+  expect(correctText('What is wrong with this')).toBe('The numerator 3x + 1 is not the derivative of the denominator, so this rule does not apply');
   // lesson 4: the derivative of 2 ln(x-1) - 5/(x-1) is 2/(x-1) + 5/(x-1)^2; the other options differentiate to something else
   for (const x of [1.4, 2.2, 4]) {
     expect(D((t) => 2 * ln(t - 1) - 5 / (t - 1), x)).toBeCloseTo(2 / (x - 1) + 5 / (x - 1) ** 2, 5);
@@ -382,7 +382,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   // Dee: the bottom x-2 is 0 at x = 2, inside (0, 4); ln(x-2) does not exist for x < 2; ln 2 - ln 2 = 0 is not an area
   expect(Number.isNaN(ln(0.5 - 2))).toBe(true);
   expect(lg(4 - 2) - lg(0 - 2)).toBeCloseTo(0, 12);
-  expect(correctText('Dee says')).toBe('The bottom is 0 at x = 2, between the limits, so the integral cannot be found');
+  expect(correctText('Dee says')).toBe('The denominator is 0 at x = 2, between the limits, so the integral cannot be found');
   expect(I((x) => 1 / Math.abs(x - 2), 2.001, 4, 20000)).toBeGreaterThan(7);
   // flip text: the derivative of ln(x+2) - 5/(x+2) for the second flip question: 1/(x+2) + 5/(x+2)^2
   for (const x of [0.4, 2]) expect(D((t) => ln(t + 2) - 5 / (t + 2), x)).toBeCloseTo((x + 7) / (x + 2) ** 2, 6);
@@ -415,7 +415,7 @@ test('every partial-fractions identity in a worked example, a question and a not
   ];
   for (const [n, id] of ids.entries()) for (const x of [0.37, 1.9, 4.3, 7.1]) expect(id.top(x) / id.bottom(x), `identity ${n} at x=${x}`).toBeCloseTo(id.pieces.reduce((s, p) => s + p(x), 0), 9);
   // the lead sentence and the figure pieces
-  expect(SOURCE).toContain('{m:frac(3x+5, (x+1)(x+2))} has two brackets on the bottom');
+  expect(SOURCE).toContain('{m:frac(3x+5, (x+1)(x+2))} has two brackets in the {term:denominator|denominator}');
 });
 
 test('every integral a worked example states is the one whose derivative is the integrand, and every definite value is right', () => {
@@ -543,7 +543,7 @@ test('the rules the lessons state are true, and the page states their conditions
   expect(SOURCE).toContain('Where {m:p x+q} is positive you may write {m:ln(p x+q)}.');
   expect(SOURCE).toContain('The curve has an asymptote there, and no area can be found.');
   expect(SOURCE).toContain('There is no logarithm and no modulus. Only the power {m:-1} gives a logarithm.');
-  expect(SOURCE).toContain('Do not write the logarithm of the whole bottom.');
+  expect(SOURCE).toContain('Do not write the logarithm of the whole denominator.');
   expect(SOURCE).toContain('The logarithms may be combined with the log laws');
   expect(SOURCE).toContain('A definite integral is a signed area. It is negative where the curve is below the x-axis. The area itself is the positive number.');
   expect(SOURCE).toContain('Check that every bracket is positive at your k.');
@@ -559,7 +559,7 @@ test('the page states its scope, its board coverage and the conventions for typi
   expect(SOURCE).not.toMatch(/data-[a-z-]+="[^"]*[<>][^"]*"/);
   expect(SOURCE).not.toMatch(/\b(always|every|all) (exam )?boards?\b/i);
   // board coverage: the straight-line brackets are in every specification; the two [Extra] parts are in none
-  expect(SOURCE).toContain('The lessons use only straight-line brackets on the bottom, a repeated bracket included: each of the four specifications this book follows lists them.');
+  expect(SOURCE).toContain('The lessons use only straight-line brackets in the denominator, a repeated bracket included: each of the four specifications this book follows lists them.');
   expect(SOURCE).toContain('Two parts in lesson 6 are marked <b>[Extra]</b>: none of those four specifications states them');
   expect((SOURCE.match(/\[Extra\]/g) ?? []).length).toBeGreaterThanOrEqual(5);
   expect(SOURCE).toContain('none of the four specifications this book follows states it.');
@@ -583,7 +583,7 @@ test('the page has the questions, sets, figures and sections the book asks for',
   const qs = questions();
   expect(qs.length).toBe(55);
   expect(CASES.length + 12).toBe(qs.length);
-  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. One bracket on the bottom', '2. A squared bracket on the bottom', '3. Two different brackets', '4. Three brackets, and a repeated bracket', '5. Exact values, areas and the modulus', '6. Choosing the method']);
+  expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. One bracket in the denominator', '2. A squared bracket in the denominator', '3. Two different brackets', '4. Three brackets, and a repeated bracket', '5. Exact values, areas and the modulus', '6. Choosing the method']);
   expect((SOURCE.match(/<section class="ckw">/g) ?? []).length).toBe(9);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
   expect((SOURCE.match(/class="worked faded"/g) ?? []).length).toBe(6);
@@ -884,7 +884,7 @@ const STATED: Record<string, Stated> = {
   'integration-fractions-linear-area': { curves: [cv('curve', linearF, 0, 2.8)], regions: [{ name: 'area', upper: linearF, lower: zero, from: 0, to: 2 }], points: [P('a', 0, 3, '(0, 3)', [0]), P('b', 2, 3 / 5, '(2, 3/5)', [0])], keyRows: 2, total: 1.5 * ln(5), needs: ['(0, 3)', '(2, 3/5)'] },
   'integration-fractions-squared-area': { curves: [cv('curve', squaredF, 0, 2.3)], regions: [{ name: 'area', upper: squaredF, lower: zero, from: 0, to: 1 }], points: [P('a', 0, 4, '(0, 4)', [0]), P('b', 1, 1, '(1, 1)', [0])], keyRows: 2, total: 2, needs: ['(0, 4)', '(1, 1)'] },
   'integration-fractions-two-pieces': { curves: [cv('curve', sumF, 0, 2.8), cv('curve-b', (x) => 2 / (x + 1), 0, 2.8), cv('curve-c', (x) => 1 / (x + 2), 0, 2.8)], regions: [{ name: 'area', upper: sumF, lower: zero, from: 0, to: 2 }], points: [P('a', 0, 5 / 2, '(0, 5/2)', [0]), P('b', 2, 11 / 12, '(2, 11/12)', [0])], keyRows: 4, total: ln(18), needs: ['(0, 5/2)', '(2, 11/12)', 'dashed curve y = 2/(x + 1)', 'dotted curve y = 1/(x + 2)', 'dashed height plus the dotted height'] },
-  'integration-fractions-repeated-area': { curves: [cv('curve', repeatedF, 1.3, 4.7)], regions: [{ name: 'area', upper: repeatedF, lower: zero, from: 2, to: 4 }], vg: [{ name: 'asymptote', x: 1, to: 4.2, text: 'x = 1' }], points: [P('a', 2, 27 / 16, '(2, 27/16)', [0]), P('b', 4, 3 / 4, '(4, 3/4)', [0])], keyRows: 2, total: ln(27 / 4) + 0.25, needs: ['(2, 27/16)', '(4, 3/4)', 'x = 1', 'bottom of the fraction is 0'] },
+  'integration-fractions-repeated-area': { curves: [cv('curve', repeatedF, 1.3, 4.7)], regions: [{ name: 'area', upper: repeatedF, lower: zero, from: 2, to: 4 }], vg: [{ name: 'asymptote', x: 1, to: 4.2, text: 'x = 1' }], points: [P('a', 2, 27 / 16, '(2, 27/16)', [0]), P('b', 4, 3 / 4, '(4, 3/4)', [0])], keyRows: 2, total: ln(27 / 4) + 0.25, needs: ['(2, 27/16)', '(4, 3/4)', 'x = 1', 'denominator of the fraction is 0'] },
   'integration-fractions-negative-side': { curves: [cv('curve', betweenF, -2.7, 0.7)], regions: [{ name: 'area', upper: zero, lower: betweenF, from: -2, to: 0, hatch: true }], vg: [{ name: 'left', x: -3, to: -3.2, text: 'x = -3' }, { name: 'right', x: 1, to: -3.2, text: 'x = 1' }], points: [P('a', -2, 0, '(-2, 0)'), P('b', 0, 0, '(0, 0)')], keyRows: 2, total: 2 * ln(3), needs: ['(-2, 0)', '(0, 0)', 'x = -3', 'x = 1', 'below the x-axis', 'height -1'] },
   'integration-fractions-q-region-a': { curves: [cv('curve', examAF, -0.3, 4.3)], regions: [{ name: 'R', upper: examAF, lower: zero, from: 1, to: 3, label: 'R' }], vg: [{ name: 'left', x: 1, to: 1.9, text: 'x = 1' }, { name: 'right', x: 3, to: 1.9, text: 'x = 3' }], keyRows: 2, total: ln(6), needs: ['x = 1', 'x = 3', 'labelled R'], hidden: [/ln 6|ln k|\b6\b|A = 2|B = 1|9\/16|2\/\(x \+ 1\)|1\/\(x \+ 3\)/] },
   'integration-fractions-q-region-b': { curves: [cv('curve', examBF, 0.3, 4.3)], regions: [{ name: 'R', upper: examBF, lower: zero, from: 1, to: 3, label: 'R' }], vg: [{ name: 'left', x: 1, to: 3.4, text: 'x = 1' }, { name: 'right', x: 3, to: 1.3, text: 'x = 3' }], keyRows: 2, total: 3 * ln(3) - 2 * ln(2) + 1, needs: ['x = 1', 'x = 3', 'labelled R'], hidden: [/3 ln 3|2 ln 2|A = 3|B = -2|C = 4|4\/\(x \+ 1\)|3\/x\b/] },
@@ -1105,7 +1105,7 @@ test('every figure on the page exists and is used once, and every figure file en
   expect(SOURCE).toContain('The curve y = 3/(2x + 1) starts at (0, 3) and passes through (2, 3/5). The shaded area is under the curve from x = 0 to x = 2.');
   expect(SOURCE).toContain('The curve y = 4/(x + 1)^2 starts at (0, 4) and passes through (1, 1). The shaded area is under the curve from x = 0 to x = 1.');
   expect(SOURCE).toContain('The solid curve y = (3x + 5)/((x + 1)(x + 2)) passes through (0, 5/2) and (2, 11/12). The dashed curve is y = 2/(x + 1) and the dotted curve is y = 1/(x + 2).');
-  expect(SOURCE).toContain('The curve y = (3x^2 + 9x - 3)/((x - 1)(x + 2)^2) passes through (2, 27/16) and (4, 3/4). The dashed line x = 1 is where the bottom is 0.');
+  expect(SOURCE).toContain('The curve y = (3x^2 + 9x - 3)/((x - 1)(x + 2)^2) passes through (2, 27/16) and (4, 3/4). The dashed line x = 1 is where the denominator is 0.');
   expect(SOURCE).toContain('The curve y = 4/((x - 1)(x + 3)) lies below the x-axis between the dashed lines x = -3 and x = 1.');
   // the numbers behind the captions
   expect(linearF(0)).toBe(3);

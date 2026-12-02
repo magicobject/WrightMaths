@@ -19,7 +19,7 @@
     <div class="key"><p>This page builds on <a href="roots-change-of-sign.html">Locating roots</a>, <a href="differentiation-standard.html">Differentiating standard functions</a> and <a href="sequences.html">Sequences and recurrence relations</a>. From Locating roots you need the change-of-sign test and how to show that a root is correct to a stated number of decimal places. From Differentiating standard functions you need the derivatives of powers of x, of {m:e^(kx)}, of {m:ln x}, and of {m:sin x} and {m:cos x} for angles in radians. From Sequences you need a recurrence relation such as {m:u_(n+1)=2u_n+1}, and the idea of a limit. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Formula sheet.</b> Learn the Newton&ndash;Raphson formula in lesson 5, so that you can use it without looking it up. AQA and OCR A print the Newton&ndash;Raphson iteration in their formula booklets, and other boards may too; check your own board&rsquo;s booklet. No other formula in this topic is a learn-it formula: the other results are methods, and each is explained where it is used.</p></div>
     <div class="key"><p><b>Boards.</b> This topic follows the content that the English A-level specifications share. One part is board-specific, and it is marked <b>[OCR]</b>: that part is needed for OCR A only. A part marked <b>[Extra]</b> is not asked by any board in this book&rsquo;s check of the specifications. Check your own specification for its exact wording.</p></div>
-    <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -2.5. Write a power with ^, as in x^3, and write brackets round a numerator, as in (x^2+3)/4. Type only the number, such as 1.3224, not x_3 = 1.3224. The calculator on this page has no {m:e^x} key, so where a question needs {m:e^x}, use your own calculator&rsquo;s {m:e^x} key. Where an angle appears in a function such as {m:sin x} or {m:cos x}, set the calculator on this page to RAD.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -2.5. Write a power with ^, as in x^3, and write brackets round a {term:numerator|numerator}, as in (x^2+3)/4. Type only the number, such as 1.3224, not x_3 = 1.3224. The calculator on this page has no {m:e^x} key, so where a question needs {m:e^x}, use your own calculator&rsquo;s {m:e^x} key. Where an angle appears in a function such as {m:sin x} or {m:cos x}, set the calculator on this page to RAD.</p></div>
   </div>
 </section>
 
@@ -356,7 +356,7 @@
       <ol class="steps">
         <li>{m:g(x)=root(3, x+1)} for {m:x > -1}: g is increasing, so the values only go one way. It gives a staircase.</li>
         <li>{m:g(x)=3-frac(1, x)} for {m:x > 0}: {m:frac(1, x)} falls as x rises, so {m:3-frac(1, x)} rises. g is increasing, so it gives a staircase.</li>
-        <li>{m:g(x)=frac(5, x+2)} for {m:x > -2}: the bottom rises as x rises, so g is decreasing. It gives a cobweb.</li>
+        <li>{m:g(x)=frac(5, x+2)} for {m:x > -2}: the denominator rises as x rises, so g is decreasing. It gives a cobweb.</li>
       </ol>
       <!-- No figure: the working is a decision from the shape of each rule. The pictures above show one of each. -->
     </div>
@@ -590,7 +590,7 @@
       <ul class="tick">
         <li>To use it: write the equation as {m:f(x)=0}, find {m:f'(x)}, choose a starting value {m:x_0} (a change of sign shows a good one), and apply the formula again and again.</li>
         <li>The formula needs {m:f'(x_n)} to exist and not be 0. Lesson 6 shows what goes wrong otherwise.</li>
-        <li>On the calculator, type the formula with Ans in every place where {m:x_n} appears, with brackets round the top and the bottom. For {m:f(x)=x^3-2x-5} the keys make Ans &minus; (Ans&sup3; &minus; 2 &times; Ans &minus; 5) &divide; (3 &times; Ans&sup2; &minus; 2). Press equals for each new value.</li>
+        <li>On the calculator, type the formula with Ans in every place where {m:x_n} appears, with brackets round the numerator and the denominator. For {m:f(x)=x^3-2x-5} the keys make Ans &minus; (Ans&sup3; &minus; 2 &times; Ans &minus; 5) &divide; (3 &times; Ans&sup2; &minus; 2). Press equals for each new value.</li>
         <li>Newton&ndash;Raphson is an iteration {m:x_(n+1)=g(x_n)}, with {m:g(x)=x-frac(f(x), f'(x))}.</li>
         <li>If f contains {m:sin x} or {m:cos x}, work in radians: set the calculator on this page to RAD.</li>
       </ul>
@@ -681,10 +681,10 @@
       <p class="qtext">Which is the Newton&ndash;Raphson iteration for {m:f(x)=x^2-5}?</p>
       <ul class="options">
         <li data-correct>x_(n+1) = x_n &minus; (x_n&sup2; &minus; 5) / (2x_n)</li>
-        <li data-why="This has f&prime; on top and f underneath. The formula divides f by f&prime;, not f&prime; by f. For f(x) = x&sup2; &minus; 5, the top should be x_n&sup2; &minus; 5.">x_(n+1) = x_n &minus; 2x_n / (x_n&sup2; &minus; 5)</li>
+        <li data-why="This has f&prime; in the numerator and f underneath. The formula divides f by f&prime;, not f&prime; by f. For f(x) = x&sup2; &minus; 5, the numerator should be x_n&sup2; &minus; 5.">x_(n+1) = x_n &minus; 2x_n / (x_n&sup2; &minus; 5)</li>
         <li data-why="The fraction is added, but the formula takes it away. Check with x_n = 3: f(3) = 4 and f&prime;(3) = 6, and the tangent at x = 3 meets the axis to the left of 3.">x_(n+1) = x_n + (x_n&sup2; &minus; 5) / (2x_n)</li>
       </ul>
-      <ol class="ladder"><li>Write f(x) and f&prime;(x). The formula is {m:x_n} minus f over f&prime;.</li><li>Check that f is on top and f&prime; underneath.</li></ol>
+      <ol class="ladder"><li>Write f(x) and f&prime;(x). The formula is {m:x_n} minus f over f&prime;.</li><li>Check that f is in the numerator and f&prime; underneath.</li></ol>
       <div class="solution"><p>{m:f(x)=x^2-5} and {m:f'(x)=2x}. So {m:x_(n+1)=x_n-frac(x_n^2-5, 2x_n)}.</p></div>
     </div>
     <div class="q" data-answers="3.1479" data-mode="value">
@@ -822,7 +822,7 @@
     </div>
     <div class="q" data-answers="0.42" data-mode="value">
       <p class="qtext">[Extra] The rule {m:x_(n+1)=frac(5, x_n+2)} has the fixed point 1.449490&hellip; to 6 decimal places. With {m:x_0=1}, the values are {m:x_5=1.455982} and {m:x_6=1.446767}. The error of a value is its distance from 1.449490. Work out the error of {m:x_6} divided by the error of {m:x_5}. Give your answer to 2 decimal places.</p>
-      <ol class="ladder"><li>Work out each error as a positive number: the distance of the value from 1.449490.</li><li>Put the error of {m:x_6} on top, and the error of {m:x_5} underneath.</li></ol>
+      <ol class="ladder"><li>Work out each error as a positive number: the distance of the value from 1.449490.</li><li>Put the error of {m:x_6} in the numerator, and the error of {m:x_5} underneath.</li></ol>
       <ul class="wrong"><li data-if="2.38">You divided the wrong way round. The question asks for the error of {m:x_6} divided by the error of {m:x_5}, and the errors shrink, so the answer is less than 1.</li></ul>
       <div class="solution"><p>The error of {m:x_5} is {m:1.455982-1.449490=0.006492}. The error of {m:x_6} is {m:1.449490-1.446767=0.002723}. The ratio is {m:frac(0.002723, 0.006492)=0.4194}, which is 0.42 to 2 decimal places. The next ratio, from {m:x_7=1.450635}, is 0.42 too.</p></div>
     </div>
@@ -957,14 +957,14 @@
     </div>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From a function to a formula: for {m:f(x)=0}, the Newton&ndash;Raphson formula is {m:x_(n+1)=x_n-frac(f(x_n), f'(x_n))}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From a formula to a function: the top of the fraction is {m:f(x_n)}. The bottom must be its derivative {m:f'(x_n)}. Then the formula finds a root of {m:f(x)=0}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From a formula to a function: the numerator of the fraction is {m:f(x_n)}. The {term:denominator|denominator} must be its derivative {m:f'(x_n)}. Then the formula finds a root of {m:f(x)=0}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: what does this formula find?</h3>
       <p>The iteration {m:x_(n+1)=x_n-frac(x_n^2-7, 2x_n)} is Newton&ndash;Raphson for some function f. What is f, and what does the iteration find?</p>
       <ol class="steps">
-        <li>The top of the fraction is {m:x_n^2-7}, so {m:f(x)=x^2-7}.</li>
-        <li>Check the bottom: {m:f'(x)=2x}, which matches {m:2x_n}.</li>
+        <li>The numerator of the fraction is {m:x_n^2-7}, so {m:f(x)=x^2-7}.</li>
+        <li>Check the denominator: {m:f'(x)=2x}, which matches {m:2x_n}.</li>
         <li>The iteration finds a root of {m:x^2-7=0}, that is {m:sqrt(7)=2.6458}. From {m:x_0=3}, the values are 2.6667, 2.6458, &hellip;</li>
       </ol>
       <!-- No figure: the working is reading a formula and checking a derivative. -->
@@ -987,9 +987,9 @@
     </div>
     <div class="q" data-answers="30" data-mode="value">
       <p class="qtext">The iteration {m:x_(n+1)=x_n-frac(x_n^3-30, 3x_n^2)} is Newton&ndash;Raphson for {m:f(x)=x^3-c}, where c is a constant. Find c.</p>
-      <ol class="ladder"><li>The top of the fraction is {m:f(x_n)}. Compare it with {m:x_n^3-c}.</li><li>Check that the bottom is the derivative of the top.</li></ol>
-      <ul class="wrong"><li data-if="-30">The top is {m:x_n^3-30}, which matches {m:x_n^3-c} when {m:c=30}. The number c is what is taken away, so it is positive here.</li></ul>
-      <div class="solution"><p>The top is {m:x_n^3-30}, so {m:f(x)=x^3-30} and {m:c=30}. The bottom {m:3x_n^2} is the derivative of {m:x^3-30}, so this is Newton&ndash;Raphson. It finds the cube root of 30.</p></div>
+      <ol class="ladder"><li>The numerator of the fraction is {m:f(x_n)}. Compare it with {m:x_n^3-c}.</li><li>Check that the denominator is the derivative of the numerator.</li></ol>
+      <ul class="wrong"><li data-if="-30">The numerator is {m:x_n^3-30}, which matches {m:x_n^3-c} when {m:c=30}. The number c is what is taken away, so it is positive here.</li></ul>
+      <div class="solution"><p>The numerator is {m:x_n^3-30}, so {m:f(x)=x^3-30} and {m:c=30}. The denominator {m:3x_n^2} is the derivative of {m:x^3-30}, so this is Newton&ndash;Raphson. It finds the cube root of 30.</p></div>
     </div>
     <div class="q" data-answers="(7-x^3)/2;7/2-x^3/2;(1/2)(7-x^3)" data-mode="exact">
       <p class="qtext">Rearrange {m:x^3+2x-7=0} into the form {m:x=g(x)}, with the term in x on the left. Type only g(x), like (x^2+1)/5.</p>
@@ -1037,7 +1037,7 @@
         <li data-why="f&prime;(x) = 2x is correct, and f&prime;(2) = 4. The mistake is in the formula, which divides f by f&prime;.">f&prime;(2) should be 2, not 4</li>
         <li data-why="The formula takes the fraction away. Adding it would give a value to the right of 2, but the tangent at x = 2 meets the axis to the left of 2.">The fraction should be added, not taken away</li>
       </ul>
-      <ol class="ladder"><li>Write the formula from memory, then compare it with Gus&rsquo;s.</li><li>Which of f and f&prime; is on top?</li></ol>
+      <ol class="ladder"><li>Write the formula from memory, then compare it with Gus&rsquo;s.</li><li>Which of f and f&prime; is in the numerator?</li></ol>
       <div class="solution"><p>The formula divides f by f&prime;. With {m:f(2)=2} and {m:f'(2)=4}, {m:x_1=2-frac(2, 4)=1.5}. Gus divided f&prime; by f and got 0, which is not close to the root {m:sqrt(2)=1.414}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1200,7 +1200,7 @@
       <li>Dividing by an expression that could be 0, or squaring both sides, when rearranging an equation, without checking the roots.</li>
       <li>Thinking that a start close to a root guarantees convergence.</li>
       <li>Thinking that a staircase always converges, or that a cobweb always diverges. Either shape can do either.</li>
-      <li>Writing the Newton&ndash;Raphson formula with f&prime; on top and f underneath, or adding the fraction instead of taking it away.</li>
+      <li>Writing the Newton&ndash;Raphson formula with f&prime; in the numerator and f underneath, or adding the fraction instead of taking it away.</li>
       <li>Starting Newton&ndash;Raphson at a stationary point, where {m:f'(x_0)=0}.</li>
       <li>Writing &ldquo;the values agree to 3 decimal places, so the root is that to 3 decimal places&rdquo;. Show a change of sign at the two test numbers instead.</li>
       <li>Rounding a function value that is close to 0, so that its sign is lost. Use more decimal places.</li>

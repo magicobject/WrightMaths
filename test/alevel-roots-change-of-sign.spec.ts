@@ -160,7 +160,7 @@ const CHECKS: Check[] = [
   val('f(x)=ln x+x-3. Work out f(2.205)', String(rd(lnAdd(2.205), 4)), [{ value: String(rd(Math.log(2.205), 4)), says: /on its own/ }]),
   val('f(x)=x^3+x-3. Work out f(1.25)', String(rd(cubAdd(1.25), 3)), [{ value: String(rd(1.25 ** 3 + 1.25 + 3, 3)), says: /added the 3/ }]),
   // ----- 4. breaks in the graph -----
-  val('f(x)=frac(x+3, x-2). Find the x-coordinate', String(solve(pole3)[0]), [{ value: String(undefinedAt(pole3)[0]), says: /bottom is 0/ }, { value: String(-solve(pole3)[0]), says: /changed the sign/ }]),
+  val('f(x)=frac(x+3, x-2). Find the x-coordinate', String(solve(pole3)[0]), [{ value: String(undefinedAt(pole3)[0]), says: /denominator is 0/ }, { value: String(-solve(pole3)[0]), says: /changed the sign/ }]),
   val('f(x)=x-frac(3, x). f(1)=-2', String(sf(solve(xMinus3x, 1, 2)[0], 3)), [{ value: String(sf(solve(xMinus3x, -2, -1)[0], 3)), says: /other solution/ }, { value: String(Math.round(solve(xMinus3x, 1, 2)[0] ** 2)), says: /value of x\^2/ }]),
   val('f(x)=frac(1, (x-2)(x-5)). For how many', String(undefinedAt((x) => 1 / ((x - 2) * (x - 5))).length), [{ value: '1', says: /only one value/ }]),
   // ----- 5. a root and no sign change -----
@@ -189,7 +189,7 @@ const CHECKS: Check[] = [
   // ----- exam style -----
   val('touches the x-axis, without crossing it', String(solve((x) => x ** 3 - 6 * x * x + 9 * x, 0.5, 4)[0]), [{ value: String(solve((x) => x ** 3 - 6 * x * x + 9 * x, -1, 4)[0]), says: /0 is not between 0\.5 and 4/ }]),
   val('Give f(1.85) to 2 decimal places', String(rd(3 ** 1.85 + 1.85 - 10, 2)), [{ value: String(rd(3 ** 1.85 - 10, 2)), says: /left out the term/ }]),
-  val('f(x)=frac(x+1, x-3). f(2)=-3', String(solve((x) => (x + 1) / (x - 3))[0]), [{ value: String(undefinedAt((x) => (x + 1) / (x - 3))[0]), says: /bottom is 0/ }]),
+  val('f(x)=frac(x+1, x-3). f(2)=-3', String(solve((x) => (x + 1) / (x - 3))[0]), [{ value: String(undefinedAt((x) => (x + 1) / (x - 3))[0]), says: /denominator is 0/ }]),
   val('Solve 50e^(0.2t)=400', String(sf(solve((t) => 50 * Math.exp(0.2 * t) - 400, 0, 30)[0], 3)), [{ value: String(rd(Math.log(8), 2)), says: /forgot to divide by 0\.2/ }, { value: String(8 / 0.2), says: /set 0\.2t equal to 8/ }]),
   val('find the larger of the two roots', String(Math.max(...solve((x) => x ** 3 - 3 * x * x - 4 * x + 12, -3, 2.5))), [{ value: String(Math.max(...solve((x) => x ** 3 - 3 * x * x - 4 * x + 12))), says: /outside the interval from -3 to 2\.5/ }]),
 ];
@@ -613,7 +613,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   }
   expect(text).toContain('The numbers that round to 1.32 are those from 1.315 up to, but not including, 1.325.');
   // a fraction is 0 only when its top is 0 (and its bottom is not)
-  expect(text).toContain('A fraction is 0 only when its top is 0.');
+  expect(text).toContain('A fraction is 0 only when its numerator is 0.');
   expect(solve(pole3).length).toBe(1);
   expect(pole3(-3) + 0).toBe(0);
   // a sign change across a break is not a root: 1/(x - 1) and the jump have opposite signs at the ends and no root

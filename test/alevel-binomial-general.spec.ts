@@ -204,7 +204,7 @@ const CHECKS: Check[] = [
   { find: 'Expand frac(1, 2-x) up to and including the term in x^2', ans: poly(series(F(-1), F(2), F(-1), 3)), slips: [{ val: poly(series(F(-1), F(2), F(-1), 3).map((c) => c.mul(F(2)))), says: /did not multiply by 2\^\(-1\)/ }, { val: poly(series(F(-1), F(2), F(1), 3)), says: /sign of the term in x/ }] },
   { find: 'coefficient of x^2 in the expansion of (3+x)^(-1)', ans: num(series(F(-1), F(3), ONE, 3)[2]), slips: [{ val: num(coef(F(-1), F(1, 3), 2)), says: /did not multiply by 3\^\(-1\)/ }, { val: num(series(F(-1), F(3), ONE, 3)[2].neg()), says: /is \+1/ }] },
   // ----- 5. one term, or an unknown number -----
-  { find: 'coefficient of x^4 in the expansion of (1+x)^(-2)', ans: num(binom(F(-2), 4)), slips: [{ val: num(binom(F(-2), 4).neg()), says: /All four factors on the top are negative/ }, { val: num(falling(F(-2), 4)), says: /before you divide by 4! =24/ }] },
+  { find: 'coefficient of x^4 in the expansion of (1+x)^(-2)', ans: num(binom(F(-2), 4)), slips: [{ val: num(binom(F(-2), 4).neg()), says: /All four factors in the numerator are negative/ }, { val: num(falling(F(-2), 4)), says: /before you divide by 4! =24/ }] },
   { find: 'coefficient of x^2 in the expansion of (2+x)^(-3)', ans: num(series(F(-3), F(2), ONE, 3)[2]), slips: [{ val: num(binom(F(-3), 2).mul(powRat(F(2), F(-3)))), says: /used 2\^\(-3\)/ }, { val: num(binom(F(-3), 2)), says: /only\. Multiply by a\^\(n-r\)/ }] },
   { find: 'in the expansion of (1+kx)^(-1/2) is 2. Find k', ans: num(F(2).div(F(-1, 2))), slips: [{ val: num(F(2).div(F(1, 2))), says: /Check the sign/ }] },
   { find: 'is -2, and a is positive. Find a', ans: num(((): Fr => { const a2 = F(-2).div(binom(n12, 2)); const r = intRoot(a2.n, 2)!; return F(r); })()), slips: [{ val: num(F(-2).div(binom(n12, 2))), says: /That is a\^2/ }, { val: num(F(-4)), says: /question says a is positive/ }] },
@@ -505,7 +505,7 @@ test('spot the mistake: each correct option names the slip that really produces 
   // Ali: (-2)(-3) = 6 is the numerator; the coefficient of x^2 is 3
   expect(falling(F(-2), 2).toString()).toBe('6');
   expect(binom(F(-2), 2).toString()).toBe('3');
-  expect(correctText('Ali says')).toBe('He left out the 2! on the bottom of n(n - 1)/2!');
+  expect(correctText('Ali says')).toBe('He left out the 2! in the denominator of n(n - 1)/2!');
   expect(series(F(-2), ONE, ONE, 4).map(String)).toEqual(['1', '-2', '3', '-4']);
   // Bea: (4+x)^(1/2) = 2 + x/4 - x^2/64; her series is half of it (the factor 2 is missing)
   const bea = series(n12, F(4), ONE, 3);

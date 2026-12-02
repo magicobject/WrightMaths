@@ -55,7 +55,7 @@
     </div>
     <div class="q" data-answers="x^(1/2);x^0.5;x^(0.5);x^.5" data-mode="value">
       <p class="qtext">Write {m:sqrt(x)} as a power of x. Type it like x^(1/3).</p>
-      <ol class="ladder"><li>A square root is the same as a power that is a fraction.</li><li>The root number goes on the bottom of the fraction. For a square root, that number is 2.</li></ol>
+      <ol class="ladder"><li>A square root is the same as a power that is a fraction.</li><li>The root number goes in the denominator of the fraction. For a square root, that number is 2.</li></ol>
       <ul class="wrong"><li data-if="x^2">A square root undoes squaring. Its power is {m:frac(1,2)}, not 2.</li><li data-if="x/2;0.5x">That halves x. A root is a power of {m:frac(1,2)}. The power is written small and raised, to the right of x.</li></ul>
       <div class="solution"><p>{m:sqrt(x)=x^(frac(1,2))}.</p></div>
     </div>
@@ -457,7 +457,7 @@
     {md:x^2+frac(b,a)x+frac(c,a)=0}
     <p>Complete the square. Half of {m:frac(b,a)} is {m:frac(b,2a)}.</p>
     {md:(x+frac(b,2a))^2-frac(b^2,4a^2)+frac(c,a)=0}
-    <p>Move the terms without x to the right. Give the two fractions the same bottom, {m:4a^2}.</p>
+    <p>Move the terms without x to the right. Give the two fractions the same {term:denominator|denominator}, {m:4a^2}.</p>
     {md:(x+frac(b,2a))^2=frac(b^2-4ac,4a^2)}
     <p>Take the square root of both sides. The sign {m:plusminus} gives both square roots. It also covers the fact that the square root of {m:4a^2} is {m:2a} if a is positive and {m:-2a} if a is negative.</p>
     {md:x+frac(b,2a)=plusminus frac(sqrt(b^2-4ac),2a)}
@@ -516,8 +516,8 @@
       <p class="qtext">Solve {m:2x^2+7x+2=0}. Give your roots to 3 significant figures. Type both roots with &ldquo;or&rdquo; between them, smallest first, like {m:-1.23} or 4.56.</p>
       <ol class="ladder"><li>Read off a, b and c. Then work out the number under the square root.</li><li>{m:a=2}, {m:b=7}, {m:c=2}. So {m:b^2-4ac=49-16=33}.</li><li>{m:x=frac(-7 plusminus sqrt(33),4)}. Use a calculator for each root.</li></ol>
       <ul class="wrong">
-        <li data-if="0.314 or 3.19;0.314 and 3.19;0.314,3.19;3.19 or 0.314;3.19 and 0.314;3.19,0.314">You used +7 at the start. The formula starts with {m:-b}. Here {m:b=7}, so the top is {m:-7 plusminus sqrt(33)}.</li>
-        <li data-if="-8.44 or -5.56;-8.44 and -5.56;-8.44,-5.56;-5.56 or -8.44;-5.56 and -8.44;-5.56,-8.44">You divided only the square root by 4. The whole top line is divided by {m:2a=4}. Put brackets round the top.</li>
+        <li data-if="0.314 or 3.19;0.314 and 3.19;0.314,3.19;3.19 or 0.314;3.19 and 0.314;3.19,0.314">You used +7 at the start. The formula starts with {m:-b}. Here {m:b=7}, so the numerator is {m:-7 plusminus sqrt(33)}.</li>
+        <li data-if="-8.44 or -5.56;-8.44 and -5.56;-8.44,-5.56;-5.56 or -8.44;-5.56 and -8.44;-5.56,-8.44">You divided only the square root by 4. The whole numerator is divided by {m:2a=4}. Put brackets round the numerator.</li>
       </ul>
       <div class="solution"><p>{m:x=frac(-7+5.7446,4)=-0.314} and {m:x=frac(-7-5.7446,4)=-3.19}. Check: {m:2(-0.314)^2+7(-0.314)+2=0.197-2.198+2=-0.001}, which is 0 to 3 decimal places.</p></div>
     </div>
@@ -538,14 +538,14 @@
     </div>
     <div class="q" data-answers="-0.69 or 0.29;-0.69 and 0.29;-0.69,0.29;0.29 or -0.69;0.29 and -0.69;0.29,-0.69" data-mode="value">
       <p class="qtext">Solve {m:5x^2+2x-1=0}. Give your roots to 2 decimal places. Type both roots with &ldquo;or&rdquo; between them, smallest first.</p>
-      <ol class="ladder"><li>Write a, b and c. Then find {m:b^2-4ac}.</li><li>{m:a=5}, {m:b=2}, {m:c=-1}. So {m:b^2-4ac=4+20=24}.</li><li>The bottom of the formula is {m:2a}. What is it here?</li></ol>
-      <ul class="wrong"><li data-if="-3.45 or 1.45;-3.45 and 1.45;-3.45,1.45;1.45 or -3.45;1.45 and -3.45;1.45,-3.45">You divided by 2. The bottom of the formula is {m:2a=10}.</li></ul>
+      <ol class="ladder"><li>Write a, b and c. Then find {m:b^2-4ac}.</li><li>{m:a=5}, {m:b=2}, {m:c=-1}. So {m:b^2-4ac=4+20=24}.</li><li>The denominator of the formula is {m:2a}. What is it here?</li></ol>
+      <ul class="wrong"><li data-if="-3.45 or 1.45;-3.45 and 1.45;-3.45,1.45;1.45 or -3.45;1.45 and -3.45;1.45,-3.45">You divided by 2. The denominator of the formula is {m:2a=10}.</li></ul>
       <div class="solution"><p>{m:x=frac(-2 plusminus sqrt(24),10)}. {m:x=frac(-2+4.899,10)=0.29} and {m:x=frac(-2-4.899,10)=-0.69}. Check {m:x=0.29}: {m:0.42+0.58-1=0}.</p></div>
     </div>
     <div class="q" data-answers="1/2 or 3;1/2 and 3;1/2,3;3 or 1/2;3 and 1/2;3,1/2;0.5 or 3;3 or 0.5" data-mode="value">
       <p class="qtext">Use the quadratic formula to solve {m:2x^2-7x+3=0}. Type both roots with &ldquo;or&rdquo; between them, smallest first, like {m:-1} or 3/4.</p>
       <ol class="ladder"><li>{m:a=2}, {m:b=-7}, {m:c=3}. Work out {m:b^2-4ac} first.</li><li>{m:b^2-4ac=49-24=25}. It is a square number.</li><li>{m:x=frac(7 plusminus 5,4)}. Work out each root.</li></ol>
-      <ul class="wrong"><li data-if="1 or 6;1 and 6;1,6;6 or 1;6 and 1;6,1">The bottom of the formula is {m:2a=4}, not 2. Divide each top line by 4.</li></ul>
+      <ul class="wrong"><li data-if="1 or 6;1 and 6;1,6;6 or 1;6 and 1;6,1">The denominator of the formula is {m:2a=4}, not 2. Divide each top line by 4.</li></ul>
       <div class="solution"><p>{m:x=frac(7 plusminus 5,4)}, so {m:x=frac(12,4)=3} or {m:x=frac(2,4)=frac(1,2)}. Because {m:b^2-4ac} is a square number, the quadratic also factorises: {m:(2x-1)(x-3)=0}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1221,10 +1221,10 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="-3/2 or 3/2;-3/2 and 3/2;-3/2,3/2;3/2 or -3/2;3/2 and -3/2;3/2,-3/2;-1.5 or 1.5;1.5 or -1.5" data-mode="value">
       <p class="qtext">Solve {m:4x^2-9=0}. Type both roots with &ldquo;or&rdquo; between them, smallest first, like {m:-1} or 3/4.</p>
-      <ol class="ladder"><li>Get {m:x^2} on its own first.</li><li>{m:x^2=frac(9,4)}. How many numbers square to {m:frac(9,4)}?</li><li>Take the square root of the top and of the bottom. Use both signs.</li></ol>
+      <ol class="ladder"><li>Get {m:x^2} on its own first.</li><li>{m:x^2=frac(9,4)}. How many numbers square to {m:frac(9,4)}?</li><li>Take the square root of the numerator and of the denominator. Use both signs.</li></ol>
       <ul class="wrong">
         <li data-if="3/2;1.5">{m:x^2=frac(9,4)} has two square roots. {m:(-frac(3,2))^2} is also {m:frac(9,4)}.</li>
-        <li data-if="-9/4 or 9/4;-9/4 and 9/4;-9/4,9/4;9/4 or -9/4;9/4 and -9/4;9/4,-9/4">The square root of {m:frac(9,4)} is {m:frac(3,2)}. You must take the root of both the top and the bottom.</li>
+        <li data-if="-9/4 or 9/4;-9/4 and 9/4;-9/4,9/4;9/4 or -9/4;9/4 and -9/4;9/4,-9/4">The square root of {m:frac(9,4)} is {m:frac(3,2)}. You must take the root of both the numerator and the denominator.</li>
       </ul>
       <div class="solution"><p>{m:4x^2=9}, so {m:x^2=frac(9,4)} and {m:x=frac(3,2)} or {m:x=-frac(3,2)}. Check: {m:4*frac(9,4)-9=0}.</p></div>
     </div>
