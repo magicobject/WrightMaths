@@ -98,17 +98,9 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 
 The independent review found that fractions.html checked students on the same numbers as its worked examples. That page is fixed, and so are four-operations, indices, negative-numbers, order-of-operations, percentages, place-value, quadratic-equations, ratio, surds and trigonometry (batch B, 2 Dec 2026; their new questions need recordings). The pages in the table below have check questions whose first sentence is a worked example's problem line, word for word. Each needs a different problem of the same kind (new numbers, key, slips and recordings). `test-unit/book-review-fixes.test.mjs` holds the counts in `REPEATS_STILL_TO_FIX`; they may only go down, so lower each as it is fixed.
 
+Done (batch A, 2 Dec 2026): algebra-basics, algebraic-fractions, area-perimeter, averages, bearings, bounds, circles, conditional-probability, constructions-loci and direct-inverse-proportion. The table below lists what is left.
+
 | Page | Repeats |
 |---|---|
-| algebra-basics | 3 |
-| algebraic-fractions | 7 |
-| area-perimeter | 2 |
-| averages | 1 |
-| bearings | 2 |
-| bounds | 4 |
-| circles | 3 |
 | compound-measures | 2 |
-| conditional-probability | 2 |
-| constructions-loci | 1 |
-| direct-inverse-proportion | 3 |
 | shapes-angles | 1 |
