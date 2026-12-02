@@ -246,6 +246,22 @@ export const GLOSSARY = [
     see: ['place-value', 'decimal-place', 'fraction'],
   },
   {
+    id: 'terminating-decimal', term: 'Terminating decimal', strand: 'n', level: 'F', aka: ['stopping decimal finite decimal'],
+    def: 'A decimal that stops after a fixed number of digits.',
+    example: '{frac:3/8} = 0.375 and {frac:7/20} = 0.35 both stop, so both are terminating decimals.',
+    watch: 'Write the fraction in its simplest form first. It gives a terminating decimal only when the prime factors of its denominator are 2s and 5s, so {frac:6/15} stops (it is {frac:2/5}) but {frac:5/12} does not.',
+    flip: 'A terminating decimal is read from its place values and written as a fraction over 10, 100, 1000 and so on.',
+    see: ['recurring-decimal', 'decimal', 'prime-factorisation', 'denominator'],
+  },
+  {
+    id: 'recurring-decimal', term: 'Recurring decimal', strand: 'n', level: 'F', aka: ['repeating decimal dot notation'],
+    def: 'A decimal whose digits repeat in a pattern for ever. A dot over a digit shows that it repeats. When a block of digits repeats, the dots go over the first digit and the last digit of the block.',
+    example: ['{frac:1/3} = 0.333&hellip; The 3 repeats for ever.', '{frac:3/11} = 0.272727&hellip; The block 27 repeats for ever.', '{frac:5/6} = 0.8333&hellip; Only the 3 repeats.'],
+    watch: 'Check which digits have the dots. 0.8333&hellip; repeats only the 3, but 0.838383&hellip; repeats the block 83.',
+    flip: 'Fraction to recurring decimal, and recurring decimal back to fraction.',
+    see: ['terminating-decimal', 'decimal', 'fraction', 'rational'],
+  },
+  {
     id: 'round', term: 'Round (rounding)', strand: 'n', level: 'F',
     def: 'Replace a number with a nearby simpler one to a stated accuracy, such as the nearest 10, a number of decimal places or a number of significant figures.',
     example: '3,468 to the nearest 100 is 3,500. 6.749 to 1 decimal place is 6.7.',
