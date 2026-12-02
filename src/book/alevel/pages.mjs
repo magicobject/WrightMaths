@@ -29,10 +29,10 @@ export const ALEVEL_PAGES = [
   },
   {
     slug: 'courses/a-level/proofs',
-    searchWords: 'proofs index proof you must be able to write first principles sum of arithmetic series geometric series addition formulae root 2 irrational infinitely many primes arc length sector area',
+    searchWords: 'proofs index proof you should be able to write first principles sum of arithmetic series geometric series addition formulae root 2 irrational infinitely many primes arc length sector area',
     book: 'proofs',
     title: `Proofs index | ${TITLE_TAIL}`,
-    description: 'Every proof an A-level student must be able to write, each with the result, the idea in one line and a link to where the book proves it.',
+    description: 'Every proof an A-level student should be able to write, each with the result, the idea in one line and a link to where the book proves it.',
   },
   {
     slug: 'courses/a-level/mixed-trig-calculus',
@@ -48,7 +48,7 @@ export const ALEVEL_PAGES = [
     book: 'mixed',
     questionIdPrefix: 'mixed-exp-calculus',
     title: `Mixed problems: exponentials and calculus | ${TITLE_TAIL}`,
-    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+    description: 'Exam-style questions that join exponentials and logarithms to differentiation, integration and differential equations, with clues and worked solutions.',
   },
   {
     slug: 'courses/a-level/mixed-sequences-series',
@@ -56,7 +56,7 @@ export const ALEVEL_PAGES = [
     book: 'mixed',
     questionIdPrefix: 'mixed-sequences-series',
     title: `Mixed problems: sequences and series | ${TITLE_TAIL}`,
-    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+    description: 'Exam-style questions that join arithmetic and geometric series, the binomial expansion, recurrence relations and logarithms, with clues and worked solutions.',
   },
   {
     slug: 'courses/a-level/mixed-algebra-functions',
@@ -64,7 +64,7 @@ export const ALEVEL_PAGES = [
     book: 'mixed',
     questionIdPrefix: 'mixed-algebra-functions',
     title: `Mixed problems: algebra and functions | ${TITLE_TAIL}`,
-    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+    description: 'Exam-style questions that join functions, the modulus, algebraic fractions, inequalities and the factor theorem, with clues and worked solutions.',
   },
   {
     slug: 'courses/a-level/mixed-vectors-geometry',
@@ -72,7 +72,7 @@ export const ALEVEL_PAGES = [
     book: 'mixed',
     questionIdPrefix: 'mixed-vectors-geometry',
     title: `Mixed problems: vectors and geometry | ${TITLE_TAIL}`,
-    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+    description: 'Exam-style questions that join vectors in two and three dimensions to circles, straight lines and triangles, with clues and worked solutions.',
   },
   {
     slug: 'courses/a-level/mixed-parametric-calculus',
@@ -80,7 +80,7 @@ export const ALEVEL_PAGES = [
     book: 'mixed',
     questionIdPrefix: 'mixed-parametric-calculus',
     title: `Mixed problems: parametric equations and calculus | ${TITLE_TAIL}`,
-    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+    description: 'Exam-style questions that join parametric equations to differentiation, area and the Cartesian equation, with clues and worked solutions.',
   },
   {
     slug: 'courses/a-level/mixed-proof-algebra',
@@ -88,7 +88,7 @@ export const ALEVEL_PAGES = [
     book: 'mixed',
     questionIdPrefix: 'mixed-proof-algebra',
     title: `Mixed problems: proof and algebra | ${TITLE_TAIL}`,
-    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+    description: 'Exam-style questions that put the methods of proof to work on algebra, inequalities and polynomials, with clues and worked solutions.',
   },
   {
     slug: 'courses/a-level/mixed-numerical-calculus',
@@ -96,7 +96,7 @@ export const ALEVEL_PAGES = [
     book: 'mixed',
     questionIdPrefix: 'mixed-numerical-calculus',
     title: `Mixed problems: numerical methods and calculus | ${TITLE_TAIL}`,
-    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+    description: 'Exam-style questions that join iteration, the trapezium rule and locating roots to differentiation and integration, with clues and worked solutions.',
   },
 ];
 

@@ -2,33 +2,18 @@
 
 Everything still to do, in the order I would do it. "PR" numbers are `magicobject/WrightMaths`. Items marked **Greg** need a decision or a merge from Greg. Where something has a plan document, the plan is the detail and this is only the list.
 
-## 0. In flight when this was written
+## 0. In flight
 
 | What | State |
 |---|---|
-| #155 The chain, product, quotient and inverse rules | Ready, but conflicts after #153 and #154 merged. Merged with main; its full suite was running. Merge when green. |
-| #156 Iterative methods and Newton-Raphson | Ready, conflicts after #153 and #154. Needs the same: merge main, run the suite, merge. |
+| "A-level Year 2 review fixes" (two stages) | From the independent whole-Year-2 review. Stage 1 (parametric area lesson, hub copy, prerequisite test) and stage 2 (descriptions, three more mixed questions, "Practise it with" links, guide labels, docs). |
 | Test-suite pressure and layout-spec conflicts | Investigated: see [test-suite-investigation.md](test-suite-investigation.md). Fixes proposed in section 5 below. |
 
-## 1. A-level Pure, Year 2: the last topics (47 topics in all; 41 live once #155/#156 merge)
+## 1. A-level Pure, Year 2: complete (47 topics in all, all live)
 
-Six topics are left. Each is one PR through the usual flow: developer agent, independent maths review, fixes, a second look at what changed, full suite, ready.
+All 26 Year 2 topics, the eight Mixed problems pages (each question names the topics it uses) and the Proofs index are live, and the whole-Year-2 review has been done. The status and the batches are in [alevel-pure-y2-plan.md](alevel-pure-y2-plan.md).
 
-| Topic | Needs | Can start when |
-|---|---|---|
-| `differentiation-implicit-param` | `differentiation-rules` (#155), `parametric` | #155 merged |
-| `curve-sketching` | `differentiation-rules` (#155) | #155 merged |
-| `integration-substitution` | `integration-standard`, `differentiation-rules` | #155 merged |
-| `integration-parts` | `integration-standard`, `differentiation-rules` | #155 merged |
-| `integration-fractions` | `integration-standard`, `algebraic-fractions` | now |
-| `differential-equations` | `integration-substitution` | substitution merged |
-
-After the topics (all in `docs/alevel-pure-y2-plan.md`, batch 7):
-
-1. **Mixed problems pages** (about eight, one per area pair, e.g. trig + calculus + parametric). The first, `mixed-trig-calculus`, is written and waits for its independent maths check and the `ux-designer` review before the pattern is repeated for other area pairs (it is a non-topic page in `src/book/alevel/pages.mjs` with a `questionIdPrefix`, so it has no pyramid node and no answer-key page yet).
-2. ~~**Proofs index**~~ done: `proofs.html` links every boxed proof by id (each box has an `id="proof-..."`); `test/alevel-proofs.spec.ts` fails when a new labelled proof has no entry.
-3. **Whole-Part-2 review**: the equivalent of the Year 1 validation PR (#128): every prerequisite arrow, every cross-link, duplicate ids, how-to-use wording, glossary levels, the pyramid.
-4. Update the hub, `docs/alevel-pure-y2-plan.md` (status), and `docs/alevel-book-authoring.md` for what the checker and calculator now do.
+Next programme item: **challenge and extension material on the topic pages**, which gives students who finish early something harder than the exam-style section.
 
 ### Known gaps in finished Year 2 pages (small follow-up PRs, not blockers)
 
@@ -37,6 +22,9 @@ After the topics (all in `docs/alevel-pure-y2-plan.md`, batch 7):
 - `parametric`: the lesson 4 text says to draw the direction arrow, but no figure has arrowheads. Add them to `parametric-sketch` (and the points, circle and wheel figures).
 - `differentiation-rules`: figure marks were dropped so automatic label placement could succeed (flat tangent on the sec figure, asymptotes drawn only in their upper part). Check by eye.
 - New figure styles that no `ux-designer` has seen: mapping diagrams, the function-machine chain, number-line validity pictures in binomial-general, cobweb-out with an asymptote, hatched strip figures, the 3D cuboid and pyramid.
+- **Step-through figure not built.** The Year 2 plan describes one optional step-through control per figure; the figures are static.
+- **Mixed pages have no teacher answer keys** (the topic pages have `key/` pages for teachers; the eight Mixed pages do not).
+- **The "mixed-area twice per topic" rule is untested.** The plan says each topic's exam-style section uses mixed-area questions at least twice, but no test counts them across all 26 topics.
 - Rendered-page checks nobody has done: screen-reader reading of `{m:...}` ellipses, forced colours on the new figures, 200% zoom on the calculator sheet.
 
 ## 2. Decisions waiting for Greg

@@ -1,12 +1,12 @@
 import { test, expect } from './support/fixtures';
-import { loadMixedPage, registerMixedStructureTests, roots, PI } from './support/mixed-page';
+import { loadMixedPage, registerMixedStructureTests, roots, PI, integral } from './support/mixed-page';
 
 // Mixed problems: vectors and geometry. Every key and slip is recomputed from the coordinates in the question
 // (distances from components, tangent points found from a right angle, a root scan for the line and circle).
 const FILE = 'mixed-vectors-geometry.html';
 const { expectKeysToBe, expectSlip } = loadMixedPage(FILE);
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: vectors and geometry', count: 8, exampleQuestions: [2, 3, 8], topicLines: 5 });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: vectors and geometry', count: 9, exampleQuestions: [2, 3, 9], topicLines: 6 });
 
 type Point3 = [number, number, number];
 const length = (...parts: number[]) => Math.hypot(...parts);
@@ -91,11 +91,24 @@ test('7: A(2, 1, -1), B(4, 5, 3) and C(6, 9, k) are on a line when k = 7', () =>
   expectSlip(7, '8', roots((t) => t * AB[0] - 4 * AB[2], -50, 50)[0], /negative/); // z-component of AC taken as k instead of k + 1
 });
 
-test('8 (challenge): y = x meets the circle with centre (3, 4) and radius 5 at points 7 sqrt(2) apart', () => {
+test('8: the segment of a sector with radius 10 and angle 1.2 radians has area 13.4', () => {
+  const radius = 10;
+  const angle = 1.2;
+  // Centre at the origin, the chord at x = r cos(angle/2); the segment is between the chord and the arc, for y from -h to h.
+  const halfChord = radius * Math.sin(angle / 2);
+  const segment = integral((y) => Math.sqrt(radius * radius - y * y) - radius * Math.cos(angle / 2), -halfChord, halfChord);
+  expectKeysToBe(8, segment, 1);
+  const sector = 0.5 * radius * radius * angle;
+  expectSlip(8, '60', sector, /whole sector/);
+  const inDegrees = sector - 0.5 * radius * radius * Math.sin((angle * PI) / 180); // sin of 1.2 degrees, not 1.2 radians
+  expectSlip(8, '59.0', inDegrees, /calculator was in degrees/, 1);
+});
+
+test('9 (challenge): y = x meets the circle with centre (3, 4) and radius 5 at points 7 sqrt(2) apart', () => {
   const found = roots((x) => (x - 3) ** 2 + (x - 4) ** 2 - 25, -20, 20);
   expect(found).toHaveLength(2);
   const distance = Math.hypot(found[1] - found[0], found[1] - found[0]);
-  expectKeysToBe(8, distance);
-  expectSlip(8, '7', found[1] - found[0], /x-coordinates only/);
-  expectSlip(8, '98', distance ** 2, /square of the distance/);
+  expectKeysToBe(9, distance);
+  expectSlip(9, '7', found[1] - found[0], /x-coordinates only/);
+  expectSlip(9, '98', distance ** 2, /square of the distance/);
 });

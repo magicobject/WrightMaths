@@ -1,4 +1,10 @@
-# A-level Pure, Year 2: plan (draft 1, 27 Nov 2026)
+# A-level Pure, Year 2: plan (draft 1, 27 Nov 2026; status updated 2 Dec 2026)
+
+## Status (2 Dec 2026)
+
+**Year 2 is complete.** All 26 topics are live, batches 1 to 6 are done, and stage 7 (joining it up) is done: eight Mixed problems pages, the Proofs index and a whole-Year-2 review. The review's fixes are in the pull requests "A-level Year 2 review fixes" (stage 1: the parametric area lesson, hub copy, the prerequisite-closure test; stage 2: page descriptions, the radians, curve-sketching and partial-fractions mixed questions, "Practise it with" links, the guide's labels).
+
+Open checks that are still open (section 6): the Edexcel and AQA formula booklets (every `[Given]` claim rests on the syllabus document), the OCR H240 placement of radians, and the **[beyond]** decision. Not built: the step-through control for figures.
 
 The second half of the A-level Pure book at `/courses/a-level/`. The content is already fixed: the 26 topics marked **Y2** in [alevel-pure-syllabus.md](alevel-pure-syllabus.md) (checked against AQA 7357, Edexcel 9MA0, OCR H240 and MEI H640). This plan is about **order, batching, the extra page types Year 2 needs, and the gates**, not about re-deciding the syllabus. It works the same way as Year 1: read [alevel-book-authoring.md](alevel-book-authoring.md) and [book-authoring.md](book-authoring.md) first.
 
@@ -45,7 +51,7 @@ Unchanged from Year 1 (30+ questions, 6+ Check-your-knowledge sets, one Flip-it,
 - **Privacy**: no third-party requests; progress stays in `wm-a-level-v1`.
 - **ux-designer** review of the first Mixed problems page and of the step-through figure before either pattern is repeated.
 
-## 6. Open checks before writing starts
+## 6. Open checks (still open at 2 Dec 2026)
 
 1. Read the Edexcel formula booklet (syllabus section 7 lists it as unread).
 2. Confirm the OCR H240 placement of radians (syllabus section 7).

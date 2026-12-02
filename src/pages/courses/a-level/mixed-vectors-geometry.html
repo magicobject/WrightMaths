@@ -17,13 +17,14 @@
       <p>This page builds on earlier topics. Each question names the ones it uses. If a question feels out of reach, go back to the topic first and work through its questions.</p>
       <ul class="tick">
         <li><a href="vectors-3d.html">Vectors in three dimensions</a>: the distance between two points, and points that divide a line in a ratio. Questions 1, 2 and 7.</li>
-        <li><a href="circles.html">Circles</a>: the equation of a circle, tangents and chords. Questions 3, 4 and 8.</li>
-        <li><a href="straight-lines.html">Straight lines</a>: gradients, perpendicular lines and where a line meets an axis. Questions 4, 6 and 8.</li>
-        <li><a href="trig-triangles.html">Trigonometry in triangles</a>: the cosine rule, with the calculator in degrees. Question 5.</li>
+        <li><a href="radians.html">Radians, arcs and sectors</a>: the area of a sector, with the angle in radians. Question 8.</li>
+        <li><a href="circles.html">Circles</a>: the equation of a circle, tangents and chords. Questions 3, 4 and 9.</li>
+        <li><a href="straight-lines.html">Straight lines</a>: gradients, perpendicular lines and where a line meets an axis. Questions 4, 6 and 9.</li>
+        <li><a href="trig-triangles.html">Trigonometry in triangles</a>: the cosine rule with the calculator in degrees, and the area of a triangle with the calculator in radians. Questions 5 and 8.</li>
         <li><a href="quadratics.html">Quadratics</a>: the discriminant, and a double root. Question 4.</li>
       </ul>
     </details></div>
-    <div class="key"><p><b>Formulae used here.</b> Distance: {m:AB^2=(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}. Circle with centre {m:(a, b)} and radius r: {m:(x-a)^2+(y-b)^2=r^2}. Cosine rule: {m:a^2=b^2+c^2-2 b c cos A}. Perpendicular gradients: {m:m_1 m_2=-1}. Check your own board&rsquo;s booklet to see which of these it prints.</p></div>
+    <div class="key"><p><b>Formulae used here.</b> Distance: {m:AB^2=(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}. Circle with centre {m:(a, b)} and radius r: {m:(x-a)^2+(y-b)^2=r^2}. Cosine rule: {m:a^2=b^2+c^2-2 b c cos A}. Perpendicular gradients: {m:m_1 m_2=-1}. Area of a sector, with the angle in radians: {m:frac(1, 2) r^2 theta}. Check your own board&rsquo;s booklet to see which of these it prints.</p></div>
     <div class="key"><p><b>How to type your answers.</b> Type a whole number like 12, a fraction like 5/7, an exact value with a root like 4sqrt(7), and a decimal to the number of significant figures the question asks for. A decimal is not an answer to a question that asks for an exact value.</p></div>
   </div>
 </section>
@@ -103,6 +104,16 @@
         <ul class="markscheme"><li><b>M1</b> for AB and AC</li><li><b>A1</b> for {m:AB=(2, 4, 4)} and {m:AC=(4, 8, k+1)}</li><li><b>M1</b> for AC as a multiple of AB</li><li><b>A1</b> for {m:k=7}</li></ul>
       </div>
     </div>
+
+    <div class="q" data-answers="13.4" data-mode="value" data-marks="4">
+      <p class="qtext"><b>8.</b> [4 marks] The sector OAB of a circle has centre O, radius 10 cm and angle {m:AOB=1.2} radians. The chord AB cuts a segment off the sector. Find the area of the segment, in square centimetres, to 3 significant figures. <span class="uses"><b>Uses:</b> <a href="radians.html">Radians, arcs and sectors</a>, <a href="trig-triangles.html">Trigonometry in triangles</a>.</span></p>
+      <ol class="ladder"><li>The segment is the sector with the triangle OAB taken away. See <a href="radians.html">Radians, arcs and sectors</a>.</li><li>The triangle has two sides of length r and the angle between them. Set the calculator to radians before you find the sine. See <a href="trig-triangles.html">Trigonometry in triangles</a>.</li></ol>
+      <ul class="wrong"><li data-if="60">That is the area of the whole sector. The segment is the sector without the triangle OAB.</li><li data-if="59.0">Your calculator was in degrees when you found the sine. The angle is in radians, so change the calculator to radians.</li></ul>
+      <div class="solution">
+        <p>The sector has area {m:frac(1, 2)*10^2*1.2=60}. Triangle OAB has area {m:frac(1, 2)*10^2*sin(1.2)=46.6}, with the calculator in radians. The segment has area {m:60-46.6=13.4} square centimetres.</p>
+        <ul class="markscheme"><li><b>M1</b> for the sector area {m:frac(1, 2) r^2 theta}</li><li><b>M1</b> for the triangle area {m:frac(1, 2) r^2 sin(theta)}</li><li><b>M1</b> for subtracting</li><li><b>A1</b> for 13.4</li></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -111,7 +122,7 @@
     <h2>Challenge</h2>
     <p class="muted">This one is harder than an exam question usually is, and it has no steps to follow: you choose the method. Two nudges are there if you need them, and neither names the method.</p>
     <div class="q" data-answers="7sqrt(2);7sqrt2;sqrt(98)" data-mode="value" data-marks="6">
-      <p class="qtext"><b>8.</b> [6 marks] A circle has centre {m:(3, 4)} and radius 5. The line {m:y=x} meets the circle at two points. Find the exact distance between them. Type it like 3sqrt(5). <span class="uses"><b>Uses:</b> <a href="circles.html">Circles</a>, <a href="straight-lines.html">Straight lines</a>.</span></p>
+      <p class="qtext"><b>9.</b> [6 marks] A circle has centre {m:(3, 4)} and radius 5. The line {m:y=x} meets the circle at two points. Find the exact distance between them. Type it like 3sqrt(5). <span class="uses"><b>Uses:</b> <a href="circles.html">Circles</a>, <a href="straight-lines.html">Straight lines</a>.</span></p>
       <ol class="ladder"><li>The two points are on the line and on the circle at the same time.</li><li>Once you have both points, the distance between them comes from their coordinates.</li></ol>
       <ul class="wrong"><li data-if="7">That is the difference in the x-coordinates only. The two points also differ in their y-coordinates.</li><li data-if="98">That is the square of the distance. Take the square root.</li></ul>
       <div class="solution">
