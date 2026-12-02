@@ -1,5 +1,5 @@
 import { test, expect } from './support/fixtures';
-import { loadMixedPage, registerMixedStructureTests, roots, close } from './support/mixed-page';
+import { loadMixedPage, registerMixedStructureTests, roots, close, integral } from './support/mixed-page';
 
 // Mixed problems: algebra and functions. Every key and slip is recomputed from the question's own functions and equations
 // (root scans, sampling an inequality or an identity), not retyped from the page.
@@ -7,7 +7,7 @@ const FILE = 'mixed-algebra-functions.html';
 const page = loadMixedPage(FILE);
 const { expectKeysToBe, expectSlip, expectListKeys, expectSlipList, expectPairKeys, expectSlipPair, question } = page;
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: algebra and functions', count: 8, exampleQuestions: [1, 3, 4, 5, 8], topicLines: 7 });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: algebra and functions', count: 9, exampleQuestions: [1, 3, 4, 5, 8, 9], topicLines: 8 });
 
 test('1: g(f(x)) = 5 with f = 3x - 2 and g = x^2 + 1 has solutions 0 and 4/3', () => {
   const f = (x: number) => 3 * x - 2;
@@ -82,13 +82,26 @@ test('7: 2^(x+1) = 3^x at x = 1.71', () => {
   expectSlip(7, '0.631', Math.log(2) / Math.log(3), /lost the x ln\(2\) term/, 3);
 });
 
-test('8 (challenge): |x^2 - 4| = 3x has solutions 1 and 4, and the slips are the unchecked cases', () => {
+test('8: the integral of (3x + 5)/((x + 1)(x + 2)) from 0 to 1 is ln 6', () => {
+  const f = (x: number) => (3 * x + 5) / ((x + 1) * (x + 2));
+  const value = integral(f, 0, 1);
+  expect(value).toBeCloseTo(Math.log(6), 9);
+  expectKeysToBe(8, value);
+  // the partial fractions 2/(x + 1) + 1/(x + 2) equal the fraction everywhere it is defined
+  for (const x of [-5, -1.5, 0.3, 2, 5.5]) expect(2 / (x + 1) + 1 / (x + 2)).toBeCloseTo(f(x), 12);
+  const upperOnly = 2 * Math.log(2) + Math.log(3); // 2 ln(x + 1) + ln(x + 2) at x = 1, nothing taken away
+  expectSlip(8, 'ln12', upperOnly, /upper limit only/);
+  const leftOutTheTwo = Math.log(2) + Math.log(3) - (Math.log(1) + Math.log(2)); // ln(x + 1) + ln(x + 2) from 0 to 1
+  expectSlip(8, 'ln3', leftOutTheTwo, /left out a number in front/);
+});
+
+test('9 (challenge): |x^2 - 4| = 3x has solutions 1 and 4, and the slips are the unchecked cases', () => {
   const found = roots((x) => Math.abs(x * x - 4) - 3 * x, -10, 10);
   expect(found).toHaveLength(2);
-  expectListKeys(8, found);
+  expectListKeys(9, found);
   const caseOne = roots((x) => x * x - 4 - 3 * x, -10, 10);
   const caseTwo = roots((x) => x * x - 4 + 3 * x, -10, 10);
-  expectSlipList(8, '-1 or 4', caseOne, /original equation/);
-  expectSlipList(8, '-4 or 1', caseTwo, /original equation/);
-  expectSlipList(8, '-4 or -1 or 1 or 4', [...caseOne, ...caseTwo], /do not satisfy/);
+  expectSlipList(9, '-1 or 4', caseOne, /original equation/);
+  expectSlipList(9, '-4 or 1', caseTwo, /original equation/);
+  expectSlipList(9, '-4 or -1 or 1 or 4', [...caseOne, ...caseTwo], /do not satisfy/);
 });

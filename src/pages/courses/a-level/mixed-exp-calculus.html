@@ -16,14 +16,15 @@
     <div class="key"><details class="uses-list"><summary><b>Topics used on this page</b></summary>
       <p>This page builds on earlier topics. Each question names the ones it uses. If a question feels out of reach, go back to the topic first and work through its questions.</p>
       <ul class="tick">
-        <li><a href="exponentials-logs.html">Exponentials and logarithms</a>: the laws of logarithms, and solving equations with {m:e^x} and {m:ln x}. Questions 2, 3, 5 and 8.</li>
+        <li><a href="exponentials-logs.html">Exponentials and logarithms</a>: the laws of logarithms, and solving equations with {m:e^x} and {m:ln x}. Questions 2, 3, 5 and 9.</li>
         <li><a href="exp-modelling.html">Exponential modelling</a>: growth and decay models, and a rate of change that follows from them. Questions 3 and 7.</li>
         <li><a href="differentiation-standard.html">Differentiating standard functions</a>: the derivatives of {m:e^(kx)} and {m:ln x}. Questions 1, 4, 5 and 7.</li>
-        <li><a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>: the product and chain rules. Questions 1 and 4.</li>
+        <li><a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>: the product and chain rules. Questions 1, 4 and 8.</li>
         <li><a href="differentiation-applications.html">Tangents, normals and stationary points</a>: tangents and stationary points. Questions 1, 4 and 5.</li>
+        <li><a href="curve-sketching.html">Convexity and points of inflection</a>: the second derivative and a point of inflection. Question 8.</li>
         <li><a href="integration-standard.html">Integrating standard functions</a>: integrating {m:e^(kx)} and {m:frac(1, x)}. Questions 2 and 6.</li>
         <li><a href="integration-substitution.html">Integration by substitution</a>: a change of variable in a definite integral. Question 6.</li>
-        <li><a href="integration-parts.html">Integration by parts</a>: the parts formula, with a logarithm or an exponential. Questions 2 and 8.</li>
+        <li><a href="integration-parts.html">Integration by parts</a>: the parts formula, with a logarithm or an exponential. Questions 2 and 9.</li>
         <li><a href="differential-equations.html">First-order differential equations</a>: separating the variables. Question 3.</li>
       </ul>
     </details></div>
@@ -107,6 +108,16 @@
         <ul class="markscheme"><li><b>M1</b> for differentiating {m:e^(-0.05 t)} with the chain rule</li><li><b>A1</b> for {m:frac(dT, dt)=-3 e^(-0.05 t)}</li><li><b>M1</b> for substituting {m:t=10}</li><li><b>A1</b> for 1.82</li></ul>
       </div>
     </div>
+
+    <div class="q" data-answers="2/3" data-mode="value" data-marks="5">
+      <p class="qtext"><b>8.</b> [5 marks] The curve F has equation {m:y=x e^(-3x)}. F has one point of inflection. Find its x-coordinate. Type it like 5/7. <span class="uses"><b>Uses:</b> <a href="curve-sketching.html">Convexity and points of inflection</a>, <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</span></p>
+      <ol class="ladder"><li>A point of inflection is where the second derivative is zero and changes sign. Find {m:frac(dy, dx)} first, using the product rule. See <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</li><li>Differentiate again, take out the common factor and solve {m:frac(d^2y, dx^2)=0}. See <a href="curve-sketching.html">Convexity and points of inflection</a>.</li></ol>
+      <ul class="wrong"><li data-if="1/3">That is where the first derivative is zero, a stationary point. A point of inflection needs the second derivative to be zero.</li><li data-if="2">You differentiated {m:e^(-3x)} as {m:-e^(-3x)}. The chain rule gives a factor of the number in front of x, which is {m:-3}.</li></ul>
+      <div class="solution">
+        <p>{m:frac(dy, dx)=e^(-3x)-3x e^(-3x)=(1-3x) e^(-3x)}. {m:frac(d^2y, dx^2)=-3 e^(-3x)-3(1-3x) e^(-3x)=(9x-6) e^(-3x)}. This is zero when {m:9x-6=0}, so {m:x=frac(2, 3)}. The sign of {m:9x-6} changes there, because {m:e^(-3x)} is never zero and never negative, so it is a point of inflection.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule</li><li><b>A1</b> for {m:(1-3x) e^(-3x)}</li><li><b>M1</b> for differentiating again</li><li><b>A1</b> for {m:(9x-6) e^(-3x)}</li><li><b>A1</b> for {m:x=frac(2, 3)}, with the sign change</li></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -115,7 +126,7 @@
     <h2>Challenge</h2>
     <p class="muted">This one is harder than an exam question usually is, and it has no steps to follow: you choose the method. Two nudges are there if you need them, and neither names the method.</p>
     <div class="q" data-answers="e-2;-2+e" data-mode="value" data-marks="6">
-      <p class="qtext"><b>8.</b> [6 marks] Find the exact value of {m:int(1, e) (ln x)^2 dx}. <span class="uses"><b>Uses:</b> <a href="integration-parts.html">Integration by parts</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
+      <p class="qtext"><b>9.</b> [6 marks] Find the exact value of {m:int(1, e) (ln x)^2 dx}. <span class="uses"><b>Uses:</b> <a href="integration-parts.html">Integration by parts</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
       <ol class="ladder"><li>You cannot integrate {m:(ln x)^2} directly. Think about what you could write it as.</li><li>After one round the new integral still has a logarithm in it. The same idea works again.</li></ol>
       <ul class="wrong"><li data-if="e-1">Check the second round of parts. The new integral is of {m:2 ln x}, so the 2 stays.</li><li data-if="e">You put in only the upper limit. The value at the lower limit is not 0.</li><li data-if="e+2">Check the subtraction. The value at the lower limit is positive, and it is subtracted.</li></ul>
       <div class="solution">

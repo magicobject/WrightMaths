@@ -8,7 +8,7 @@ const { expectKeysToBe, expectSlip } = loadMixedPage(FILE);
 const E = Math.E;
 const ln = Math.log;
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: exponentials and calculus', count: 8, exampleQuestions: [1, 2, 4, 6], topicLines: 9 });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: exponentials and calculus', count: 9, exampleQuestions: [1, 2, 4, 6, 8], topicLines: 10 });
 
 test('1: the maximum value of y = x e^(-x) is 1/e', () => {
   const y = (x: number) => x * Math.exp(-x);
@@ -77,14 +77,26 @@ test('7: T = 20 + 60 e^(-0.05 t) falls at 1.82 degrees per minute at t = 10', ()
   expectSlip(7, '56.4', T(10), /temperature at 10 minutes/, 3);
 });
 
-test('8 (challenge): the integral of (ln x)^2 from 1 to e is e - 2', () => {
+test('8: y = x e^(-3x) has its point of inflection at x = 2/3', () => {
+  const y = (x: number) => x * Math.exp(-3 * x);
+  const firstDerivative = (x: number) => derivative(y, x);
+  const secondDerivative = (x: number) => derivative(firstDerivative, x);
+  const inflection = root(secondDerivative, 0, 3);
+  expectKeysToBe(8, inflection);
+  expect(secondDerivative(inflection - 0.1) * secondDerivative(inflection + 0.1)).toBeLessThan(0); // the sign changes, so it is a point of inflection
+  expectSlip(8, '1/3', root(firstDerivative, 0, 3), /first derivative is zero/);
+  const wrongSecond = (x: number) => -Math.exp(-3 * x) + (1 - x) * -Math.exp(-3 * x); // e^(-3x) differentiated as -e^(-3x), twice
+  expectSlip(8, '2', root(wrongSecond, 0, 5), /chain rule/);
+});
+
+test('9 (challenge): the integral of (ln x)^2 from 1 to e is e - 2', () => {
   const value = integral((x) => ln(x) ** 2, 1, E);
-  expectKeysToBe(8, value);
+  expectKeysToBe(9, value);
   const F = (x: number) => x * ln(x) ** 2 - 2 * x * ln(x) + 2 * x;
   expect(derivative(F, 1.9)).toBeCloseTo(ln(1.9) ** 2, 6);
   const secondRoundDropsTheTwo = (x: number) => x * ln(x) ** 2 - (x * ln(x) - x); // the new integral taken as the integral of ln x, not 2 ln x
-  expectSlip(8, 'e-1', secondRoundDropsTheTwo(E) - secondRoundDropsTheTwo(1), /second round of parts[\s\S]*the 2 stays/);
-  expectSlip(8, 'e', F(E), /only the upper limit/);
-  expectSlip(8, 'e+2', F(E) + F(1), /subtraction/);
+  expectSlip(9, 'e-1', secondRoundDropsTheTwo(E) - secondRoundDropsTheTwo(1), /second round of parts[\s\S]*the 2 stays/);
+  expectSlip(9, 'e', F(E), /only the upper limit/);
+  expectSlip(9, 'e+2', F(E) + F(1), /subtraction/);
   expect(PI).toBeGreaterThan(3);
 });

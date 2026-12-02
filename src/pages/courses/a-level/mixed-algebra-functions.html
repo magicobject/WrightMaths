@@ -17,12 +17,13 @@
       <p>This page builds on earlier topics. Each question names the ones it uses. If a question feels out of reach, go back to the topic first and work through its questions.</p>
       <ul class="tick">
         <li><a href="functions.html">Functions</a>: composite and inverse functions, domain and range. Questions 1 and 2.</li>
-        <li><a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>: adding fractions, and splitting one into partial fractions. Questions 2 and 4.</li>
-        <li><a href="modulus.html">The modulus function</a>: equations and inequalities with a modulus. Questions 3, 5 and 8.</li>
+        <li><a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>: adding fractions, and splitting one into partial fractions. Questions 2, 4 and 8.</li>
+        <li><a href="modulus.html">The modulus function</a>: equations and inequalities with a modulus. Questions 3, 5 and 9.</li>
         <li><a href="inequalities.html">Inequalities</a>: solving an inequality and giving the solution set. Question 5.</li>
+        <li><a href="integration-fractions.html">Integrating with partial fractions</a>: integrating each partial fraction to a logarithm. Question 8.</li>
         <li><a href="polynomials.html">Polynomials and the factor theorem</a>: the factor theorem. Question 6.</li>
         <li><a href="exponentials-logs.html">Exponentials and logarithms</a>: solving an equation in which the unknown is a power. Question 7.</li>
-        <li><a href="quadratics.html">Quadratics</a>: solving the quadratic equations that other steps lead to. Questions 1 and 8.</li>
+        <li><a href="quadratics.html">Quadratics</a>: solving the quadratic equations that other steps lead to. Questions 1 and 9.</li>
       </ul>
     </details></div>
     <div class="key"><p><b>Formulae used here.</b> Composite function: {m:g f(x)} means {m:g(f(x))}: f acts first. Modulus: {m:abs(a)=a} when {m:a>=0} and {m:abs(a)=-a} when {m:a<0}. Factor theorem: {m:(x-a)} is a factor of {m:p(x)} exactly when {m:p(a)=0}. Logarithm of a power: {m:ln(a^n)=n ln a}. Check your own board&rsquo;s booklet to see which of these it prints.</p></div>
@@ -105,6 +106,16 @@
         <ul class="markscheme"><li><b>M1</b> for taking logarithms</li><li><b>A1</b> for {m:(x+1) ln(2)=x ln(3)}</li><li><b>M1</b> for collecting the terms in x</li><li><b>A1</b> for 1.71</li></ul>
       </div>
     </div>
+
+    <div class="q" data-answers="ln6;ln(6);ln 6" data-mode="value" data-marks="5">
+      <p class="qtext"><b>8.</b> [5 marks] Find the exact value of {m:int(0, 1) frac(3x+5, (x+1)(x+2)) dx}, as a single logarithm. Type it like ln 7. <span class="uses"><b>Uses:</b> <a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>, <a href="integration-fractions.html">Integrating with partial fractions</a>.</span></p>
+      <ol class="ladder"><li>Split the fraction into partial fractions first. See <a href="algebraic-fractions.html">Algebraic fractions and partial fractions</a>.</li><li>A fraction with a linear denominator integrates to a logarithm. Integrate each part, then put in both limits. See <a href="integration-fractions.html">Integrating with partial fractions</a>.</li></ol>
+      <ul class="wrong"><li data-if="ln12;ln(12);ln 12">You put in the upper limit only. Put in both limits and subtract the value at the lower limit.</li><li data-if="ln3;ln(3);ln 3">You left out a number in front of one of the logarithms. The numerator of each partial fraction multiplies its logarithm.</li></ul>
+      <div class="solution">
+        <p>{m:3x+5=A(x+2)+B(x+1)}. Put {m:x=-1}: {m:2=A}. Put {m:x=-2}: {m:-1=-B}, so {m:B=1}. Then {m:int(0, 1) (frac(2, x+1)+frac(1, x+2)) dx=[2 ln(x+1)+ln(x+2)]_0^1=(2 ln(2)+ln(3))-(0+ln(2))=ln(2)+ln(3)=ln(6)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3x+5=A(x+2)+B(x+1)}</li><li><b>A1</b> for {m:A=2} and {m:B=1}</li><li><b>M1</b> for integrating each part to a logarithm</li><li><b>M1</b> for putting in both limits</li><li><b>A1</b> for {m:ln(6)}</li></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -113,7 +124,7 @@
     <h2>Challenge</h2>
     <p class="muted">This one is harder than an exam question usually is, and it has no steps to follow: you choose the method. Two nudges are there if you need them, and neither names the method.</p>
     <div class="q" data-answers="1 or 4;4 or 1" data-mode="value" data-marks="6">
-      <p class="qtext"><b>8.</b> [6 marks] Solve the equation {m:abs(x^2-4)=3x}. Type it like 2 or 5. <span class="uses"><b>Uses:</b> <a href="modulus.html">The modulus function</a>, <a href="quadratics.html">Quadratics</a>.</span></p>
+      <p class="qtext"><b>9.</b> [6 marks] Solve the equation {m:abs(x^2-4)=3x}. Type it like 2 or 5. <span class="uses"><b>Uses:</b> <a href="modulus.html">The modulus function</a>, <a href="quadratics.html">Quadratics</a>.</span></p>
       <ol class="ladder"><li>What is the modulus equal to on each side of the values where the expression inside is 0?</li><li>Check every solution that you find in the original equation.</li></ol>
       <ul class="wrong"><li data-if="-1 or 4;4 or -1">Check each solution in the original equation. The left-hand side is never negative, so {m:3x} must not be negative either.</li><li data-if="-4 or 1;1 or -4">Check each solution in the original equation. The left-hand side is never negative, so {m:3x} must not be negative either.</li><li data-if="-4 or -1 or 1 or 4;4 or 1 or -1 or -4">Some of these do not satisfy the original equation. The left-hand side is never negative, so {m:3x} must not be negative.</li></ul>
       <div class="solution">
