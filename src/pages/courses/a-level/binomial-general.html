@@ -1247,11 +1247,11 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="3,2" data-mode="exact" data-marks="3">
-      <p class="qtext">[3 marks] Given that {m:frac(5+4x, (1-x)(1+2x))=frac(A, 1-x)+frac(B, 1+2x)}, find A and B. Type them like 4,1.</p>
+    <div class="q" data-answers="A=3,B=2;A=3, B=2;(3,2)" data-mode="exact" data-marks="3">
+      <p class="qtext">[3 marks] Given that {m:frac(5+4x, (1-x)(1+2x))=frac(A, 1-x)+frac(B, 1+2x)}, find A and B. Type A and B in that order, like A=4, B=1.</p>
       <ol class="ladder"><li>Multiply both sides by {m:(1-x)(1+2x)}.</li><li>Put in the value of x that makes each bracket 0.</li></ol>
       <ul class="wrong">
-        <li data-if="2,3">You have A and B the wrong way round. A goes with {m:(1-x)}, so you find it by putting {m:x=1}.</li>
+        <li data-if="A=2,B=3;A=2, B=3;(2,3)">You have A and B the wrong way round. A goes with {m:(1-x)}, so you find it by putting {m:x=1}.</li>
       </ul>
       <div class="solution">
         <p>{m:5+4x=A(1+2x)+B(1-x)}. Put {m:x=1}: {m:9=3A}, so {m:A=3}. Put {m:x=-frac(1, 2)}: {m:3=frac(3, 2)B}, so {m:B=2}.</p>
@@ -1313,11 +1313,11 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="-2,-3" data-mode="exact" data-marks="5">
-      <p class="qtext">[5 marks] The expansion of {m:(1+ax)^n} begins {m:1+6x+24x^2+"..."}, where n is not a positive whole number. Find a and n. Type them like 2,5, with a first and then n.</p>
+    <div class="q" data-answers="a=-2,n=-3;a=-2, n=-3;(-2,-3)" data-mode="exact" data-marks="5">
+      <p class="qtext">[5 marks] The expansion of {m:(1+ax)^n} begins {m:1+6x+24x^2+"..."}, where n is not a positive whole number. Find a and n. Type a and n in that order, like a=2, n=5.</p>
       <ol class="ladder"><li>Write the coefficient of x and the coefficient of {m:x^2} as two equations in a and n.</li><li>Use the first equation to write a in terms of n, then put it in the second equation.</li></ol>
       <ul class="wrong">
-        <li data-if="-3,-2">You have a and n the wrong way round. The question asks for a first, then n.</li>
+        <li data-if="a=-3,n=-2;a=-3, n=-2;(-3,-2)">You have a and n the wrong way round. The question asks for a first, then n.</li>
       </ul>
       <div class="solution">
         <p>The coefficient of x gives {m:na=6}, so {m:a=frac(6, n)}. The coefficient of {m:x^2} gives {m:frac(n(n-1), 2)a^2=24}, so {m:n(n-1)*frac(36, n^2)=48}, which is {m:36(n-1)=48n}. So {m:n=-3} and {m:a=-2}. Check: {m:(1-2x)^(-3)=1+6x+frac((-3)(-4), 2)(4x^2)+"..."=1+6x+24x^2+"..."}, valid for {m:abs(x) < frac(1, 2)}.</p>

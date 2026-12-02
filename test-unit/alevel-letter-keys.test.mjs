@@ -9,15 +9,13 @@ import { join } from 'node:path';
 
 const dir = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level');
 
-// Pages written before this rule, with the same gap. Remove a page from this list when its keys are labelled.
-const NOT_YET_FIXED = new Set(['algebraic-fractions.html', 'binomial-general.html']);
 const looksLikeLetterList = (k) => /^\s*(A\s*=|\(|-?[\d./]+\s*(,|and)\s*-?[\d./]+)/.test(k);
 const letterLabels = (keys) => new Set(keys.flatMap((k) => [...k.matchAll(/\b([A-Z])\s*=/g)].map((m) => m[1])));
 
 test('every A-level question that asks for labelled A and B has only labelled or bracketed keys', () => {
   const problems = [];
   let asking = 0;
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.html') && !NOT_YET_FIXED.has(f))) {
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.html'))) {
     const source = readFileSync(join(dir, file), 'utf8');
     for (const block of source.split(/(?=<div class="q")/).filter((b) => b.startsWith('<div class="q"'))) {
       const text = /<p class="qtext">([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '';

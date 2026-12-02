@@ -55,6 +55,7 @@ export const ALEVEL_TOPICS: BookPage[] = [
   { path: '/courses/a-level/integration-fractions.html', titleContains: 'Integrating with partial fractions', heading: /^Integrating with partial fractions$/ },
   { path: '/courses/a-level/curve-sketching.html', titleContains: 'Convexity and points of inflection', heading: /^Convexity and points of inflection$/ },
   { path: '/courses/a-level/differentiation-implicit-param.html', titleContains: 'Implicit and parametric differentiation', heading: /^Implicit and parametric differentiation$/ },
+  { path: '/courses/a-level/integration-parts.html', titleContains: 'Integration by parts', heading: /^Integration by parts$/ },
 ];
 
 export const ALEVEL_PAGES: BookPage[] = [...ALEVEL_HUB_PAGES, ...ALEVEL_TOPICS];

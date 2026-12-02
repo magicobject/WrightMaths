@@ -125,7 +125,8 @@ function parseVal(text: string): Val {
   const t = text.trim().replace(/\+(?:\.\.\.|…)$/, ''); // a key may end with "+..." (the student may type the dots)
   if (/x/.test(t)) { const p = parsePoly(t); if (!p) throw new Error(`cannot read the series "${t}"`); return { k: 'poly', p }; }
   if (/\bor\b/.test(t)) return list(...t.split(/\s+or\s+/).map(parseFr));
-  if (/^-?[\d./]+\s*,\s*-?[\d./]+$/.test(t)) return pair(...t.split(',').map(parseFr));
+  const unlabelled = t.replace(/^\((.*)\)$/, '$1').replace(/\b[A-Za-z]\s*=\s*/g, ''); // a pair is keyed as A=2,B=3 or (2,3), so its order is checked
+  if (/^-?[\d./]+\s*,\s*-?[\d./]+$/.test(unlabelled)) return pair(...unlabelled.split(',').map(parseFr));
   return num(parseFr(t));
 }
 const sameVal = (a: Val, b: Val): boolean => {
@@ -233,7 +234,7 @@ const CHECKS: Check[] = [
   // ----- exam style -----
   { find: 'expansion of frac(1, sqrt(4-x)). Type it like', ans: poly(series(F(-1, 2), F(4), F(-1), 3)), slips: [{ val: poly(series(F(-1, 2), F(4), F(-1), 3).map((c) => c.mul(F(2)))), says: /did not multiply by 4\^\(-1\/2\)/ }, { val: poly(series(F(-1, 2), F(4), F(1), 3)), says: /sign of the term in x/ }] },
   { find: 'The expansion of frac(1, sqrt(4-x)) is valid for', ans: num(limit(F(4), F(-1))), slips: [{ val: num(ONE), says: /range for \(1\+x\)\^n/ }, { val: num(F(1, 4)), says: /turned the fraction upside down/ }] },
-  { find: 'find A and B. Type them like 4,1', ans: pair(atRoot((x) => F(5).add(F(4).mul(x)), ONE, (x) => ONE.add(F(2).mul(x))), atRoot((x) => F(5).add(F(4).mul(x)), F(-1, 2), (x) => ONE.sub(x))), slips: [{ val: pair(F(2), F(3)), says: /wrong way round/ }] },
+  { find: 'find A and B. Type A and B in that order', ans: pair(atRoot((x) => F(5).add(F(4).mul(x)), ONE, (x) => ONE.add(F(2).mul(x))), atRoot((x) => F(5).add(F(4).mul(x)), F(-1, 2), (x) => ONE.sub(x))), slips: [{ val: pair(F(2), F(3)), says: /wrong way round/ }] },
   { find: 'Using the partial fractions', ans: num(F(3).mul(coef(F(-1), F(-1), 2)).add(F(2).mul(coef(F(-1), F(2), 2)))), slips: [{ val: num(F(3).mul(coef(F(-1), F(-1), 2)).add(coef(F(-1), F(2), 2))), says: /without the factor 2/ }] },
   { find: 'coefficient of x^2 in the expansion of frac((1+x)^4, 1-2x)', ans: num(mulSeries(series(F(4), ONE, ONE, 5), series(F(-1), ONE, F(-2), 3), 3)[2]), slips: [{ val: num(series(F(4), ONE, ONE, 3)[2].add(series(F(4), ONE, ONE, 3)[1].mul(series(F(-1), ONE, F(-2), 3)[1]))), says: /left out the product of the constant term 1/ }] },
   { find: 'estimate sqrt(10), giving', ans: num(decimal(round(partial(n12, F(9), F(2), F(1, 2), 3), 3))), slips: [{ val: num(decimal(round(partial(n12, F(9), F(2), F(1, 2), 2), 3))), says: /used two terms/ }] },
@@ -311,9 +312,11 @@ test('every key is accepted when typed the usual ways, and no slip value is acce
     }
     for (const s of c.slips ?? []) for (const t of typings(s.val).slice(0, 1)) if (matches(t, q.answers, q.mode)) problems.push(`${c.find}: the slip "${t}" is accepted`);
   }
-  // typed with the letters, in either order
-  expect(matches('A=3, B=2', find('find A and B. Type them like 4,1').answers, 'exact')).toBe(true);
-  expect(matches('B=2, A=3', find('find A and B. Type them like 4,1').answers, 'exact')).toBe(true);
+  // typed with the letters, the values must still be in order: A first, B second
+  expect(matches('A=3, B=2', find('find A and B. Type A and B in that order').answers, 'exact')).toBe(true);
+  expect(matches('B=2, A=3', find('find A and B. Type A and B in that order').answers, 'exact')).toBe(true);
+  for (const swapped of ['2,3', 'A=2, B=3', 'A=2,B=3', '(2,3)']) expect(matches(swapped, find('find A and B. Type A and B in that order').answers, 'exact'), swapped).toBe(false);
+  for (const swapped of ['-3,-2', 'a=-3, n=-2', '(-3,-2)']) expect(matches(swapped, find('Find a and n.').answers, 'exact'), swapped).toBe(false);
   expect(matches('n=-3, a=-2', find('Find a and n.').answers, 'exact')).toBe(true);
   expect(matches('a=-2 and n=-3', find('Find a and n.').answers, 'exact')).toBe(true);
   expect(matches('\u00b16', find('Find the two possible values of b. Type them like 1 or 5.').answers, 'value')).toBe(true);
@@ -375,8 +378,8 @@ test('no hint gives the answer, and a "Type it like" example is never the key', 
       // for a series, no hint writes out the key's polynomial
       if (key.k === 'poly') for (const a of q.answers) if (h.replace(/\s+/g, '').includes(a.replace(/\s+/g, ''))) problems.push(`a hint of "${q.plain.slice(0, 50)}" writes the key ${a}`);
     }
-    const m = /(?:Type|type) (?:it|them|your answers?|only) like (.*?)\.?$/.exec(q.plain);
-    if (m && matches(m[1].replace(/, with a first and then n$/, ''), q.answers, q.mode)) problems.push(`"${m[1]}" is the key of: ${q.plain.slice(0, 60)}`);
+    const m = /(?:Type|type) (?:it|them|your answers?|only|\w+ and \w+ in that order,) like (.*?)\.?$/.exec(q.plain);
+    if (m && matches(m[1], q.answers, q.mode)) problems.push(`"${m[1]}" is the key of: ${q.plain.slice(0, 60)}`);
   }
   expect(problems).toEqual([]);
 });
