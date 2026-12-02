@@ -10,10 +10,10 @@ const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'pages', 
 const pages = readdirSync(dir).filter((f) => f.endsWith('.html'));
 const read = (f) => readFileSync(join(dir, f), 'utf8');
 
-test('data-why messages are plain text (they are shown with textContent, so tags would print)', () => {
+test('data-why messages are plain text (they are shown with textContent, so tags would print, and a {frac:...} token would expand into tags)', () => {
   const bad = [];
   for (const f of pages) {
-    for (const m of read(f).matchAll(/data-why="([^"]*)"/g)) if (m[1].includes('<')) bad.push(`${f}: ${m[1].slice(0, 60)}`);
+    for (const m of read(f).matchAll(/data-why="([^"]*)"/g)) if (m[1].includes('<') || /{(frac|term|rec)[:}]/.test(m[1])) bad.push(`${f}: ${m[1].slice(0, 60)}`);
   }
   assert.deepEqual(bad, []);
 });

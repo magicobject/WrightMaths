@@ -1765,7 +1765,7 @@ test.describe('glossary Listen', () => {
 test.describe('"Now you finish it" gaps (pilot: fractions, averages)', () => {
   test('the gaps become typed boxes; a wrong one is flagged, the right one locks, and the worked answer opens only when all are right', async ({ page }) => {
     await page.goto('/courses/gcse/fractions.html');
-    const box = page.locator('.worked.faded');
+    const box = page.locator('.worked.faded', { hasText: 'LCM of 5 and 2' }); // the page has more "Now you finish it" boxes: this one adds 3/5 + 1/2
     await expect(box.locator('.blank-input')).toHaveCount(2);
     const details = box.locator('details.check-line');
     await expect(details).not.toHaveAttribute('open', '');

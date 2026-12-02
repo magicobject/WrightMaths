@@ -16,6 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <span>Fractions</span></nav>
     {prereqs}
     {words}
+    <p class="muted">Near the end, the sections marked <span class="chip chip-higher">Higher</span> turn recurring decimals into fractions.</p>
   </div>
 </section>
 
@@ -314,6 +315,7 @@
       </ol>
     </div>
     <p><b>Try it:</b> write 0.5 as a fraction in its simplest form.</p>
+    <p>The same idea runs backwards for recurring decimals. A decimal that stops is read from its place values, as above. A decimal that recurs can also be turned back into a fraction. <span data-tier="H">Higher: the algebra for that is near the end of this page.</span></p>
   </div>
 </section>
 
@@ -570,6 +572,411 @@
 
 <section>
   <div class="wrap narrow">
+    <h2>4. Fractions as decimals</h2>
+    <p>A fraction is a division. To change a fraction into a decimal, divide the {term:numerator} by the {term:denominator}. For example {frac:3/8} means 3 &divide; 8 = 0.375.</p>
+    <p>Some divisions stop. 0.375 ends after three decimal places, so it is a {term:terminating-decimal|terminating decimal}. Other divisions never stop, and the same digits come round again and again. {frac:5/6} = 0.8333&hellip; and {frac:3/11} = 0.272727&hellip; are {term:recurring-decimal|recurring decimals}.</p>
+    <div class="key" data-say="Key idea. A dot over a digit means that digit repeats for ever. Zero point eight three three three and so on is written zero point eight three recurring, with a dot over the three only. When a block of digits repeats, put a dot over the first digit and the last digit of the block. Zero point two seven two seven and so on is written with a dot over the two and a dot over the seven. One seventh, zero point one four two eight five seven and so on, is written with a dot over the one and a dot over the last seven.">
+      <p><b>Key idea:</b> a dot over a digit means that digit repeats for ever. 0.8333&hellip; is written <span class="rec" role="img" aria-label="zero point eight three, with the 3 recurring">0.83&#775;</span>, with a dot over the 3 only. When a block of digits repeats, put a dot over the first digit and the last digit of the block: 0.272727&hellip; is written <span class="rec" role="img" aria-label="zero point two seven recurring, with the block 27 repeating">0.2&#775;7&#775;</span>, and {frac:1/7} = 0.142857142857&hellip; is written <span class="rec" role="img" aria-label="zero point one four two eight five seven recurring, with the block 142857 repeating">0.1&#775;42857&#775;</span>.</p>
+    </div>
+    <p class="muted" data-print="">You cannot type a dot over a digit, so the questions ask for decimals written out, or for fractions.</p>
+    <div class="worked">
+      <h3>Worked example: fraction to recurring decimal</h3>
+      <p>Write {frac:5/6} as a decimal, using dot notation.</p>
+      <ol class="steps">
+        <li>Divide: 5 &divide; 6 = 0.8333&hellip;</li>
+        <li>Only the 3 repeats, so there is one dot, over the 3: <span class="rec" role="img" aria-label="zero point eight three, with the 3 recurring">0.83&#775;</span>.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write {frac:4/11} as a decimal, using dot notation.</p>
+      <ol class="steps">
+        <li>Divide: 4 &divide; 11 = 0.363636&hellip;</li>
+        <li>The block that repeats has <span class="blank" data-answers="2">___</span> digits.</li>
+        <li>The block is <span class="blank" data-answers="36">___</span>. Put a dot over its first digit and over its last digit.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The block 36 has 2 digits and repeats, so {frac:4/11} = <span class="rec" role="img" aria-label="zero point three six recurring, with the block 36 repeating">0.3&#775;6&#775;</span>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: fractions as decimals</h2>
+    <div class="q" data-answers="0.625" data-mode="exact">
+      <p class="qtext">Write {frac:5/8} as a decimal.</p>
+      <ol class="ladder"><li>A fraction line means divide. Which number is being shared out, and how many ways?</li><li>Use a calculator or short division, and write every digit of the answer.</li></ol>
+      <ul class="wrong"><li data-if="1.6">You divided the denominator by the numerator. Which number is being shared out?</li><li data-if="0.58">That puts the numerator and the denominator either side of a decimal point. A fraction is a division, not two separate numbers.</li></ul>
+      <div class="solution"><p>5 &divide; 8 = 0.625. Check the other way: 0.625 &times; 8 = 5.</p></div>
+    </div>
+    <div class="q" data-answers="0.0875" data-mode="exact">
+      <p class="qtext">Write {frac:7/80} as a decimal.</p>
+      <ol class="ladder"><li>Divide the numerator by the denominator.</li><li>Be careful with the zero: the answer is smaller than 0.1.</li></ol>
+      <ul class="wrong"><li data-if="0.875">Check the 0 in 80. Has your decimal point moved far enough?</li><li data-if="11.43;11.429">You divided the denominator by the numerator. Which number is being shared out?</li></ul>
+      <div class="solution"><p>7 &divide; 80 = 0.0875. Check the other way: 0.0875 &times; 80 = 7.</p></div>
+    </div>
+    <div class="q" data-answers="0.272727" data-mode="exact">
+      <p class="qtext" data-say="The decimal zero point two seven recurring has a dot over the two and a dot over the seven. Write its first six decimal places.">The decimal <span class="rec" role="img" aria-label="zero point two seven recurring, with the block 27 repeating">0.2&#775;7&#775;</span> has a dot over the 2 and a dot over the 7. Write its first six decimal places.</p>
+      <ol class="ladder"><li>The block starts at the first dotted digit and ends at the second dotted digit.</li><li>Write the block after the decimal point, then repeat it until you have six decimal places.</li></ol>
+      <ul class="wrong"><li data-if="0.277777">Both dotted digits are in the repeating block, not only the 7.</li><li data-if="0.2727;0.27272;0.2727272">Count the decimal places. You need exactly six.</li></ul>
+      <div class="solution"><p>The block 27 repeats: 0.272727&hellip; The first six decimal places are 0.272727.</p></div>
+    </div>
+    <div class="q" data-answers="0.16666" data-mode="exact">
+      <p class="qtext" data-say="The decimal zero point one six recurring has a dot over the six only. Write its first five decimal places.">The decimal <span class="rec" role="img" aria-label="zero point one, then 6 recurring">0.16&#775;</span> has a dot over the 6 only. Write its first five decimal places.</p>
+      <ol class="ladder"><li>Which digits have a dot, and which do not?</li><li>A digit with no dot appears once. Then the dotted digit repeats.</li></ol>
+      <ul class="wrong"><li data-if="0.16161">The 1 has no dot, so it does not repeat.</li><li data-if="0.16667">That is rounded. Write the digits that are really there, with no rounding.</li><li data-if="0.1666;0.166666">Count the decimal places. You need exactly five.</li></ul>
+      <div class="solution"><p>The 1 appears once and then the 6 repeats: 0.16666&hellip; The first five decimal places are 0.16666.</p></div>
+    </div>
+    <div class="q" data-answers="0.833" data-mode="exact">
+      <p class="qtext">Write {frac:5/6} as a decimal, correct to 3 decimal places.</p>
+      <ol class="ladder"><li>Divide first, and write several decimal places.</li><li>Look at the digit straight after the third decimal place to decide whether to round.</li></ol>
+      <ul class="wrong"><li data-if="0.83">That is 2 decimal places. The question asks for 3.</li><li data-if="0.8">That is 1 decimal place. The question asks for 3.</li><li data-if="0.834">Check the rounding. Look at the digit after the third decimal place: is it 5 or more?</li><li data-if="0.8333">That is 4 decimal places. The question asks for 3.</li></ul>
+      <div class="solution"><p>5 &divide; 6 = 0.83333&hellip; The digit after the third decimal place is 3, which is less than 5, so the third decimal place stays as it is: 0.833.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext" data-say="Three elevenths equals zero point two seven two seven two seven and so on, which is zero point two seven recurring. What is the 30th digit after the decimal point?">{frac:3/11} = <span class="rec" role="img" aria-label="zero point two seven recurring, with the block 27 repeating">0.2&#775;7&#775;</span>. What is the 30th digit after the decimal point?</p>
+      <ol class="ladder"><li>Write out the first eight digits, and see which digit sits in which place.</li><li>The block has two digits. What do the digits in places 2, 4 and 6 have in common?</li></ol>
+      <ul class="wrong"><li data-if="2">That is the digit in the odd places: 1st, 3rd, 5th and so on. Is the 30th place odd or even?</li></ul>
+      <div class="solution"><p>The digits go 2, 7, 2, 7&hellip; so every even place holds a 7. 30 is even, so the 30th digit is 7.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext" data-say="Which is larger: zero point seven recurring, or zero point seven?">Which is larger: <span class="rec" role="img" aria-label="zero point seven recurring">0.7&#775;</span> or 0.7?</p>
+      <ul class="options"><li data-correct><span class="rec" role="img" aria-label="zero point seven recurring">0.7&#775;</span> is larger</li><li data-why="Write both out to four decimal places and compare them column by column.">0.7 is larger</li><li data-why="0.7 stops after one decimal place. Write both out to four decimal places and compare.">They are equal</li></ul>
+      <ol class="ladder"><li>Write each decimal out to four decimal places.</li><li>Compare them column by column from the left.</li></ol>
+      <div class="solution"><p><span class="rec" role="img" aria-label="zero point seven recurring">0.7&#775;</span> = 0.7777&hellip; and 0.7 = 0.7000&hellip; In the second decimal place 7 is bigger than 0, so the recurring decimal is larger.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Will the decimal stop?</h2>
+    <p>You can tell before you divide. A terminating decimal is a number of tenths, hundredths, thousandths and so on. As a fraction it can be written over 10, 100, 1000 and so on, so its {term:denominator} is one of those numbers. Every one of those is built from 2s and 5s only, because 10 = 2 &times; 5.</p>
+    <div class="key">
+      <p><b>Key idea:</b> write the fraction in its simplest form. Then write its denominator as a product of {term:prime-factorisation|prime factors}. If the only primes are 2 and 5, the decimal terminates. If any other prime appears (3, 7, 11, 13 and so on), the decimal recurs.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a decimal that stops</h3>
+      <p>Does {frac:7/40} give a terminating decimal?</p>
+      <ol class="steps">
+        <li>{frac:7/40} is already in its simplest form.</li>
+        <li>40 = 2 &times; 2 &times; 2 &times; 5. The only primes are 2 and 5.</li>
+        <li>So the decimal terminates: {frac:7/40} = 0.175.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a decimal that recurs</h3>
+      <p>Does {frac:5/12} give a terminating decimal?</p>
+      <ol class="steps">
+        <li>{frac:5/12} is already in its simplest form.</li>
+        <li>12 = 2 &times; 2 &times; 3. There is a 3.</li>
+        <li>So the decimal recurs: {frac:5/12} = 0.41666&hellip; = <span class="rec" role="img" aria-label="zero point four one, then 6 recurring">0.416&#775;</span>.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: simplify first</h3>
+      <p>Does {frac:6/15} give a terminating decimal?</p>
+      <ol class="steps">
+        <li>Simplify: {frac:6/15} = {frac:2/5}. The 3 in 15 cancels.</li>
+        <li>The denominator is 5, which is allowed.</li>
+        <li>So the decimal terminates: {frac:6/15} = 0.4.</li>
+      </ol>
+      <p class="muted">Looking at 15 = 3 &times; 5 before simplifying would give the wrong answer.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Does {frac:9/24} give a terminating decimal?</p>
+      <ol class="steps">
+        <li>Simplify. Divide the numerator and the denominator by 3: 9 &divide; 3 = <span class="blank" data-answers="3">___</span> and 24 &divide; 3 = <span class="blank" data-answers="8">___</span>.</li>
+        <li>8 = 2 &times; 2 &times; <span class="blank" data-answers="2">___</span>.</li>
+        <li>The only prime is 2, so the decimal terminates.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{frac:9/24} = {frac:3/8}, and 8 = 2 &times; 2 &times; 2. Only 2s, so it terminates: 3 &divide; 8 = 0.375.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: will the decimal stop?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these fractions gives a terminating decimal?</p>
+      <ul class="options"><li data-why="7/15 is already in its simplest form. Write 15 as a product of primes. Is every prime a 2 or a 5?">{frac:7/15}</li><li data-why="Write 21 as a product of primes. Is every prime a 2 or a 5?">{frac:4/21}</li><li data-correct>{frac:6/15}</li><li data-why="Write 12 as a product of primes. Is every prime a 2 or a 5?">{frac:5/12}</li></ul>
+      <ol class="ladder"><li>Simplify any fraction that can be simplified before you look at its denominator.</li><li>Then write each denominator as a product of primes.</li></ol>
+      <div class="solution"><p>{frac:6/15} = {frac:2/5}, and 5 is allowed. The others keep a 3 in the denominator: 15 = 3 &times; 5, 21 = 3 &times; 7 and 12 = 2 &times; 2 &times; 3, so they recur.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these fractions gives a terminating decimal?</p>
+      <ul class="options"><li data-why="Write 6 as a product of primes. Is every prime a 2 or a 5?">{frac:5/6}</li><li data-why="Write 9 as a product of primes. Is every prime a 2 or a 5?">{frac:2/9}</li><li data-correct>{frac:9/40}</li><li data-why="11 is a prime number. Is it a 2 or a 5?">{frac:4/11}</li></ul>
+      <ol class="ladder"><li>Check that each fraction is in its simplest form.</li><li>Then write each denominator as a product of primes.</li></ol>
+      <div class="solution"><p>40 = 2 &times; 2 &times; 2 &times; 5, so {frac:9/40} terminates: 9 &divide; 40 = 0.225. The denominators 6, 9 and 11 each contain a prime other than 2 and 5, so those three recur.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The fraction {frac:7/12} is in its simplest form, and it does not give a terminating decimal. Which prime factor of 12 is the reason?</p>
+      <ol class="ladder"><li>Write 12 as a product of prime factors.</li><li>Which of those primes is not a factor of 10?</li></ol>
+      <ul class="wrong"><li data-if="2">A 2 is fine: 10 has a 2 in it. Which other prime factor does 12 have?</li><li data-if="12;6;4">That is not a prime number. Break it into primes first.</li></ul>
+      <div class="solution"><p>12 = 2 &times; 2 &times; 3. The 2s are fine because 10 = 2 &times; 5, but the 3 is not a factor of 10, 100, 1000 or any other power of 10. So {frac:7/12} recurs.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Look at the fractions {frac:1/12}, {frac:2/12}, {frac:3/12} and so on, up to {frac:12/12}. Exactly four of them give a terminating decimal. Their numerators are all multiples of which number?</p>
+      <ol class="ladder"><li>Simplify several of the fractions and see which ones leave a denominator with only 2s and 5s.</li><li>Which prime factor of 12 is not a factor of 10? The numerator has to cancel it.</li></ol>
+      <ul class="wrong"><li data-if="2">Try {frac:2/12}. Simplify it, then look at the denominator.</li><li data-if="4">Try {frac:4/12}. Simplify it, then look at the denominator.</li><li data-if="6">Multiples of that number give fewer than four fractions between {frac:1/12} and {frac:12/12}.</li></ul>
+      <div class="solution"><p>12 = 2 &times; 2 &times; 3, and only the 3 causes trouble. The numerator has to cancel the 3, so it must be a multiple of 3: {frac:3/12} = {frac:1/4}, {frac:6/12} = {frac:1/2}, {frac:9/12} = {frac:3/4} and {frac:12/12} = 1.</p></div>
+    </div>
+    <div class="q" data-answers="0.2667" data-mode="exact">
+      <p class="qtext">Write {frac:4/15} as a decimal, correct to 4 decimal places.</p>
+      <ol class="ladder"><li>Divide, and write several more decimal places than you need.</li><li>Look at the digit straight after the fourth decimal place to decide whether to round.</li></ol>
+      <ul class="wrong"><li data-if="0.2666">That is cut off, not rounded. Look at the digit after the fourth decimal place.</li><li data-if="0.27">That is 2 decimal places. The question asks for 4.</li><li data-if="0.267">That is 3 decimal places. The question asks for 4.</li><li data-if="0.26667">That is 5 decimal places. The question asks for 4.</li><li data-if="3.75">You divided the denominator by the numerator. Which number is being shared out?</li></ul>
+      <div class="solution"><p>4 &divide; 15 = 0.26666&hellip; The digit after the fourth decimal place is 6, which is 5 or more, so round up: 0.2667.</p></div>
+    </div>
+    <div class="q" data-answers="0.325" data-mode="exact">
+      <p class="qtext">Write {frac:13/40} as a decimal.</p>
+      <ol class="ladder"><li>Divide the numerator by the denominator.</li><li>You can be sure that it will stop. Look at the primes in 40.</li></ol>
+      <ul class="wrong"><li data-if="3.08;3.077">You divided the denominator by the numerator. Which number is being shared out?</li></ul>
+      <div class="solution"><p>13 &divide; 40 = 0.325. It had to stop, because 40 = 2 &times; 2 &times; 2 &times; 5.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Recurring decimals as fractions <span class="chip chip-higher">Higher</span></h2>
+    <p>Every recurring decimal is a fraction. To find it, use algebra to remove the repeating part. Multiply by a power of 10 so that the decimal point moves exactly one block of repeating digits along. The repeating tails then line up exactly, and subtracting makes them cancel.</p>
+    <div class="key">
+      <p><b>Key idea:</b> multiply by 10 when the block has 1 digit, by 100 when it has 2 digits, by 1000 when it has 3 digits, and so on. Moving the decimal point one whole block along lines the repeating tails up, so they cancel when you subtract. Always finish by simplifying the fraction.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a block of 1 digit</h3>
+      <p>Write <span class="rec" role="img" aria-label="zero point four recurring">0.4&#775;</span> as a fraction.</p>
+      <ol class="steps">
+        <li>Let x = 0.444&hellip;</li>
+        <li>The block has 1 digit, so multiply by 10: 10x = 4.444&hellip;</li>
+        <li>Subtract: 10x &minus; x = 4.444&hellip; &minus; 0.444&hellip; = 4, so 9x = 4.</li>
+        <li>Divide by 9: x = {frac:4/9}.</li>
+      </ol>
+      <p class="muted">Check with a calculator: 4 &divide; 9 = 0.4444&hellip;</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a block of 2 digits</h3>
+      <p>Write <span class="rec" role="img" aria-label="zero point four seven recurring, with the block 47 repeating">0.4&#775;7&#775;</span> as a fraction.</p>
+      <ol class="steps">
+        <li>Let x = 0.474747&hellip;</li>
+        <li>The block has 2 digits, so multiply by 100: 100x = 47.4747&hellip;</li>
+        <li>Subtract: 100x &minus; x = 47, so 99x = 47.</li>
+        <li>Divide by 99: x = {frac:47/99}. Nothing divides both 47 and 99, so it is in its simplest form.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write <span class="rec" role="img" aria-label="zero point two seven recurring, with the block 27 repeating">0.2&#775;7&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="steps">
+        <li>Let x = 0.2727&hellip; The block has 2 digits, so 100x = 27.2727&hellip;</li>
+        <li>Subtract: 100x &minus; x = 99x = <span class="blank" data-answers="27">___</span>.</li>
+        <li>So x = {frac:27/99}. Divide the numerator and the denominator by 9: x = <span class="blank" data-answers="3">___</span> over <span class="blank" data-answers="11">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>99x = 27, so x = {frac:27/99} = {frac:3/11}. Check: 3 &divide; 11 = 0.2727&hellip;</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: recurring decimals as fractions <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type each answer as a fraction in its simplest form, like 3/4.</p>
+    <div class="q" data-answers="1/3" data-mode="exact">
+      <p class="qtext" data-say="Write zero point three recurring as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point three recurring">0.3&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>How many digits repeat? What can you multiply x by so that the decimal point moves one block?</li><li>Subtract x from 10x. What happens to the repeating part?</li></ol>
+      <ul class="wrong"><li data-if="3/10">That is the fraction for 0.3, a decimal that stops after one place. This decimal keeps going for ever.</li><li data-if="3/9">Right value, but it can be simplified.</li><li data-if="3/99;1/33">That denominator suits a block of two digits. Here the block has one digit.</li></ul>
+      <div class="solution"><p>x = 0.333&hellip; and 10x = 3.333&hellip; Subtracting: 9x = 3, so x = {frac:3/9} = {frac:1/3}.</p></div>
+    </div>
+    <div class="q" data-answers="8/9" data-mode="exact">
+      <p class="qtext" data-say="Write zero point eight recurring as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point eight recurring">0.8&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>The block has one digit. Which power of 10 moves the decimal point exactly one block?</li><li>Subtract x from your multiple of x, and see what is left.</li></ol>
+      <ul class="wrong"><li data-if="8/10;4/5">That is the fraction for 0.8, a decimal that stops after one place. This decimal keeps going for ever.</li><li data-if="8/99">That denominator suits a block of two digits. Here the block has one digit.</li></ul>
+      <div class="solution"><p>x = 0.888&hellip; and 10x = 8.888&hellip; Subtracting: 9x = 8, so x = {frac:8/9}.</p></div>
+    </div>
+    <div class="q" data-answers="7/11" data-mode="exact">
+      <p class="qtext" data-say="Write zero point six three recurring, with the block six three repeating, as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point six three recurring, with the block 63 repeating">0.6&#775;3&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>How many digits are in the repeating block?</li><li>Multiply x so that the decimal point moves one whole block, then subtract x.</li></ol>
+      <ul class="wrong"><li data-if="63/99">Right value, but it can be simplified.</li><li data-if="63/100">That is the fraction for 0.63, a decimal that stops. This decimal keeps going for ever.</li><li data-if="63/9;7">Multiplying by 10 moves the decimal point one place, but the block is longer than that. Do the repeating tails line up?</li></ul>
+      <div class="solution"><p>x = 0.6363&hellip; and 100x = 63.6363&hellip; Subtracting: 99x = 63, so x = {frac:63/99} = {frac:7/11}.</p></div>
+    </div>
+    <div class="q" data-answers="241/999" data-mode="exact">
+      <p class="qtext" data-say="Write zero point two four one recurring, with the block two four one repeating, as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point two four one recurring, with the block 241 repeating">0.2&#775;41&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Count the digits in the repeating block.</li><li>Check whether the numerator and denominator share a factor.</li></ol>
+      <ul class="wrong"><li data-if="241/99">The block is longer than two digits. Which power of 10 moves the decimal point one whole block?</li><li data-if="241/1000">That is the fraction for 0.241, a decimal that stops. This decimal keeps going for ever.</li><li data-if="24/99;8/33">Check the block. How many digits repeat?</li></ul>
+      <div class="solution"><p>x = 0.241241&hellip; and 1000x = 241.241241&hellip; Subtracting: 999x = 241, so x = {frac:241/999}. 241 is prime and does not divide 999, so this is already in its simplest form.</p></div>
+    </div>
+    <div class="q" data-answers="2/111" data-mode="exact">
+      <p class="qtext" data-say="Write zero point zero one eight recurring, with the block zero one eight repeating, as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point zero one eight recurring, with the block 018 repeating">0.0&#775;18&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>The dot over the 0 means the block starts with that 0. How many digits are in the block?</li><li>Multiply, subtract, then simplify. The numerator and denominator share a factor.</li></ol>
+      <ul class="wrong"><li data-if="18/999">Right value, but it can be simplified.</li><li data-if="18/99;2/11">The block is longer than two digits. Which power of 10 moves the decimal point one whole block?</li><li data-if="18/1000;9/500">That is the fraction for 0.018, a decimal that stops. This decimal keeps going for ever.</li></ul>
+      <div class="solution"><p>x = 0.018018&hellip; and 1000x = 18.018018&hellip; Subtracting: 999x = 18, so x = {frac:18/999} = {frac:2/111}.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext" data-say="x equals zero point two four recurring, with the block two four repeating. Work out one hundred x minus x."><span class="chip chip-higher">Higher</span> x = <span class="rec" role="img" aria-label="zero point two four recurring, with the block 24 repeating">0.2&#775;4&#775;</span>. Work out 100x &minus; x.</p>
+      <ol class="ladder"><li>100x is x with the decimal point moved two places to the right.</li><li>Write 100x and x one beneath the other, then subtract.</li></ol>
+      <ul class="wrong"><li data-if="24.24;24.2424">That is the value of 100x. The question asks for 100x &minus; x.</li><li data-if="99;99x">That is how many x you are left with. The question asks for the value of 100x &minus; x.</li></ul>
+      <div class="solution"><p>100x = 24.2424&hellip; and x = 0.2424&hellip; The repeating tails are the same, so they cancel: 100x &minus; x = 24.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext" data-say="x equals zero point five one recurring, with the block five one repeating. What should you multiply x by so that the repeating tails line up when you subtract?"><span class="chip chip-higher">Higher</span> x = <span class="rec" role="img" aria-label="zero point five one recurring, with the block 51 repeating">0.5&#775;1&#775;</span>. What should you multiply x by so that the repeating tails line up when you subtract?</p>
+      <ul class="options"><li data-why="Write x and 10x one beneath the other, with several repeating digits. Do the repeating tails line up?">10</li><li data-correct>100</li><li data-why="Write x and 1000x one beneath the other. Is there a smaller multiplier that already lines the tails up?">1000</li></ul>
+      <ol class="ladder"><li>How many digits are in the repeating block?</li><li>The decimal point has to move exactly one whole block.</li></ol>
+      <div class="solution"><p>The block 51 has 2 digits, so multiply by 100. Then 100x = 51.5151&hellip; and x = 0.5151&hellip; have the same repeating tail, and 99x = 51.</p></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext" data-say="Show that zero point one eight recurring, with the block one eight repeating, equals two elevenths.">[3 marks] <span class="chip chip-higher">Higher</span> Show that <span class="rec" role="img" aria-label="zero point one eight recurring, with the block 18 repeating">0.1&#775;8&#775;</span> = {frac:2/11}.</p>
+      <ol class="ladder"><li>Let x equal the decimal, and write out several repeating digits.</li><li>Multiply by the power of 10 that moves the decimal point one whole block, then subtract.</li></ol>
+      <div class="solution"><p>Let x = 0.181818&hellip; Then 100x = 18.181818&hellip; Subtracting: 99x = 18, so x = {frac:18/99} = {frac:2/11}, as required.</p><ul class="markscheme"><li><b>M1</b> for 100x = 18.1818&hellip; with x = 0.1818&hellip;</li><li><b>M1</b> for subtracting to get 99x = 18</li><li><b>A1</b> for {frac:18/99} simplified to {frac:2/11}</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. When only some digits repeat <span class="chip chip-higher">Higher</span></h2>
+    <p>In a mixed recurring decimal such as 0.1666&hellip; some digits come before the repeating block. The 1 does not repeat, so only the 6 has a dot: <span class="rec" role="img" aria-label="zero point one, then 6 recurring">0.16&#775;</span>. To cancel the tails you need two multiples of x, not one: a first multiple that puts the non-repeating digits in front of the decimal point, and a second that moves the point on by one block.</p>
+    <div class="key">
+      <p><b>Key idea:</b> subtract the pair of multiples whose repeating tails line up. The two multipliers are one block of digits apart: the larger has as many more zeros as the block has digits. Subtracting a pair that does not line up leaves a decimal that still recurs, and the algebra fails.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: mixed recurring decimal</h3>
+      <p>Write <span class="rec" role="img" aria-label="zero point one, then 6 recurring">0.16&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="steps">
+        <li>Let x = 0.1666&hellip;</li>
+        <li>One non-repeating digit: 10x = 1.666&hellip; This puts the 1 in front of the point.</li>
+        <li>The block has 1 digit, so move on one more place: 100x = 16.666&hellip;</li>
+        <li>Subtract the pair with the same tail: 100x &minus; 10x = 16.666&hellip; &minus; 1.666&hellip; = 15, so 90x = 15.</li>
+        <li>x = {frac:15/90} = {frac:1/6}.</li>
+      </ol>
+      <p class="muted">Check with a calculator: 1 &divide; 6 = 0.1666&hellip;</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Write <span class="rec" role="img" aria-label="zero point four one, then 6 recurring">0.416&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="steps">
+        <li>Let x = 0.41666&hellip; Two digits do not repeat, so 100x = 41.666&hellip;</li>
+        <li>The block has 1 digit, so 1000x = 416.666&hellip;</li>
+        <li>Subtract: 1000x &minus; 100x = 416.666&hellip; &minus; 41.666&hellip;, so <span class="blank" data-answers="900">___</span>x = <span class="blank" data-answers="375">___</span>.</li>
+        <li>x = {frac:375/900} = <span class="blank" data-answers="5">___</span> over <span class="blank" data-answers="12">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>900x = 375, so x = {frac:375/900} = {frac:5/12}. Check: 5 &divide; 12 = 0.41666&hellip;</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed recurring decimals <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type each answer as a fraction in its simplest form, like 3/4.</p>
+    <div class="q" data-answers="5/6" data-mode="exact">
+      <p class="qtext" data-say="Write zero point eight, then three recurring, with only the three repeating, as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point eight, then 3 recurring">0.83&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Only the 3 repeats. How many digits come before the repeating block?</li><li>You need two multiples of x. Subtract the pair whose repeating tails line up.</li></ol>
+      <ul class="wrong"><li data-if="83/99">The 8 does not repeat, so this treats the decimal as 0.8383&hellip; Only the 3 has a dot.</li><li data-if="83/100">That is the fraction for 0.83, a decimal that stops. This decimal keeps going for ever.</li><li data-if="75/90">Right value, but it can be simplified.</li><li data-if="83/90">Check the numerator. Write the two multiples one beneath the other and subtract carefully.</li><li data-if="8/9">That is the fraction for 0.888&hellip;, where the 8 repeats. Here only the 3 has a dot.</li></ul>
+      <div class="solution"><p>x = 0.8333&hellip; so 10x = 8.333&hellip; and 100x = 83.333&hellip; Subtracting the pair with the same tail: 100x &minus; 10x = 75, so 90x = 75 and x = {frac:75/90} = {frac:5/6}.</p></div>
+    </div>
+    <div class="q" data-answers="11/30" data-mode="exact">
+      <p class="qtext" data-say="Write zero point three, then six recurring, with only the six repeating, as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point three, then 6 recurring">0.36&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>One digit does not repeat, and the block has one digit.</li><li>Subtract the two multiples whose repeating tails match, then count how many x are left.</li></ol>
+      <ul class="wrong"><li data-if="36/99;4/11">The 3 does not repeat, so this treats the decimal as 0.3636&hellip; Only the 6 has a dot.</li><li data-if="36/100;9/25">That is the fraction for 0.36, a decimal that stops. This decimal keeps going for ever.</li><li data-if="33/90">Right value, but it can be simplified.</li><li data-if="1/3;3/9;33/99">Check which two multiples of x you subtracted, and how many x you are left with.</li></ul>
+      <div class="solution"><p>x = 0.3666&hellip; so 10x = 3.666&hellip; and 100x = 36.666&hellip; Subtracting: 100x &minus; 10x = 33, so 90x = 33 and x = {frac:33/90} = {frac:11/30}.</p></div>
+    </div>
+    <div class="q" data-answers="311/900" data-mode="exact">
+      <p class="qtext" data-say="Write zero point three four five, then five recurring, with only the last five repeating, as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point three four, then 5 recurring">0.345&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>How many digits come before the repeating block, and how many are in the block?</li><li>The two multipliers must be one block of digits apart: the larger has as many more zeros as the block has digits.</li></ol>
+      <ul class="wrong"><li data-if="345/999;115/333">The 3 and the 4 do not repeat, so this treats the decimal as 0.345345&hellip; Only the last 5 has a dot.</li><li data-if="345/1000;69/200">That is the fraction for 0.345, a decimal that stops. This decimal keeps going for ever.</li><li data-if="311/999">Check the denominator. How many x are you left with after subtracting?</li><li data-if="345/900;23/60">Check the numerator. Write the two multiples one beneath the other and subtract carefully.</li></ul>
+      <div class="solution"><p>x = 0.34555&hellip; so 100x = 34.555&hellip; and 1000x = 345.555&hellip; Subtracting: 1000x &minus; 100x = 311, so 900x = 311 and x = {frac:311/900}. 311 is prime and does not divide 900, so this is in its simplest form.</p></div>
+    </div>
+    <div class="q" data-answers="75" data-mode="value">
+      <p class="qtext" data-say="x equals zero point eight three recurring, with only the three repeating. Work out one hundred x minus ten x."><span class="chip chip-higher">Higher</span> x = <span class="rec" role="img" aria-label="zero point eight three recurring, with only the 3 repeating">0.83&#775;</span>. Work out 100x &minus; 10x.</p>
+      <ol class="ladder"><li>Write out 100x and 10x with several repeating digits, one beneath the other.</li><li>Do the repeating tails match? If so, subtract the whole numbers and the decimals together.</li></ol>
+      <ul class="wrong"><li data-if="82.5">You subtracted x, not 10x. Check which multiple of x the question takes away.</li><li data-if="83">Subtracting 8.333&hellip; from 83.333&hellip; does not leave 83. Work the subtraction out carefully.</li><li data-if="83.333;83.33">That is the value of 100x. The question asks for 100x &minus; 10x.</li></ul>
+      <div class="solution"><p>100x = 83.333&hellip; and 10x = 8.333&hellip; The repeating tails are the same, so they cancel: 83.333&hellip; &minus; 8.333&hellip; = 75.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext" data-say="x equals zero point three one eight one eight and so on, which is zero point three, then one eight recurring. Which subtraction makes the repeating tails cancel exactly?"><span class="chip chip-higher">Higher</span> x = <span class="rec" role="img" aria-label="zero point three, then 18 recurring, with the block 18 repeating">0.31&#775;8&#775;</span> (the 3 does not repeat, the block 18 does). Which subtraction makes the repeating tails cancel exactly?</p>
+      <ul class="options"><li data-why="Write 10x and x one beneath the other, to six decimal places. Do the repeating digits line up?">10x &minus; x</li><li data-why="Write 100x and 10x one beneath the other, to six decimal places. Do the repeating digits line up?">100x &minus; 10x</li><li data-correct>1000x &minus; 10x</li><li data-why="Write 1000x and x one beneath the other, to six decimal places. Do the repeating digits line up?">1000x &minus; x</li></ul>
+      <ol class="ladder"><li>The two multipliers must be one block of digits apart: the larger has as many more zeros as the block has digits.</li><li>How many digits are in the block, and how many digits come before it?</li></ol>
+      <div class="solution"><p>10x = 3.1818&hellip; puts the 3 before the point, and 1000x = 318.1818&hellip; moves the point on by one block of 2 digits. They share the tail 0.1818&hellip;, so 1000x &minus; 10x = 315 is a whole number.</p></div>
+    </div>
+    <div class="q" data-answers="7/22" data-mode="exact">
+      <p class="qtext" data-say="Write zero point three, then one eight recurring, with the block one eight repeating, as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point three, then 18 recurring, with the block 18 repeating">0.31&#775;8&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>One digit comes before the block, and the block has two digits.</li><li>Choose two multiples of x that differ by one block length, then simplify at the end.</li></ol>
+      <ul class="wrong"><li data-if="318/999;106/333">The 3 does not repeat, so this treats the decimal as 0.318318&hellip; The block is only 18.</li><li data-if="318/1000;159/500">That is the fraction for 0.318, a decimal that stops. This decimal keeps going for ever.</li><li data-if="315/990">Right value, but it can be simplified.</li><li data-if="315/999;35/111">Check the denominator. How many x are you left with after subtracting?</li></ul>
+      <div class="solution"><p>x = 0.31818&hellip; so 10x = 3.1818&hellip; and 1000x = 318.1818&hellip; Subtracting: 1000x &minus; 10x = 315, so 990x = 315 and x = {frac:315/990} = {frac:7/22}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Is 0.999&hellip; equal to 1? <span class="chip chip-higher">Higher</span></h2>
+    <p>It feels as if <span class="rec" role="img" aria-label="zero point nine recurring">0.9&#775;</span> should be a tiny bit less than 1, because the 9s never quite get there. Algebra says otherwise.</p>
+    <div class="worked">
+      <h3>Worked example: a proof that 0.999&hellip; = 1</h3>
+      <p>Prove that <span class="rec" role="img" aria-label="zero point nine recurring">0.9&#775;</span> = 1.</p>
+      <ol class="steps">
+        <li>Let x = 0.999&hellip;</li>
+        <li>Multiply by 10: 10x = 9.999&hellip;</li>
+        <li>Subtract: 10x &minus; x = 9.999&hellip; &minus; 0.999&hellip; = 9, so 9x = 9.</li>
+        <li>Divide by 9: x = 1. So <span class="rec" role="img" aria-label="zero point nine recurring">0.9&#775;</span> = 1 exactly.</li>
+      </ol>
+    </div>
+    <p>Here is a second way to see it. {frac:1/3} = 0.333&hellip;, so {frac:3/3} = 3 &times; 0.333&hellip; = 0.999&hellip; But {frac:3/3} = 1.</p>
+    <div class="key">
+      <p><b>Key idea:</b> 0.999&hellip; is not a number that creeps towards 1 and stops short. The dots say the 9s never end, and then there is no gap left at all. 1 and 0.999&hellip; are two names for the same number, in the same way that {frac:1/2} and {frac:2/4} are. Every terminating decimal has such a second name: 0.5 = 0.4999&hellip;</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Use the same method to write <span class="rec" role="img" aria-label="zero point four, then 9 recurring">0.49&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="steps">
+        <li>Let x = 0.4999&hellip; Then 10x = 4.999&hellip; and 100x = 49.999&hellip;</li>
+        <li>Subtract: 100x &minus; 10x = <span class="blank" data-answers="45">___</span>, so 90x = 45.</li>
+        <li>x = {frac:45/90} = 1 over <span class="blank" data-answers="2">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>100x &minus; 10x = 49.999&hellip; &minus; 4.999&hellip; = 45, so x = {frac:45/90} = {frac:1/2}. This shows that 0.4999&hellip; = 0.5.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: is 0.999&hellip; equal to 1? <span class="chip chip-higher">Higher</span></h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext" data-say="x equals zero point nine recurring. Work out ten x minus x."><span class="chip chip-higher">Higher</span> x = <span class="rec" role="img" aria-label="zero point nine recurring">0.9&#775;</span>. Work out 10x &minus; x.</p>
+      <ol class="ladder"><li>10x is x with the decimal point moved one place to the right.</li><li>Write 10x and x one beneath the other, then subtract.</li></ol>
+      <ul class="wrong"><li data-if="9.9;9.99;9.999">That is the value of 10x. The question asks for 10x &minus; x.</li><li data-if="0.9;0.99">That is the value of x. The question asks for 10x &minus; x.</li></ul>
+      <div class="solution"><p>10x = 9.999&hellip; and x = 0.999&hellip; The repeating tails are the same, so they cancel: 10x &minus; x = 9.</p></div>
+    </div>
+    <div class="q" data-answers="3/10" data-mode="exact">
+      <p class="qtext" data-say="Write zero point two, then nine recurring, with only the nine repeating, as a fraction in its simplest form."><span class="chip chip-higher">Higher</span> Write <span class="rec" role="img" aria-label="zero point two, then 9 recurring">0.29&#775;</span> as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>One digit comes before the repeating block, and the block has one digit.</li><li>Subtract the two multiples whose repeating tails match, then simplify.</li></ol>
+      <ul class="wrong"><li data-if="29/99">The 2 does not repeat, so this treats the decimal as 0.2929&hellip; Only the 9 has a dot.</li><li data-if="29/100">That is the fraction for 0.29, a decimal that stops. This decimal keeps going for ever.</li><li data-if="27/90">Right value, but it can be simplified.</li><li data-if="29/90">Check the numerator. Write the two multiples one beneath the other and subtract carefully.</li><li data-if="0.3">That is the right value, but the question asks for a fraction.</li></ul>
+      <div class="solution"><p>x = 0.2999&hellip; so 10x = 2.999&hellip; and 100x = 29.999&hellip; Subtracting: 100x &minus; 10x = 27, so 90x = 27 and x = {frac:27/90} = {frac:3/10}. So 0.2999&hellip; is the same number as 0.3.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext" data-say="Which statement about zero point nine recurring is correct?"><span class="chip chip-higher">Higher</span> Which statement about <span class="rec" role="img" aria-label="zero point nine recurring">0.9&#775;</span> is correct?</p>
+      <ul class="options"><li data-correct>It is exactly equal to 1</li><li data-why="Can you name a number that lies strictly between 0.999&hellip; and 1? Try the average of the two.">It is the number immediately below 1</li><li data-why="Use the proof: what is 10x &minus; x, and what does that make x?">It is very close to 1 but not equal to it</li></ul>
+      <ol class="ladder"><li>Think about the proof that uses 10x &minus; x.</li><li>Two different numbers always have another number between them. Is there one here?</li></ol>
+      <div class="solution"><p>The algebra gives x = 1 exactly. If 0.999&hellip; were less than 1 there would have to be a gap between them, and writing 0.999&hellip; with the 9s never ending leaves no gap.</p></div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext" data-say="Prove that zero point one two recurring, with only the two repeating, equals eleven over ninety.">[3 marks] <span class="chip chip-higher">Higher</span> Prove that <span class="rec" role="img" aria-label="zero point one, then 2 recurring">0.12&#775;</span> = {frac:11/90}.</p>
+      <ol class="ladder"><li>Let x equal the decimal and write out several repeating digits.</li><li>You need two multiples of x whose repeating tails line up. Subtract them.</li></ol>
+      <div class="solution"><p>Let x = 0.12222&hellip; Then 10x = 1.2222&hellip; and 100x = 12.2222&hellip; Subtracting: 100x &minus; 10x = 11, so 90x = 11 and x = {frac:11/90}, as required.</p><ul class="markscheme"><li><b>M1</b> for 10x = 1.222&hellip; and 100x = 12.222&hellip;</li><li><b>M1</b> for subtracting to get 90x = 11</li><li><b>A1</b> for x = {frac:11/90} with the working shown</li></ul></div>
+    </div>
+    <div class="q" data-answers="23/33" data-mode="exact" data-marks="3">
+      <p class="qtext" data-say="Work out zero point four recurring plus zero point two five recurring, with the block two five repeating. Give your answer as a fraction in its simplest form.">[3 marks] <span class="chip chip-higher">Higher</span> Work out <span class="rec" role="img" aria-label="zero point four recurring">0.4&#775;</span> + <span class="rec" role="img" aria-label="zero point two five recurring, with the block 25 repeating">0.2&#775;5&#775;</span>. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Turn each recurring decimal into a fraction first.</li><li>Then add the fractions, using a common denominator, and simplify.</li></ol>
+      <ul class="wrong"><li data-if="69/99">Right value, but it can be simplified.</li><li data-if="29/99">The first decimal has a block of one digit, so its denominator is not 99. Convert each decimal separately.</li><li data-if="13/20">That adds 0.4 and 0.25, which stop. Both decimals here keep going for ever.</li></ul>
+      <div class="solution"><p><span class="rec" role="img" aria-label="zero point four recurring">0.4&#775;</span> = {frac:4/9} = {frac:44/99} and <span class="rec" role="img" aria-label="zero point two five recurring, with the block 25 repeating">0.2&#775;5&#775;</span> = {frac:25/99}. Adding: {frac:44/99} + {frac:25/99} = {frac:69/99} = {frac:23/33}.</p><ul class="markscheme"><li><b>M1</b> for {frac:4/9} or {frac:25/99} from a correct method</li><li><b>M1</b> for adding with a common denominator</li><li><b>A1</b> for {frac:23/33}</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="fractions">
       <li><label><input type="checkbox"> name the numerator and denominator and say what each tells me</label></li>
@@ -577,6 +984,10 @@
       <li><label><input type="checkbox"> add and subtract fractions with different denominators</label></li>
       <li><label><input type="checkbox"> multiply fractions, and divide by multiplying by the reciprocal</label></li>
       <li><label><input type="checkbox"> work backwards: find the whole from a fraction of it</label></li>
+      <li><label><input type="checkbox"> explain the difference between a terminating and a recurring decimal, and write a recurring decimal with dot notation</label></li>
+      <li><label><input type="checkbox"> decide whether a fraction gives a terminating decimal from the prime factors of its denominator</label></li>
+      <li><label><input type="checkbox"> <span class="chip chip-higher">Higher</span> write a recurring decimal as a fraction by multiplying by 10, 100 or 1000 and subtracting, including decimals where only some digits repeat, such as 0.1666&hellip; = {frac:1/6}</label></li>
+      <li><label><input type="checkbox"> <span class="chip chip-higher">Higher</span> prove that 0.999&hellip; = 1</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
