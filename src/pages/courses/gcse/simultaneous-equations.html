@@ -862,6 +862,270 @@
 
 <section>
   <div class="wrap narrow">
+    <h2>A line and a parabola <span class="chip chip-higher">Higher</span></h2>
+    <p class="muted"><b>Before you start:</b> this part uses <a href="quadratic-equations.html">Quadratic equations</a>, to solve the quadratic you get after substituting.</p>
+    <p>So far both equations drew straight lines. In a Higher paper one equation can be a curve, such as the {term:parabola} y = x&sup2; + 1. The method is still substitution: replace y in the curve with the expression for y from the line. The result is a quadratic in x, so there can be two solutions, one, or none.</p>
+    <details class="recap"><summary>Quick recap of earlier topics (skip if you are happy)</summary>
+    <div class="q" data-answers="1 and 4;1,4;1 or 4;4 and 1;4,1;4 or 1" data-mode="exact">
+      <p class="qtext">Solve x&sup2; &minus; 5x + 4 = 0. Type both answers with &ldquo;and&rdquo; between them, smaller first, like &minus;2 and 9.</p>
+      <ol class="ladder"><li>Factorise: two numbers that multiply to 4 and add to &minus;5.</li><li>Each bracket gives one solution.</li></ol>
+      <ul class="wrong"><li data-if="-1 and -4;-1,-4;-1 or -4;-4 and -1;-4,-1;-4 or -1">Each bracket gives its solution by changing the sign of the number in it. Check your signs.</li><li data-if="1;4">A quadratic can have two solutions. Each bracket gives one.</li></ul>
+      <div class="solution"><p>(x &minus; 1)(x &minus; 4) = 0, so x = 1 or x = 4. Check: 1 &minus; 5 + 4 = 0 and 16 &minus; 20 + 4 = 0.</p></div>
+    </div>
+    <div class="q" data-answers="x^2+2x+1;x&sup2;+2x+1;1+2x+x^2;1+2x+x&sup2;" data-mode="exact">
+      <p class="qtext">Expand and simplify (x + 1)&sup2;. Type it like x^2+3x+2.</p>
+      <ol class="ladder"><li>(x + 1)&sup2; means (x + 1)(x + 1).</li><li>Multiply every term by every term, then join the like terms.</li></ol>
+      <ul class="wrong"><li data-if="x^2+1;x&sup2;+1">The middle pieces are missing. Multiply every term in one bracket by every term in the other.</li></ul>
+      <div class="solution"><p>(x + 1)(x + 1) = x&sup2; + x + x + 1 = x&sup2; + 2x + 1.</p></div>
+    </div>
+    </details>
+    <div class="key">
+      <p><b>Key idea:</b> put the two expressions for y equal to each other, move everything to one side so that it equals 0, and solve the quadratic. That gives the x-values. Then find each y from the <i>straight-line</i> equation, which is easier, and check in the curve.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve (1) y = x&sup2; + 1 and (2) y = x + 7.</p>
+      <ol class="steps">
+        <li>Both equal y, so x&sup2; + 1 = x + 7.</li>
+        <li>Move everything to one side: x&sup2; &minus; x &minus; 6 = 0.</li>
+        <li>Factorise: (x &minus; 3)(x + 2) = 0, so x = 3 or x = &minus;2.</li>
+        <li>Use y = x + 7. When x = 3, y = 10. When x = &minus;2, y = 5.</li>
+        <li>Check in (1): 3&sup2; + 1 = 10 and (&minus;2)&sup2; + 1 = 5. &#10003; There are two solutions: x = 3, y = 10 and x = &minus;2, y = 5.</li>
+      </ol>
+      <figure class="figure"><svg viewBox="0 0 318 282" role="img" aria-labelledby="sm-lq1-t sm-lq1-d" class="geo-svg"><title id="sm-lq1-t">A line crossing a parabola twice</title><desc id="sm-lq1-d">A grid. A pink U-shaped curve for y = x squared + 1 and a blue dashed straight line for y = x + 7 cross at two points, marked with circles. One crossing is left of the y-axis and one is right of it.</desc><path d="M34 252V18M64 252V18M94 252V18M124 252V18M154 252V18M184 252V18M214 252V18M244 252V18M274 252V18M304 252V18M34 252H304M34 234H304M34 216H304M34 198H304M34 180H304M34 162H304M34 144H304M34 126H304M34 108H304M34 90H304M34 72H304M34 54H304M34 36H304M34 18H304" fill="none" stroke="#d3d9e3" stroke-width="1"/><line x1="34" y1="234" x2="304" y2="234" stroke="#0f2440" stroke-width="2"/><line x1="154" y1="252" x2="154" y2="18" stroke="#0f2440" stroke-width="2"/><line x1="34" y1="231" x2="34" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="34" y="249" text-anchor="middle">&minus;4</text><line x1="64" y1="231" x2="64" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="249" text-anchor="middle">&minus;3</text><line x1="94" y1="231" x2="94" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="94" y="249" text-anchor="middle">&minus;2</text><line x1="124" y1="231" x2="124" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="124" y="249" text-anchor="middle">&minus;1</text><line x1="184" y1="231" x2="184" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="249" text-anchor="middle">1</text><line x1="214" y1="231" x2="214" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="214" y="249" text-anchor="middle">2</text><line x1="244" y1="231" x2="244" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="244" y="249" text-anchor="middle">3</text><line x1="274" y1="231" x2="274" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="274" y="249" text-anchor="middle">4</text><line x1="304" y1="231" x2="304" y2="237" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="304" y="249" text-anchor="middle">5</text><line x1="151" y1="252" x2="157" y2="252" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="256" text-anchor="end">&minus;1</text><line x1="151" y1="216" x2="157" y2="216" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="220" text-anchor="end">1</text><line x1="151" y1="198" x2="157" y2="198" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="202" text-anchor="end">2</text><line x1="151" y1="180" x2="157" y2="180" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="184" text-anchor="end">3</text><line x1="151" y1="162" x2="157" y2="162" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="166" text-anchor="end">4</text><line x1="151" y1="144" x2="157" y2="144" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="148" text-anchor="end">5</text><line x1="151" y1="126" x2="157" y2="126" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="130" text-anchor="end">6</text><line x1="151" y1="108" x2="157" y2="108" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="112" text-anchor="end">7</text><line x1="151" y1="90" x2="157" y2="90" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="94" text-anchor="end">8</text><line x1="151" y1="72" x2="157" y2="72" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="76" text-anchor="end">9</text><line x1="151" y1="54" x2="157" y2="54" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="58" text-anchor="end">10</text><line x1="151" y1="36" x2="157" y2="36" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="40" text-anchor="end">11</text><line x1="151" y1="18" x2="157" y2="18" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="22" text-anchor="end">12</text><text class="svg-t" style="font-size:13px" x="302" y="226" text-anchor="end">x</text><text class="svg-t" style="font-size:13px" x="162" y="28" text-anchor="start">y</text><text class="svg-t" style="font-size:11px" x="148" y="249" text-anchor="end">0</text><polyline points="55,19.98 56.5,25.87 58,31.68 59.5,37.39 61,43.02 62.5,48.55 64,54 65.5,59.35 67,64.62 68.5,69.79 70,74.88 71.5,79.87 73,84.78 74.5,89.59 76,94.32 77.5,98.95 79,103.5 80.5,107.95 82,112.32 83.5,116.59 85,120.78 86.5,124.87 88,128.88 89.5,132.79 91,136.62 92.5,140.35 94,144 95.5,147.55 97,151.02 98.5,154.39 100,157.68 101.5,160.87 103,163.98 104.5,166.99 106,169.92 107.5,172.75 109,175.5 110.5,178.15 112,180.72 113.5,183.19 115,185.58 116.5,187.87 118,190.08 119.5,192.19 121,194.22 122.5,196.15 124,198 125.5,199.75 127,201.42 128.5,202.99 130,204.48 131.5,205.87 133,207.18 134.5,208.39 136,209.52 137.5,210.55 139,211.5 140.5,212.35 142,213.12 143.5,213.79 145,214.38 146.5,214.87 148,215.28 149.5,215.59 151,215.82 152.5,215.96 154,216 155.5,215.96 157,215.82 158.5,215.6 160,215.28 161.5,214.88 163,214.38 164.5,213.8 166,213.12 167.5,212.36 169,211.5 170.5,210.56 172,209.52 173.5,208.4 175,207.18 176.5,205.88 178,204.48 179.5,203 181,201.42 182.5,199.76 184,198 185.5,196.16 187,194.22 188.5,192.2 190,190.08 191.5,187.88 193,185.58 194.5,183.2 196,180.72 197.5,178.16 199,175.5 200.5,172.76 202,169.92 203.5,167 205,163.98 206.5,160.88 208,157.68 209.5,154.4 211,151.02 212.5,147.56 214,144 215.5,140.36 217,136.62 218.5,132.8 220,128.88 221.5,124.88 223,120.78 224.5,116.6 226,112.32 227.5,107.96 229,103.5 230.5,98.96 232,94.32 233.5,89.6 235,84.78 236.5,79.88 238,74.88 239.5,69.8 241,64.62 242.5,59.36 244,54 245.5,48.56 247,43.02 248.5,37.4 250,31.68 251.5,25.88 253,19.98" fill="none" stroke="#b0245e" stroke-width="2.5" stroke-linejoin="round"/><line x1="34" y1="180" x2="301" y2="19.8" stroke="#1c5fb3" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/><circle cx="94" cy="144" r="4.5" fill="#fff" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="88" y="136" text-anchor="end">(&minus;2, 5)</text><circle cx="244" cy="54" r="4.5" fill="#fff" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="252" y="68" text-anchor="start">(3, 10)</text><text class="svg-t" style="font-size:12px" x="236.5" y="117" text-anchor="start">y = x&sup2; + 1</text><text class="svg-t" style="font-size:12px" x="37" y="156.6" text-anchor="start">y = x + 7</text></svg><figcaption>The line crosses the curve at the two points the algebra found.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve (1) y = x&sup2; &minus; 4 and (2) y = 2x &minus; 1.</p>
+      <ol class="steps">
+        <li>Put them equal: x&sup2; &minus; 4 = 2x &minus; 1. Move everything across: x&sup2; &minus; 2x &minus; <span class="blank" data-answers="3">___</span> = 0.</li>
+        <li>Factorise: (x &minus; 3)(x + 1) = 0, so x = 3 or x = <span class="blank" data-answers="-1">___</span>.</li>
+        <li>Use y = 2x &minus; 1. When x = 3, y = <span class="blank" data-answers="5">___</span>. When x = &minus;1, y = <span class="blank" data-answers="-3">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>x&sup2; &minus; 2x &minus; 3 = 0 gives x = 3 or x = &minus;1. Then y = 5 and y = &minus;3. Check in (1): 9 &minus; 4 = 5 and 1 &minus; 4 = &minus;3.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a line and a parabola <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Where a question has two solutions it asks for one of them. Type the pair as x first, then y, like 2,5.</p>
+    <div class="q" data-answers="1 or 3;3 or 1;1 and 3;3 and 1;1,3;3,1" data-mode="value">
+      <p class="qtext">The curve y = x&sup2; + 3 and the line y = 4x meet. Put the two expressions for y equal and solve to find both values of x. Type them like 2 or 9.</p>
+      <ol class="ladder"><li>x&sup2; + 3 = 4x.</li><li>Move everything to one side so that it equals 0.</li><li>Factorise, and each bracket gives one x.</li></ol>
+      <ul class="wrong"><li data-if="-1 or -3;-3 or -1;-1,-3;-3,-1">Look at the signs when you move 4x across, and when you read the solutions from the brackets.</li><li data-if="1;3">There are two x-values. Each of the two brackets gives one.</li></ul>
+      <div class="solution"><p>x&sup2; &minus; 4x + 3 = 0, so (x &minus; 1)(x &minus; 3) = 0. Then x = 1 or x = 3.</p></div>
+    </div>
+    <div class="q" data-answers="3,12;x=3,y=12" data-mode="exact">
+      <p class="qtext">The curve y = x&sup2; + 3 and the line y = 4x meet at two points. Find the point with the larger x. Type x first, then y.</p>
+      <ol class="ladder"><li>The x-values come from x&sup2; &minus; 4x + 3 = 0.</li><li>Take the larger x and use the line y = 4x.</li><li>Check your pair in the curve too.</li></ol>
+      <ul class="wrong"><li data-if="12,3">The point is written as x first, then y.</li><li data-if="3,9">Check which equation you used for y. Both equations should give the same y at the crossing.</li><li data-if="1,4;x=1,y=4">That is the crossing with the smaller x. The question asks for the larger x.</li></ul>
+      <div class="solution"><p>x = 3 and y = 4 &times; 3 = 12. Check in the curve: 3&sup2; + 3 = 12. Answer: 3,12.</p></div>
+    </div>
+    <div class="q" data-answers="-2,-1;x=-2,y=-1" data-mode="exact">
+      <p class="qtext">The curve y = x&sup2; &minus; 5 and the line y = x + 1 meet at two points. Find the point with the smaller x. Type x first, then y.</p>
+      <ol class="ladder"><li>Put x&sup2; &minus; 5 = x + 1 and move everything to one side.</li><li>Factorise the quadratic. Each bracket gives an x-value.</li><li>Use y = x + 1 for the y-value.</li></ol>
+      <ul class="wrong"><li data-if="2,3;x=2,y=3">Each bracket gives an x-value by changing the sign. Check yours, then work out y again.</li><li data-if="3,4;x=3,y=4">That is the crossing with the larger x. The question asks for the smaller x.</li></ul>
+      <div class="solution"><p>x&sup2; &minus; x &minus; 6 = 0, so (x &minus; 3)(x + 2) = 0 and x = 3 or x = &minus;2. The smaller x is &minus;2, and y = &minus;2 + 1 = &minus;1. Check in the curve: 4 &minus; 5 = &minus;1. Answer: &minus;2,&minus;1.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many points do the curve y = x&sup2; and the line y = 2x &minus; 1 have in common?</p>
+      <ul class="options">
+        <li data-why="A line can cut a parabola twice, but it can also touch it once or miss it. Rearrange to x&sup2; &minus; 2x + 1 = 0 and factorise: how many different x-values are there?">Two, because a line always cuts a parabola twice</li>
+        <li data-correct>One: the line touches the curve at a single point.</li>
+        <li data-why="Put the two expressions for y equal, then check whether the quadratic has any solution at all.">None</li>
+      </ul>
+      <ol class="ladder"><li>Put x&sup2; = 2x &minus; 1 and move everything to one side.</li><li>Factorise, then count the different values of x.</li></ol>
+      <div class="solution"><p>x&sup2; &minus; 2x + 1 = 0 is (x &minus; 1)&sup2; = 0, so there is one repeated solution, x = 1, and the line touches the curve at (1, 1). A line that touches a curve once is a tangent.</p></div>
+    </div>
+    <div class="q" data-answers="2,4;x=2,y=4" data-mode="exact">
+      <p class="qtext">Solve x + y = 6 and y = x&sup2;. There are two solutions: give the one where x is positive. Type x first, then y.</p>
+      <ol class="ladder"><li>Rearrange the line to y = 6 &minus; x.</li><li>Put x&sup2; = 6 &minus; x and move everything to one side.</li><li>Factorise and choose the positive x.</li></ol>
+      <ul class="wrong"><li data-if="4,2;x=4,y=2">The point is written as x first, then y.</li><li data-if="-3,9;x=-3,y=9">That solution has a negative x. The question asks for the one where x is positive.</li><li data-if="3,9;x=3,y=9">Put your pair into x + y = 6. Does it fit? Check which way the x moved when you rearranged the line to give y.</li></ul>
+      <div class="solution"><p>x&sup2; + x &minus; 6 = 0, so (x + 3)(x &minus; 2) = 0 and x = 2 or x = &minus;3. For x = 2, y = 2&sup2; = 4. Check in the line: 2 + 4 = 6. Answer: 2,4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>A line and a circle <span class="chip chip-higher">Higher</span></h2>
+    <p class="muted"><b>Before you start:</b> this part uses <a href="quadratic-equations.html">Quadratic equations</a> and the circle idea from <a href="circles.html">Circles</a>.</p>
+    <p>The graph of x&sup2; + y&sup2; = r&sup2; is a circle with its centre at the origin and {term:radius} r. To meet a line, substitute the line's y (or x) into the circle's equation. Expand carefully: (x + 1)&sup2; has a middle term.</p>
+    <div class="key">
+      <p><b>Key idea:</b> replace y with the line's expression <i>in brackets</i>, expand the bracket as (x + 1)(x + 1), collect the terms and move everything to one side. Divide by any common number to make the quadratic easier to factorise. Then find each y from the line.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>Solve (1) x&sup2; + y&sup2; = 25 and (2) y = x + 1.</p>
+      <ol class="steps">
+        <li>Replace y in (1): x&sup2; + (x + 1)&sup2; = 25.</li>
+        <li>Expand: x&sup2; + x&sup2; + 2x + 1 = 25, so 2x&sup2; + 2x &minus; 24 = 0.</li>
+        <li>Divide by 2: x&sup2; + x &minus; 12 = 0. Factorise: (x + 4)(x &minus; 3) = 0.</li>
+        <li>So x = &minus;4 or x = 3. Use y = x + 1: when x = &minus;4, y = &minus;3. When x = 3, y = 4.</li>
+        <li>Check in (1): 16 + 9 = 25 and 9 + 16 = 25. &#10003;</li>
+      </ol>
+      <figure class="figure"><svg viewBox="0 0 360 360" role="img" aria-labelledby="sm-lq3-t sm-lq3-d" class="geo-svg"><title id="sm-lq3-t">A line crossing a circle twice</title><desc id="sm-lq3-d">A grid. A pink circle with its centre at the origin and a blue dashed straight line for y = x + 1 cross at two points, marked with circles. The circle is the graph of x squared + y squared = 25.</desc><path d="M34 330V18M60 330V18M86 330V18M112 330V18M138 330V18M164 330V18M190 330V18M216 330V18M242 330V18M268 330V18M294 330V18M320 330V18M346 330V18M34 330H346M34 304H346M34 278H346M34 252H346M34 226H346M34 200H346M34 174H346M34 148H346M34 122H346M34 96H346M34 70H346M34 44H346M34 18H346" fill="none" stroke="#d3d9e3" stroke-width="1"/><line x1="34" y1="174" x2="346" y2="174" stroke="#0f2440" stroke-width="2"/><line x1="190" y1="330" x2="190" y2="18" stroke="#0f2440" stroke-width="2"/><line x1="34" y1="171" x2="34" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="34" y="189" text-anchor="middle">&minus;6</text><line x1="60" y1="171" x2="60" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="60" y="189" text-anchor="middle">&minus;5</text><line x1="86" y1="171" x2="86" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="86" y="189" text-anchor="middle">&minus;4</text><line x1="112" y1="171" x2="112" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="112" y="189" text-anchor="middle">&minus;3</text><line x1="138" y1="171" x2="138" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="138" y="189" text-anchor="middle">&minus;2</text><line x1="164" y1="171" x2="164" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="164" y="189" text-anchor="middle">&minus;1</text><line x1="216" y1="171" x2="216" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="216" y="189" text-anchor="middle">1</text><line x1="242" y1="171" x2="242" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="242" y="189" text-anchor="middle">2</text><line x1="268" y1="171" x2="268" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="268" y="189" text-anchor="middle">3</text><line x1="294" y1="171" x2="294" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="294" y="189" text-anchor="middle">4</text><line x1="320" y1="171" x2="320" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="320" y="189" text-anchor="middle">5</text><line x1="346" y1="171" x2="346" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="346" y="189" text-anchor="middle">6</text><line x1="187" y1="330" x2="193" y2="330" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="334" text-anchor="end">&minus;6</text><line x1="187" y1="304" x2="193" y2="304" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="308" text-anchor="end">&minus;5</text><line x1="187" y1="278" x2="193" y2="278" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="282" text-anchor="end">&minus;4</text><line x1="187" y1="252" x2="193" y2="252" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="256" text-anchor="end">&minus;3</text><line x1="187" y1="226" x2="193" y2="226" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="230" text-anchor="end">&minus;2</text><line x1="187" y1="200" x2="193" y2="200" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="204" text-anchor="end">&minus;1</text><line x1="187" y1="148" x2="193" y2="148" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="152" text-anchor="end">1</text><line x1="187" y1="122" x2="193" y2="122" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="126" text-anchor="end">2</text><line x1="187" y1="96" x2="193" y2="96" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="100" text-anchor="end">3</text><line x1="187" y1="70" x2="193" y2="70" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="74" text-anchor="end">4</text><line x1="187" y1="44" x2="193" y2="44" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="48" text-anchor="end">5</text><line x1="187" y1="18" x2="193" y2="18" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="22" text-anchor="end">6</text><text class="svg-t" style="font-size:13px" x="344" y="166" text-anchor="end">x</text><text class="svg-t" style="font-size:13px" x="198" y="28" text-anchor="start">y</text><text class="svg-t" style="font-size:11px" x="184" y="189" text-anchor="end">0</text><circle cx="190" cy="174" r="130" fill="none" stroke="#b0245e" stroke-width="2.5"/><line x1="47" y1="291" x2="320" y2="18" stroke="#1c5fb3" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/><circle cx="86" cy="252" r="4.5" fill="#fff" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="94" y="266" text-anchor="start">(&minus;4, &minus;3)</text><circle cx="268" cy="70" r="4.5" fill="#fff" stroke="#0f2440" stroke-width="2"/><text class="svg-t" style="font-size:12px" x="276" y="74" text-anchor="start">(3, 4)</text></svg><figcaption>The line cuts the circle at the two points the algebra found.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve (1) x&sup2; + y&sup2; = 10 and (2) y = x + 2.</p>
+      <ol class="steps">
+        <li>Replace y: x&sup2; + (x + 2)&sup2; = 10, so 2x&sup2; + 4x + <span class="blank" data-answers="4">___</span> = 10.</li>
+        <li>Move everything across and divide by 2: x&sup2; + 2x &minus; <span class="blank" data-answers="3">___</span> = 0.</li>
+        <li>Factorise: (x + 3)(x &minus; 1) = 0. When x = 1, y = <span class="blank" data-answers="3">___</span>. When x = &minus;3, y = <span class="blank" data-answers="-1">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>2x&sup2; + 4x + 4 = 10 gives 2x&sup2; + 4x &minus; 6 = 0, so x&sup2; + 2x &minus; 3 = 0. Then x = 1, y = 3 or x = &minus;3, y = &minus;1. Check: 1 + 9 = 10 and 9 + 1 = 10.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a line and a circle <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type a pair as x first, then y, like 2,5.</p>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The circle x&sup2; + y&sup2; = 49 has its centre at the origin. Write down its radius.</p>
+      <ol class="ladder"><li>The circle x&sup2; + y&sup2; = r&sup2; has radius r.</li><li>49 is r&sup2;. What is r?</li></ol>
+      <ul class="wrong"><li data-if="49">49 is the radius squared. The radius is the number that multiplies by itself to make it.</li><li data-if="24.5">The radius is not half of the number. It comes from a square root.</li></ul>
+      <div class="solution"><p>r&sup2; = 49, so r = 7, because 7 &times; 7 = 49.</p></div>
+    </div>
+    <div class="q" data-answers="2,2;x=2,y=2" data-mode="exact">
+      <p class="qtext">Solve x&sup2; + y&sup2; = 8 and y = x. There are two solutions: give the one where x is positive. Type x first, then y.</p>
+      <ol class="ladder"><li>Replace y with x in the circle's equation.</li><li>That gives x&sup2; + x&sup2; = 8, so 2x&sup2; = 8.</li><li>Divide by 2, then take the square root.</li></ol>
+      <ul class="wrong"><li data-if="4,4;x=4,y=4">Check whether the number you found is x or x&sup2;. What must you do to get x from it?</li><li data-if="-2,-2;x=-2,y=-2">That solution has a negative x. The question asks for the one where x is positive.</li></ul>
+      <div class="solution"><p>2x&sup2; = 8, so x&sup2; = 4 and x = 2 or &minus;2. With y = x, the positive one is x = 2, y = 2. Check: 4 + 4 = 8.</p></div>
+    </div>
+    <div class="q" data-answers="3 or 4;4 or 3;3 and 4;4 and 3;3,4;4,3" data-mode="value">
+      <p class="qtext">The circle x&sup2; + y&sup2; = 25 and the line y = 7 &minus; x meet at two points. Find both values of x. Type them like 1 or 8.</p>
+      <ol class="ladder"><li>Replace y: x&sup2; + (7 &minus; x)&sup2; = 25.</li><li>Expand (7 &minus; x)&sup2; as (7 &minus; x)(7 &minus; x). It has three terms.</li><li>Collect, move everything to one side and divide by 2.</li></ol>
+      <ul class="wrong"><li data-if="-3 or -4;-4 or -3;-3,-4;-4,-3">Each bracket gives its x-value by changing the sign. Check yours.</li><li data-if="3;4">There are two values of x. Each bracket gives one.</li></ul>
+      <div class="solution"><p>x&sup2; + 49 &minus; 14x + x&sup2; = 25, so 2x&sup2; &minus; 14x + 24 = 0 and x&sup2; &minus; 7x + 12 = 0. Then (x &minus; 3)(x &minus; 4) = 0, so x = 3 or x = 4.</p></div>
+    </div>
+    <div class="q" data-answers="2,3;x=2,y=3" data-mode="exact">
+      <p class="qtext">Solve x&sup2; + y&sup2; = 13 and y = x + 1. There are two solutions: give the one where x is positive. Type x first, then y.</p>
+      <ol class="ladder"><li>Replace y: x&sup2; + (x + 1)&sup2; = 13.</li><li>Expand, move everything to one side and divide by 2.</li><li>Factorise, choose the positive x, then use y = x + 1.</li></ol>
+      <ul class="wrong"><li data-if="3,2;x=3,y=2">Check your pair in the line y = x + 1. Does it fit?</li><li data-if="-3,-2;x=-3,y=-2">That solution has a negative x. The question asks for the one where x is positive.</li></ul>
+      <div class="solution"><p>2x&sup2; + 2x + 1 = 13 gives x&sup2; + x &minus; 6 = 0, so (x + 3)(x &minus; 2) = 0. The positive x is 2, and y = 3. Check: 4 + 9 = 13.</p></div>
+    </div>
+    <div class="q" data-answers="2,4;x=2,y=4" data-mode="exact">
+      <p class="qtext">Solve x&sup2; + y&sup2; = 20 and y = 2x. There are two solutions: give the one where x is positive. Type x first, then y.</p>
+      <ol class="ladder"><li>Replace y with 2x, keeping brackets: x&sup2; + (2x)&sup2; = 20.</li><li>(2x)&sup2; = 4x&sup2;. Collect the x&sup2; terms.</li></ol>
+      <ul class="wrong"><li data-if="4,8;x=4,y=8">Check whether the number you found is x or x&sup2;. What must you do to get x from it?</li><li data-if="2,2;x=2,y=2">Check your pair in the line y = 2x. Does it fit?</li></ul>
+      <div class="solution"><p>x&sup2; + 4x&sup2; = 20, so 5x&sup2; = 20 and x&sup2; = 4. The positive x is 2 and y = 2 &times; 2 = 4. Check: 4 + 16 = 20.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How many points do the circle x&sup2; + y&sup2; = 25 and the line y = 6 have in common?</p>
+      <ul class="options">
+        <li data-why="A line can miss a circle altogether. Put y = 6 into the circle's equation and see what x&sup2; would have to be.">Two, because a line always cuts a circle twice</li>
+        <li data-why="Is the point (0, 5) on the line y = 6? Check its y-value.">One: the line touches the circle at (0, 5)</li>
+        <li data-correct>None: the line misses the circle.</li>
+      </ul>
+      <ol class="ladder"><li>Put y = 6 into x&sup2; + y&sup2; = 25.</li><li>Can x&sup2; equal that number?</li></ol>
+      <div class="solution"><p>x&sup2; + 36 = 25 gives x&sup2; = &minus;11. A square is never negative, so there is no solution. The circle has radius 5, so it never reaches y = 6.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Reading line and curve pairs from a graph <span class="chip chip-higher">Higher</span></h2>
+    <p>As with two lines, the solutions of a pair of equations are the points where their graphs cross. A line can cross a parabola or a circle twice, so you read two pairs of values. A graph gives values you can read off the grid. Algebra gives them exactly, and it is the way to check a reading.</p>
+    <div class="key">
+      <p><b>Key idea:</b> read each crossing as a pair, x along and y up. Then check each pair in <i>both</i> equations: a pair that fits only one of them is a point on one graph, not a solution.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>The graph in the first worked example above shows y = x&sup2; + 1 and y = x + 7. Use it to solve x&sup2; + 1 = x + 7.</p>
+      <ol class="steps">
+        <li>The solutions of x&sup2; + 1 = x + 7 are the x-values where the two graphs meet.</li>
+        <li>Read the crossings: (&minus;2, 5) and (3, 10). So x = &minus;2 or x = 3.</li>
+        <li>Check in the equation: 4 + 1 = 5 and &minus;2 + 7 = 5. Also 9 + 1 = 10 and 3 + 7 = 10. &#10003;</li>
+      </ol>
+    </div>
+    <p><b>Try it:</b> check that (3, 10) fits both the line y = x + 7 and the curve y = x&sup2; + 1.</p>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from the graph <span class="chip chip-higher">Higher</span></h2>
+    <p class="intro">Type a pair as x first, then y, like 2,5.</p>
+    <div class="q" data-answers="3,5;x=3,y=5" data-mode="exact">
+      <p class="qtext">The graph shows the curve y = x&sup2; &minus; 4 and the dashed line y = x + 2. They cross at two points. Read off the crossing where x is larger. Type x first, then y.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 318 282" role="img" aria-labelledby="sm-lq2-t sm-lq2-d" class="geo-svg"><title id="sm-lq2-t">A line and a parabola on a grid</title><desc id="sm-lq2-d">A grid with numbered axes. A pink U-shaped curve for y = x squared minus 4 and a blue dashed straight line for y = x + 2 are drawn. The line cuts the curve at two points.</desc><path d="M34 252V18M64 252V18M94 252V18M124 252V18M154 252V18M184 252V18M214 252V18M244 252V18M274 252V18M304 252V18M34 252H304M34 234H304M34 216H304M34 198H304M34 180H304M34 162H304M34 144H304M34 126H304M34 108H304M34 90H304M34 72H304M34 54H304M34 36H304M34 18H304" fill="none" stroke="#d3d9e3" stroke-width="1"/><line x1="34" y1="162" x2="304" y2="162" stroke="#0f2440" stroke-width="2"/><line x1="154" y1="252" x2="154" y2="18" stroke="#0f2440" stroke-width="2"/><line x1="34" y1="159" x2="34" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="34" y="177" text-anchor="middle">&minus;4</text><line x1="64" y1="159" x2="64" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="64" y="177" text-anchor="middle">&minus;3</text><line x1="94" y1="159" x2="94" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="94" y="177" text-anchor="middle">&minus;2</text><line x1="124" y1="159" x2="124" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="124" y="177" text-anchor="middle">&minus;1</text><line x1="184" y1="159" x2="184" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="177" text-anchor="middle">1</text><line x1="214" y1="159" x2="214" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="214" y="177" text-anchor="middle">2</text><line x1="244" y1="159" x2="244" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="244" y="177" text-anchor="middle">3</text><line x1="274" y1="159" x2="274" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="274" y="177" text-anchor="middle">4</text><line x1="304" y1="159" x2="304" y2="165" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="304" y="177" text-anchor="middle">5</text><line x1="151" y1="252" x2="157" y2="252" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="256" text-anchor="end">&minus;5</text><line x1="151" y1="234" x2="157" y2="234" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="238" text-anchor="end">&minus;4</text><line x1="151" y1="216" x2="157" y2="216" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="220" text-anchor="end">&minus;3</text><line x1="151" y1="198" x2="157" y2="198" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="202" text-anchor="end">&minus;2</text><line x1="151" y1="180" x2="157" y2="180" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="184" text-anchor="end">&minus;1</text><line x1="151" y1="144" x2="157" y2="144" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="148" text-anchor="end">1</text><line x1="151" y1="126" x2="157" y2="126" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="130" text-anchor="end">2</text><line x1="151" y1="108" x2="157" y2="108" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="112" text-anchor="end">3</text><line x1="151" y1="90" x2="157" y2="90" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="94" text-anchor="end">4</text><line x1="151" y1="72" x2="157" y2="72" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="76" text-anchor="end">5</text><line x1="151" y1="54" x2="157" y2="54" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="58" text-anchor="end">6</text><line x1="151" y1="36" x2="157" y2="36" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="40" text-anchor="end">7</text><line x1="151" y1="18" x2="157" y2="18" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="148" y="22" text-anchor="end">8</text><text class="svg-t" style="font-size:13px" x="302" y="154" text-anchor="end">x</text><text class="svg-t" style="font-size:13px" x="162" y="28" text-anchor="start">y</text><text class="svg-t" style="font-size:11px" x="148" y="177" text-anchor="end">0</text><polyline points="58,49.68 59.5,55.39 61,61.02 62.5,66.55 64,72 65.5,77.35 67,82.62 68.5,87.79 70,92.88 71.5,97.87 73,102.78 74.5,107.59 76,112.32 77.5,116.95 79,121.5 80.5,125.95 82,130.32 83.5,134.59 85,138.78 86.5,142.87 88,146.88 89.5,150.79 91,154.62 92.5,158.35 94,162 95.5,165.55 97,169.02 98.5,172.39 100,175.68 101.5,178.87 103,181.98 104.5,184.99 106,187.92 107.5,190.75 109,193.5 110.5,196.15 112,198.72 113.5,201.19 115,203.58 116.5,205.87 118,208.08 119.5,210.19 121,212.22 122.5,214.15 124,216 125.5,217.75 127,219.42 128.5,220.99 130,222.48 131.5,223.87 133,225.18 134.5,226.39 136,227.52 137.5,228.55 139,229.5 140.5,230.35 142,231.12 143.5,231.79 145,232.38 146.5,232.87 148,233.28 149.5,233.59 151,233.82 152.5,233.96 154,234 155.5,233.96 157,233.82 158.5,233.6 160,233.28 161.5,232.88 163,232.38 164.5,231.8 166,231.12 167.5,230.36 169,229.5 170.5,228.56 172,227.52 173.5,226.4 175,225.18 176.5,223.88 178,222.48 179.5,221 181,219.42 182.5,217.76 184,216 185.5,214.16 187,212.22 188.5,210.2 190,208.08 191.5,205.88 193,203.58 194.5,201.2 196,198.72 197.5,196.16 199,193.5 200.5,190.76 202,187.92 203.5,185 205,181.98 206.5,178.88 208,175.68 209.5,172.4 211,169.02 212.5,165.56 214,162 215.5,158.36 217,154.62 218.5,150.8 220,146.88 221.5,142.88 223,138.78 224.5,134.6 226,130.32 227.5,125.96 229,121.5 230.5,116.96 232,112.32 233.5,107.6 235,102.78 236.5,97.88 238,92.88 239.5,87.8 241,82.62 242.5,77.36 244,72 245.5,66.56 247,61.02 248.5,55.4 250,49.68 251.5,43.88 253,37.98 254.5,32 256,25.92 257.5,19.76" fill="none" stroke="#b0245e" stroke-width="2.5" stroke-linejoin="round"/><line x1="34" y1="198" x2="304" y2="36" stroke="#1c5fb3" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/><text class="svg-t" style="font-size:12px" x="244" y="122.4" text-anchor="start">y = x&sup2; &minus; 4</text><text class="svg-t" style="font-size:12px" x="37" y="178.2" text-anchor="start">y = x + 2</text></svg></figure>
+      <ol class="ladder"><li>Find the two places where the dashed line meets the curve.</li><li>Take the one further to the right.</li><li>Check your pair in both equations.</li></ol>
+      <ul class="wrong"><li data-if="5,3;x=5,y=3">Read along the x-axis first, then up the y-axis.</li><li data-if="-2,0;x=-2,y=0">That is the crossing on the left. The question asks for the one where x is larger.</li></ul>
+      <div class="solution"><p>The line and curve meet at (&minus;2, 0) and (3, 5). The one with the larger x is (3, 5). Check: 3 + 2 = 5 and 9 &minus; 4 = 5. Answer: 3,5.</p></div>
+    </div>
+    <div class="q" data-answers="4,3;x=4,y=3" data-mode="exact">
+      <p class="qtext">The graph shows the circle x&sup2; + y&sup2; = 25 and the dashed line y = x &minus; 1. They cross at two points. Read off the crossing where x is positive. Type x first, then y.</p>
+      <figure class="figure qfig"><svg viewBox="0 0 360 360" role="img" aria-labelledby="sm-lq4-t sm-lq4-d" class="geo-svg"><title id="sm-lq4-t">A line and a circle on a grid</title><desc id="sm-lq4-d">A grid with numbered axes. A pink circle with its centre at the origin and a blue dashed straight line for y = x minus 1 are drawn. The line cuts the circle at two points. The circle is the graph of x squared + y squared = 25.</desc><path d="M34 330V18M60 330V18M86 330V18M112 330V18M138 330V18M164 330V18M190 330V18M216 330V18M242 330V18M268 330V18M294 330V18M320 330V18M346 330V18M34 330H346M34 304H346M34 278H346M34 252H346M34 226H346M34 200H346M34 174H346M34 148H346M34 122H346M34 96H346M34 70H346M34 44H346M34 18H346" fill="none" stroke="#d3d9e3" stroke-width="1"/><line x1="34" y1="174" x2="346" y2="174" stroke="#0f2440" stroke-width="2"/><line x1="190" y1="330" x2="190" y2="18" stroke="#0f2440" stroke-width="2"/><line x1="34" y1="171" x2="34" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="34" y="189" text-anchor="middle">&minus;6</text><line x1="60" y1="171" x2="60" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="60" y="189" text-anchor="middle">&minus;5</text><line x1="86" y1="171" x2="86" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="86" y="189" text-anchor="middle">&minus;4</text><line x1="112" y1="171" x2="112" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="112" y="189" text-anchor="middle">&minus;3</text><line x1="138" y1="171" x2="138" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="138" y="189" text-anchor="middle">&minus;2</text><line x1="164" y1="171" x2="164" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="164" y="189" text-anchor="middle">&minus;1</text><line x1="216" y1="171" x2="216" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="216" y="189" text-anchor="middle">1</text><line x1="242" y1="171" x2="242" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="242" y="189" text-anchor="middle">2</text><line x1="268" y1="171" x2="268" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="268" y="189" text-anchor="middle">3</text><line x1="294" y1="171" x2="294" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="294" y="189" text-anchor="middle">4</text><line x1="320" y1="171" x2="320" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="320" y="189" text-anchor="middle">5</text><line x1="346" y1="171" x2="346" y2="177" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="346" y="189" text-anchor="middle">6</text><line x1="187" y1="330" x2="193" y2="330" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="334" text-anchor="end">&minus;6</text><line x1="187" y1="304" x2="193" y2="304" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="308" text-anchor="end">&minus;5</text><line x1="187" y1="278" x2="193" y2="278" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="282" text-anchor="end">&minus;4</text><line x1="187" y1="252" x2="193" y2="252" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="256" text-anchor="end">&minus;3</text><line x1="187" y1="226" x2="193" y2="226" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="230" text-anchor="end">&minus;2</text><line x1="187" y1="200" x2="193" y2="200" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="204" text-anchor="end">&minus;1</text><line x1="187" y1="148" x2="193" y2="148" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="152" text-anchor="end">1</text><line x1="187" y1="122" x2="193" y2="122" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="126" text-anchor="end">2</text><line x1="187" y1="96" x2="193" y2="96" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="100" text-anchor="end">3</text><line x1="187" y1="70" x2="193" y2="70" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="74" text-anchor="end">4</text><line x1="187" y1="44" x2="193" y2="44" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="48" text-anchor="end">5</text><line x1="187" y1="18" x2="193" y2="18" stroke="#0f2440" stroke-width="1.5"/><text class="svg-t" style="font-size:11px" x="184" y="22" text-anchor="end">6</text><text class="svg-t" style="font-size:13px" x="344" y="166" text-anchor="end">x</text><text class="svg-t" style="font-size:13px" x="198" y="28" text-anchor="start">y</text><text class="svg-t" style="font-size:11px" x="184" y="189" text-anchor="end">0</text><circle cx="190" cy="174" r="130" fill="none" stroke="#b0245e" stroke-width="2.5"/><line x1="60" y1="330" x2="346" y2="44" stroke="#1c5fb3" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/></svg></figure>
+      <ol class="ladder"><li>Find where the dashed line meets the circle on the right.</li><li>Read along for x, then up for y.</li><li>Check your pair in the circle's equation.</li></ol>
+      <ul class="wrong"><li data-if="3,4;x=3,y=4">Check your pair in the line y = x &minus; 1. Does it fit?</li><li data-if="-3,-4;x=-3,y=-4">That is the crossing on the left. The question asks for the one where x is positive.</li></ul>
+      <div class="solution"><p>The line meets the circle at (4, 3) and (&minus;3, &minus;4). The positive one is (4, 3). Check: 16 + 9 = 25 and 3 = 4 &minus; 1. Answer: 4,3.</p></div>
+    </div>
+    <div class="q" data-answers="b=-2,c=-24;-2,-24" data-mode="exact">
+      <p class="qtext">Putting y = x &minus; 1 into x&sup2; + y&sup2; = 25 and moving everything to one side gives 2x&sup2; + bx + c = 0. Type b then c, like b=1, c=5.</p>
+      <ol class="ladder"><li>Replace y: x&sup2; + (x &minus; 1)&sup2; = 25.</li><li>Expand (x &minus; 1)(x &minus; 1) term by term.</li><li>Collect the terms and take 25 from both sides.</li></ol>
+      <ul class="wrong"><li data-if="b=2,c=-24;2,-24">Expand (x &minus; 1)(x &minus; 1) term by term. What sign does its x term have?</li><li data-if="b=-2,c=1;-2,1">The 25 has to move across to the left side as well.</li><li data-if="b=-2,c=-26;-2,-26">Check the constant of (x &minus; 1)&sup2;. What is (&minus;1) &times; (&minus;1)?</li><li data-if="b=0,c=-26;0,-26">Squaring a bracket does not square each term. Multiply (x &minus; 1)(x &minus; 1) out. It has three terms.</li></ul>
+      <div class="solution"><p>x&sup2; + x&sup2; &minus; 2x + 1 = 25, so 2x&sup2; &minus; 2x &minus; 24 = 0. That is b = &minus;2 and c = &minus;24. Dividing by 2 gives x&sup2; &minus; x &minus; 12 = 0, which is (x &minus; 4)(x + 3) = 0, so the x-values are 4 and &minus;3.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">The line y = x &minus; 1 meets the circle x&sup2; + y&sup2; = 25 where x = &minus;3. Work out the y-coordinate of that point.</p>
+      <ol class="ladder"><li>Use the line, which is the simpler equation.</li><li>Replace x with &minus;3 in y = x &minus; 1.</li></ol>
+      <ul class="wrong"><li data-if="-3">That is the x-coordinate. The question asks for y.</li><li data-if="-2">Take care with &minus;3 &minus; 1. Taking 1 away from a negative number takes you further from zero.</li></ul>
+      <div class="solution"><p>y = &minus;3 &minus; 1 = &minus;4. Check in the circle: 9 + 16 = 25.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Line and curve pairs run backwards <span class="chip chip-higher">Higher</span></h2>
+    <p>Flip it: instead of finding where a line and a curve meet, you are told where they meet and have to find a missing number.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a crossing point fits both equations. Put its x into the line to get y, then put the pair into the curve and solve for the unknown.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example</h3>
+      <p>The line y = x + 4 meets the curve y = x&sup2; + c where x = 2. Find c.</p>
+      <ol class="steps">
+        <li>On the line, when x = 2, y = 6.</li>
+        <li>The point (2, 6) is on the curve: 6 = 2&sup2; + c = 4 + c.</li>
+        <li>So c = 2. Check: x&sup2; + 2 = x + 4 gives x&sup2; &minus; x &minus; 2 = 0, which is (x &minus; 2)(x + 1) = 0, so x = 2 is a solution. &#10003;</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: run it backwards <span class="chip chip-higher">Higher</span></h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The line y = 2x + 1 meets the curve y = x&sup2; + c where x = 2. Find c.</p>
+      <ol class="ladder"><li>Use the line to find y when x = 2.</li><li>Put that pair into y = x&sup2; + c and solve for c.</li></ol>
+      <ul class="wrong"><li data-if="5">That is the y-value of the crossing. The number c is what is left once the x&sup2; part is taken away.</li><li data-if="3">Take away x&sup2;, which is 2 &times; 2 = 4. Taking away x alone is not enough.</li></ul>
+      <div class="solution"><p>On the line y = 2 &times; 2 + 1 = 5. Then 5 = 2&sup2; + c = 4 + c, so c = 1. Check: x&sup2; + 1 = 2x + 1 gives x&sup2; &minus; 2x = 0, so x = 0 or x = 2. &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The line y = x + 1 meets the circle x&sup2; + y&sup2; = r&sup2; at the point (3, 4). Find r, where r is positive.</p>
+      <ol class="ladder"><li>Put x = 3 and y = 4 into x&sup2; + y&sup2;.</li><li>That gives r&sup2;. Then find r.</li></ol>
+      <ul class="wrong"><li data-if="25">25 is r&sup2;. The radius is the square root of it.</li><li data-if="7">r is not found by adding the coordinates. Use x&sup2; + y&sup2; = r&sup2;.</li></ul>
+      <div class="solution"><p>r&sup2; = 3&sup2; + 4&sup2; = 25, so r = 5. Check the line: 3 + 1 = 4. &#10003;</p></div>
+    </div>
+    <div class="q" data-answers="m=4,c=-3;4,-3" data-mode="exact">
+      <p class="qtext">The line y = mx + c meets the curve y = x&sup2; where x = 1 and where x = 3. Find m and c. Type m then c, like m=2, c=5.</p>
+      <ol class="ladder"><li>Put x&sup2; = mx + c and move everything to one side.</li><li>That quadratic has solutions 1 and 3, so it equals (x &minus; 1)(x &minus; 3).</li><li>Expand the brackets and compare with x&sup2; &minus; mx &minus; c.</li></ol>
+      <ul class="wrong"><li data-if="m=-4,c=3;-4,3">Compare x&sup2; &minus; mx &minus; c with (x &minus; 1)(x &minus; 3) expanded. Look at the sign of each term.</li><li data-if="m=4,c=3;4,3">The constant in x&sup2; &minus; mx &minus; c is &minus;c. Match it with the constant of the expanded brackets.</li></ul>
+      <div class="solution"><p>(x &minus; 1)(x &minus; 3) = x&sup2; &minus; 4x + 3. Matching with x&sup2; &minus; mx &minus; c gives m = 4 and &minus;c = 3, so c = &minus;3. Check: the line y = 4x &minus; 3 gives y = 1 at x = 1 and y = 9 at x = 3, as y = x&sup2; does.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="simultaneous-equations">
       <li><label><input type="checkbox"> explain why a solution must make both equations true</label></li>
@@ -870,6 +1134,9 @@
       <li><label><input type="checkbox"> solve by substitution when one letter is on its own</label></li>
       <li><label><input type="checkbox"> turn a story with two facts into two equations and solve it</label></li>
       <li><label><input type="checkbox"> check my answer in both equations, and say what the crossing point of two lines means</label></li>
+      <li><label><input type="checkbox"> (Higher) solve a line and a parabola by substitution, giving both pairs of solutions</label></li>
+      <li><label><input type="checkbox"> (Higher) solve a line and the circle x&sup2; + y&sup2; = r&sup2; by substitution</label></li>
+      <li><label><input type="checkbox"> (Higher) read the crossing points of a line and a curve from a graph, and check them in both equations</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
