@@ -385,7 +385,7 @@ export const TERMS = [
       'The sum of the first n terms is {m:S_n = frac(a(1 - r^n), 1 - r)}, which equals {m:frac(a(r^n - 1), r - 1)}.',
       '{m:3 + 6 + 12 + 24 + 48}: {m:a = 3}, {m:r = 2}, {m:n = 5}, so {m:S_5 = frac(3(2^5 - 1), 2 - 1) = 93}.',
     ],
-    watch: 'The formula fails when {m:r = 1}, because it divides by 0. Then every term is a, so {m:S_n = na}. Use the form with {m:r^n - 1} on top when {m:r > 1}: it keeps the numbers positive.',
+    watch: 'The formula fails when {m:r = 1}, because it divides by 0. Then every term is a, so {m:S_n = na}. Use the form with {m:r^n - 1} in the numerator when {m:r > 1}: it keeps the numbers positive.',
     flip: 'Why it works: take {m:S_n} and {m:rS_n}, subtract, and nearly every term cancels.',
     see: ['geometric-sequence', 'sum-to-infinity', 'partial-sum'],
   },

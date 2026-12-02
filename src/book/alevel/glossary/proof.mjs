@@ -247,7 +247,7 @@ export const TERMS = [
     term: 'lowest terms',
     strand: 'al-proof',
     level: 'Y2',
-    def: 'A fraction is in lowest terms when its top and bottom have no common factor except 1.',
+    def: 'A fraction is in lowest terms when its numerator and denominator have no common factor except 1.',
     example: ['{m:frac(6, 8)} is not in lowest terms, because both numbers divide by 2. In lowest terms it is {m:frac(3, 4)}.', 'In a proof, "a over b in lowest terms" means a and b are not both even.'],
     watch: 'In the proof that {m:sqrt(2)} is irrational, the argument ends with a and b both even. That contradicts lowest terms.',
     see: ['rational-number', 'proof-by-contradiction'],
