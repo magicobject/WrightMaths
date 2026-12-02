@@ -105,7 +105,8 @@
       out.push({ x: 'br' });
     } else if (tag === 'input' && el.closest('ul.checklist')) {
       // the tick box of an "I can..." list: the list draws its own
-    } else if (tag === 'span' && (!el.className || has(el, 'kicker') || has(el, 'tier-tag') || has(el, 'muted') || has(el, 'qtag-paper'))) {
+    } else if (tag === 'span' && (!el.className || has(el, 'kicker') || has(el, 'tier-tag') || has(el, 'muted') || has(el, 'qtag-paper') || has(el, 'rec'))) {
+      // span.rec is a recurring decimal: its text already carries the dots as combining characters (U+0307), so print it as it is
       inline(el, fmt, out);
     } else if (tag === 'label' && el.closest('ul.checklist')) {
       inline(el, fmt, out);
