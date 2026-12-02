@@ -902,6 +902,18 @@ export const GLOSSARY = [
     example: 'sin 30&deg; = {frac:1/2}, cos 60&deg; = {frac:1/2}, tan 45&deg; = 1, sin 60&deg; = {frac:&radic;3/2}.',
     see: ['sine-rule'],
   },
+  {
+    id: 'period', term: 'Period', strand: 'g', level: 'H',
+    def: 'The length of one full repeat of a graph that goes round in a pattern. The graphs of y = sin x and y = cos x have a period of 360&deg;. The graph of y = tan x has a period of 180&deg;.',
+    example: 'sin 30&deg; = sin 390&deg;, because 390&deg; is one period of 360&deg; further on from 30&deg;.',
+    see: ['asymptote'],
+  },
+  {
+    id: 'line-plane-angle', term: 'Angle between a line and a plane', strand: 'g', level: 'H',
+    def: 'The angle between the line and its shadow on the plane. The shadow is where the line would fall if a light shone straight down onto the plane. The line, its shadow and the straight drop from the line to the plane make a right-angled triangle.',
+    example: 'In a cuboid ABCDEFGH, the angle between AG and the base ABCD is the angle GAC, because AC is the shadow of AG on the base.',
+    see: ['diagonal', 'hypotenuse'],
+  },
 
   {
     id: 'angle', term: 'Angle', strand: 'g', level: 'F',
@@ -3079,7 +3091,10 @@ export const GLOSSARY = [
     "strand": "a",
     "level": "H",
     "def": "A line that a curve gets closer and closer to but never touches.",
-    "example": "The graph of y = 1/x gets close to the x-axis and the y-axis but never meets either.",
+    "example": [
+      "The graph of y = 1/x gets close to the x-axis and the y-axis but never meets either.",
+      "The graph of y = tan x has vertical asymptotes at x = 90&deg; and x = 270&deg;."
+    ],
     "watch": "An asymptote is not part of the curve. The curve only gets nearer to it.",
     "flip": "If a graph has an asymptote at x = 0, the formula for the graph cannot be worked out at x = 0.",
     "see": [
