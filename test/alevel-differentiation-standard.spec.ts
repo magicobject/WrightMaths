@@ -157,7 +157,7 @@ const ECHECKS: ECheck[] = [
   { find: 'Differentiate y=ln(7x)', f: (x) => D((t) => ln(7 * t), x), slips: [{ typed: '7/x', g: (x) => 7 / x, says: /put the 7 in the numerator/ }, { typed: '1/(7x)', g: (x) => 1 / (7 * x), says: /1 over the whole inside/ }] },
   { find: 'Differentiate y=2 sin(7x)', f: (x) => D((t) => 2 * Math.sin(7 * t), x), slips: [{ typed: '2cos(7x)', g: (x) => 2 * Math.cos(7 * x), says: /did not multiply by k = 7/ }, { typed: '-14cos(7x)', g: (x) => -14 * Math.cos(7 * x), says: /minus sign belongs to cosine/ }] },
   { find: 'Differentiate y=2 cos(5x)', f: (x) => D((t) => 2 * Math.cos(5 * t), x), slips: [{ typed: '10sin(5x)', g: (x) => 10 * Math.sin(5 * x), says: /left out the minus sign/ }, { typed: '-2sin(5x)', g: (x) => -2 * Math.sin(5 * x), says: /did not multiply by k = 5/ }] },
-  { find: 'Use the same chord gradient', f: (x) => D(Math.sin, x), slips: [{ typed: '-sin(x)', g: (x) => -Math.sin(x), says: /derivative of cosine/ }, { typed: 'sin(x)', g: (x) => Math.sin(x), says: /original function/ }] },
+  { find: 'This carries on from the last question', f: (x) => D(Math.sin, x), slips: [{ typed: '-sin(x)', g: (x) => -Math.sin(x), says: /derivative of cosine/ }, { typed: 'sin(x)', g: (x) => Math.sin(x), says: /original function/ }] },
   { find: 'Differentiate y=tan(5x)', f: (x) => D((t) => Math.tan(5 * t), x), xs: [0.1, 0.2, 0.25, 0.05], slips: [{ typed: 'sec^2(5x)', g: (x) => sec(5 * x) ** 2, says: /left out the factor k = 5/ }, { typed: '5sec(5x)', g: (x) => 5 * sec(5 * x), says: /did not square/ }] },
   { find: 'Differentiate y=2e^(5x)+6 ln x', f: (x) => D((t) => 2 * Math.exp(5 * t) + 6 * ln(t), x), slips: [{ typed: '2e^(5x)+6/x', g: (x) => 2 * Math.exp(5 * x) + 6 / x, says: /left out the factor k = 5/ }, { typed: '10e^(5x)', g: (x) => 10 * Math.exp(5 * x), says: /left out the second term/ }] },
   { find: 'Expand the bracket, then differentiate', f: (x) => D((t) => Math.exp(t) * (Math.exp(t) + 5), x), slips: [{ typed: 'e^(2x)+5e^x', g: (x) => Math.exp(2 * x) + 5 * Math.exp(x), says: /left out the factor k = 2/ }, { typed: '2e^(2x)+5', g: (x) => 2 * Math.exp(2 * x) + 5, says: /does not change/ }] },
@@ -306,14 +306,14 @@ const options = (find: string) => {
 const correctText = (find: string) => options(find).find((o) => o.correct)?.text ?? '';
 
 test('multiple-choice keys: each correct option is the one the maths gives, and each reason quotes right numbers', () => {
-  // sin(x+h) = sin x cos h + cos x sin h, and the other two are not
+  // sin(x+h) = sin x cos(h) + cos x sin(h), and the other two are not
   for (const [x, h] of [[0.7, 1.3], [2, 0.4]]) {
     expect(Math.sin(x + h)).toBeCloseTo(Math.sin(x) * Math.cos(h) + Math.cos(x) * Math.sin(h), 12);
     expect(Math.sin(x + h)).not.toBeCloseTo(Math.sin(x) * Math.cos(h) - Math.cos(x) * Math.sin(h), 3);
   }
   expect(Math.sin(PI)).toBeCloseTo(0, 12);
   expect(Math.sin(PI / 2) + Math.sin(PI / 2)).toBe(2);
-  expect(correctText('equal to sin(x+h)')).toBe('sin x cos h + cos x sin h');
+  expect(correctText('equal to sin(x+h)')).toBe('sin x cos(h) + cos x sin(h)');
   // d/dx e^(-x) = -e^(-x)
   for (const x of [0.3, 1.1]) expect(D((t) => Math.exp(-t), x)).toBeCloseTo(-Math.exp(-x), 7);
   expect(correctText('derivative of y=e^(-x)')).toBe('-e^(-x)');
@@ -331,9 +331,9 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   // d/dx sin(x/2) = (1/2) cos(x/2)
   for (const x of [0.5, 2.5]) expect(D((t) => Math.sin(t / 2), x)).toBeCloseTo(0.5 * Math.cos(x / 2), 7);
   expect(correctText('derivative of y=sin(frac(x, 2))')).toBe('\u00bd cos(x/2)');
-  // in degrees sin h / h tends to pi/180 = 0.01745, not 1
+  // in degrees sin(h) / h tends to pi/180 = 0.01745, not 1
   expect(Math.sin(1e-6 * RAD) / 1e-6).toBeCloseTo(PI / 180, 8);
-  expect(correctText('Why must h be in radians')).toMatch(/^The limit of sin h \/ h is 1 only when h is in radians\. In degrees it is about 0\.01745$/);
+  expect(correctText('Why must h be in radians')).toMatch(/^The limit of sin\(h\) \/ h is 1 only when h is in radians\. In degrees it is about 0\.01745$/);
   expect(PI / 180).toBeCloseTo(0.01745, 5);
   // the gradient of tan is sec^2, which is positive; tan itself is negative at -pi/4, where the gradient is 2
   for (const x of [-1.2, -0.785, -0.3, 0.2, 0.9, 1.4]) expect(D(Math.tan, x)).toBeGreaterThan(0);
@@ -482,12 +482,12 @@ test('lessons 4 and 6: sine, cosine and tangent in radians, and what degrees wou
   expect(D((t) => 3 * Math.tan(t), PI / 3)).toBeCloseTo(12, 5);
   // second derivative of sin 2x is -4 sin 2x
   for (const x of [0.3, 1.2]) expect(D((t) => D((u) => Math.sin(2 * u), t, 1e-4), x, 1e-3)).toBeCloseTo(-4 * Math.sin(2 * x), 4);
-  // sec^2 x = 1 + tan^2 x, and tan(x+h) - tan x = tan h (1 + tan^2 x) / (1 - tan x tan h)
+  // sec^2 x = 1 + tan^2 x, and tan(x+h) - tan x = tan(h) (1 + tan^2 x) / (1 - tan x tan(h))
   for (const [x, h] of [[0.4, 0.3], [1.1, 0.05]]) {
     expect(sec(x) ** 2).toBeCloseTo(1 + Math.tan(x) ** 2, 12);
     expect(Math.tan(x + h) - Math.tan(x)).toBeCloseTo((Math.tan(h) * (1 + Math.tan(x) ** 2)) / (1 - Math.tan(x) * Math.tan(h)), 10);
   }
-  // tan h / h tends to 1
+  // tan(h) / h tends to 1
   expect(Math.tan(1e-6) / 1e-6).toBeCloseTo(1, 10);
 });
 
@@ -498,9 +498,9 @@ test('lesson 5: the two limits, the table, the chord check and the proof steps',
     expect(((Math.cos(h) - 1) / h).toFixed(5)).toBe(c);
     expect(SOURCE).toContain(`<td>${s}</td><td>${c.replace('-', '&minus;')}</td>`);
   }
-  // small-angle forms: (cos h - 1)/h is about -h/2
+  // small-angle forms: (cos(h) - 1)/h is about -h/2
   for (const h of [0.1, 0.01]) expect((Math.cos(h) - 1) / h).toBeCloseTo(-h / 2, 3);
-  // the proof step: chord = sin x (cos h - 1)/h + cos x sin h / h, and it tends to cos x
+  // the proof step: chord = sin x (cos(h) - 1)/h + cos x sin(h) / h, and it tends to cos x
   for (const [x, h] of [[0.8, 0.3], [2.1, 0.01]]) {
     const chord = (Math.sin(x + h) - Math.sin(x)) / h;
     expect(chord).toBeCloseTo(Math.sin(x) * ((Math.cos(h) - 1) / h) + Math.cos(x) * (Math.sin(h) / h), 9);
@@ -582,7 +582,7 @@ const FIG: Record<string, Fig> = {
   'differentiation-standard-a-to-the-x': { curves: [{ cls: 'curve', fn: (x) => 5 ** x }, { cls: 'curve-b', fn: (x) => 2 ** x }], points: [['a', 0, 1]], segs: [[0, 1, ln(5)], [0, 1, ln(2)]], desc: ['(0, 1)', '0.69', '1.61', 'ln 2', 'ln 5'] },
   'differentiation-standard-ln-reflection': { curves: [{ cls: 'curve', fn: Math.exp }, { cls: 'curve-b', fn: ln, from: 0.02 }], points: [['a', 1, E], ['b', E, 1]], segs: [[1, E, E], [E, 1, 1 / E], [0, 0, 1]], desc: ['(1, e)', '(e, 1)', 'gradient e', '1/e', 'y = x'] },
   'differentiation-standard-sin-gradient': { curves: [{ cls: 'curve', fn: Math.sin, from: 0, to: 2 * PI }], points: [['o', 0, 0], ['q', PI / 2, 1], ['r', PI, 0]], segs: [[0, 0, 1], [PI / 2, 1, 0], [PI, 0, -1]], desc: ['(0, 0)', '(pi/2, 1)', '(pi, 0)', 'gradient 1', 'gradient 0', 'minus 1'] },
-  'differentiation-standard-limits': { curves: [{ cls: 'curve', fn: (h) => Math.sin(h) / h }, { cls: 'curve-b', fn: (h) => (Math.cos(h) - 1) / h }], points: [['one', 0, 1], ['zero', 0, 0]], segs: [], desc: ['(0, 1)', '(0, 0)', 'sin h / h', '(cos h - 1) / h'] },
+  'differentiation-standard-limits': { curves: [{ cls: 'curve', fn: (h) => Math.sin(h) / h }, { cls: 'curve-b', fn: (h) => (Math.cos(h) - 1) / h }], points: [['one', 0, 1], ['zero', 0, 0]], segs: [], desc: ['(0, 1)', '(0, 0)', 'sin(h) / h', '(cos(h) - 1) / h'] },
   'differentiation-standard-tan-gradient': { curves: [{ cls: 'curve', fn: Math.tan }], points: [['o', 0, 0], ['q', PI / 4, 1]], segs: [[0, 0, 1], [PI / 4, 1, 2]], desc: ['(0, 0)', '(pi/4, 1)', 'gradient 1', 'gradient 2', '-pi/2', 'pi/2'] },
   'differentiation-standard-flat-point': { curves: [{ cls: 'curve', fn: (x) => Math.exp(2 * x) - 6 * Math.exp(x) }], points: [['low', ln(3), -9], ['cut', 0, -5]], segs: [[ln(3), -9, 0]], desc: ['(0, -5)', '(ln 3, -9)', 'gradient 0'] },
   'differentiation-standard-q-exp': { curves: [{ cls: 'curve', fn: (x) => Math.exp(2 * x) - 7 * Math.exp(x) + 12 }], points: [['P', 0, 6]], segs: [], desc: ['point P'], notDesc: ['-5', '7/2', 'ln', 'gradient', '6'] },
@@ -851,7 +851,7 @@ test('the review wording is on the page', async () => {
   expect(SOURCE.match(/Among the curves/g)?.length).toBeGreaterThanOrEqual(3);
   expect(SOURCE).toContain('Edexcel&rsquo;s specification says you are expected to know this result.');
   expect(SOURCE).toContain('The second limit follows exactly from the first');
-  expect(SOURCE).toContain('with {m:f(x)=cos x}. Use {m:cos(x+h)=cos x cos h-sin x sin h}');
+  expect(SOURCE).toContain('with {m:f(x)=cos x}. Use {m:cos(x+h)=cos x cos(h)-sin x sin(h)}');
   expect(SOURCE).toContain('Type only the answer, without dy/dx = in front.');
   expect(SOURCE).toContain('In every rule for sine, cosine and tangent on this page, x is in radians.');
   expect(SOURCE).toContain('The rules for sine, cosine and tangent all rest on');

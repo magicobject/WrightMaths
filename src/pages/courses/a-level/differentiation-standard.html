@@ -41,12 +41,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which of these is equal to {m:sin(x+h)}, for any angles x and h?</p>
       <ul class="options">
-        <li data-correct>sin x cos h + cos x sin h</li>
-        <li data-why="That is the formula for sin(x &minus; h). In sin(x + h) the sign between the two products is plus.">sin x cos h &minus; cos x sin h</li>
-        <li data-why="The sine of a sum is not the sum of the sines. Try x = h = 90&deg;: sin 180&deg; is 0, but sin 90&deg; + sin 90&deg; is 2.">sin x + sin h</li>
+        <li data-correct>sin x cos(h) + cos x sin(h)</li>
+        <li data-why="That is the formula for sin(x &minus; h). In sin(x + h) the sign between the two products is plus.">sin x cos(h) &minus; cos x sin(h)</li>
+        <li data-why="The sine of a sum is not the sum of the sines. Try x = h = 90&deg;: sin 180&deg; is 0, but sin 90&deg; + sin 90&deg; is 2.">sin x + sin(h)</li>
       </ul>
       <ol class="ladder"><li>The addition formulae are on the page <a href="trig-compound.html">Addition formulae, double angles and the R-form</a>.</li><li>Write down {m:sin(A+B)}, then put {m:A=x} and {m:B=h}.</li></ol>
-      <div class="solution"><p>{m:sin(A+B)=sin A cos B+cos A sin B}. With {m:A=x} and {m:B=h} this is {m:sin x cos h+cos x sin h}.</p></div>
+      <div class="solution"><p>{m:sin(A+B)=sin A cos B+cos A sin B}. With {m:A=x} and {m:B=h} this is {m:sin x cos(h)+cos x sin(h)}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">For a small angle {m:theta}, in radians, use a small-angle approximation to find the number that {m:frac(sin(8*theta), 2*theta)} is close to. Type only the number.</p>
@@ -521,36 +521,36 @@
   <div class="wrap narrow">
     <h2>5. Sine and cosine from first principles</h2>
     <p>In Differentiation from first principles you found the derivative as a limit. For {m:f(x)=x^2} the chord gradient simplified to {m:2x+h}, and you let h shrink to 0. Sine and cosine need one more tool: the addition formula for {m:sin(x+h)} and {m:cos(x+h)}. You also need two limits, and the picture shows both.</p>
-    <figure class="figure-lg">{fig:differentiation-standard-limits}<figcaption>Look at the two open points. As h gets close to 0 from either side, the solid curve, sin h / h, gets close to 1. The dashed curve, (cos h &minus; 1) / h, gets close to 0. Neither curve exists at h = 0 itself, because the bottom would be 0. Here h is in radians.</figcaption></figure>
+    <figure class="figure-lg">{fig:differentiation-standard-limits}<figcaption>Look at the two open points. As h gets close to 0 from either side, the solid curve, sin(h) / h, gets close to 1. The dashed curve, (cos(h) &minus; 1) / h, gets close to 0. Neither curve exists at h = 0 itself, because the bottom would be 0. Here h is in radians.</figcaption></figure>
     <p>This table shows the same thing with numbers. Each value is to 5 decimal places, and h is in radians.</p>
     <table class="data">
-      <thead><tr><th scope="col">{m:h}</th><th scope="col">{m:frac(sin h, h)}</th><th scope="col">{m:frac(cos h-1, h)}</th></tr></thead>
+      <thead><tr><th scope="col">{m:h}</th><th scope="col">{m:frac(sin(h), h)}</th><th scope="col">{m:frac(cos(h)-1, h)}</th></tr></thead>
       <tbody>
         <tr><th scope="row">0.1</th><td>0.99833</td><td>&minus;0.04996</td></tr>
         <tr><th scope="row">0.01</th><td>0.99998</td><td>&minus;0.00500</td></tr>
         <tr><th scope="row">0.001</th><td>1.00000</td><td>&minus;0.00050</td></tr>
       </tbody>
     </table>
-    <p>The first column of numbers heads towards 1 and the second heads towards 0. These come from the small-angle approximations in <a href="radians.html">Radians, arcs and sectors</a>: for a small angle h in radians, {m:sin h~=h} and {m:cos h~=1-frac(h^2, 2)}. Then {m:frac(sin h, h)~=frac(h, h)=1}, and {m:frac(cos h-1, h)~=-frac(h^2, 2h)=-frac(h, 2)}, which heads towards 0. The second limit follows exactly from the first: {m:frac(cos h-1, h)=frac(-2 sin^2(frac(h, 2)), h)=-sin(frac(h, 2))*frac(sin(frac(h, 2)), frac(h, 2))}, which heads towards {m:0*1=0}. A complete proof of the first limit squeezes {m:sin h} between two areas. It is in the "Why it works" part of that page.</p>
+    <p>The first column of numbers heads towards 1 and the second heads towards 0. These come from the small-angle approximations in <a href="radians.html">Radians, arcs and sectors</a>: for a small angle h in radians, {m:sin(h)~=h} and {m:cos(h)~=1-frac(h^2, 2)}. Then {m:frac(sin(h), h)~=frac(h, h)=1}, and {m:frac(cos(h)-1, h)~=-frac(h^2, 2h)=-frac(h, 2)}, which heads towards 0. The second limit follows exactly from the first: {m:frac(cos(h)-1, h)=frac(-2 sin^2(frac(h, 2)), h)=-sin(frac(h, 2))*frac(sin(frac(h, 2)), frac(h, 2))}, which heads towards {m:0*1=0}. A complete proof of the first limit squeezes {m:sin(h)} between two areas. It is in the "Why it works" part of that page.</p>
     <div class="key">
       <p><b>Proof you must be able to write:</b> the derivative of {m:sin x}, from first principles. <b>[Learn]</b> the result. The specifications ask you to be able to prove it from first principles.</p>
       <ol class="steps">
         <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=sin x}.</li>
-        <li>Use the addition formula: {m:sin(x+h)=sin x cos h+cos x sin h}. Then {m:sin(x+h)-sin x=sin x(cos h-1)+cos x sin h}.</li>
-        <li>Divide by h: {m:frac(sin(x+h)-sin x, h)=sin x*frac(cos h-1, h)+cos x*frac(sin h, h)}.</li>
-        <li>For h in radians, as {m:h -> 0}: {m:frac(sin h, h) -> 1} and {m:frac(cos h-1, h) -> 0}. State that you are using {m:sin h~=h} and {m:cos h~=1-frac(h^2, 2)} for small h.</li>
+        <li>Use the addition formula: {m:sin(x+h)=sin x cos(h)+cos x sin(h)}. Then {m:sin(x+h)-sin x=sin x(cos(h)-1)+cos x sin(h)}.</li>
+        <li>Divide by h: {m:frac(sin(x+h)-sin x, h)=sin x*frac(cos(h)-1, h)+cos x*frac(sin(h), h)}.</li>
+        <li>For h in radians, as {m:h -> 0}: {m:frac(sin(h), h) -> 1} and {m:frac(cos(h)-1, h) -> 0}. State that you are using {m:sin(h)~=h} and {m:cos(h)~=1-frac(h^2, 2)} for small h.</li>
         <li>So the gradient of the chord heads towards {m:sin x*0+cos x*1=cos x}. Therefore {m:frac(d, dx)(sin x)=cos x}.</li>
       </ol>
     </div>
     <div class="key">
       <p><b>Proof you must be able to write:</b> the derivative of {m:cos x}, from first principles.</p>
       <ol class="steps">
-        <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=cos x}. Use {m:cos(x+h)=cos x cos h-sin x sin h}. Then {m:cos(x+h)-cos x=cos x(cos h-1)-sin x sin h}.</li>
-        <li>Divide by h: {m:frac(cos(x+h)-cos x, h)=cos x*frac(cos h-1, h)-sin x*frac(sin h, h)}.</li>
+        <li>Start from the definition: f&prime;(x) = {m:lim(h -> 0) frac(f(x+h)-f(x), h)}, with {m:f(x)=cos x}. Use {m:cos(x+h)=cos x cos(h)-sin x sin(h)}. Then {m:cos(x+h)-cos x=cos x(cos(h)-1)-sin x sin(h)}.</li>
+        <li>Divide by h: {m:frac(cos(x+h)-cos x, h)=cos x*frac(cos(h)-1, h)-sin x*frac(sin(h), h)}.</li>
         <li>As {m:h -> 0}, with h in radians, this heads towards {m:cos x*0-sin x*1=-sin x}.</li>
         <li>Therefore {m:frac(d, dx)(cos x)=-sin x}.</li>
       </ol>
-      <p>The proofs need radians because the limit {m:frac(sin h, h) -> 1} holds only for h in radians. In degrees the limit is {m:frac(pi, 180)}, about 0.01745, and every result gets that extra factor.</p>
+      <p>The proofs need radians because the limit {m:frac(sin(h), h) -> 1} holds only for h in radians. In degrees the limit is {m:frac(pi, 180)}, about 0.01745, and every result gets that extra factor.</p>
     </div>
     <div class="worked">
       <h3>Worked example: checking with a chord</h3>
@@ -564,10 +564,10 @@
     </div>
     <div class="worked">
       <h3>Worked example: the limits from small angles</h3>
-      <p>Use {m:sin h~=h} and {m:cos h~=1-frac(h^2, 2)} to explain why {m:frac(cos h-1, h)} heads towards 0 as h gets small.</p>
+      <p>Use {m:sin(h)~=h} and {m:cos(h)~=1-frac(h^2, 2)} to explain why {m:frac(cos(h)-1, h)} heads towards 0 as h gets small.</p>
       <ol class="steps">
-        <li>{m:cos h-1~=-frac(h^2, 2)}.</li>
-        <li>So {m:frac(cos h-1, h)~=-frac(h^2, 2h)=-frac(h, 2)}. Cancel one h, which is allowed because {m:h != 0}.</li>
+        <li>{m:cos(h)-1~=-frac(h^2, 2)}.</li>
+        <li>So {m:frac(cos(h)-1, h)~=-frac(h^2, 2h)=-frac(h, 2)}. Cancel one h, which is allowed because {m:h != 0}.</li>
         <li>As h gets close to 0, {m:-frac(h, 2)} gets close to 0. So the limit is 0.</li>
       </ol>
       <!-- No figure: this is algebra. The figure above shows the same limit as a curve. -->
@@ -599,14 +599,14 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: first principles for sine and cosine</h2>
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">In the first-principles proof for {m:sin x}, the gradient of the chord is {m:sin x*A+cos x*B}, where {m:A=frac(cos h-1, h)} and {m:B=frac(sin h, h)}. What number does B head towards as {m:h -> 0}, for h in radians? Type only the number.</p>
-      <ol class="ladder"><li>Use the small-angle approximation for {m:sin h}.</li><li>Then cancel h.</li></ol>
-      <ul class="wrong"><li data-if="0">That is the number that A heads towards. For B, the top {m:sin h} is close to h, so {m:frac(sin h, h)} is close to {m:frac(h, h)}.</li></ul>
-      <div class="solution"><p>{m:sin h~=h}, so {m:frac(sin h, h)~=1}. B heads towards 1.</p></div>
+      <p class="qtext">In the first-principles proof for {m:sin x}, the gradient of the chord is {m:sin x*A+cos x*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. What number does B head towards as {m:h -> 0}, for h in radians? Type only the number.</p>
+      <ol class="ladder"><li>Use the small-angle approximation for {m:sin(h)}.</li><li>Then cancel h.</li></ol>
+      <ul class="wrong"><li data-if="0">That is the number that A heads towards. For B, the top {m:sin(h)} is close to h, so {m:frac(sin(h), h)} is close to {m:frac(h, h)}.</li></ul>
+      <div class="solution"><p>{m:sin(h)~=h}, so {m:frac(sin(h), h)~=1}. B heads towards 1.</p></div>
     </div>
     <div class="q" data-answers="cos(x);cosx;cos x" data-mode="exact">
-      <p class="qtext">Use the same chord gradient, {m:sin x*A+cos x*B}. What does it head towards as {m:h -> 0}? Write your answer as a function of x. Type it like 3sin(x).</p>
-      <ol class="ladder"><li>Find the number that each of A and B heads towards.</li><li>Then put those two numbers into the chord gradient.</li></ol>
+      <p class="qtext">This carries on from the last question. In the first-principles proof for {m:sin x}, the gradient of the chord is {m:sin x*A+cos x*B}, where {m:A=frac(cos(h)-1, h)} and {m:B=frac(sin(h), h)}. As {m:h -> 0}, A heads towards 0. What does the whole chord gradient head towards? Your answer is the derivative of {m:sin x}, written in terms of x. Type it like 3sin(x).</p>
+      <ol class="ladder"><li>A heads towards 0. B heads towards the number you found in the last question.</li><li>Then put those two numbers into the chord gradient.</li></ol>
       <ul class="wrong"><li data-if="-sin(x);-sinx;-sin x">That is the derivative of cosine. The chord for sine heads towards {m:sin x*0+cos x*1}.</li><li data-if="sin(x);sinx;sin x">That is the original function. A goes to 0, so the {m:sin x} term disappears, and B goes to 1, so the {m:cos x} term stays.</li></ul>
       <div class="solution"><p>A heads towards 0 and B heads towards 1, so the chord gradient heads towards {m:sin x*0+cos x*1=cos x}.</p></div>
     </div>
@@ -625,12 +625,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">Why must h be in radians in the first-principles proof for {m:sin x}?</p>
       <ul class="options">
-        <li data-correct>The limit of sin h / h is 1 only when h is in radians. In degrees it is about 0.01745</li>
-        <li data-why="The addition formula is true in any unit, as long as both sides use the same one. The problem is the limit of sin h / h.">The addition formula for sin(x + h) is different in degrees</li>
-        <li data-why="The limit does exist in degrees. It is about 0.01745 instead of 1, and that extra factor spoils the result.">The limit of sin h / h does not exist in degrees</li>
+        <li data-correct>The limit of sin(h) / h is 1 only when h is in radians. In degrees it is about 0.01745</li>
+        <li data-why="The addition formula is true in any unit, as long as both sides use the same one. The problem is the limit of sin(h) / h.">The addition formula for sin(x + h) is different in degrees</li>
+        <li data-why="The limit does exist in degrees. It is about 0.01745 instead of 1, and that extra factor spoils the result.">The limit of sin(h) / h does not exist in degrees</li>
       </ul>
-      <ol class="ladder"><li>Look at the number that {m:frac(sin h, h)} heads towards.</li><li>Compare radians with degrees.</li></ol>
-      <div class="solution"><p>The proof uses {m:frac(sin h, h) -> 1}, which is true for h in radians. In degrees the limit is {m:frac(pi, 180)}, so the result would carry that extra factor.</p></div>
+      <ol class="ladder"><li>Look at the number that {m:frac(sin(h), h)} heads towards.</li><li>Compare radians with degrees.</li></ol>
+      <div class="solution"><p>The proof uses {m:frac(sin(h), h) -> 1}, which is true for h in radians. In degrees the limit is {m:frac(pi, 180)}, so the result would carry that extra factor.</p></div>
     </div>
   </div>
 </section>
@@ -1127,8 +1127,8 @@
       <li><b>Why {m:a^x} gives {m:ln a}.</b> Write {m:a=e^(ln a)}, which is true for {m:a>0}. Then {m:a^x=(e^(ln a))^x=e^(x ln a)}, and the rule for {m:e^(kx)} with {m:k=ln a} gives {m:ln a*e^(x ln a)=ln a*a^x}.</li>
       <li><b>Why {m:ln x} gives {m:frac(1, x)}.</b> The curve {m:y=ln x} is the curve {m:y=e^x} reflected in the line {m:y=x}. A reflection in that line swaps the run and the rise of a tangent, so a gradient m becomes {m:frac(1, m)}. A point {m:(a, e^a)} on {m:y=e^x} has gradient {m:e^a}. Its mirror image {m:(e^a, a)} on {m:y=ln x} has gradient {m:frac(1, e^a)}, which is {m:frac(1, x)} at {m:x=e^a}. This works for every {m:x>0}, because every positive number is {m:e^a} for some a.</li>
       <li><b>Why the derivative of cosine is minus sine.</b> The graph of {m:y=cos x} is the graph of {m:y=sin x} moved left by {m:frac(pi, 2)}. So the gradient of cosine at x equals the gradient of sine at {m:x+frac(pi, 2)}, which is {m:cos(x+frac(pi, 2))=-sin x}.</li>
-      <li><b>Why {m:frac(d, dx)(tan x)=sec^2 x}.</b> By the addition formula for tangent, {m:tan(x+h)=frac(tan x+tan h, 1-tan x tan h)}. Subtract {m:tan x} and simplify: {m:tan(x+h)-tan x=frac(tan h(1+tan^2 x), 1-tan x tan h)}. Divide by h. As {m:h -> 0}, {m:frac(tan h, h) -> 1} and {m:tan x tan h -> 0}, so the chord gradient heads towards {m:1+tan^2 x}. Dividing {m:sin^2 x+cos^2 x=1} by {m:cos^2 x} gives {m:tan^2 x+1=sec^2 x}, which is where {m:sec^2 x} comes from.</li>
-      <li><b>Why the rules need radians.</b> The rules for sine, cosine and tangent all rest on {m:frac(sin h, h) -> 1}. In degrees, {m:frac(sin h, h) -> frac(pi, 180)}, and the extra factor {m:frac(pi, 180)} would appear in each of those rules. Radians are the unit in which the formulae are cleanest.</li>
+      <li><b>Why {m:frac(d, dx)(tan x)=sec^2 x}.</b> By the addition formula for tangent, {m:tan(x+h)=frac(tan x+tan(h), 1-tan x tan(h))}. Subtract {m:tan x} and simplify: {m:tan(x+h)-tan x=frac(tan(h)(1+tan^2 x), 1-tan x tan(h))}. Divide by h. As {m:h -> 0}, {m:frac(tan(h), h) -> 1} and {m:tan x tan(h) -> 0}, so the chord gradient heads towards {m:1+tan^2 x}. Dividing {m:sin^2 x+cos^2 x=1} by {m:cos^2 x} gives {m:tan^2 x+1=sec^2 x}, which is where {m:sec^2 x} comes from.</li>
+      <li><b>Why the rules need radians.</b> The rules for sine, cosine and tangent all rest on {m:frac(sin(h), h) -> 1}. In degrees, {m:frac(sin(h), h) -> frac(pi, 180)}, and the extra factor {m:frac(pi, 180)} would appear in each of those rules. Radians are the unit in which the formulae are cleanest.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
