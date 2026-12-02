@@ -23,7 +23,7 @@ The prioritised list across every course. Each line points to the detailed plan 
 |---|---|---|
 | KS2 | Engine + 115 placeholder missions; content not started | [ks2-backlog.md](ks2-backlog.md) |
 | KS3 | Y7 + Y8 live (#180, #182); Y9 to do | [ks3-backlog.md](ks3-backlog.md) |
-| GCSE | Public; 43 topics; proofread done | Gap check vs. all boards, fresh-eyes review |
+| GCSE | Public; 44 topics; proofread done | Gap check vs. all boards, fresh-eyes review |
 | A-level Pure Y1 | Complete, validated (#128) | — |
 | A-level Pure Y2 | 6 topics left, mixed problems, proofs index, whole-part review | [backlog.md](backlog.md) §1 |
 
