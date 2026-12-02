@@ -30,6 +30,14 @@ test('the KS3 hub is public: in the sitemap, linked from Courses, indexable', as
   await expect(page.locator('h1')).toHaveText(/Years 7 to 9/);
 });
 
+test('the hub: the "Parent, carer or teacher?" line sits in the page column, lined up with the legend', async ({ page }) => {
+  await page.goto('/courses/ks3/');
+  const adultsX = (await page.locator('#grown-ups').boundingBox())?.x;
+  const legendX = (await page.locator('.ks3-legend p').boundingBox())?.x;
+  expect(adultsX).toBeDefined();
+  expect(Math.abs((adultsX ?? 0) - (legendX ?? -100))).toBeLessThan(2);
+});
+
 test('the hub shows every unit under its year; unwritten ones say "Coming soon"; two whole units are tagged GCSE preview', async ({ page }) => {
   await page.goto('/courses/ks3/');
   await expect(page.locator('[data-unit]')).toHaveCount(ALL.length);
