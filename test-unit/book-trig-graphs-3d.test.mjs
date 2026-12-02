@@ -38,6 +38,8 @@ const round = (value, places) => Number(value.toFixed(places));
 const text = (value, places) => String(round(value, places));
 const orPair = (a, b) => [`${a} or ${b}`, `${b} or ${a}`];
 const radianForms = (radians) => [2, 3, 4].map((places) => text(radians, places));
+// A slip worth 3 decimal places must also catch the same slip rounded to 2 decimal places.
+const threeDecimalPlaceSlips = (value) => [value.toFixed(3), value.toFixed(4), value.toFixed(2)];
 
 /** Every x in [0, 360] where fn(x) = k, found by scanning for a sign change and bisecting (jumps at asymptotes are skipped). */
 function solveAll(fn, k) {
@@ -153,12 +155,12 @@ test('shape questions: least value, periods, asymptotes and symmetry are recompu
   assert.equal(round(sinD(20), 3), 0.342);
   assert.equal(round(sinD(160), 3), 0.342);
   assert.ok(answerTokens(sin160).every((token) => round(Number(token), 3) === 0.342));
-  assert.deepEqual([...slipTokens(sin160)], [text(-sinD(160), 3)]);
+  assert.deepEqual([...slipTokens(sin160)].sort(), threeDecimalPlaceSlips(-sinD(160)).sort());
   const cos310 = findQuestion('cos 50&deg; = 0.643 to 3 decimal places');
   assert.equal(round(cosD(50), 3), 0.643);
   assert.equal(round(cosD(310), 3), 0.643);
   assert.ok(answerTokens(cos310).every((token) => round(Number(token), 3) === 0.643));
-  assert.deepEqual([...slipTokens(cos310)], [text(-cosD(310), 3)]);
+  assert.deepEqual([...slipTokens(cos310)].sort(), threeDecimalPlaceSlips(-cosD(310)).sort());
 
   // Crossings of the x-axis by cos in the open range (0, 360).
   let crossings = 0;
@@ -195,7 +197,7 @@ test('solving questions: every key is every solution in 0 to 360, and every slip
   // sin x = 0.8
   let [first, second] = solveAll(sinD, 0.8);
   assert.ok(Math.abs(first + second - 180) < 1e-6);
-  checkSolveQuestion({ needle: 'Solve sin x = 0.8 for', fn: sinD, k: 0.8, places: 1, slips: [[text(first, 1)], orPair(text(first, 1), text(360 - first, 1))], radianOf: Math.asin(0.8) });
+  checkSolveQuestion({ needle: 'Solve sin x = 0.8 for', fn: sinD, k: 0.8, places: 1, slips: [[text(first, 1)], orPair(text(first, 1), text(360 - first, 1)), orPair(text(first, 1), text(180 + first, 1))], radianOf: Math.asin(0.8) });
   // cos x = 0.5
   [first, second] = solveAll(cosD, 0.5);
   assert.ok(Math.abs(first + second - 360) < 1e-6);
@@ -210,7 +212,7 @@ test('solving questions: every key is every solution in 0 to 360, and every slip
   assert.ok(Math.abs(sinNegative[0] - (180 + acute)) < 1e-6 && Math.abs(sinNegative[1] - (360 - acute)) < 1e-6);
   checkSolveQuestion({ needle: 'Solve sin x = &minus;0.8 for', fn: sinD, k: -0.8, places: 1, slips: [[text(-acute, 1)], orPair(text(acute, 1), text(180 - acute, 1)), [text(sinNegative[0], 1), text(sinNegative[1], 1)]], radianOf: Math.asin(-0.8) });
   // cos x = -0.5
-  checkSolveQuestion({ needle: 'Solve cos x = &minus;0.5 for', fn: cosD, k: -0.5, places: 0, slips: [['120'], orPair('60', '300')], radianOf: Math.acos(-0.5) });
+  checkSolveQuestion({ needle: 'Solve cos x = &minus;0.5 for', fn: cosD, k: -0.5, places: 0, slips: [['120'], orPair('60', '300'), orPair('120', '60')], radianOf: Math.acos(-0.5) });
   // tan x = -1
   checkSolveQuestion({ needle: 'Solve tan x = &minus;1 for', fn: tanD, k: -1, places: 0, slips: [['-45'], ['135', '315'], orPair('45', '225')], radianOf: Math.atan(-1) });
   // 3 sin x = 2
@@ -289,7 +291,8 @@ test('cuboid height from the angle: CG = 12 tan 30, with its slips (including a 
   assert.ok(Math.abs(atanD(height / 12) - 30) < 1e-9, 'a height of 12 tan 30 gives the 30 degree angle');
   assert.deepEqual(answerTokens(question), [text(height, 1)]);
   const expected = [12 / tanD(30), 12 * sinD(30), 12 / cosD(30)].map((v) => text(v, 1));
-  expected.push(text(12 * Math.tan(30), 1), text(12 * Math.tan(30), 0)); // radian mode: tan(30 rad) is negative
+  expected.push(text(12 * Math.tan(30), 1), text(12 * Math.tan(30), 0), (12 * Math.tan(30)).toFixed(2)); // radian mode: tan(30 rad) is negative
+  expected.push(text(12 * cosD(30), 1)); // cos used for the opposite side
   assert.ok(12 * Math.tan(30) < 0);
   assert.deepEqual([...slipTokens(question)].sort(), expected.sort());
 });
@@ -336,7 +339,8 @@ test('pyramid questions: angles with the base from 3D vectors, and every slip', 
   p = pyramidPoints(6, 6, height);
   assert.ok(Math.abs(angleWithBase(minus(p.V, p.A)) - 55) < 1e-9, 'that height gives the 55 degree angle');
   assert.deepEqual(answerTokens(question), [text(height, 1)]);
-  assert.deepEqual([...slipTokens(question)].sort(), [3 * tanD(55), Math.hypot(6, 6) * tanD(55), halfDiagonal / tanD(55)].map((v) => text(v, 1)).sort());
+  assert.deepEqual([...slipTokens(question)].sort(), uniqueSorted([3 * tanD(55), Math.hypot(6, 6) * tanD(55), halfDiagonal / tanD(55)].map((v) => text(v, 1)).concat([text(halfDiagonal * Math.tan(55), 1), text(halfDiagonal * Math.tan(55), 0), (halfDiagonal * Math.tan(55)).toFixed(2)])));
+  assert.ok(halfDiagonal * Math.tan(55) < 0, 'tan(55 radians) is negative, so radian mode gives a negative height');
   // slant: VN to the midpoint of AB, base 12, height 8
   p = pyramidPoints(12, 12, 8);
   question = findQuestion('A pyramid VABCD has a square base of side 12 cm.');
@@ -349,7 +353,7 @@ test('pyramid questions: angles with the base from 3D vectors, and every slip', 
   assert.deepEqual(answerTokens(question), [text(apex, 1)]);
   const halfApex = asinD(5 / norm(minus(p.V, p.A)));
   assert.ok(Math.abs(2 * halfApex - apex) < 1e-9);
-  assert.deepEqual([...slipTokens(question)].sort(), [text(halfApex, 1), text(angleBetween(minus(p.V, p.A), minus(p.B, p.A)), 1)].sort());
+  assert.deepEqual([...slipTokens(question)].sort(), uniqueSorted([text(halfApex, 1), text(angleBetween(minus(p.V, p.A), minus(p.B, p.A)), 1), text(asinD(5 / Math.hypot(5, 12)), 1), text(2 * asinD(5 / Math.hypot(5, 12)), 1), ...radianForms(apex * RAD)]));
   // sloping edges of 13, base 10: the height is not given, so rebuild it from the edge length
   const rebuiltHeight = Math.sqrt(13 ** 2 - Math.hypot(10, 10) ** 2 / 4);
   p = pyramidPoints(10, 10, rebuiltHeight);
@@ -385,4 +389,21 @@ test('worked and faded 3D examples quote the right numbers', () => {
   assert.deepEqual(solveAll(sinD, 0.5).map((x) => round(x, 1)), [30, 150]);
   // glossary example
   assert.ok(Math.abs(sinD(30) - sinD(390)) < 1e-9);
+});
+
+test('every 3 decimal place slip is also caught when rounded to 2 decimal places', () => {
+  for (const [needle, slip] of [['sin 20&deg; = 0.342 to 3 decimal places', -sinD(160)], ['cos 50&deg; = 0.643 to 3 decimal places', -cosD(310)]]) {
+    const tokens = slipTokens(findQuestion(needle));
+    assert.ok(tokens.has(slip.toFixed(2)), `${needle}: ${slip.toFixed(2)}`);
+    assert.ok(tokens.has(text(slip, 3)));
+  }
+});
+
+test('no slip message hands over the method', () => {
+  const banned = [/minus the first/i, /multiplying[^.]*by tan/i, /by tan[^.]*multiplying/i, /add a period/i];
+  for (const question of newQuestions) {
+    for (const message of question.markup.matchAll(/<li data-(?:if|why)="[^"]*">([^<]*)<\/li>/g)) {
+      for (const pattern of banned) assert.ok(!pattern.test(message[1]), `${pattern}: ${message[1]}`);
+    }
+  }
 });
