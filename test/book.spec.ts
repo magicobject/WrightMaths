@@ -829,9 +829,9 @@ test.describe('the Courses page', () => {
     await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveText('Courses');
     // A-level Years 1 and 2 are an early preview with one link to its home page. Further Pure is "Coming soon" and links to Contact.
     const alevel = page.locator('.card', { hasText: 'A-level Pure Maths, Years 1 and 2' });
-    await expect(alevel).toContainText('Work in progress');
-    await expect(alevel).toContainText('topic by topic');
-    await expect(alevel.getByRole('link', { name: /Open the A-level topics so far/ })).toHaveAttribute('href', 'a-level/');
+    await expect(alevel).toContainText('Complete');
+    await expect(alevel).toContainText('Both years are complete');
+    await expect(alevel.getByRole('link', { name: /Open the A-level topics/ })).toHaveAttribute('href', 'a-level/');
     const further = page.locator('.card', { hasText: 'Further Pure Maths' });
     await expect(further).toContainText('Coming soon');
     await expect(further.getByRole('link', { name: /Get in touch/ })).toHaveAttribute('href', '../contact.html');
