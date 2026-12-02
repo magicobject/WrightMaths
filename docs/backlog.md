@@ -25,8 +25,8 @@ Six topics are left. Each is one PR through the usual flow: developer agent, ind
 
 After the topics (all in `docs/alevel-pure-y2-plan.md`, batch 7):
 
-1. **Mixed problems pages** (about eight, one per area pair, e.g. trig + calculus + parametric). A new page type: needs one design pass and a `ux-designer` review of the first before the pattern is repeated.
-2. **Proofs index** page linking every "Proof you should be able to write" box.
+1. **Mixed problems pages** (about eight, one per area pair, e.g. trig + calculus + parametric). The first, `mixed-trig-calculus`, is written and waits for its independent maths check and the `ux-designer` review before the pattern is repeated for other area pairs (it is a non-topic page in `src/book/alevel/pages.mjs` with a `questionIdPrefix`, so it has no pyramid node and no answer-key page yet).
+2. ~~**Proofs index**~~ done: `proofs.html` links every boxed proof by id (each box has an `id="proof-..."`); `test/alevel-proofs.spec.ts` fails when a new labelled proof has no entry.
 3. **Whole-Part-2 review**: the equivalent of the Year 1 validation PR (#128): every prerequisite arrow, every cross-link, duplicate ids, how-to-use wording, glossary levels, the pyramid.
 4. Update the hub, `docs/alevel-pure-y2-plan.md` (status), and `docs/alevel-book-authoring.md` for what the checker and calculator now do.
 

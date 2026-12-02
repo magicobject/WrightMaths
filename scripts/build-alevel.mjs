@@ -78,6 +78,7 @@ function renderBookContent(page, raw) {
   const topic = page.bookTopic ? graph.get(page.bookTopic) : null;
   let html = raw;
   if (topic) html = addQuestionIds(html, topic.id);
+  else if (page.questionIdPrefix) html = addQuestionIds(html, page.questionIdPrefix);
   html = html
     .replaceAll('{prereqs}', () => (topic ? renderPrereqs(topic.id, graph) : ''))
     .replaceAll('{unlocks}', () => (topic ? renderUnlocks(topic.id, graph) : ''))

@@ -532,6 +532,7 @@
       </tbody>
     </table>
     <p>The first column of numbers heads towards 1 and the second heads towards 0. These come from the small-angle approximations in <a href="radians.html">Radians, arcs and sectors</a>: for a small angle h in radians, {m:sin h~=h} and {m:cos h~=1-frac(h^2, 2)}. Then {m:frac(sin h, h)~=frac(h, h)=1}, and {m:frac(cos h-1, h)~=-frac(h^2, 2h)=-frac(h, 2)}, which heads towards 0. The second limit follows exactly from the first: {m:frac(cos h-1, h)=frac(-2 sin^2(frac(h, 2)), h)=-sin(frac(h, 2))*frac(sin(frac(h, 2)), frac(h, 2))}, which heads towards {m:0*1=0}. A complete proof of the first limit squeezes {m:sin h} between two areas. It is in the "Why it works" part of that page.</p>
+    <span id="proof-derivative-of-sin"></span>
     <div class="key">
       <p><b>Proof you must be able to write:</b> the derivative of {m:sin x}, from first principles. <b>[Learn]</b> the result. The specifications ask you to be able to prove it from first principles.</p>
       <ol class="steps">
@@ -542,6 +543,7 @@
         <li>So the gradient of the chord heads towards {m:sin x*0+cos x*1=cos x}. Therefore {m:frac(d, dx)(sin x)=cos x}.</li>
       </ol>
     </div>
+    <span id="proof-derivative-of-cos"></span>
     <div class="key">
       <p><b>Proof you must be able to write:</b> the derivative of {m:cos x}, from first principles.</p>
       <ol class="steps">

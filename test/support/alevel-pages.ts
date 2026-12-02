@@ -6,6 +6,8 @@ export const ALEVEL_HUB_PAGES: BookPage[] = [
   { path: '/courses/a-level/', titleContains: 'A-level Pure Maths, Years 1 and 2', heading: /^A-level Pure Maths, built from the ground up$/ },
   { path: '/courses/a-level/glossary.html', titleContains: 'Maths Glossary, Years 1 and 2', heading: /^The language of A-level pure maths$/ },
   { path: '/courses/a-level/how-to-use.html', titleContains: 'How to use this book', heading: /^How to use this book$/ },
+  { path: '/courses/a-level/proofs.html', titleContains: 'Proofs index', heading: /^Proofs index$/ },
+  { path: '/courses/a-level/mixed-trig-calculus.html', titleContains: 'Mixed problems: trigonometry and calculus', heading: /^Mixed problems: trigonometry and calculus$/ },
 ];
 
 // Live topic pages are added here as each one is released (and only then: a page in this list must exist).
