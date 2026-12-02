@@ -112,14 +112,14 @@ export const GLOSSARY = [
   },
   {
     id: 'numerator', term: 'Numerator', strand: 'n', level: 'F',
-    def: 'The top number of a fraction. It counts how many parts you have.',
+    def: 'The number above the line in a fraction. It counts how many parts you have.',
     example: 'In {frac:3/8} the numerator is 3: three parts.',
-    watch: 'Memory hook: the numerator tells you the number of parts, and it sits at the top.',
+    watch: 'Memory hook: the numerator tells you the number of parts: n for number, n for numerator.',
     see: ['denominator'],
   },
   {
     id: 'denominator', term: 'Denominator', strand: 'n', level: 'F',
-    def: 'The bottom number of a fraction. It tells you how many equal parts the whole is cut into, and so how big each part is.',
+    def: 'The number below the line in a fraction. It tells you how many equal parts the whole is cut into, and so how big each part is.',
     example: 'In {frac:3/8} the denominator is 8: the whole is cut into eighths.',
     watch: 'A bigger denominator means smaller parts: {frac:1/8} is smaller than {frac:1/4}. You do not add the denominators when you add fractions.',
     see: ['numerator', 'common-denominator'],
@@ -141,8 +141,8 @@ export const GLOSSARY = [
     see: ['equivalent-fractions', 'hcf'],
   },
   {
-    id: 'improper-fraction', term: 'Improper fraction', strand: 'n', level: 'F',
-    def: 'A fraction where the numerator is bigger than or equal to the denominator, so it is worth 1 or more. It is also called a top-heavy fraction.',
+    id: 'improper-fraction', term: 'Improper fraction', strand: 'n', level: 'F', aka: ['top-heavy fraction'],
+    def: 'A fraction where the numerator is bigger than or equal to the denominator, so it is worth 1 or more.',
     example: '{frac:7/4} = 1 {frac:3/4}.',
     flip: 'Convert an improper fraction to a mixed number to see its size. Convert a mixed number to an improper fraction before multiplying or dividing.',
     see: ['mixed-number'],
@@ -546,7 +546,7 @@ export const GLOSSARY = [
   },
   {
     id: 'irrational', term: 'Irrational number', strand: 'n', level: 'H',
-    def: 'A number that cannot be written as a fraction with whole numbers on the top and bottom. Its decimal never ends and never repeats.',
+    def: 'A number that cannot be written as a fraction with a whole number numerator and a whole number denominator. Its decimal never ends and never repeats.',
     example: '&radic;2 = 1.41421&hellip; and &pi; are irrational. 0.333&hellip; is not irrational: it repeats, and equals {frac:1/3}.',
     watch: 'A decimal that goes on for ever is not always irrational. Repeating decimals are fractions.',
     see: ['surd', 'square-root'],

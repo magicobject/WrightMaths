@@ -245,7 +245,7 @@ test.describe('questions', () => {
   test('an unsimplified fraction is told it is the right value in the wrong form', async ({ page }) => {
     await page.goto('/courses/gcse/fractions.html');
     const q = page.locator('.q', { hasText: 'Simplify' }).first();
-    await q.getByLabel('Your answer').fill('4/6');
+    await q.getByLabel('Your answer').fill('6/8');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q.locator('.q-feedback')).toContainText('Right value');
   });
@@ -341,7 +341,7 @@ test.describe('feedback that helps instead of scolds', () => {
   test('a right value in the wrong form gets an amber "nearly", not a cross, and does not count as a wrong try', async ({ page }) => {
     await page.goto('/courses/gcse/fractions.html');
     const q = page.locator('.q', { hasText: 'Simplify' }).first();
-    await q.getByLabel('Your answer').fill('4/6');
+    await q.getByLabel('Your answer').fill('6/8');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q.locator('.q-feedback')).toHaveClass(/nearly/);
     await expect(q.locator('.q-feedback')).not.toHaveClass(/oops/);

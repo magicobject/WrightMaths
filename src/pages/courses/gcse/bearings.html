@@ -429,7 +429,7 @@
       <li>The bearing angle is opposite the east side and next to the north side, so <b>tan(bearing) = east &divide; north</b>. Use tan<sup>&minus;1</sup> to find the angle.</li>
       <li>Write the answer as a three-figure bearing, like 053.1&deg;.</li>
     </ul>
-    <div class="key"><p><b>Key idea:</b> to go from distances back to a bearing, use tan<sup>&minus;1</sup>(east &divide; north). Put east on top, as the numerator, because east is opposite the angle from north.</p></div>
+    <div class="key"><p><b>Key idea:</b> to go from distances back to a bearing, use tan<sup>&minus;1</sup>(east &divide; north). Put east in the numerator, because east is opposite the angle from north.</p></div>
     <div class="worked">
       <h3>Worked example</h3>
       <p>A walker goes 6 km north and then 8 km east. Find the distance from her start to her finish, and the bearing of the finish from the start. Give the bearing to 1 decimal place.</p>
@@ -465,7 +465,7 @@
 <div class="q" data-calc="scientific" data-answers="073.7" data-mode="value">
   <p class="qtext">The same drone ends 7 m north and 24 m east of its start. Find the bearing of the drone from its start. Give your answer to 1 decimal place, as a three-figure bearing, like 123.4.</p>
   <ol class="ladder"><li>East is opposite the angle from north, and north is next to it.</li><li>Use tan: tan(bearing) = east &divide; north. Then use tan<sup>&minus;1</sup> on your calculator.</li></ol>
-  <ul class="wrong"><li data-if="16.3">That is tan<sup>&minus;1</sup>(7 &divide; 24). The east distance goes on top, because east is opposite the angle from north.</li></ul>
+  <ul class="wrong"><li data-if="16.3">That is tan<sup>&minus;1</sup>(7 &divide; 24). The east distance is the numerator, because east is opposite the angle from north.</li></ul>
   <div class="solution"><p>tan(bearing) = 24 &divide; 7 = 3.428&hellip;. Bearing = tan<sup>&minus;1</sup>(3.428&hellip;) = 73.74&hellip;&deg; &asymp; 73.7&deg;. As a three-figure bearing, 073.7&deg;.</p></div>
 </div>
 <div class="q" data-answers="045" data-mode="value">
@@ -549,7 +549,7 @@
 <div class="q" data-calc="scientific" data-answers="306.9" data-mode="value">
   <p class="qtext"><span class="chip chip-higher">Higher</span> A walker goes 3 km north and then 4 km west. Find the bearing of her finish from her start. Give your answer to 1 decimal place, as a three-figure bearing.</p>
   <ol class="ladder"><li>Find the angle between the north line and the path first. It is west of north.</li><li>tan of that angle is west &divide; north. Then take the angle away from 360.</li></ol>
-  <ul class="wrong"><li data-if="53.1">That is the angle west of north. A bearing is measured clockwise, so take it away from 360&deg;.</li><li data-if="36.9">That is tan<sup>&minus;1</sup>(3 &divide; 4). The west distance goes on top: west is opposite the angle from north.</li></ul>
+  <ul class="wrong"><li data-if="53.1">That is the angle west of north. A bearing is measured clockwise, so take it away from 360&deg;.</li><li data-if="36.9">That is tan<sup>&minus;1</sup>(3 &divide; 4). The west distance is the numerator: west is opposite the angle from north.</li></ul>
   <div class="solution"><p>The angle west of north = tan<sup>&minus;1</sup>(4 &divide; 3) = 53.13&hellip;&deg; &asymp; 53.1&deg;. Bearing = 360 &minus; 53.1 = 306.9&deg;.</p></div>
 </div>
   </div>
@@ -640,7 +640,7 @@
 <div class="q" data-calc="scientific" data-answers="053.1" data-mode="value">
   <p class="qtext"><b>Navigation.</b> A boat leaves a harbour and sails 15 km north and then 20 km east. What is the bearing of the boat from the harbour? Give your answer to 1 decimal place, as a three-figure bearing, like 123.4.</p>
   <ol class="ladder"><li>Draw the triangle. The legs are 15 km north and 20 km east.</li><li>tan(bearing) = east &divide; north. Use tan<sup>&minus;1</sup> on your calculator.</li></ol>
-  <ul class="wrong"><li data-if="36.9">That is tan<sup>&minus;1</sup>(15 &divide; 20). East goes on top: east is opposite the angle from north.</li></ul>
+  <ul class="wrong"><li data-if="36.9">That is tan<sup>&minus;1</sup>(15 &divide; 20). East is the numerator: east is opposite the angle from north.</li></ul>
   <div class="solution"><p>tan(bearing) = 20 &divide; 15 = 1.333&hellip;. Bearing = tan<sup>&minus;1</sup>(1.333&hellip;) = 53.13&hellip;&deg; &asymp; 53.1&deg;. As a three-figure bearing, 053.1&deg;.</p></div>
 </div>
   </div>
@@ -662,7 +662,7 @@
 <div class="q" data-calc="scientific" data-answers="016.3" data-mode="value" data-marks="4">
   <p class="qtext">[4 marks] The same ship sails 24 km north and then 7 km east. Work out the bearing of the ship from its start. Give your answer to 1 decimal place, as a three-figure bearing, like 123.4.</p>
   <ol class="ladder"><li>East is opposite the angle from north, and north is next to it.</li><li>tan(bearing) = east &divide; north.</li><li>Use tan<sup>&minus;1</sup> on your calculator, then write it with three figures.</li></ol>
-  <ul class="wrong"><li data-if="73.7">That is tan<sup>&minus;1</sup>(24 &divide; 7). East goes on top: east is opposite the angle from north.</li></ul>
+  <ul class="wrong"><li data-if="73.7">That is tan<sup>&minus;1</sup>(24 &divide; 7). East is the numerator: east is opposite the angle from north.</li></ul>
   <div class="solution"><p>tan(bearing) = 7 &divide; 24 = 0.2916&hellip;.</p><p>Bearing = tan<sup>&minus;1</sup>(0.2916&hellip;) = 16.26&hellip;&deg; &asymp; 16.3&deg;.</p><p>As a three-figure bearing, 016.3&deg;.</p><ul class="markscheme"><li><b>M1</b> for tan(bearing) = 7 &divide; 24 (east over north)</li><li><b>M1</b> for tan<sup>&minus;1</sup>(7 &divide; 24)</li><li><b>A1</b> for 16.3</li><li><b>B1</b> for writing the bearing with three figures, 016.3</li></ul></div>
 </div>
 <div class="q" data-answers="90" data-mode="value" data-marks="3">
@@ -682,7 +682,7 @@
   <p class="qtext"><span class="chip chip-higher">Higher</span> [4 marks] The boat in the last question sails 6 km on a bearing of 040&deg; from A to B, then 8 km on a bearing of 130&deg; from B to C. There is a right angle at B. Work out the bearing of C from A. Give your answer to 1 decimal place, as a three-figure bearing.</p>
   <figure class="figure qfig"><svg viewBox="0 0 320 210" role="img" aria-labelledby="be20-t be20-d" class="geo-svg"><title id="be20-t">A two-leg journey with a right angle at B</title><desc id="be20-d">A path from A to B and then B to C. At A a north line is drawn and the path to B leaves on a bearing of 040 degrees. At B another north line is drawn and the path to C leaves on a bearing of 130 degrees. A dashed line joins A to C.</desc><line x1="46" y1="164.2" x2="46" y2="130.2" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="46,129.2 41.5,139.2 50.5,139.2" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="46" y="123.2" text-anchor="middle">N</text><line x1="134.1" y1="59.3" x2="134.1" y2="25.3" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="134.1,24.3 129.6,34.3 138.6,34.3" fill="#0f2440"/><text class="svg-t" style="font-size:13px;font-weight:700" x="134.1" y="18.3" text-anchor="middle">N</text><line x1="46" y1="164.2" x2="134.1" y2="59.3" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><line x1="134.1" y1="59.3" x2="274" y2="176.7" stroke="#0f2440" stroke-width="2.5" stroke-linecap="round"/><path d="M 46 142.2 A 22 22 0 0 1 60.1 147.4" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="58.7" y="133.5" text-anchor="middle">040&deg;</text><path d="M 134.1 37.3 A 22 22 0 0 1 150.9 73.4" fill="none" stroke="#ad1f5c" stroke-width="2.2"/><text class="svg-t" style="font-size:13px;fill:#ad1f5c;font-weight:700" x="167.6" y="47.7" text-anchor="middle">130&deg;</text><circle cx="46" cy="164.2" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="36.4" y="179.7" text-anchor="middle">A</text><circle cx="134.1" cy="59.3" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="124.4" y="74.8" text-anchor="middle">B</text><circle cx="274" cy="176.7" r="4.5" fill="#0f2440" stroke="#fff" stroke-width="1"/><text class="svg-t" style="font-size:13px;font-weight:700" x="285.5" y="190.4" text-anchor="middle">C</text><text class="svg-t" style="font-size:12px" x="60" y="111.8" text-anchor="middle">6 km</text><text class="svg-t" style="font-size:12px" x="174" y="118" text-anchor="middle">8 km</text></svg><figcaption>Not drawn to scale.</figcaption></figure>
   <ol class="ladder"><li>Angle BAC is in the right-angled triangle. Which sides do you know?</li><li>tan(angle BAC) = opposite &divide; adjacent = BC &divide; AB.</li><li>The bearing of C is the bearing of B plus angle BAC.</li></ol>
-  <ul class="wrong"><li data-if="53.1">That is angle BAC. The bearing of C from A is measured from north, so add the bearing of B (040).</li><li data-if="76.9">That is 040 + tan<sup>&minus;1</sup>(6 &divide; 8). BC (8 km) is opposite angle BAC, so it goes on top.</li></ul>
+  <ul class="wrong"><li data-if="53.1">That is angle BAC. The bearing of C from A is measured from north, so add the bearing of B (040).</li><li data-if="76.9">That is 040 + tan<sup>&minus;1</sup>(6 &divide; 8). BC (8 km) is opposite angle BAC, so it is the numerator.</li></ul>
   <div class="solution"><p>Angle BAC = tan<sup>&minus;1</sup>(8 &divide; 6) = 53.13&hellip;&deg; &asymp; 53.1&deg;.</p><p>The bearing of C from A = 040 + 53.1 = 093.1&deg;.</p><ul class="markscheme"><li><b>M1</b> for tan(angle BAC) = 8 &divide; 6</li><li><b>M1</b> for angle BAC = 53.1&deg;</li><li><b>M1</b> for 040 + 53.1</li><li><b>A1</b> for 093.1</li></ul></div>
 </div>
   </div>
@@ -705,7 +705,7 @@
       <li>Mixing up "bearing of B from A" with "bearing of A from B". Start at the point after the word "from".</li>
       <li>Adding 180 to a bearing already above 180, and ending up over 360.</li>
       <li>Using sin for north and cos for east. From the north line, north is cos and east is sin.</li>
-      <li>Putting north on top in tan. The bearing angle is opposite the east side, so use east &divide; north.</li>
+      <li>Putting north in the numerator in tan. The bearing angle is opposite the east side, so use east &divide; north.</li>
       <li>Using the bearing itself as the angle in the triangle when the bearing is over 090&deg;.</li>
     </ul>
   </div>
