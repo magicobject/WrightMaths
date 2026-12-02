@@ -370,7 +370,9 @@ test('line and circle: the x-values of x^2 + y^2 = 25 and y = 7 - x, and the sub
   const b = -2 * 1;
   const c = 1 * 1 - 25;
   assert.ok(substituted.keys.includes(`b=${b},c=${c}`) && substituted.keys.includes(`${b},${c}`));
-  assert.deepEqual(substituted.slips.map((slip) => slip.tokens[0]), [`b=${-b},c=${c}`, `b=${b},c=${c + 25}`, `b=${b},c=${c - 2}`]);
+  assert.deepEqual(substituted.slips.map((slip) => slip.tokens[0]), [`b=${-b},c=${c}`, `b=${b},c=${c + 25}`, `b=${b},c=${c - 2}`, `b=${0},c=${c - 2}`]);
+  // The fourth slip writes (x - 1)^2 as x^2 - 1 (each term squared, the sign kept): x^2 + x^2 - 1 - 25 has no x term and a constant of -26.
+  assert.equal(c - 2, -1 - 25);
   assertKeysAndSlips(substituted);
   // Dividing 2x^2 - 2x - 24 = 0 by 2 and factorising gives the x-values 4 and -3: the same crossings the graph question reads off.
   const graphPoints = circleMeetsLine(25, parseLine('y = x - 1'));
@@ -509,9 +511,10 @@ test('the new Higher parts are listed in each page\'s "I can" checklist', () => 
 
 // ---------- 4. the topic graph and the glossary ----------
 
-test('simultaneous equations now needs quadratic equations, and the graph has no cycle', () => {
+test('simultaneous equations keeps its Foundation route (the Higher parts link to quadratic equations instead), and the graph has no cycle', () => {
   const byId = new Map(TOPICS.map((topic) => [topic.id, topic]));
-  assert.ok(byId.get('simultaneous-equations').needs.includes('quadratic-equations'));
+  assert.deepEqual(byId.get('simultaneous-equations').needs, ['solving-equations']);
+  assert.match(readPage('simultaneous-equations.html'), /Before you start:<\/b> this part uses <a href="quadratic-equations.html">/);
   for (const topic of TOPICS) for (const need of topic.needs) assert.ok(byId.has(need), `${topic.id} needs a known topic ${need}`);
   // A topic that needs another cannot be needed by it, directly or through others.
   const reaches = (from, target, seen = new Set()) => from.needs.some((id) => id === target || (!seen.has(id) && seen.add(id) && reaches(byId.get(id), target, seen)));
@@ -525,4 +528,36 @@ test('the glossary has completing the square and turning point, and both pages l
   assert.ok(quadratic.words.includes('completing-the-square') && quadratic.words.includes('turning-point'));
   assert.match(readPage('quadratic-equations.html'), /\{term:completing-the-square\}/);
   assert.match(readPage('quadratic-equations.html'), /\{term:turning-point\}/);
+});
+
+const SQUARED = String.fromCharCode(178);
+
+test('the "something has been left out" slips are the right form with the correction missing, and their messages name the right constants', () => {
+  const cases = [
+    [`Write 5x${SQUARED} + 20x + 4 in the form`, { a: 5, p: 2, wrongQ: -20 }],
+    [`Write 2x${SQUARED} + 8x + 3 in the form`, { a: 2, p: 2, wrongQ: -8 }],
+    [`Write 3x${SQUARED} - 18x + 10 in the form`, { a: 3, p: -3, wrongQ: -27 }],
+    [`Write 2x${SQUARED} - 4x + 9 in the form`, { a: 2, p: -1, wrongQ: -2 }],
+  ];
+  for (const [fragment, { a, p, wrongQ }] of cases) {
+    const question = questionWith(quadraticQuestions, fragment);
+    const original = parsePolynomial(/Write (.+?) in the form/.exec(question.text)[1]);
+    const typedSlip = `${a}(x${p < 0 ? '-' : '+'}${Math.abs(p)})^2${wrongQ}`;
+    const slip = question.slips.find((candidate) => candidate.tokens.includes(typedSlip));
+    assert.ok(slip, `${fragment}: slip ${typedSlip}`);
+    // Expanded, the slip has the right x^2 and x terms but the constant a p^2 + wrongQ, which is not the constant needed.
+    const slipConstant = a * p * p + wrongQ;
+    assert.notEqual(slipConstant, original.c);
+    assert.match(slip.message, /Something has been left out/);
+    // Where the message quotes the slip's own constant it must be right (here 0); otherwise it names the constant needed.
+    if (slip.message.includes('Its constant is')) assert.ok(slip.message.includes(`Its constant is ${slipConstant}, not ${original.c}`), slip.message);
+    else assert.ok(slip.message.includes(`the ${original.c} you need`), slip.message);
+  }
+});
+
+test('the x + y = 6, y = x^2 slip (3, 9) fits y = x^2 but not the line x + y = 6', () => {
+  const question = questionWith(simultaneousQuestions, `Solve x + y = 6 and y = x${SQUARED}`);
+  assert.ok(question.slips.some((slip) => slip.tokens.includes('3,9')));
+  assert.equal(3 * 3, 9);
+  assert.notEqual(3 + 9, 6);
 });
