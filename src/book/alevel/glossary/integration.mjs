@@ -369,6 +369,18 @@ export const TERMS = [
     watch: 'A given point fits only one curve of the family. That curve is the particular solution.',
     see: ['general-solution', 'particular-solution', 'constant-of-integration'],
   },
+  {
+    id: 'constant-solution',
+    term: 'constant solution',
+    strand: 'al-integration',
+    level: 'Y2',
+    def: 'A solution of a differential equation whose value never changes. It is found by setting the derivative equal to zero.',
+    example: ['{m:frac(dV, dt)=8-0.2V} has the constant solution {m:V=40}, because {m:8-0.2*40=0}.', 'Every other solution gets closer to {m:V=40} as {m:t} grows.'],
+    watch: 'Dividing by an expression in y hides a constant solution where that expression is zero. Check it separately, and see whether the general solution already includes it.',
+    flip: 'A constant solution is a horizontal line on the graph. Nearby solution curves may level off towards it, as in a tank or cooling model, or move away from it, as for {m:frac(dy, dx)=y-3}.',
+    see: ['differential-equation', 'general-solution', 'limiting-value', 'separable-variables'],
+    aka: ['equilibrium solution', 'steady state'],
+  },
   // ---------- Year 2: integrating standard functions ----------
   // ---------- integration by parts ----------
   {
