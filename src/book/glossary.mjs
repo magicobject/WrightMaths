@@ -2204,6 +2204,59 @@ export const GLOSSARY = [
     ]
   },
   {
+    "id": "set-notation",
+    "term": "Set notation",
+    "strand": "a",
+    "level": "H",
+    "def": "A way of writing the answer to an inequality inside curly brackets, as a rule for x. The colon means &ldquo;such that&rdquo;. The sign &cup; means &ldquo;or&rdquo; and &cap; means &ldquo;and&rdquo;.",
+    "example": [
+      "{x : x &gt; 3} is the set of all x such that x is greater than 3.",
+      "{x : x &lt; &minus;2} &cup; {x : x &gt; 3} is x &lt; &minus;2 or x &gt; 3, and {x : x is an integer, 1 &lt; x &le; 4} is the list 2, 3, 4."
+    ],
+    "watch": "The sign still decides whether the end number is in the set: &lt; leaves it out, &le; keeps it. &cap; keeps only the numbers in both sets, and &cup; keeps the numbers in either.",
+    "flip": "From the set back to the inequality: read the rule after the colon.",
+    "see": [
+      "inequality",
+      "integer",
+      "solution-region"
+    ]
+  },
+  {
+    "id": "solution-region",
+    "term": "Solution region",
+    "strand": "a",
+    "level": "H",
+    "def": "The part of a graph where every point makes an inequality (or several inequalities at once) true. It is usually shaded.",
+    "example": [
+      "For y &gt; x + 1 the solution region is the whole side of the line above it.",
+      "For x &ge; 1, y &ge; 1 and x + y &le; 4 the solution region is a triangle, and its edges count because the lines are solid."
+    ],
+    "watch": "Test one point that is not on the line to find the right side. Where there are several inequalities, the region must satisfy all of them at the same time.",
+    "flip": "From the shaded region back to the inequalities: one inequality for each boundary line.",
+    "see": [
+      "boundary-line",
+      "inequality",
+      "set-notation"
+    ]
+  },
+  {
+    "id": "boundary-line",
+    "term": "Boundary line",
+    "strand": "a",
+    "level": "H",
+    "def": "The straight line where the two sides of an inequality meet on a graph. It is drawn solid if points on it are allowed (&le; or &ge;) and dashed if they are not (&lt; or &gt;).",
+    "example": [
+      "The boundary line of y &gt; x + 1 is y = x + 1, drawn dashed.",
+      "The boundary line of x &le; 3 is the vertical line x = 3, drawn solid."
+    ],
+    "watch": "Solid and dashed match the closed and open circles on a number line. A solid line has a line under the sign.",
+    "see": [
+      "solution-region",
+      "inequality",
+      "number-line"
+    ]
+  },
+  {
     "id": "lower-bound",
     "term": "Lower bound",
     "strand": "n",
