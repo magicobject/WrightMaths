@@ -1472,9 +1472,11 @@ export const GLOSSARY = [
     "level": "F",
     "def": "A four-sided shape with two pairs of parallel sides. Opposite sides are equal in length.",
     "example": [
-      "Base 9 cm and perpendicular height 4 cm: area = 9 &times; 4 = 36 cm&sup2;."
+      "Base 9 cm and perpendicular height 4 cm: area = 9 &times; 4 = 36 cm&sup2;.",
+      "If one angle is 68&deg;, the angle next to it is 180 &minus; 68 = 112&deg;, and the other two angles are 68&deg; and 112&deg;."
     ],
-    "flip": "From area to base: divide the area by the perpendicular height.",
+    "watch": "Angles next to each other add up to 180&deg;, and opposite angles are equal. A parallelogram has no lines of symmetry unless it is a rectangle or a rhombus.",
+    "flip": "From area to base: divide the area by the perpendicular height. From one angle to the angle next to it: take it from 180&deg;.",
     "see": [
       "area",
       "perpendicular-height",
@@ -1489,9 +1491,11 @@ export const GLOSSARY = [
     "def": "A four-sided shape with one pair of parallel sides. The plural is trapezia.",
     "example": [
       "The parallel sides are 6 cm and 10 cm, and the perpendicular height between them is 4 cm.",
-      "Area = &frac12; &times; (6 + 10) &times; 4 = 32 cm&sup2;."
+      "Area = &frac12; &times; (6 + 10) &times; 4 = 32 cm&sup2;.",
+      "In an isosceles trapezium ABCD with AB parallel to DC, angle DAB = 72&deg;, so angle ADC = 180 &minus; 72 = 108&deg;."
     ],
-    "watch": "Add the two parallel sides, then halve. The slanting sides are not used in the area.",
+    "watch": "Add the two parallel sides, then halve. The slanting sides are not used in the area. The two angles on the same slanting side add up to 180&deg;.",
+    "flip": "From the area back to the perpendicular height, and from one angle to the angle on the same slanting side.",
     "see": [
       "area",
       "perpendicular-height",
@@ -3492,5 +3496,61 @@ export const GLOSSARY = [
     example: ['If 9 are in B only and 8 are in neither circle, then n(A&prime;) = 9 + 8 = 17.'],
     watch: 'A&prime; is more than the part of B outside A. It also holds the items outside both circles.',
     see: ['universal-set', 'venn-diagram'],
+  },
+  {
+    id: 'quadrilateral', term: 'Quadrilateral', strand: 'g', level: 'F', aka: ['four-sided shape special quadrilaterals'],
+    def: 'A flat shape with four straight sides. Its four angles add up to 360 degrees.',
+    example: ['A square, a rectangle, a kite and a trapezium are all quadrilaterals.', 'Three angles are 90&deg;, 110&deg; and 70&deg;, so the fourth is 360 &minus; 270 = 90&deg;.'],
+    watch: 'Having four sides does not make a shape a square. Check the sides, angles and diagonals before you give it a name.',
+    flip: 'From the shape to its angle total of 360&deg;, and from three angles back to the missing fourth angle.',
+    see: ['polygon', 'diagonal', 'parallelogram', 'rhombus', 'kite', 'trapezium'],
+  },
+  {
+    id: 'rhombus', term: 'Rhombus', strand: 'g', level: 'F', aka: ['diamond shape'],
+    def: 'A quadrilateral with four equal sides. It is a parallelogram whose diagonals cross at right angles and cut its angles in half.',
+    example: ['A rhombus with an angle of 54&deg; has an angle of 180 &minus; 54 = 126&deg; next to it. It has 2 lines of symmetry.'],
+    watch: 'A rhombus is not always a square. Its angles need not be 90&deg;, and its diagonals are different lengths unless it is a square.',
+    flip: 'From the side to the perimeter (4 &times; side), and from the perimeter back to the side (perimeter &divide; 4).',
+    see: ['quadrilateral', 'parallelogram', 'perpendicular', 'diagonal', 'line-of-symmetry'],
+  },
+  {
+    id: 'kite', term: 'Kite', strand: 'g', level: 'F',
+    def: 'A quadrilateral with two pairs of equal sides, where the equal sides are next to each other. Its diagonals cross at right angles, and one pair of opposite angles are equal.',
+    example: ['A kite has angles 110&deg; and 50&deg; where its two pairs of sides meet. The other two angles are equal: (360 &minus; 160) &divide; 2 = 100&deg; each.'],
+    watch: 'A kite has one line of symmetry, along one diagonal. A kite has no parallel sides unless it is a rhombus.',
+    flip: 'From the equal angles to the missing angle, and from the perimeter and one pair of sides back to the other pair.',
+    see: ['quadrilateral', 'diagonal', 'perpendicular', 'line-of-symmetry', 'rhombus'],
+  },
+  {
+    id: 'twenty-four-hour-clock', term: '24-hour clock', strand: 'r', level: 'F', aka: ['24 hour time military time am pm 12 hour clock'],
+    def: 'A way of writing the time with the hours counted from 00 to 23, written as four digits: the hour, then the minutes. It has no am or pm.',
+    example: ['7:25 pm is 19:25. 12:20 am is 00:20, shortly after midnight. 12:20 pm is 12:20, shortly after noon.'],
+    watch: 'pm times add 12 to the hour, but not at noon: 12:45 pm stays 12:45. 12 am is the hour after midnight, which is 00.',
+    flip: 'From a 12-hour time to a 24-hour time, and back again.',
+    see: ['duration', 'speed'],
+  },
+  {
+    id: 'duration', term: 'Duration', strand: 'r', level: 'F', aka: ['how long time taken length of time'],
+    def: 'The length of time from a start to a finish. Count on from the start to the next whole hour, then whole hours, then the leftover minutes.',
+    example: ['08:45 to 11:20 is 15 + 120 + 20 = 155 minutes, which is 2 hours 35 minutes.', '2 hours 15 minutes is 2.25 hours, because 15 &divide; 60 = 0.25.'],
+    watch: 'There are 60 minutes in an hour, not 100. 1 hour 30 minutes is 1.5 hours, not 1.3 hours.',
+    flip: 'From a start and a finish to the duration, and from a finish and a duration back to the start.',
+    see: ['twenty-four-hour-clock', 'speed', 'compound-measure'],
+  },
+  {
+    id: 'conversion-factor', term: 'Conversion factor', strand: 'r', level: 'F', aka: ['metric imperial conversion miles to km pounds to kg'],
+    def: 'The number that links two units, such as 1 mile is about 1.6 km. Multiply by it to go to the smaller unit, and divide by it to go to the larger unit.',
+    example: ['1 mile &asymp; 1.6 km, so 40 miles &asymp; 40 &times; 1.6 = 64 km, and 72 km &asymp; 72 &divide; 1.6 = 45 miles.'],
+    watch: 'Before you calculate, decide whether the number should get bigger or smaller. A mile is longer than a kilometre, so the same distance is fewer miles than kilometres.',
+    flip: 'Multiplying by the factor and dividing by it undo each other.',
+    see: ['metric-prefix', 'compound-measure', 'ratio'],
+  },
+  {
+    id: 'product-rule', term: 'Product rule for counting', strand: 'p', level: 'F', aka: ['counting principle how many codes combinations multiplication principle'],
+    def: 'If one choice can be made in m ways and a second choice can be made in n ways, the two choices together can be made in m &times; n ways. It extends to any number of choices.',
+    example: ['3 sizes and 5 toppings give 3 &times; 5 = 15 pizzas.', 'A 3-digit code with digits 0 to 9 that may repeat has 10 &times; 10 &times; 10 = 1000 codes.'],
+    watch: 'Multiply choices that are made one after another. Add only when you pick either one thing or another. With a restriction such as &ldquo;no repeats&rdquo;, count the choices left for each position.',
+    flip: 'From the numbers of choices to the total, and from the total back to a missing number of choices (divide).',
+    see: ['outcome', 'sample-space', 'tree-diagram', 'probability'],
   },
 ];

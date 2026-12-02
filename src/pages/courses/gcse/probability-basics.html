@@ -507,6 +507,270 @@
 
 <section>
   <div class="wrap narrow">
+    <h2>14. The product rule for counting</h2>
+    <p>Section 4 listed every outcome. That works for small cases, but a padlock with three dials has hundreds of codes, and nobody wants to write them all down. There is a quicker way to count them.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:product-rule|product rule}. If one choice can be made in m ways, and for each of those a second choice can be made in n ways, then both choices together can be made in m &times; n ways. For three choices the total is m &times; n &times; p, and so on.</p>
+    </div>
+    <p>It works because every way of making the first choice goes with every way of making the second. Two sandwiches and three drinks give 2 rows and 3 columns in a table of meals: 2 &times; 3 = 6 boxes. <b>Multiply</b> when you make one choice <b>and</b> another. <b>Add</b> only when you pick <b>either</b> one thing <b>or</b> another, such as a sandwich or a salad.</p>
+    <div class="worked">
+      <h3>Worked example: three choices</h3>
+      <p>A cafe lunch is one of 4 sandwiches, one of 3 drinks and one of 2 desserts. How many different lunches are there?</p>
+      <ol class="steps">
+        <li>There are 4 ways to pick the sandwich, 3 ways to pick the drink and 2 ways to pick the dessert.</li>
+        <li>Multiply: 4 &times; 3 &times; 2 = 24 lunches.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: codes with digits</h3>
+      <p>A locker code has 2 digits, each from 0 to 9, and digits may repeat. How many different codes are there?</p>
+      <ol class="steps">
+        <li>The first digit can be any of 10 digits. The second digit can also be any of 10 digits.</li>
+        <li>10 &times; 10 = 100 codes, from 00 to 99.</li>
+      </ol>
+      <p class="muted">A code with 3 digits has 10 &times; 10 &times; 10 = 1000 codes, from 000 to 999.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: letters and digits</h3>
+      <p>A code is one capital letter followed by 2 digits. There are 26 capital letters, and letters and digits may repeat. How many codes are there?</p>
+      <ol class="steps">
+        <li>There are 26 choices for the letter, then 10 for the first digit, then 10 for the second digit.</li>
+        <li>26 &times; 10 &times; 10 = 2600 codes.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A bag holds 3 scarves, 4 hats and 5 pairs of gloves. You pick one of each. How many different outfits are there?</p>
+      <ol class="steps">
+        <li>Each of the 3 scarves goes with <span class="blank" data-answers="4">___</span> hats, and each of those pairs goes with <span class="blank" data-answers="5">___</span> pairs of gloves.</li>
+        <li>3 &times; 4 &times; 5 = <span class="blank" data-answers="60">___</span> outfits.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>3 &times; 4 = 12 scarf-and-hat pairs, and each goes with 5 pairs of gloves: 12 &times; 5 = 60 outfits.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the product rule</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A pizza shop offers 3 sizes and 5 toppings. A customer picks one size and one topping. How many different pizzas can be ordered?</p>
+      <ol class="ladder"><li>Pick one size. How many toppings can go with it?</li><li>Do the same for every size, and put the results together.</li></ol>
+      <ul class="wrong"><li data-if="8">That adds 3 and 5. Does each size go with only one topping, or with every topping?</li></ul>
+      <div class="solution"><p>Each of the 3 sizes goes with each of the 5 toppings, so 3 &times; 5 = 15 pizzas.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A school uniform has 4 shirts, 3 skirts and 2 pairs of shoes to pick from. A student picks one of each. How many different outfits are there?</p>
+      <ol class="ladder"><li>How many outfits can you make with a single shirt and a single skirt?</li><li>Then think about the shoes.</li></ol>
+      <ul class="wrong"><li data-if="9">That adds 4, 3 and 2. Think about how many outfits you can make with a single shirt.</li><li data-if="12">That multiplies only two of the three choices. The shoes are a choice too.</li></ul>
+      <div class="solution"><p>4 &times; 3 &times; 2 = 24 outfits.</p></div>
+    </div>
+    <div class="q" data-answers="1000" data-mode="value">
+      <p class="qtext">A padlock has 3 dials. Each dial shows a digit from 0 to 9, and the digits may repeat. How many different codes are there?</p>
+      <ol class="ladder"><li>How many digits can the first dial show? And the second? And the third?</li><li>The dials work together to make one code.</li></ol>
+      <ul class="wrong"><li data-if="30">That adds the choices. Each choice on the first dial can go with every choice on the next.</li><li data-if="720">That does not let digits repeat, but this question does.</li><li data-if="100">That counts only two of the three dials.</li></ul>
+      <div class="solution"><p>10 &times; 10 &times; 10 = 1000 codes, from 000 to 999.</p></div>
+    </div>
+    <div class="q" data-answers="10000" data-mode="value">
+      <p class="qtext">A bike lock code has 4 digits, each from 0 to 9, and the digits may repeat. How many different codes are there?</p>
+      <ol class="ladder"><li>How many choices are there for each of the four digits?</li><li>The choices for all four digits work together to make one code.</li></ol>
+      <ul class="wrong"><li data-if="40">That adds the choices. Each choice for the first digit can go with every choice for the others.</li><li data-if="1000">That counts only 3 of the 4 digits.</li></ul>
+      <div class="solution"><p>10 &times; 10 &times; 10 &times; 10 = 10000 codes, from 0000 to 9999.</p></div>
+    </div>
+    <div class="q" data-answers="6760" data-mode="value">
+      <p class="qtext">A password is 2 capital letters followed by 1 digit. There are 26 capital letters and 10 digits (0 to 9), and letters and digits may repeat. How many different passwords are there?</p>
+      <ol class="ladder"><li>How many choices are there for each position in the password?</li><li>The choices for all the positions work together to make one password.</li></ol>
+      <ul class="wrong"><li data-if="62">That adds the choices. Each choice for the first letter can go with every choice for the next two positions.</li><li data-if="676">That counts the letters only. The digit is a choice too.</li></ul>
+      <div class="solution"><p>26 &times; 26 &times; 10 = 6760 passwords.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">A coin is tossed 5 times. How many different sequences of heads and tails are possible, such as HHTHT?</p>
+      <ol class="ladder"><li>How many outcomes does one toss have? How many sequences are there after two tosses? Write them out.</li><li>What happens to the number of sequences each time you add another toss?</li></ol>
+      <ul class="wrong"><li data-if="10">That multiplies 2 by 5. Think about what happens to the number of sequences each time another coin is tossed.</li><li data-if="25">That is 5 &times; 5. Each toss has two outcomes, not five.</li></ul>
+      <div class="solution"><p>Each toss has 2 outcomes, so 2 &times; 2 &times; 2 &times; 2 &times; 2 = 32 sequences.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">A red dice and a blue dice are rolled. An outcome records the score on each dice. How many different outcomes are there?</p>
+      <ol class="ladder"><li>How many scores can the red dice show? And the blue dice?</li><li>Each score on one dice can go with every score on the other. Look back at the table of outcomes for two dice earlier on this page.</li></ol>
+      <ul class="wrong"><li data-if="12">That adds 6 and 6. Each score on the red dice can go with every score on the blue dice.</li></ul>
+      <div class="solution"><p>6 &times; 6 = 36 outcomes. This is the 36 pairs in the table of two dice in section 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>15. Counting with restrictions</h2>
+    <p>Often a rule limits the choices: &ldquo;no digit is used twice&rdquo;, &ldquo;it cannot start with 0&rdquo;, &ldquo;it must be even&rdquo;. Count the choices for each position <b>after</b> the rule has been applied, then multiply as before.</p>
+    <div class="key">
+      <p><b>Key idea:</b> start with the position that has a restriction. Count how many choices it has, then fill the other positions, and multiply. If no digit may repeat, each later position has one fewer choice than the one before. Do not count the choices the rule forbids.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number cannot start with 0</h3>
+      <p>How many 2-digit numbers are there, from 10 to 99?</p>
+      <ol class="steps">
+        <li>The first digit cannot be 0, so it has 9 choices: 1 to 9.</li>
+        <li>The second digit can be any digit from 0 to 9: 10 choices.</li>
+        <li>9 &times; 10 = 90 numbers.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no repeats</h3>
+      <p>A code has 3 digits from 0 to 9, and no digit is used more than once. How many codes are there?</p>
+      <ol class="steps">
+        <li>The first digit has 10 choices.</li>
+        <li>That digit is used up, so the second digit has 9 choices, and the third digit has 8.</li>
+        <li>10 &times; 9 &times; 8 = 720 codes.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a number that must be even</h3>
+      <p>How many even 4-digit numbers are there?</p>
+      <ol class="steps">
+        <li>The last digit must be 0, 2, 4, 6 or 8: 5 choices.</li>
+        <li>The first digit cannot be 0: 9 choices. The two middle digits can be anything: 10 choices each.</li>
+        <li>9 &times; 10 &times; 10 &times; 5 = 4500 numbers.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A code has 3 digits from 1 to 6, and no digit is used more than once. How many codes are there?</p>
+      <ol class="steps">
+        <li>The first digit has <span class="blank" data-answers="6">___</span> choices, the second has <span class="blank" data-answers="5">___</span> choices and the third has <span class="blank" data-answers="4">___</span> choices.</li>
+        <li>6 &times; 5 &times; 4 = <span class="blank" data-answers="120">___</span> codes.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>6 &times; 5 = 30, and 30 &times; 4 = 120 codes.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: counting with restrictions</h2>
+    <div class="q" data-answers="900" data-mode="value">
+      <p class="qtext">How many 3-digit numbers are there from 100 to 999?</p>
+      <ol class="ladder"><li>Which digit is not allowed to be 0 in a 3-digit number?</li><li>Count the choices for each digit separately.</li></ol>
+      <ul class="wrong"><li data-if="1000">That counts 000 to 999. A number such as 057 is not a 3-digit number.</li><li data-if="999">That counts every whole number from 1 to 999, including the 1-digit and 2-digit numbers.</li></ul>
+      <div class="solution"><p>The first digit has 9 choices (1 to 9) and each of the other two digits has 10 choices: 9 &times; 10 &times; 10 = 900 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="720" data-mode="value">
+      <p class="qtext">A code has 3 digits taken from 0 to 9, with no digit used more than once. How many different codes are there?</p>
+      <ol class="ladder"><li>How many choices are there for the first digit?</li><li>Once a digit is used, how many are left for the next position?</li></ol>
+      <ul class="wrong"><li data-if="1000">That lets digits repeat. In this question, a digit that has been used cannot be used again.</li><li data-if="27">That adds the choices. The choices for the three digits work together to make one code.</li></ul>
+      <div class="solution"><p>10 &times; 9 &times; 8 = 720 codes.</p></div>
+    </div>
+    <div class="q" data-answers="75" data-mode="value">
+      <p class="qtext">A 3-digit code is made using the digits 1 to 5. Digits may repeat, and the code must be an odd number. How many different codes are there?</p>
+      <ol class="ladder"><li>Which digit decides whether a number is odd or even?</li><li>Count the choices for that digit first. Then count the choices for each of the other digits.</li></ol>
+      <ul class="wrong"><li data-if="125">That counts every code, odd and even. What does the question say the code must be?</li><li data-if="60">That does not let digits repeat, and it forgets that the code must be odd.</li></ul>
+      <div class="solution"><p>The last digit must be 1, 3 or 5: 3 choices. Each of the other two digits has 5 choices. 5 &times; 5 &times; 3 = 75 codes.</p></div>
+    </div>
+    <div class="q" data-answers="450" data-mode="value">
+      <p class="qtext">How many even 3-digit numbers are there, from 100 to 999?</p>
+      <ol class="ladder"><li>Two of the digits have a restriction here. Which are they?</li><li>Deal with the restricted digits first, then the free one.</li></ol>
+      <ul class="wrong"><li data-if="900">That counts every 3-digit number. The question wants even ones.</li><li data-if="500">That lets the first digit be 0, but a 3-digit number cannot start with 0.</li></ul>
+      <div class="solution"><p>The first digit has 9 choices (1 to 9), the middle digit has 10 choices and the last digit must be 0, 2, 4, 6 or 8: 5 choices. 9 &times; 10 &times; 5 = 450 numbers.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">Four runners finish a race with no ties. How many different orders can they finish in, from first place to fourth place?</p>
+      <ol class="ladder"><li>How many runners could finish first? Once first place is filled, how many are left for second?</li><li>Carry on until every place is filled.</li></ol>
+      <ul class="wrong"><li data-if="256">That lets the same runner finish in every place. A runner can finish only once.</li><li data-if="10">That adds the choices. The choices for the four places work together.</li></ul>
+      <div class="solution"><p>4 &times; 3 &times; 2 &times; 1 = 24 different orders.</p></div>
+    </div>
+    <div class="q" data-answers="336" data-mode="value">
+      <p class="qtext">A club with 8 members picks a chair, a secretary and a treasurer. No member can have more than one job. In how many ways can the three jobs be filled?</p>
+      <ol class="ladder"><li>How many members could be chair? Once the chair is chosen, how many are left for secretary?</li><li>Carry on until all three jobs are filled.</li></ol>
+      <ul class="wrong"><li data-if="512">That lets one member do all three jobs. No member can have more than one job.</li><li data-if="21">That adds the choices. The choices for the three jobs work together.</li></ul>
+      <div class="solution"><p>8 &times; 7 &times; 6 = 336 ways.</p></div>
+    </div>
+    <div class="q" data-answers="5040" data-mode="value">
+      <p class="qtext">A PIN has 4 digits and no digit is used twice. The digits are from 0 to 9, and a PIN may start with 0. How many different PINs are there?</p>
+      <ol class="ladder"><li>Fill the positions one at a time. How many digits can go first, and how many are left for the next position?</li><li>Carry on for all four positions.</li></ol>
+      <ul class="wrong"><li data-if="10000">That lets digits repeat. This PIN has no digit used twice.</li><li data-if="3024">That starts with only 9 choices, but all the digits from 0 to 9 are available for the first position.</li></ul>
+      <div class="solution"><p>10 &times; 9 &times; 8 &times; 7 = 5040 PINs.</p></div>
+    </div>
+    <div class="q" data-answers="9000" data-mode="value">
+      <p class="qtext">A company&rsquo;s PIN has 4 digits, cannot start with 0, and digits may repeat. How many different PINs are there?</p>
+      <ol class="ladder"><li>Which position has a restriction? Count its choices first.</li><li>Do the other positions have the same restriction?</li></ol>
+      <ul class="wrong"><li data-if="10000">That includes PINs that start with 0, which are not allowed.</li><li data-if="6561">That uses only the digits 1 to 9 for every position, but only the first position has the restriction.</li></ul>
+      <div class="solution"><p>9 &times; 10 &times; 10 &times; 10 = 9000 PINs.</p></div>
+    </div>
+    <div class="q" data-answers="1/1000" data-mode="exact">
+      <p class="qtext">A 3-digit code is chosen at random from all the codes, using digits from 0 to 9 that may repeat. What is the probability that the code is 777? Give your answer as a fraction, like 2/7.</p>
+      <ol class="ladder"><li>A probability is the number of ways it can happen, divided by the number of equally likely outcomes.</li><li>How many codes are there altogether? How many of them are 777?</li></ol>
+      <ul class="wrong"><li data-if="1/10">That is the probability that one digit is a 7. The code is made of three digits.</li><li data-if="1/30">That adds the choices to count the codes. Is the number of codes found by adding or by multiplying?</li></ul>
+      <div class="solution"><p>There are 10 &times; 10 &times; 10 = 1000 codes, all equally likely, and only 1 of them is 777. The probability is {frac:1/1000}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Flip it: from the total back to the number of choices</h2>
+    <p>So far you knew the number of choices and found the total. Now go the other way: you know the total, and all the choices but one, and you need the missing number of choices.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><figure class="flipfig"><svg viewBox="0 0 320 110" role="img" aria-labelledby="ff-pb-c-0-t ff-pb-c-0-d" class="geo-svg"><title id="ff-pb-c-0-t">Forwards: the choices to the total</title><desc id="ff-pb-c-0-d">A box showing 3 shirts and 5 pairs of trousers, an arrow labelled multiply, and a box with a question mark for the number of outfits.</desc><rect x="10" y="36" width="82" height="38" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2.5"/><rect x="228" y="36" width="82" height="38" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2.5"/><line class="ln" x1="96" y1="55" x2="222" y2="55" style="stroke-width:3"/><polyline fill="none" stroke="#0f2440" stroke-width="3" points="212,45 224,55 212,65"/><text class="svg-t" style="font-size:16px;font-weight:700" x="51" y="61" text-anchor="middle">3 and 5</text><text class="svg-t" style="font-size:16px;font-weight:700" x="269" y="61" text-anchor="middle">?</text><text class="svg-t" style="font-size:14px" x="159" y="44" text-anchor="middle">multiply</text></svg></figure><p>3 shirts and 5 pairs of trousers: 3 &times; 5 = 15 outfits.</p><p class="muted">Multiply the numbers of choices.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><figure class="flipfig"><svg viewBox="0 0 320 110" role="img" aria-labelledby="ff-pb-c-1-t ff-pb-c-1-d" class="geo-svg"><title id="ff-pb-c-1-t">Backwards: the total to a missing choice</title><desc id="ff-pb-c-1-d">A box showing 3 shirts and a question mark for the number of trousers, an arrow labelled divide, and a box showing 15 outfits.</desc><rect x="10" y="36" width="82" height="38" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2.5"/><rect x="228" y="36" width="82" height="38" rx="6" fill="#e1f3e6" stroke="#0f2440" stroke-width="2.5"/><line class="ln" x1="96" y1="55" x2="222" y2="55" style="stroke-width:3"/><polyline fill="none" stroke="#0f2440" stroke-width="3" points="212,45 224,55 212,65"/><text class="svg-t" style="font-size:16px;font-weight:700" x="51" y="61" text-anchor="middle">3 and ?</text><text class="svg-t" style="font-size:16px;font-weight:700" x="269" y="61" text-anchor="middle">15</text><text class="svg-t" style="font-size:14px" x="159" y="44" text-anchor="middle">divide</text></svg></figure><p>15 outfits and 3 shirts: 15 &divide; 3 = 5 pairs of trousers.</p><p class="muted">Divide the total by the choices you know.</p></div>
+    </div>
+    <div class="key"><p><b>Key idea:</b> the total is the product of the numbers of choices. To find one missing number of choices, divide the total by the numbers you already know. If the same number is used for several positions, find which number multiplied by itself that many times gives the total.</p></div>
+    <div class="worked">
+      <h3>Worked example: one choice missing</h3>
+      <p>A lunch menu has 5 sandwiches and some drinks. There are 20 different lunches of one sandwich and one drink. How many drinks are there?</p>
+      <ol class="steps">
+        <li>The total is 5 &times; (number of drinks) = 20.</li>
+        <li>Divide: 20 &divide; 5 = 4 drinks.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A park sells tickets for one of 6 days and one of several rides packages. There are 42 different tickets. How many packages are there?</p>
+      <ol class="steps">
+        <li>6 &times; (number of packages) = 42, so the number of packages is 42 &divide; <span class="blank" data-answers="6">___</span>.</li>
+        <li>42 &divide; 6 = <span class="blank" data-answers="7">___</span> packages.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Each of the 6 days goes with every package, so 6 &times; (packages) = 42. 42 &divide; 6 = 7 packages. Check: 6 &times; 7 = 42.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from the total back to the number of choices</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A menu has 4 starters and some mains. A diner picks one starter and one main, and there are 28 different two-course meals. How many mains are on the menu?</p>
+      <ol class="ladder"><li>The total comes from multiplying the number of starters by the number of mains.</li><li>If you know the total and one of the numbers, which operation finds the other?</li></ol>
+      <ul class="wrong"><li data-if="24">That subtracts 4 from 28. Each starter goes with every main.</li><li data-if="112">That multiplies 28 by 4. Is 28 the number of choices for one course, or the total for both?</li></ul>
+      <div class="solution"><p>4 &times; (number of mains) = 28, so the number of mains is 28 &divide; 4 = 7.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A code is two digits (each from 0 to 9, and digits may repeat) followed by one letter. There are 700 possible codes. How many different letters can be used?</p>
+      <ol class="ladder"><li>Write the number of codes as a product, using L for the number of letters.</li><li>Divide the total by the numbers of choices you know.</li></ol>
+      <ul class="wrong"><li data-if="70">That divides 700 by 10 once. There are two digits, and each has 10 choices.</li><li data-if="600">That subtracts. The numbers of choices multiply together to make the total.</li></ul>
+      <div class="solution"><p>10 &times; 10 &times; L = 700, so 100 &times; L = 700 and L = 700 &divide; 100 = 7 letters.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A lock has 3 dials. Every dial has the same number of symbols, and symbols may repeat. There are 512 possible codes. How many symbols are on each dial?</p>
+      <ol class="ladder"><li>If each dial has n symbols, write the number of codes using n.</li><li>Which whole number n gives 512? Try some values.</li></ol>
+      <ul class="wrong"><li data-if="170.67;170.7;171">That shares 512 between the 3 dials. The numbers of choices on the dials multiply together.</li><li data-if="3">That is the number of dials. The question asks how many symbols are on each dial.</li></ul>
+      <div class="solution"><p>n &times; n &times; n = 512. Trying values: 7 &times; 7 &times; 7 = 343, which is too small, and 8 &times; 8 &times; 8 = 512. So there are 8 symbols on each dial.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A group of people pick a chair, then a secretary, then a treasurer. Nobody can have more than one job. This can be done in 210 different ways. How many people are in the group?</p>
+      <ol class="ladder"><li>With n people, how many choices are there for the chair? How many are left for the secretary?</li><li>Three whole numbers, each one less than the last, multiply to make 210. Try some.</li></ol>
+      <ul class="wrong"><li data-if="70">That divides 210 by 3. The numbers of choices multiply together.</li><li data-if="3">That is the number of jobs. The question asks for the number of people in the group.</li></ul>
+      <div class="solution"><p>n &times; (n &minus; 1) &times; (n &minus; 2) = 210. Trying values: 6 &times; 5 &times; 4 = 120 is too small, and 7 &times; 6 &times; 5 = 210. So there are 7 people.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A lock has 3 dials, and every dial has the same number of digits. The chance of guessing the code at the first try is 1 in 729. How many digits are on each dial?</p>
+      <ol class="ladder"><li>A chance of 1 in 729 means there are 729 equally likely codes.</li><li>Now work back from the number of codes to the number of digits on one dial.</li></ol>
+      <ul class="wrong"><li data-if="243">That shares 729 between the 3 dials. The numbers of choices multiply together.</li><li data-if="3">That is the number of dials. The question asks how many digits are on each dial.</li></ul>
+      <div class="solution"><p>There are 729 codes, so n &times; n &times; n = 729. Trying values: 8 &times; 8 &times; 8 = 512, which is too small, and 9 &times; 9 &times; 9 = 729. So there are 9 digits on each dial.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="probability-basics">
       <li><label><input type="checkbox"> place a probability on the scale from 0 to 1 and write it as a fraction, decimal or percentage</label></li>

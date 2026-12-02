@@ -35,14 +35,15 @@ const sum = (values) => values.reduce((total, value) => total + value, 0);
 const near = (a, b) => Math.abs(a - b) < 0.01;
 const round2 = (value) => Math.round(value * 100) / 100;
 
-function sliceRegion(page, startMarker) {
+function sliceRegion(page, startMarker, endMarker = '<h2>I can&hellip;</h2>') {
   const start = page.indexOf(startMarker);
-  const end = page.indexOf('<h2>I can&hellip;</h2>');
+  const end = page.indexOf(endMarker);
   assert.ok(start > 0 && end > start, `${startMarker} sits before "I can..." (after every old question, so no saved id moves)`);
   return page.slice(page.lastIndexOf('<section', start), page.lastIndexOf('<section', end));
 }
 const averagesRegion = sliceRegion(averagesPage, '<h2>9. Frequency polygons</h2>');
-const probabilityRegion = sliceRegion(probabilityPage, '<h2>12. Set notation on Venn diagrams</h2>');
+// The product-rule sections (test-unit/book-shapes-time-counting.test.mjs) follow this block, so it ends where they start.
+const probabilityRegion = sliceRegion(probabilityPage, '<h2>12. Set notation on Venn diagrams</h2>', '<h2>14. The product rule for counting</h2>');
 
 function questionsOf(region) {
   return region.split(/(?=<div class="q")/).filter((chunk) => chunk.startsWith('<div class="q"')).map((chunk) => {
