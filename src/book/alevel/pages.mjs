@@ -42,6 +42,30 @@ export const ALEVEL_PAGES = [
     title: `Mixed problems: trigonometry and calculus | ${TITLE_TAIL}`,
     description: 'Exam-style questions that mix Year 2 trigonometry and calculus, each with clues, a worked solution and links back to the topics it uses.',
   },
+  {
+    slug: 'courses/a-level/mixed-exp-calculus',
+    searchWords: 'mixed problems synoptic exponentials logarithms calculus differentiation integration differential equation parts substitution cooling growth',
+    book: 'mixed',
+    questionIdPrefix: 'mixed-exp-calculus',
+    title: `Mixed problems: exponentials and calculus | ${TITLE_TAIL}`,
+    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+  },
+  {
+    slug: 'courses/a-level/mixed-sequences-series',
+    searchWords: 'mixed problems synoptic sequences series arithmetic geometric binomial sigma recurrence logarithms',
+    book: 'mixed',
+    questionIdPrefix: 'mixed-sequences-series',
+    title: `Mixed problems: sequences and series | ${TITLE_TAIL}`,
+    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+  },
+  {
+    slug: 'courses/a-level/mixed-algebra-functions',
+    searchWords: 'mixed problems synoptic algebra functions modulus partial fractions inequalities factor theorem inverse composite logarithms',
+    book: 'mixed',
+    questionIdPrefix: 'mixed-algebra-functions',
+    title: `Mixed problems: algebra and functions | ${TITLE_TAIL}`,
+    description: 'Exam-style questions that mix topics, each with clues, a worked solution and links back to the topics it uses.',
+  },
 ];
 
 // What each topic page gets in its title and description.
