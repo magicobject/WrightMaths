@@ -285,12 +285,12 @@ export const FIGURES = {
     curve(p, id, 'cosh', c, { cls: 'curve-b' });
     dot(p, id, 'one', 0, 1, '(0, 1)', { open: true });
     dot(p, id, 'zero', 0, 0, '(0, 0)', { open: true });
-    tag(p, id, 'eqs', 'sinh', 1.6, s(1.6), 'y = sin h / h');
-    tag(p, id, 'eqc', 'cosh', 2.2, c(2.2), 'y = (cos h - 1) / h');
+    tag(p, id, 'eqs', 'sinh', 1.6, s(1.6), 'y = sin(h) / h');
+    tag(p, id, 'eqc', 'cosh', 2.2, c(2.2), 'y = (cos(h) - 1) / h');
     return finish(p, {
       id,
-      title: 'The graphs of sin h over h and cos h minus 1 over h, near h = 0',
-      desc: 'Two curves drawn for h between about minus 3.4 and 3.4, with a gap at h = 0 where neither is defined. The solid curve y = sin h / h is a smooth hump that rises towards the open point (0, 1) from both sides. The dashed curve y = (cos h - 1) / h is a wave: it rises to a top near h = -2.3, falls through the open point (0, 0) to a bottom near h = 2.3, then turns back up. As h gets close to 0 the first curve gets close to 1 and the second gets close to 0.',
+      title: 'The graphs of sin(h) over h and cos(h) minus 1 over h, near h = 0',
+      desc: 'Two curves drawn for h between about minus 3.4 and 3.4, with a gap at h = 0 where neither is defined. The solid curve y = sin(h) / h is a smooth hump that rises towards the open point (0, 1) from both sides. The dashed curve y = (cos(h) - 1) / h is a wave: it rises to a top near h = -2.3, falls through the open point (0, 0) to a bottom near h = 2.3, then turns back up. As h gets close to 0 the first curve gets close to 1 and the second gets close to 0.',
     });
   },
 
