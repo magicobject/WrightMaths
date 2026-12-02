@@ -96,21 +96,4 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 
 ## GCSE: check questions that repeat a worked example (found 2 Dec 2026)
 
-The independent review found that fractions.html checked students on the same numbers as its worked examples. That page is fixed. 22 other GCSE pages have check questions whose first sentence is a worked example's problem line, word for word. Each needs a different problem of the same kind (new numbers, key, slips and recordings). `test-unit/book-review-fixes.test.mjs` holds the counts in `REPEATS_STILL_TO_FIX`; they may only go down, so lower each as it is fixed.
-
-Done (batch A, 2 Dec 2026): algebra-basics, algebraic-fractions, area-perimeter, averages, bearings, bounds, circles, conditional-probability, constructions-loci and direct-inverse-proportion. The table below lists what is left.
-
-| Page | Repeats |
-|---|---|
-| compound-measures | 2 |
-| four-operations | 4 |
-| indices | 2 |
-| negative-numbers | 3 |
-| order-of-operations | 1 |
-| percentages | 1 |
-| place-value | 1 |
-| quadratic-equations | 1 |
-| ratio | 1 |
-| shapes-angles | 1 |
-| surds | 1 |
-| trigonometry | 2 |
+The independent review found that fractions.html checked students on the same numbers as its worked examples. That page is fixed, and so is every other GCSE page: batch A (algebra-basics, algebraic-fractions, area-perimeter, averages, bearings, bounds, circles, conditional-probability, constructions-loci, direct-inverse-proportion), batch B (four-operations, indices, negative-numbers, order-of-operations, percentages, place-value, quadratic-equations, ratio, surds, trigonometry) and batch C (compound-measures, shapes-angles), all on 2 Dec 2026. Every GCSE page is now done: none has a check question that repeats a worked example. The new questions from these batches still need recordings. `test-unit/book-review-fixes.test.mjs` keeps `REPEATS_STILL_TO_FIX` (now empty), so a new repeat on any page fails the build.

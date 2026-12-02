@@ -112,7 +112,6 @@ function repeatedProblems(html, matches) {
 // check questions changed to a different problem of the same kind (not the worked numbers again). The count
 // may only go down: lower it, or remove the page, as each is fixed.
 const REPEATS_STILL_TO_FIX = {
-  'compound-measures.html': 2,
   'four-operations.html': 4,
   'indices.html': 2,
   'negative-numbers.html': 3,
@@ -121,7 +120,6 @@ const REPEATS_STILL_TO_FIX = {
   'place-value.html': 1,
   'quadratic-equations.html': 1,
   'ratio.html': 1,
-  'shapes-angles.html': 1,
   'surds.html': 1,
   'trigonometry.html': 2,
 };
