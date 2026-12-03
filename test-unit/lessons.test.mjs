@@ -130,7 +130,7 @@ const realPlans = planLessons(LESSONS, {
 });
 
 test('the planned topics (the pilot, then the Algebra strand) each have every lesson planned', () => {
-  const lessonCounts = { pythagoras: 5, fractions: 6, sequences: 5, 'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4, 'simultaneous-equations': 6, 'quadratic-equations': 8 };
+  const lessonCounts = { pythagoras: 5, fractions: 6, sequences: 5, 'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4, 'simultaneous-equations': 6, 'quadratic-equations': 9, 'coordinates-graphs': 6 };
   assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], Object.keys(lessonCounts));
   assert.equal(realPlans.length, Object.values(lessonCounts).reduce((sum, count) => sum + count, 0));
   for (const plan of realPlans) {
