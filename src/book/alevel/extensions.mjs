@@ -485,16 +485,15 @@ export const EXTENSIONS = {
     puzzle: {
       q: `In how many ways can 45 be written as the sum of two or more consecutive positive whole numbers? For example, {m:22 + 23 = 45}. Use the sum formula to set up an equation, then list every way.`,
       hint: `If the sum has {m:n} terms and the first is {m:a}, then {m:frac(n, 2)(2a + n - 1) = 45}. Multiply by 2 and think about the factor pairs of 90.`,
-      a: `The sum formula gives {m:n(2a + n - 1) = 90}, with {m:n >= 2} and {m:a >= 1}. The factor pairs of 90 are 1 and 90, 2 and 45, 3 and 30, 5 and 18, 6 and 15, 9 and 10. The pair with {m:n = 1} is a single term, which does not count.</p><p>{m:n = 2}: {m:2a + 1 = 45}, so {m:a = 22} (22 + 23). {m:n = 3}: {m:2a + 2 = 30}, so {m:a = 14} (14, 15, 16). {m:n = 5}: {m:2a + 4 = 18}, so {m:a = 7} (7 to 11). {m:n = 6}: {m:2a + 5 = 15}, so {m:a = 5} (5 to 10). {m:n = 9}: {m:2a + 8 = 10}, so {m:a = 1} (1 to 9).</p><p>So there are 5 ways. This matches a known result: the number of ways, including the single term 45, is the number of odd factors of 45, which are 1, 3, 5, 9, 15 and 45.`,
+      a: `The sum formula gives {m:n(2a + n - 1) = 90}, with {m:n >= 2} and {m:a >= 1}. The factor pairs of 90 are 1 and 90, 2 and 45, 3 and 30, 5 and 18, 6 and 15, 9 and 10. Since {m:a >= 1}, the factor {m:2a + n - 1} is bigger than {m:n}, so {m:n} is the smaller number in each pair. The pair with {m:n = 1} is a single term, which does not count.</p><p>{m:n = 2}: {m:2a + 1 = 45}, so {m:a = 22} (22 + 23). {m:n = 3}: {m:2a + 2 = 30}, so {m:a = 14} (14, 15, 16). {m:n = 5}: {m:2a + 4 = 18}, so {m:a = 7} (7 to 11). {m:n = 6}: {m:2a + 5 = 15}, so {m:a = 5} (5 to 10). {m:n = 9}: {m:2a + 8 = 10}, so {m:a = 1} (1 to 9).</p><p>So there are 5 ways. This matches a known result: the number of ways, including the single term 45, is the number of odd factors of 45, which are 1, 3, 5, 9, 15 and 45.`,
     },
   },
 
   'series-geometric': {
     deeper: `<p>The idea that infinitely many positive pieces can add up to a finite total puzzled people for a very long time. A puzzle attributed to the Greek thinker Zeno asks how anyone can cross a room, since they must first cover half the distance, then half of what is left, and so on. The distances form the geometric series {m:frac(1, 2) + frac(1, 4) + frac(1, 8) + "..."}, which has sum 1.</p>
-<p>Geometric series only settle to a total when {m:abs(r) < 1}. For other series, the terms getting smaller is not enough. The harmonic series {m:1 + frac(1, 2) + frac(1, 3) + frac(1, 4) + "..."} has terms that shrink to 0, yet its sum grows without limit, very slowly: it takes more than 12 000 terms to pass 10.</p>
+<p>A geometric series with first term other than 0 only settles to a total when {m:abs(r) < 1}. For other series, the terms getting smaller is not enough. The harmonic series {m:1 + frac(1, 2) + frac(1, 3) + frac(1, 4) + "..."} has terms that shrink to 0, yet its sum grows without limit, very slowly: it takes more than 12 000 terms to pass 10.</p>
 <p>The same idea gives {m:0.999"..." = 1}. Written as a geometric series, {m:0.9 + 0.09 + 0.009 + "..."} has {m:a = 0.9} and {m:r = 0.1}, so its sum is {m:frac(0.9, 1 - 0.1) = 1}. The two ways of writing the number are different names for the same number.</p>`,
     further: [
-      { name: 'Convergence tests', why: 'methods for deciding whether a series that is not geometric settles to a total.' },
       { name: 'Maclaurin series', why: 'functions such as the exponential and sine functions written as infinite series of powers of x.' },
     ],
     university: [
@@ -533,7 +532,7 @@ export const EXTENSIONS = {
     puzzle: {
       q: `The expansion of {m:(1 + x)^(1/2)} is {m:1 + frac(1, 2)x - frac(1, 8)x^2 + "..."} for {m:abs(x) < 1}. Write {m:sqrt(2)} as {m:frac(3, 2)(1 - frac(1, 9))^(1/2)} and use the first three terms of the expansion to estimate it. Why is this better than putting {m:x = 1} in the expansion of {m:sqrt(1 + x)}?`,
       hint: `Use {m:x = -frac(1, 9)}. The value {m:x = 1} is on the edge of the allowed range, {m:abs(x) < 1}.`,
-      a: `With {m:x = -frac(1, 9)}: {m:1 - frac(1, 18) - frac(1, 8)*frac(1, 81) = 1 - frac(1, 18) - frac(1, 648) = frac(611, 648)}. Multiplying by {m:frac(3, 2)}: {m:sqrt(2)} is about {m:frac(611, 432) = 1.4144} to 4 decimal places. The true value is 1.4142 to 4 decimal places.</p><p>Using {m:x = 1} is not covered by the condition {m:abs(x) < 1}, and the terms do not shrink quickly there. A small {m:x} such as {m:-frac(1, 9)} makes each term much smaller than the last, so only a few terms are needed.`,
+      a: `With {m:x = -frac(1, 9)}: {m:1 - frac(1, 18) - frac(1, 8)*frac(1, 81) = 1 - frac(1, 18) - frac(1, 648) = frac(611, 648)}. Multiplying by {m:frac(3, 2)}: {m:sqrt(2)} is about {m:frac(611, 432) = 1.4144} to 4 decimal places. The true value is 1.4142 to 4 decimal places.</p><p>The condition {m:abs(x) < 1} does not include {m:x = 1}, so the expansion is not guaranteed to work there. (For this particular series it does in fact settle on {m:sqrt(2)} at {m:x = 1}, but very slowly, because the terms shrink slowly.) A small {m:x} such as {m:-frac(1, 9)} makes each term much smaller than the last, so only a few terms are needed.`,
     },
   },
 };
