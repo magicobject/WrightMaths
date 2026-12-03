@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { ALEVEL_TOPICS } from './support/alevel-pages';
 
 // Checks for the Exponential modelling page that a general test cannot make:
 //  - every typed answer is RECOMPUTED here, to the rounding the question states,
@@ -721,7 +722,8 @@ test('a defined word is linked with its plain name, with no bracketed extra in t
 test('the topic is live, in the page lists, and its words all exist', async ({ page }) => {
   const topics = readFileSync(join(ROOT, 'src', 'book', 'alevel', 'topics.mjs'), 'utf8');
   const row = topics.split('\n').find((l) => l.includes("t('exp-modelling'"))!;
-  expect(row).toContain("status: 'live'");
+  // Live status is derived from the page file, so check the derived topic list rather than the row's text.
+  expect(ALEVEL_TOPICS.map((topic) => topic.path)).toContain('/courses/a-level/exp-modelling.html');
   const words = [...(/words: \[([^\]]*)\]/.exec(row)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
   expect(words.length).toBeGreaterThanOrEqual(10);
   await page.goto('/courses/a-level/exp-modelling.html');
