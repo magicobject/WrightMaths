@@ -51,6 +51,8 @@ The build checks every section id and question range exists on the topic page, s
 - Lesson pages are `noindex` and absent from `sitemap.xml`; no third-party requests.
 
 ## Rollout
+**Status (3 Dec 2026): step 1 built** (Pythagoras 5 lessons, Fractions 6, Sequences 5), awaiting the independent maths check of the hand-written hooks and notes. See "Teacher lesson plans" in `docs/book-authoring.md`.
+
 1. **Pilot (1 PR):** `lessons.mjs`, generator, template, tests, and plans for Pythagoras, Fractions and Sequences. Ask a real teacher (Greg to choose who) to try one lesson and say what is missing.
 2. **Fill in by strand** (one PR per strand), with `tester` checking a sample of links and print layout, and `ux-designer` reviewing the printed page.
 3. **Scheme-of-work view** on the teachers' page.

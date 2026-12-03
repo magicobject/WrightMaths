@@ -68,3 +68,17 @@ export const BOOK_PAGES: BookPage[] = [
   { path: '/courses/gcse/raise-your-grade.html', titleContains: 'Raise Your Grade', heading: /move up a grade/i },
   ...BOOK_TOPICS,
 ];
+
+// The teacher lesson plans (pilot): noindex, out of the sitemap, so kept apart from BOOK_PAGES. The accessibility
+// specs and test/gcse-lessons.spec.ts walk them. Lesson counts: src/book/lessons.mjs.
+const PILOT_LESSON_COUNTS: Record<string, number> = { pythagoras: 5, fractions: 6, sequences: 5 };
+const PILOT_TOPIC_NAMES: Record<string, string> = { pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences' };
+export const LESSON_PAGES: BookPage[] = [
+  { path: '/courses/gcse/lessons/', titleContains: 'Lesson plans', heading: /^Lesson plans$/ },
+  ...Object.entries(PILOT_LESSON_COUNTS).flatMap(([topic, count]) =>
+    Array.from({ length: count }, (_, i) => ({
+      path: `/courses/gcse/lessons/${topic}-${i + 1}.html`,
+      titleContains: 'Teacher lesson plan',
+      heading: new RegExp(`^${PILOT_TOPIC_NAMES[topic]}`),
+    }))),
+];

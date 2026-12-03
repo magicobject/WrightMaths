@@ -115,6 +115,15 @@ No accounts, no analytics, no cookies, nothing sent anywhere. Progress is stored
 - Every `.q` has an accessible name, every answer box and Listen button a distinct name, hints keep focus on the Help button and are announced politely, the term pop-up works by keyboard (Enter moves into it, Escape closes and returns focus), a skip link is the first Tab stop, and the footer headings follow the heading order.
 
 
+## Teacher lesson plans (pilot: Pythagoras, Fractions, Sequences)
+Plan: `docs/gcse-lesson-plans-plan.md`. A plan page per lesson is generated at `courses/gcse/lessons/<topic>-<n>.html` (with an index) by `scripts/lessons-lib.mjs`, called from `scripts/build.mjs`. The pages are `noindex` and not in `sitemap.xml` or the search index, like `key/`.
+- **Hand-written:** only `src/book/lessons.mjs`: per lesson a title, the topic page's heading ids (`sections`), the question numbers (`questions`), a `hook` and `notes`, and optionally `can` (which "I can" statements), `lookBack` and `lookAhead` (narrow the starter and plenary links). Write hooks and notes in plain words so the file stays ASCII.
+- **Generated:** objectives, prior knowledge (`needs`), key words, timings, the teaching sequence, "watch for these slips" (from the page's wrong-answer messages), the plenary's look-ahead (derived unlocks plus the extension panel's `next` and `also`), the Flip it, the exit check and the links list.
+- **The build fails** when a section id is not a heading on the page, a `questions` range is not on the page or is outside the lesson's own sections, a starter would link to a topic not in `needs`, or a plenary to one that is not an unlock or an extension link.
+- **Maths accuracy gate:** every hook and note is checked by someone other than its author before release.
+- Print is two sides of A4 (summary, then starter, main and plenary); the links list is screen-only. `test/gcse-lessons.spec.ts` counts the printed sides.
+- A new lesson page is added to `LESSON_PAGES` in `test/support/book-pages.ts`, which the axe checks (light, dark, 320px) and the lesson spec walk.
+
 ## Book search
 
 Every book page has a search box in the header (and only book pages: the rest of the site has none). Type "circle theorems" and the topic page is the first result; glossary words, command words, section headings, the practice papers and the parents and teachers pages are found the same way.

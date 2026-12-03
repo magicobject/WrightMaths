@@ -1,0 +1,159 @@
+// Single source for the GCSE teacher lesson plans (public/courses/gcse/lessons/). Plan: docs/gcse-lesson-plans-plan.md.
+//
+// Almost all of a lesson plan is generated from the topic page itself (scripts/lessons-lib.mjs): the sections, the
+// questions, the wrong-answer messages, the "I can" list, the earlier topics and the later ones. Only this file is
+// written by hand: how each topic splits into lessons, a hook, and notes for the teacher.
+//
+// One entry per topic id (a live topic). Each lesson:
+//   title      a short name for the lesson
+//   sections   the ids of the topic page's own headings (h2), as the build gives them (see "On this page" on the topic page).
+//              The build fails if one is not on the page.
+//   questions  the question numbers to set, as in the answer key and the ?q= link: "6-10" or "1-3,40-42". They must be
+//              on the page and inside the lesson's own sections (lesson 1 may also use the topic's warm-up).
+//   hook       how to open the lesson: a question or a situation to put to the class. Plain text.
+//   notes      what to watch for and how to explain it. Plain text, for the teacher.
+//   can        (optional) which of the page's "I can" statements this lesson covers, numbered from 1. Default: all.
+//   lookBack   (optional) narrows the starter to some of the topic's `needs`. Default: all of them.
+//   lookAhead  (optional) narrows the plenary to some of the topic's unlocks and extension-panel links. Default: all.
+//
+// Hooks and notes go through the maths accuracy gate: someone other than their author checks every number and claim.
+// Write them in plain words ("6 squared", "times", "minus") so the file stays plain ASCII.
+
+export const LESSONS = {
+  pythagoras: [
+    {
+      title: 'Finding the hypotenuse',
+      sections: ['s-1-the-theorem', 's-check-your-knowledge-the-hypotenuse'],
+      questions: '6-10',
+      can: [1, 2],
+      hook: `A television is sold as a "32 inch" screen. Is that the width of the screen? Take guesses, then reveal that the size is measured corner to corner, along the diagonal. Ask: why must the width be less than 32 inches? (The diagonal is the longest side of a right-angled triangle, so the width, which is a shorter side, is less.)`,
+      notes: `Start with the picture of the squares on the sides of the 3, 4, 5 triangle (9 + 16 = 25) before any algebra. Insist that students label the hypotenuse first: it is the side opposite the right angle, and it is the side that stands alone in a squared + b squared = c squared. Two slips to catch early: adding the sides instead of the squares (6 + 8 = 14, rather than 36 + 64 = 100), and stopping at c squared without taking the square root. Use the sense check every time: the hypotenuse is longer than either shorter side but shorter than the two added together (for shorter sides of 6 and 8 it must be between 8 and 14).`,
+    },
+    {
+      title: 'Finding a shorter side',
+      sections: ['s-2-finding-a-shorter-side', 's-check-your-knowledge-a-shorter-side'],
+      questions: '15-18',
+      can: [3],
+      hook: `A 10 m ladder reaches a window 8 m up. How far from the wall must its foot be? Ask for a guess first, and ask whether 2 m (10 minus 8) is sensible: lengths do not subtract in a right-angled triangle. Then reveal 6 m: 10 squared minus 8 squared is 100 minus 64 = 36, and the square root of 36 is 6.`,
+      notes: `The big idea is that the hypotenuse stands alone: add the squares to find it, subtract to find a shorter side. The quick check is that a shorter side must be less than the hypotenuse; an answer bigger than the hypotenuse means the squares were added. Teach the method with whole-number triples first (5, 12, 13 and 8, 15, 17 and 7, 24, 25), then move to answers that need a calculator and rounding. Remind students to keep the full calculator value while they work and to round only at the end.`,
+    },
+    {
+      title: 'Is it a right-angled triangle?',
+      sections: ['s-flip-it-the-theorem-backwards', 's-check-your-knowledge-flip-it'],
+      questions: '19-24',
+      can: [5],
+      hook: `A builder pegs out a loop of rope with 12 equal gaps as a triangle with sides of 3, 4 and 5 gaps. The corner between the 3 and the 4 is a perfect right angle. Why does it work? Then ask: would sides of 3, 4 and 6 give a right angle? (3 squared + 4 squared = 25, which is 5 squared but not 6 squared, which is 36. So no.)`,
+      notes: `Flipping the theorem round means testing a triangle rather than finding a length. In the test, c must be the longest side, so students find the longest side first rather than testing the sides in the order given. If the squares of the two shorter sides add up to the square of the longest, the triangle is right-angled. If the total is bigger, the triangle has no angle of 90 degrees or more (it is acute); if smaller, the biggest angle is more than 90 degrees (obtuse). A triangle with sides 5, 6 and 8 gives 25 + 36 = 61, which is less than 64, so it is obtuse. Close is not enough: the match must be exact.`,
+    },
+    {
+      title: 'Pythagoras in real problems, and mixed practice',
+      sections: ['s-3-using-it-in-the-real-world', 's-check-your-knowledge-in-context', 's-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
+      questions: '25-27,32-41',
+      can: [2, 3, 7],
+      hook: `A rectangular gate is 1.2 m wide and 0.9 m tall. How long must the diagonal brace be? Ask students to sketch the gate and show where the right angle is. Reveal 1.5 m: 1.2 squared is 1.44, 0.9 squared is 0.81, they total 2.25, and the square root of 2.25 is 1.5.`,
+      notes: `The skill in context questions is spotting the right-angled triangle: ask students to sketch it and mark the right angle before any calculation. Ladders, diagonals of rectangles and distances on a grid all hide the same triangle. Each time, decide whether the unknown is the hypotenuse (add the squares) or a shorter side (subtract). In the mixed set, students must choose the method for themselves, so ask them to say which side is the hypotenuse before they start. In the exam-style questions, point out that the marks go for the steps: using the theorem, doing the arithmetic, and the answer.`,
+    },
+    {
+      title: 'Higher: the proof, and three dimensions',
+      sections: ['s-a-proof-you-can-check-higher', 's-check-your-knowledge-the-proof-higher', 's-4-pythagoras-in-three-dimensions-higher', 's-check-your-knowledge-three-dimensions-hi'],
+      questions: '11-14,28-31',
+      can: [4, 6],
+      hook: `A box measures 2 m by 3 m by 6 m. What is the longest straight pole that fits inside it? Let students guess, then reveal 7 m: use the theorem twice, or note that 4 + 9 + 36 = 49 and the square root of 49 is 7.`,
+      notes: `The area proof has two steps to make clear. First, the big square has side a + b in both pictures, so its area is the same. Arrangement 1 leaves a square on a and a square on b; arrangement 2 leaves one tilted square on c. Take away the same four triangles from both and a squared + b squared = c squared remains. Second, the tilted shape must really be a square: its four sides are all c, and each angle is 180 degrees minus 90 degrees = 90 degrees, because the two acute angles of a right-angled triangle add to 90 degrees. For three dimensions, draw the right-angled triangle on the floor of the box first (its hypotenuse is the diagonal of the base), then a second right-angled triangle standing up from it. Students who rush often add the three lengths instead of squaring them.`,
+    },
+  ],
+
+  fractions: [
+    {
+      title: 'What a fraction is, and equivalent fractions',
+      sections: ['s-1-what-a-fraction-is', 's-check-your-knowledge-parts-and-equivalen'],
+      questions: '5-8',
+      can: [1, 2],
+      hook: `Show a pizza cut into 4 equal slices with 1 slice eaten, then the same pizza cut into 8 equal slices with 2 slices eaten. Is the same amount eaten? Ask what "equal" has to mean here, and why 1 quarter and 2 eighths are the same amount.`,
+      notes: `Keep saying that the denominator names the size of the pieces and the numerator counts them. Equivalent fractions come from multiplying or dividing the numerator and the denominator by the same number; adding the same number to both changes the value. Simplify fully by dividing by the highest common factor, so that the fraction cannot be cut down any further. The denominator can never be 0, because you cannot cut a whole into 0 parts.`,
+    },
+    {
+      title: 'Adding and subtracting fractions',
+      sections: ['s-2-adding-and-subtracting', 's-check-your-knowledge-add-and-subtract'],
+      questions: '9-12',
+      can: [3],
+      hook: `A pizza is cut into 8 equal slices. You eat half of it and a friend eats a quarter of it. Is that 2 sixths altogether? Ask why 1 half + 1 quarter cannot be 2 sixths, then show with the slices that you have eaten 6 eighths, which is 3 quarters.`,
+      notes: `The slip to expect is adding the numerators and the denominators (1 half + 1 quarter = 2 sixths). Show with a picture that the pieces must be the same size before they can be counted together: the denominator is never added. Use a common denominator, such as the lowest common multiple of the two denominators, then add or subtract the numerators and simplify the answer.`,
+    },
+    {
+      title: 'Multiplying and dividing fractions',
+      sections: ['s-3-multiplying-and-dividing', 's-check-your-knowledge-multiply-and-divide'],
+      questions: '13-19',
+      can: [4],
+      hook: `How many halves fit into 3? Draw 3 bars, split each into halves and count them: there are 6. So 3 divided by 1 half is 6. Ask what students notice about this answer and 3 times 2.`,
+      notes: `Multiplying: multiply the numerators and multiply the denominators, cancelling common factors first to keep the numbers small. Dividing: turn the second fraction upside down (use its reciprocal) and multiply. The page explains why: every whole holds 2 halves, so dividing by 1 half gives twice as many, which is the same as multiplying by 2. A common slip is multiplying when the question divides by a fraction. A useful check: dividing a positive number by a fraction smaller than 1 makes the answer bigger.`,
+    },
+    {
+      title: 'Working backwards, and fractions as decimals',
+      sections: ['s-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it', 's-4-fractions-as-decimals', 's-check-your-knowledge-fractions-as-decima', 's-5-will-the-decimal-stop', 's-check-your-knowledge-will-the-decimal-st'],
+      questions: '20-24,50-62',
+      can: [5, 6, 7],
+      hook: `Use a calculator, or long division, on 1 quarter and on 1 third. One decimal stops and the other goes on for ever. What is different about 4 and 3?`,
+      notes: `This lesson holds two ideas, so split it if the class needs the time. Working backwards: if 3 fifths of a number is 24, then three fifths equal 24, so one fifth is 8 and the whole is 5 times 8 = 40. Divide first, then multiply. For decimals, write the fraction in its simplest form first, then write its denominator as a product of prime factors. If the only primes are 2 and 5 the decimal stops; any other prime means it recurs. For example, 3 twelfths simplifies to 1 quarter, so it stops, even though 12 has a factor of 3. In dot notation the dots go over the first and last digits of the repeating block.`,
+    },
+    {
+      title: 'Mixed practice and exam questions',
+      sections: ['s-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
+      questions: '25-36',
+      can: [1, 2, 3, 4, 5],
+      hook: `Which is bigger, 3 fifths or 5 eighths? Ask students to find different ways to decide: a common denominator (24 over 40 and 25 over 40), decimals (0.6 and 0.625), or how far each is above 1 half (1 tenth and 1 eighth). 5 eighths is bigger.`,
+      notes: `Mixed practice is where students choose the operation for themselves. Ask them to say what the question is asking before they calculate: a part, the rest, or the whole. Several of the wrong-answer messages in this set are "right number, wrong question", such as finding the amount spent when the question asks for the amount left. In the exam-style questions, remind students to simplify a fraction answer and to show their working so that it can earn method marks.`,
+    },
+    {
+      title: 'Higher: recurring decimals as fractions',
+      sections: ['s-6-recurring-decimals-as-fractions-higher', 's-check-your-knowledge-recurring-decimals-', 's-7-when-only-some-digits-repeat-higher', 's-check-your-knowledge-mixed-recurring-dec', 's-is-0-999-equal-to-1-higher', 's-check-your-knowledge-is-0-999-equal-to-1'],
+      questions: '63-81',
+      can: [8, 9],
+      hook: `What is 0.999... with the 9s going on for ever? Take a vote: is it less than 1, or equal to 1? Ask what number you could add to 0.999... to make 1, and what that suggests.`,
+      notes: `Method: call the decimal x, multiply by 10, 100 or 1000 so that the repeating tails line up, subtract, then divide and simplify. Use 10 for a block of one digit, 100 for two digits and 1000 for three. When only some of the digits repeat, subtract the pair of multiples whose tails line up. For 0.1666..., 10x = 1.666... and 100x = 16.666..., so 90x = 15 and x = 1 sixth. For 0.999..., 10x = 9.999..., so 9x = 9 and x = 1: the numbers 1 and 0.999... are two names for the same number, in the same way that 1 half and 2 quarters are.`,
+    },
+  ],
+
+  sequences: [
+    {
+      title: 'Term-to-term and position-to-term rules',
+      sections: ['s-1-term-to-term-rules', 's-check-your-knowledge-term-to-term-rules', 's-2-finding-any-term-from-its-position', 's-check-your-knowledge-finding-a-term'],
+      questions: '6-15',
+      can: [1, 2],
+      hook: `Write 5, 9, 13, 17 on the board. Ask for the next term, then for the 100th term. Which question is easier if you have a rule that works from the position?`,
+      notes: `Be exact about the two kinds of rule. A term-to-term rule says how to get from one term to the next (add 4). A position-to-term rule, the nth term, gives any term straight from its position (4n + 1 gives 5, 9, 13, 17). To find a term from the nth term, replace n by the position, then multiply before adding or subtracting (BIDMAS). Slips to expect: reading the gap wrongly (5 to 9 is 4, not 5), and counting terms instead of jumps (from the 1st term to the 6th term there are 5 jumps).`,
+    },
+    {
+      title: 'The nth term of a linear sequence',
+      sections: ['s-3-finding-the-nth-term-of-a-linear-seque', 's-check-your-knowledge-the-nth-term'],
+      questions: '16-21',
+      can: [2, 5],
+      hook: `A row of squares is made from matchsticks: 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. How many sticks for 10 squares? Ask students to look at how the pattern grows (3 more sticks for each new square) and to explain how they would count it. The answer is 31.`,
+      notes: `The gap goes in front of n; then check n = 1 and fix the start. For 5, 8, 11, 14 the gap is 3 and 3n gives 3, 6, 9, 12, so add 2: the nth term is 3n + 2. For a sequence that goes down the number in front of n is negative: 20, 17, 14 has nth term 23 minus 3n. A reliable check is to put n = 1, 2, 3 into the answer and see the sequence again. For matchstick and tile patterns, link the gap to the number of new sticks or tiles added each time.`,
+    },
+    {
+      title: 'Is this number in the sequence?',
+      sections: ['s-4-is-this-number-in-the-sequence', 's-check-your-knowledge-is-it-in-the-sequen'],
+      questions: '22-26',
+      can: [3],
+      hook: `Is 100 in the sequence 4, 7, 10, 13, ...? Students may carry on adding 3 until they pass 100. Then show the quicker way: the nth term is 3n + 1, and 3n + 1 = 100 gives n = 33, so 100 is the 33rd term.`,
+      notes: `Undo the nth term in the opposite order. For 4n minus 1 = 99, add 1 (4n = 100), then divide by 4 (n = 25). A number is in the sequence only if n comes out as a whole number, because a position cannot be a decimal. If n is a decimal, say clearly that the number is not in the sequence. Being close to a term does not make a number a term.`,
+    },
+    {
+      title: 'Other kinds of sequence',
+      sections: ['s-5-other-kinds-of-sequence', 's-check-your-knowledge-multiplying-and-fib', 's-6-quadratic-sequences-higher', 's-check-your-knowledge-quadratic-sequences'],
+      questions: '27-34',
+      can: [4],
+      hook: `Fold a piece of paper in half, then again, and again. How many layers are there after 1, 2, 3 and 4 folds? Is the pattern adding the same amount each time? (The layers are 2, 4, 8, 16: they double each time.)`,
+      notes: `Test the gaps first. If they are not equal, divide each term by the one before it: if those answers are all the same, the sequence multiplies by that number (2, 6, 18, 54 multiplies by 3). In a Fibonacci-type sequence each term is the sum of the two before it (3, 4, 7, 11, 18). Higher: in a quadratic sequence the gaps change by the same amount each time, and the nth term starts with half of that second difference, times n squared.`,
+    },
+    {
+      title: 'Rule and pattern both ways, and exam practice',
+      sections: ['s-flip-it-from-the-rule-to-the-pattern-and', 's-check-your-knowledge-flip-it', 's-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
+      questions: '35-51',
+      can: [2, 3, 5],
+      hook: `Give students the nth term 3n + 2 and ask them to write the first four terms. Then give them 5, 8, 11, 14 and ask for the rule. Which way round is easier, and why? (From the rule to the terms you substitute; from the terms to the rule you find the gap, then fix the start.)`,
+      notes: `Flip it asks students to move both ways between a rule and a pattern: the term-to-term rule carries a pattern on a few steps, and the nth term jumps to a far-off term or tests a number. In the exam-style questions, show students how to set out a test such as 6n + 5 = 200: 6n = 195, so n = 32.5, which is not a whole number, so 200 is not in the sequence.`,
+    },
+  ],
+};
