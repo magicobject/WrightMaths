@@ -498,7 +498,7 @@ export function renderLessonIndex(plans) {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">GCSE Maths Book</a> <span aria-hidden="true">/</span> <a href="../teachers.html">For teachers</a> <span aria-hidden="true">/</span> <span>Lesson plans</span></nav>
     <span class="eyebrow">For teachers &middot; pilot</span>
     <h1>Lesson plans</h1>
-    <p class="lead">A ready-to-teach plan for each lesson: a starter that looks back, a main lesson that follows the topic page, and a plenary that looks ahead. Each plan prints on two sides of A4. This pilot covers three topics.</p>
+    <p class="lead">A ready-to-teach plan for each lesson: a starter that looks back, a main lesson that follows the topic page, and a plenary that looks ahead. Each plan prints on two sides of A4. There are ${plans.length} lesson plans, for ${byTopic.size} topics.</p>
   </div>
 </section>
 <section>

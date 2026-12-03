@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LESSON_MINUTES, checkLesson, checkLessonLinks, outlineTopicPage, pickMisconceptions, planLessons, renderLessonPage, resolveQuestionRange, shortStem, splitMainMinutes } from '../scripts/lessons-lib.mjs';
+import { LESSON_MINUTES, checkLesson, checkLessonLinks, outlineTopicPage, pickMisconceptions, planLessons, renderLessonIndex, renderLessonPage, resolveQuestionRange, shortStem, splitMainMinutes } from '../scripts/lessons-lib.mjs';
 import { buildGraph } from '../scripts/book-lib.mjs';
 import { LESSONS } from '../src/book/lessons.mjs';
 import { TOPICS, STRANDS } from '../src/book/topics.mjs';
@@ -130,10 +130,11 @@ const realPlans = planLessons(LESSONS, {
   outlineOf: (id) => outlineTopicPage(readFileSync(new URL(`../src/pages/courses/gcse/${id}.html`, import.meta.url), 'utf8')),
 });
 
-test('the pilot, the Number strand and the first Algebra topics are covered, with every lesson planned', () => {
+test('the pilot, the Number strand and the Algebra strand are covered, with every lesson planned', () => {
   assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], ['pythagoras', 'fractions', 'sequences', 'place-value', 'four-operations', 'negative-numbers', 'order-of-operations', 'factors-multiples', 'squares-roots', 'percentages', 'indices', 'surds', 'bounds',
-    'algebra-basics', 'solving-equations', 'rearranging-formulae', 'simultaneous-equations', 'quadratic-equations', 'coordinates-graphs']);
-  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6);
+    'algebra-basics', 'solving-equations', 'rearranging-formulae', 'simultaneous-equations', 'quadratic-equations', 'coordinates-graphs',
+    'inequalities', 'algebraic-fractions', 'iteration', 'functions-graphs']);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6 + 8 + 6 + 5 + 5);
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);
@@ -219,4 +220,11 @@ test('a rendered lesson makes no request to another site and has no inline scrip
     assert.doesNotMatch(html, /https?:\/\//, plan.slug);
     assert.doesNotMatch(html, /<script|<iframe|<img/, plan.slug);
   }
+});
+
+test('the index says how many topics and lessons it really covers, so it cannot go stale', () => {
+  const topicCount = new Set(realPlans.map((p) => p.topicId)).size;
+  const html = renderLessonIndex(realPlans);
+  assert.ok(html.includes(`There are ${realPlans.length} lesson plans, for ${topicCount} topics.`));
+  assert.ok(!html.includes('three topics'));
 });
