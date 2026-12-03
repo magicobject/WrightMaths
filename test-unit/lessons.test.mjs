@@ -129,10 +129,10 @@ const realPlans = planLessons(LESSONS, {
   outlineOf: (id) => outlineTopicPage(readFileSync(new URL(`../src/pages/courses/gcse/${id}.html`, import.meta.url), 'utf8')),
 });
 
-test('the planned topics (the pilot, then the Algebra strand) each have every lesson planned', () => {
-  const lessonCounts = { pythagoras: 5, fractions: 6, sequences: 5, 'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4, 'simultaneous-equations': 6, 'quadratic-equations': 9, 'coordinates-graphs': 6 };
-  assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], Object.keys(lessonCounts));
-  assert.equal(realPlans.length, Object.values(lessonCounts).reduce((sum, count) => sum + count, 0));
+test('the pilot, the Number strand and the first Algebra topics are covered, with every lesson planned', () => {
+  assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], ['pythagoras', 'fractions', 'sequences', 'place-value', 'four-operations', 'negative-numbers', 'order-of-operations', 'factors-multiples', 'squares-roots', 'percentages', 'indices', 'surds', 'bounds',
+    'algebra-basics', 'solving-equations', 'rearranging-formulae', 'simultaneous-equations', 'quadratic-equations', 'coordinates-graphs']);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6);
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);

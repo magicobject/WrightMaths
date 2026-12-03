@@ -71,8 +71,21 @@ export const BOOK_PAGES: BookPage[] = [
 
 // The teacher lesson plans (pilot): noindex, out of the sitemap, so kept apart from BOOK_PAGES. The accessibility
 // specs and test/gcse-lessons.spec.ts walk them. Lesson counts: src/book/lessons.mjs.
-const PILOT_LESSON_COUNTS: Record<string, number> = { pythagoras: 5, fractions: 6, sequences: 5, 'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4, 'simultaneous-equations': 6, 'quadratic-equations': 9, 'coordinates-graphs': 6 };
-const PILOT_TOPIC_NAMES: Record<string, string> = { pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences', 'algebra-basics': 'Algebra basics', 'solving-equations': 'Solving equations', 'rearranging-formulae': 'Rearranging formulae', 'simultaneous-equations': 'Simultaneous equations', 'quadratic-equations': 'Quadratic equations', 'coordinates-graphs': 'Coordinates and straight-line graphs' };
+const PILOT_LESSON_COUNTS: Record<string, number> = {
+  pythagoras: 5, fractions: 6, sequences: 5,
+  'place-value': 4, 'four-operations': 5, 'negative-numbers': 5, 'order-of-operations': 5, 'factors-multiples': 5,
+  'squares-roots': 6, percentages: 7, indices: 8, surds: 6, bounds: 5,
+  'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4, 'simultaneous-equations': 6, 'quadratic-equations': 9,
+  'coordinates-graphs': 6,
+};
+const PILOT_TOPIC_NAMES: Record<string, string> = {
+  pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences',
+  'place-value': 'Place value', 'four-operations': 'Add, subtract, multiply, divide', 'negative-numbers': 'Negative numbers',
+  'order-of-operations': 'Order of operations', 'factors-multiples': 'Factors and multiples', 'squares-roots': 'Squares and square roots',
+  percentages: 'Percentages', indices: 'Powers and indices', surds: 'Surds', bounds: 'Bounds and error intervals',
+  'algebra-basics': 'Algebra basics', 'solving-equations': 'Solving equations', 'rearranging-formulae': 'Rearranging formulae',
+  'simultaneous-equations': 'Simultaneous equations', 'quadratic-equations': 'Quadratic equations', 'coordinates-graphs': 'Coordinates and straight-line graphs',
+};
 export const LESSON_PAGES: BookPage[] = [
   { path: '/courses/gcse/lessons/', titleContains: 'Lesson plans', heading: /^Lesson plans$/ },
   ...Object.entries(PILOT_LESSON_COUNTS).flatMap(([topic, count]) =>
