@@ -79,6 +79,7 @@ const PILOT_LESSON_COUNTS: Record<string, number> = {
   'coordinates-graphs': 6,
   inequalities: 8, 'algebraic-fractions': 6, iteration: 5, 'functions-graphs': 5,
   ratio: 7, 'percentage-change': 5, 'direct-inverse-proportion': 7, 'compound-measures': 13,
+  'shapes-angles': 9, 'area-perimeter': 9, circles: 8, similarity: 8, trigonometry: 11,
 };
 const PILOT_TOPIC_NAMES: Record<string, string> = {
   pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences',
@@ -89,6 +90,7 @@ const PILOT_TOPIC_NAMES: Record<string, string> = {
   'simultaneous-equations': 'Simultaneous equations', 'quadratic-equations': 'Quadratic equations', 'coordinates-graphs': 'Coordinates and straight-line graphs',
   inequalities: 'Inequalities', 'algebraic-fractions': 'Algebraic fractions', iteration: 'Iteration', 'functions-graphs': 'Functions and graphs',
   ratio: 'Ratio', 'percentage-change': 'Repeated percentage change', 'direct-inverse-proportion': 'Direct and inverse proportion', 'compound-measures': 'Speed, density and other compound measures',
+  'shapes-angles': 'Shapes and angles', 'area-perimeter': 'Area and perimeter', circles: 'Circles', similarity: 'Similar shapes', trigonometry: 'Trigonometry',
 };
 export const LESSON_PAGES: BookPage[] = [
   { path: '/courses/gcse/lessons/', titleContains: 'Lesson plans', heading: /^Lesson plans$/ },
