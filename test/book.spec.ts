@@ -1582,6 +1582,12 @@ test.describe('round 6 engine and look', () => {
     expect(await hint.evaluate((e) => getComputedStyle(e).display)).toBe('none');
   });
 
+  test('a topic page prints on white, not cream, so the paper is not tinted when background graphics are on', async ({ page }) => {
+    await page.goto('/courses/gcse/surds.html');
+    await page.emulateMedia({ media: 'print' });
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(255, 255, 255)');
+  });
+
   test('the hero line "Where you will use this" is readable on the navy (4.5:1 or better)', async ({ page }) => {
     await page.goto('/courses/gcse/surds.html');
     const colour = await page.locator('.where-use').evaluate((e) => getComputedStyle(e).color);

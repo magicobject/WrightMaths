@@ -121,6 +121,15 @@ test('answer keys: plainText and extractKey read a question page', async () => {
   assert.match(k[2].answer, /mark scheme/);
 });
 
+test('answer keys: the question text is found whatever other attributes or classes the qtext has', async () => {
+  const { extractKey } = await import('../scripts/book-lib.mjs');
+  const raw = '<div class="q" data-answers="4"><p id="q1-text" class="qtext" lang="en">Plain id first.</p></div>'
+    + '<div class="q" data-answers="5"><p data-x="1" class="lead qtext extra">Class among others.</p></div>'
+    + "<div class=\"q\" data-answers=\"6\"><p class='qtext' data-y>Single quotes.</p></div>"
+    + '<div class="q" data-answers="7"><p class="qtext-note">Not the question.</p><p class="qtext">The real one.</p></div>';
+  assert.deepEqual(extractKey(raw).map((row) => row.text), ['Plain id first.', 'Class among others.', 'Single quotes.', 'The real one.']);
+});
+
 test('glossary entries link the technical terms they use, once each and never to themselves', () => {
   const strands = Object.fromEntries(['n', 'a', 'r', 'g', 'p', 's'].map((k) => [k, { short: k }]));
   const { groups } = renderGlossaryPage(GLOSSARY, new Map(), new Map(), strands, {}, buildAutoPatterns(GLOSSARY));
