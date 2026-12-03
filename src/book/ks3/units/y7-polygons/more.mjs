@@ -2,7 +2,7 @@
 // History: Archimedes (about 250 BC) used polygons with 96 sides to find bounds for pi.
 export const MORE = {
   deeper: `<p>The rule "(number of sides &minus; 2) &times; 180&deg;" also works for a {term:polygon} with a dent in it, such as an arrowhead, as long as its sides do not cross each other. One of its {term:interior-angle|interior angles} is bigger than 180&deg;, but the four angles still add up to 360&deg;.</p>
-<p>A {term:regular-polygon|regular polygon} with more and more sides looks more and more like a circle. With 100 sides, each exterior angle is only 3.6&deg;. More than 2,000 years ago, Archimedes in ancient Greece used shapes with 96 sides to find a close estimate for {term:pi|pi}.</p>`,
+<p>A {term:regular-polygon|regular polygon} with more and more sides looks more and more like a circle. With 100 sides, each exterior angle is only 3.6&deg;. More than 2,000 years ago, Archimedes in ancient Greece used shapes with 96 sides to trap {term:pi|pi} between two numbers that are very close together.</p>`,
   next: {
     'y8-angle-reasoning': 'polygon angle facts join with parallel-line facts in longer chains of reasons.',
   },

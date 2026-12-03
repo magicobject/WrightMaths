@@ -10,7 +10,7 @@ export const MORE = {
     { id: 'area-perimeter', why: 'the same ideas, with missing lengths to find from an area or a perimeter.' },
   ],
   subjects: [
-    { subject: 'Everyday life', note: 'You buy carpet and turf by area, but fencing and skirting board by length. That is area for one and perimeter for the other.' },
+    { subject: 'Everyday life', note: 'You buy carpet and turf by area, but fencing and skirting board by length. Area is for the first two. Perimeter is for the other two.' },
     { subject: 'Geography', note: 'On a map where 1 cm stands for 2 km, 1 square centimetre stands for 4 square kilometres, not 2.' },
     { subject: 'Biology', note: 'A leaf with a bigger surface area can catch more light.' },
   ],

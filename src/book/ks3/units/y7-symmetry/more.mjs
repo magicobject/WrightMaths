@@ -1,7 +1,7 @@
 // "I want to know more" panel for Symmetry (docs/extension-plan.md). Optional; nothing here is needed to pass the unit.
 export const MORE = {
   deeper: `<p>Two reflections can make a turn. Reflect a shape in one {term:mirror-line|mirror line}, then reflect the result in a second mirror line that crosses the first. The final shape is exactly where a turn about the crossing point would put it. The turn is twice the angle between the mirror lines. Mirror lines at 45&deg; give a quarter turn, which is 90&deg;. Try it with tracing paper.</p>
-<p>That is why a pattern with several mirror lines through one point often has {term:rotational-symmetry} too. The two kinds of symmetry are more closely linked than they first seem.</p>`,
+<p>That is why a pattern with several mirror lines through one point always has {term:rotational-symmetry} too. The two kinds of symmetry are more closely linked than they first seem.</p>`,
   next: {
     'y8-transformations': 'reflection and rotation are two of the moves you will use to take a shape from one place on a grid to another.',
   },
