@@ -452,7 +452,7 @@ export const EXTENSIONS = {
       { name: 'Arc length and surface area', why: 'a parametric curve can have its length found by integrating its speed.' },
     ],
     university: [
-      { name: 'Multivariable calculus', why: 'a curve defined by an equation is locally the graph of a function wherever the equation can be solved for one variable, which is the idea behind the implicit function theorem.' },
+      { name: 'Multivariable calculus', why: 'a curve defined by an equation is locally the graph of a function wherever the equation can be solved for one variable, and the implicit function theorem says exactly when this is guaranteed: roughly, where the gradient of the equation is not zero in the direction of that variable.' },
     ],
     subjects: [
       { subject: 'Physics', note: 'a projectile has {m:x} and {m:y} both given as functions of time, and removing the time gives the shape of its path.' },
@@ -471,10 +471,10 @@ export const EXTENSIONS = {
 <p>A point of inflection is where a curve crosses its own tangent, going from convex to concave or the other way. Having {m:f''(x) = 0} is not enough on its own: {m:x^4} has second derivative 0 at the origin and is convex on both sides, so there is no inflection there.</p>
 <p>For a convex function, a point where the gradient is zero is the lowest point of the whole graph, not only a local minimum. This is one reason convex functions matter in optimisation: no search can get stuck in a hollow that is not the lowest.</p>`,
     further: [
-      { name: 'Jensen&rsquo;s inequality', why: 'for a convex function, the average of the values of the function is at least the function of the average, and the arithmetic mean-geometric mean inequality follows.' },
+      { name: 'Jensen&rsquo;s inequality', why: 'for a convex function, the average of the values of the function is at least the function of the average, and, applied to a suitable convex function, it gives the arithmetic mean-geometric mean inequality.' },
     ],
     university: [
-      { name: 'Optimisation and convex analysis', why: 'convex functions are the ones for which a minimum can be found reliably, and they are central in economics and in training machine learning models.' },
+      { name: 'Optimisation and convex analysis', why: 'convex functions are the ones for which a minimum can be found reliably, and they underlie many methods in economics and in machine learning.' },
     ],
     subjects: [
       { subject: 'Biology', note: 'in the logistic model of population growth, the curve has a point of inflection when the population is half of its limit, where it is growing fastest.' },
@@ -491,7 +491,7 @@ export const EXTENSIONS = {
   'area-between-curves': {
     deeper: `<p>Defining area as the limit of a sum is the idea behind the integral. In the 1800s mathematicians, among them Riemann, made this precise, and it showed that the area under a curve exists for a larger family of functions than the ones with a neat formula. Later work (Lebesgue&rsquo;s integral, studied at university) widened the family again.</p>
 <p>Archimedes is known to have found the area of a segment of a parabola, the region between a parabola and a chord, using a method of exhaustion with no calculus. His result was that the area is {m:frac(4, 3)} of the area of the triangle with the chord as its base and its third corner at the point of the parabola where the tangent is parallel to the chord. Integration now gets the same answer in a few lines.</p>
-<p>The area between two curves is the integral of the difference, {m:int(a, b) (f(x) - g(x)) dx}, and this only works as a single integral where one curve stays above the other. Where they cross, the integral gives a signed total that cancels, so the area has to be split at the crossing points.</p>`,
+<p>The area between two curves is the integral of the difference, {m:int(a, b) (f(x) - g(x)) dx}, and this only works as a single integral where one curve stays above the other. Where they cross, the integral gives a signed total in which the pieces partly cancel, so the area has to be split at the crossing points.</p>`,
     further: [
       { name: 'Volumes of revolution', why: 'spinning an area around an axis gives a solid, and its volume is found by a similar sum.' },
     ],
@@ -535,7 +535,7 @@ export const EXTENSIONS = {
     puzzle: {
       q: `Draw the curve {m:y = frac(1, x)} for {m:x} from 1 to {m:n + 1}, and add rectangles of width 1 whose left-hand top corner touches the curve. Use their areas to show that {m:sum(k=1, n) frac(1, k) > ln(n + 1)}. Why does this mean the sum can be made larger than any number?`,
       hint: `The rectangle from {m:x = k} to {m:x = k + 1} has height {m:frac(1, k)}, and the curve is below it. Compare with {m:int(1, n + 1) frac(1, x) dx}.`,
-      a: `The rectangle from {m:x = k} to {m:x = k + 1} has area {m:frac(1, k)}. The curve {m:y = frac(1, x)} is falling, so on that strip it is at or below the top of the rectangle, and the area under it on that strip is smaller than {m:frac(1, k)}.</p><p>Adding the strips for {m:k = 1} to {m:n}, the sum of the rectangles is greater than the area under the curve from 1 to {m:n + 1}. That area is {m:int(1, n + 1) frac(1, x) dx = ln(n + 1) - ln 1 = ln(n + 1)}. So {m:sum(k=1, n) frac(1, k) > ln(n + 1)}.</p><p>The logarithm grows without limit: {m:ln(n + 1)} is greater than any number {m:M} once {m:n + 1 > e^M}. So the sum is greater than {m:M} for large enough {m:n}, however big {m:M} is. For {m:M = 10} this bound needs {m:n} about 22 000, though the sum in fact reaches 10 earlier, at about 12 000 terms. It grows very slowly, but it never stops.`,
+      a: `The rectangle from {m:x = k} to {m:x = k + 1} has area {m:frac(1, k)}. The curve {m:y = frac(1, x)} is falling, so on that strip it is at or below the top of the rectangle, and the area under it on that strip is smaller than {m:frac(1, k)}.</p><p>Adding the strips for {m:k = 1} to {m:n}, the sum of the rectangles is greater than the area under the curve from 1 to {m:n + 1}. That area is {m:int(1, n + 1) frac(1, x) dx = ln(n + 1) - ln 1 = ln(n + 1)}. So {m:sum(k=1, n) frac(1, k) > ln(n + 1)}.</p><p>The logarithm grows without limit: {m:ln(n + 1)} is greater than any number {m:M} once {m:n + 1 > e^M}. So the sum is greater than {m:M} for large enough {m:n}, however big {m:M} is. For {m:M = 10} this bound needs {m:n} about 22 000, though the sum in fact reaches 10 earlier, at about 12 400 terms. It grows very slowly, but it never stops.`,
     },
   },
 
