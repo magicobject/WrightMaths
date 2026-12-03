@@ -14,8 +14,8 @@ export const KS3_DIR = dirname(fileURLToPath(import.meta.url));
 
 export const YEARS = [7, 8, 9];
 
-// Switched on in the last batch of panels (docs/extension-plan.md): from then on a live unit with no more.mjs fails the build.
-export const ENFORCE_KNOW_MORE = false;
+// On since every unit has a panel (3 Dec 2026, docs/extension-plan.md): a live unit with no more.mjs, or no {know-more} marker, fails the build.
+export const ENFORCE_KNOW_MORE = true;
 
 // Same letters as the GCSE book. Colours are per year (public/css/ks3.css); a strand is shown by its words, never by colour.
 export const STRANDS = {
