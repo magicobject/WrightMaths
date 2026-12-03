@@ -12,8 +12,8 @@ export const KS2_DIR = dirname(fileURLToPath(import.meta.url));
 
 export const YEARS = [3, 4, 5, 6];
 
-// Switched on in the last batch of panels (docs/extension-plan.md): from then on a live mission with no more.mjs fails the build.
-export const ENFORCE_KNOW_MORE = false;
+// On since every live mission has a panel: a live mission with no more.mjs or no {know-more} marker fails the build.
+export const ENFORCE_KNOW_MORE = true;
 
 // Colours are in public/css/ks2.css; contrast ratios are recorded in docs/ks2-design.md.
 export const STRANDS = {
