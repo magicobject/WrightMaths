@@ -2,7 +2,7 @@
 
 Status: DRAFT for Greg to complete and sign. Prepared 3 Dec 2026 by the business analyst. Nothing described here is built yet.
 
-Spec this assesses: `docs/specs/page-feedback-form.md` (security-architect PASS, round 2, 3 Dec 2026). The quick rating (spec section 3.6, AC61 onwards) is a proposed addition and still needs its own security-architect check. It is included here so this one assessment covers both. If Greg drops the quick rating, delete the lines marked "(rating)".
+Spec this assesses: `docs/specs/page-feedback-form.md` (security-architect PASS, round 2, 3 Dec 2026). The quick rating (spec section 3.6, AC61 onwards) is a proposed addition. The security-architect PASSED it in round 3 (3 Dec 2026), subject to amendments A5 to A10, which are now written into the spec. It is included here so this one assessment covers both. If Greg drops the quick rating, delete the lines marked "(rating)".
 
 How to use this document. Plain English throughout. Every fact I could not check is marked **[Greg to confirm]**. Where the document says "Greg to complete", only you can fill it in. This follows the structure of the ICO's DPIA template. I have not copied the ICO's wording or cited its guidance by clause, and I have not given legal advice. Section 9 lists what to confirm before you sign.
 
@@ -44,7 +44,7 @@ Decision: do the DPIA. **[Greg to confirm]**
 | Page path and title | The page, checked against the build's list | No | In the email | As above |
 | Time received | The server | No | In the email | As above |
 | IP address | Sent automatically by the browser with any request | **Yes** (it can identify a household) | Used for a moment to make a rate-limit key (an HMAC, a one-way keyed scramble, mixed with the UTC date). The address itself is never stored, logged or emailed | The key lives only as long as the rate limiter's counting window (seconds to a minute) **[Greg to confirm with the security-engineer once built]** |
-| Rating click: page path and rating (rating) | The page | No. No IP address, no identity, no cookie is stored with it | Counted per page per day in the Worker's own storage | **[Greg to decide: Q19 to Q23 in the spec]** |
+| Rating click: page path and rating (rating) | The page | No. No IP address, no identity, no cookie is stored with it | Counted per page per day in the Worker's own storage, and a digest email to Greg | **[Greg to confirm: retention is Q22 in the spec; digest frequency Q19]** |
 | Per-browser "already rated" memory (rating) | The visitor's own browser, in `localStorage` | Stays on the device; never sent | The visitor's device | Until the visitor clears their browser data |
 | Worldwide counters (hour and day counts, one alert flag) | The server | No | The Worker's `FeedbackQuota` store | Rolls over hourly and daily |
 
@@ -75,7 +75,7 @@ To learn which pages are wrong, confusing or liked, so Greg can fix and improve 
 
 ## 3. Consultation
 
-- Security-architect review of the design: done (PASS, round 2, 3 Dec 2026). The quick rating still needs it.
+- Security-architect review of the design: done (PASS, round 2, 3 Dec 2026 for the form; PASS, round 3, 3 Dec 2026 for the quick rating, subject to A5 to A10, now in the spec).
 - Security-engineer check before release: pending.
 - Children, parents or teachers asked for their views: **[Greg to decide whether to ask a few parents or teachers to read the privacy wording and the form before release; the ICO's code expects the views of children and parents to be considered where practical.]**
 - Legal or data-protection adviser: **[Greg to decide; spec Q13.]**
@@ -154,7 +154,7 @@ Scoring. Likelihood: Remote, Possible, Probable. Severity: Minimal, Significant,
 | 6 | Retention rule (below) and a calendar reminder. Check each month, delete anything older than 90 days. | AC41 | Low | Greg to complete |
 | 7 | Privacy wording explains there is no way to find a note by person. If someone describes the page, role and date, Greg can search the inbox. **[Greg to confirm.]** | AC22, AC41 | Low | Greg to complete |
 | 8 | Short, plain wording at the form itself, in language a young child can follow (section 7), plus the fuller notice on the parents pages. | AC22, AC24 | Low | Greg to complete |
-| 9 | Every box is optional; the role is optional with "Rather not say" as default; no streaks, points, rewards or "you must" language; the form is collapsed by default; no pop-ups; nothing is required to use the site. The rating buttons are neutral and no choice is highlighted. | AC5, AC26; AC61 onwards (rating) | Low | Greg to complete |
+| 9 | Every box is optional; the role is optional with "Rather not say" as default; no streaks, points, rewards or "you must" language; the form is collapsed by default and a rating click never opens it automatically (spec R16: a "Tell us more" button does that, if the person chooses); no pop-ups; nothing is required to use the site. The rating buttons are neutral and no choice is highlighted. | AC5, AC26; AC61 onwards (rating) | Low | Greg to complete |
 | 10 | Purpose stated in the privacy wording. The server has nowhere to keep notes, so there is nothing to reuse. Greg's own rule: notes are read to improve pages and for nothing else. | AC19; section 7 | Low | Greg to complete |
 | 11 | Notes reach one reader only. Nothing is displayed on the site. Accepted: no filtering (spec Q12). | spec Q12 | Low | Greg to complete |
 | 12 | (rating) Counts only, no personal data; same-origin and JSON-only checks, page path checked against the build's list, a burst limit, a daily write cap, fail closed, nothing logged. The digest says counts are indicative. | AC61 onwards (rating) | Low | Greg to complete |
@@ -173,7 +173,7 @@ Retention: **90 days** from receipt **[Greg to confirm]**. A note that identifie
 
 **Monthly 90-day sweep:** once a month, search the feedback mailbox for mail older than 90 days (sender is the site's feedback address, subject starts "Feedback:") and delete them permanently, as in steps 2 and 3. Set a recurring calendar reminder. **[Greg to confirm the sender address and subject text once built. I have not written your address here and will not.]**
 
-**On the site:** nothing to delete. The Worker keeps no notes. The only stored counters are the hour and day totals, which hold no personal data (AC32). (rating) The rating counts hold no personal data and are kept as decided in spec Q22.
+**On the site:** nothing to delete. The Worker keeps no notes. The only stored counters are the hour and day totals, which hold no personal data (AC32). (rating) The rating counts hold no personal data and are kept as decided in spec Q22 **[Greg to confirm the retention period; a daily clean-up deletes older rows]**.
 
 ---
 
@@ -185,7 +185,7 @@ Two versions: a short one at the form for children, and the fuller notice for pa
 > "We read every note. Please don't type your name, your school, or any way to reach you. We can't reply. If something is wrong or you feel unsafe, tell a grown-up you trust."
 
 **On the parents and teachers pages (fuller):**
-> "Every course page has a box called 'Tell us about this page', and three faces you can click to say Happy, Not sure or Unhappy. If you use the box, the words you type, the name and address of the page, and whether you said you are a student, parent or teacher are sent to Greg by email. If you click a face, only the page and your choice are counted. We don't ask for your name or email, and we don't keep your note on this website: it goes to Greg's inbox and nowhere else. Your device's internet address is used for a moment to stop spam and is not kept. Please don't type your name, school or contact details. If a note does contain someone's personal details, Greg deletes it straight away. Greg keeps notes for [90 days: Greg to confirm]. The site uses Cloudflare to run. If you don't use the box or the faces, nothing is sent. Your answers and progress in the books still stay on your own device. [Greg to add: who the controller is, how to contact Greg about your data, and how to complain to the ICO.]"
+> "Every course page has a box called 'Tell us about this page', and three faces you can click to say Happy, Not sure or Unhappy. If you use the box, the words you type, the name and address of the page, and whether you said you are a student, parent or teacher are sent to Greg by email. If you click a face, only the page and your choice are counted. We don't ask for your name or email, and we don't keep your note on this website: it goes to Greg's inbox and nowhere else. Your device's internet address is used for a moment to stop spam and is not kept. Please don't type your name, school or contact details. If a note does contain someone's personal details, Greg deletes it straight away. Greg keeps notes for [90 days: Greg to confirm]. The site uses Cloudflare to run. If you don't use the box or the faces, nothing is sent. Your device remembers which faces you clicked, so you can only click once on each page; that stays on your own device and is never sent anywhere. Your answers and progress in the books still stay on your own device. [Greg to add: who the controller is, how to contact Greg about your data, and how to complain to the ICO.]"
 
 Notes:
 - The controller's name and a contact route are required in a real privacy notice. I have left them blank because I do not know the answer. **[Greg to confirm]**
@@ -245,7 +245,7 @@ If any residual risk stays High, the ICO's guidance is that you must consult the
 | Residual risks approved by | Greg to complete | | |
 | Data protection officer advice (if any) | Greg to complete | | |
 | Consultation outcome | Greg to complete | | |
-| Security-architect review (design) | Round 2 PASS, 3 Dec 2026 (form). Quick rating: pending. | | |
+| Security-architect review (design) | Round 2 PASS, 3 Dec 2026 (form). Round 3 PASS, 3 Dec 2026 (quick rating), subject to A5 to A10, now written into the spec. | 3 Dec 2026 | |
 | Security-engineer release check | Pending | | |
 | This DPIA will be reviewed | Greg to set a date: **[Greg to confirm]** | | |
 
