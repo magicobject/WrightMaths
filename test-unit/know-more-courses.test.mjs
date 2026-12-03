@@ -169,10 +169,11 @@ test('checkExtensionCoverage with enforce:false validates the entries that exist
   assert.throws(() => checkExtensionCoverage(g, { a: {} }, hasMarker, { ...opts, enforce: true }), /live topic "b" has no entry in more\.mjs/);
 });
 
-test('the A-level coverage flag is off until the last batch, and every panel written so far is for a live A-level topic', () => {
-  assert.equal(ALEVEL_ENFORCE_COVERAGE, false);
+test('the A-level coverage flag is on: every live A-level topic has a panel, and every panel is for a live topic', () => {
+  assert.equal(ALEVEL_ENFORCE_COVERAGE, true);
   const liveIds = new Set(ALEVEL_TOPICS.filter((topic) => topic.status === 'live').map((topic) => topic.id));
   for (const id of Object.keys(ALEVEL_EXTENSIONS)) assert.ok(liveIds.has(id), `${id} is not a live A-level topic`);
+  for (const id of liveIds) assert.ok(ALEVEL_EXTENSIONS[id], `live A-level topic ${id} has no panel`);
 });
 
 test('expandKnowMore: marker and entry must come as a pair, once', () => {
