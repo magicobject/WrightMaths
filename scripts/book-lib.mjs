@@ -482,6 +482,22 @@ ${body}
 }
 
 /**
+ * Every live GCSE topic must have a panel entry and a {know-more} marker on its page, and every entry must be a live topic.
+ * `pageHasMarker(id)` says whether that topic's source page contains {know-more}.
+ */
+export function checkExtensionCoverage(graph, extensions, pageHasMarker) {
+  const fail = (msg) => { throw new Error(`extensions: ${msg}`); };
+  for (const id of Object.keys(extensions)) {
+    if (!graph.has(id) || graph.get(id).status !== 'live') fail(`"${id}" is not a live GCSE topic`);
+  }
+  for (const topic of graph.values()) {
+    if (topic.status !== 'live') continue;
+    if (!extensions[topic.id]) fail(`live topic "${topic.id}" has no entry in src/book/extensions.mjs`);
+    if (!pageHasMarker(topic.id)) fail(`${topic.id}.html has no {know-more}`);
+  }
+}
+
+/**
  * The "I want to know more" panel (src/book/extensions.mjs, docs/gcse-extension-plan.md).
  * Throws on anything that does not match the topic graph, so a renamed topic cannot leave a dead link.
  * `alevelTitles` maps A-level topic ids to titles; those are named, not linked, while that book is a hidden preview.

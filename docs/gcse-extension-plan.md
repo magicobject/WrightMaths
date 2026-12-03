@@ -56,9 +56,11 @@ export const EXTENSIONS = {
 - No third-party requests with the panel open (existing check, open state added).
 
 ## Rollout
+**Status (3 Dec 2026): steps 1 to 3 are done.** All 43 live topics have a panel, and the build now fails (`checkExtensionCoverage` in `scripts/book-lib.mjs`, called from `scripts/build.mjs`) if a live topic has no entry in `src/book/extensions.mjs`, its page has no `{know-more}`, or an entry names a topic that is not live. `test-unit/book-know-more.test.mjs` checks every panel: it renders, every link goes to a live page, nothing links off the site, the word "just" is not used, and the puzzle has a question and an answer. Step 4 (reverse links) is still to do.
+
 1. **Pilot (1 PR):** data file, build checks, template, tests, and panels for 3 topics from different strands: Pythagoras, Fractions, Sequences. `ux-designer` review of the panel at phone and desktop.
 2. **By strand (one PR per strand, ~6 PRs):** Number, Algebra, Ratio, Geometry, Probability, Statistics. Each PR: author agent writes, a different agent does the maths accuracy check, tests green.
-3. **Turn the flag on** so a missing panel fails the build.
+3. **Turn the flag on** so a missing panel fails the build. (Done: there is no flag, the check is always on.)
 4. **Reverse links** in the A-level book ("Where you met this before").
 
 Effort guide: about 30 to 45 minutes per topic including checking, so roughly 25 to 30 hours for the 43 live topics.

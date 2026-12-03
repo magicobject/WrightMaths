@@ -81,7 +81,7 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 
 ## 6. Other plans that exist but have not been started
 
-- `docs/gcse-extension-plan.md` — the GCSE "I want to know more" panels: pilot done (#144, three pages); the rest of the pages still to do, and the panels' link rule (stay inside wrightmaths.uk) is in (#158).
+- `docs/gcse-extension-plan.md` — the GCSE "I want to know more" panels: done for all 43 live topics (pilot #144; link rule #158), and the build plus `test-unit/book-know-more.test.mjs` now fail if one is missing or broken. Still to do: reverse links from the A-level book ("where you met this before").
 - `docs/gcse-lesson-plans-plan.md` — teacher lesson plans.
 - `docs/university-bridge-plan.md` and `docs/entrance-exam-bridge-plan.md` — bridge courses above A-level (Year 2 and Further Pure are the prerequisite).
 - `docs/print-edition.md` — GCSE print edition; A-level and Further Pure have no print edition by decision.
