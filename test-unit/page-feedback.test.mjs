@@ -247,6 +247,19 @@ test('every colour pairing in the form clears WCAG AA, light and dark (AC70)', (
   for (const [index, value] of stated.slice(0, 3).entries()) assert.equal(value.toFixed(2), computed[index].toFixed(2));
 });
 
+// ---------- the privacy statements (AC22, AC75) ----------
+
+test('every statement that said nothing is sent now describes the feedback box and faces (AC22)', () => {
+  for (const file of ['src/pages/courses/ks2/parents.html', 'src/pages/courses/ks3/parents.html', 'src/pages/courses/gcse/parents.html', 'src/pages/courses/a-level/how-to-use.html']) {
+    const text = read(file);
+    assert.ok(text.includes('Tell us about this page') && text.includes('wm-page-rating-v1'), file);
+    assert.ok(/Please don(&rsquo;|')t type your name, school or contact details/.test(text), file);
+  }
+  assert.ok(!read('src/pages/courses/gcse/how-to-use.html').includes('Nothing you do is sent anywhere.'));
+  for (const file of ['CLAUDE.md', 'docs/book-authoring.md', 'docs/alevel-book-authoring.md']) assert.ok(read(file).includes('page feedback box'), file);
+  assert.ok(read('README.md').includes('TICKET_KEY_PREVIOUS') && read('README.md').includes('FEEDBACK_ENABLED'), 'operations notes (AC58)');
+});
+
 // ---------- the test scope (AC29, AC77) ----------
 
 test('a change to the form, the rating or the Worker runs the whole suite (AC29, AC77)', () => {

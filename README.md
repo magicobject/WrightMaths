@@ -81,3 +81,25 @@ The whole book can be built as one Word file, ready to turn into a PDF for Amazo
 **The report** (`dist/print-report.json`) lists what needs a change in the source, each with its page: unsupported elements, screen-only wording ("click", "type", "button" that the rules could not remove), links to pages that are not in the book, questions with no print form, and the front-matter placeholders. `needsSourceChange` is the to-do list. To change what prints, put `data-print="..."` on an element (empty means print nothing); the screen-wording patterns and their allowlist are in `scripts/print-rules.mjs`.
 
 **Tests:** `test-unit/print-*.test.mjs` (maths, fields, wording rules, answer rule, chapter order, PDF checks), `test/print-walker.spec.ts` (the page walker, on `test/fixtures/print-walker.html`) and `test/print-docx.spec.ts` (builds three real chapters and checks the result), `test/print-tier.spec.ts` (the two books) and `test/print-short.spec.ts` (short answers, first hint and the opt-out flags).
+
+## Page feedback and quick rating: operations notes
+
+The "Tell us about this page" form and the three faces are built from `templates/feedback.html`, `public/js/page-feedback.mjs` and the Worker in `worker/` (spec: `docs/specs/page-feedback-form.md`). **It ships switched off.** Nothing is emailed or counted until the secrets below are set. Set them in Cloudflare (Workers, wrightmaths, Settings, Variables and Secrets). Never put them in git.
+
+| Secret | What it is |
+|---|---|
+| `FEEDBACK_ENABLED` | The kill switch for the form, the ticket route, ratings and the digest. Only the exact text `true` turns them on. Missing, or anything else, means paused. |
+| `RATING_ENABLED` | Same, for the faces and the daily digest only. Both switches must be `true` for ratings. |
+| `FEEDBACK_TO` | Where notes and alerts go. Must be an address you have verified as a destination in Cloudflare Email. |
+| `TICKET_KEY` | Any long random text; signs the page's "ticket". |
+| `IP_HASH_KEY` | Any long random text; scrambles the sender's address for the burst limit. |
+
+Switching it off in a hurry: set `FEEDBACK_ENABLED` to `false` (or delete it). It takes effect straight away and survives deploys.
+
+Rotating `TICKET_KEY`: (1) copy the current value into a new secret `TICKET_KEY_PREVIOUS`; (2) set `TICKET_KEY` to the new value; (3) after two hours, delete `TICKET_KEY_PREVIOUS`. Anyone mid-note keeps working during the two hours.
+
+Rotating `IP_HASH_KEY`: just set a new value. The only effect is that the burst limiter forgets earlier senders.
+
+Sending from `feedback@wrightmaths.uk` needs the domain onboarded for sending in Cloudflare Email, which adds mail DNS records (DNS is Greg's to change). Check mail to `info@wrightmaths.uk` still arrives before and after.
+
+Previews run with both switches set to `false` (`previews.vars` in `wrangler.json`). Rating limits (`RATING_BODY_MAX_BYTES`, `RATING_DAILY_CAP`) are plain settings in `wrangler.json`; the Worker refuses to count if either is missing or not a positive whole number.

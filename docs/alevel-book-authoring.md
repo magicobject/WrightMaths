@@ -99,7 +99,7 @@ Every topic page is `<main ... data-calc="scientific">` (and nothing else on the
 
 - No Listen button, no recorded audio, no speech code reachable from an A-level page, and no `data-say` attribute. The tests fail if any appears.
 - No third-party request from any page (no fonts, no CDN, no embeds). A test fails if one is made.
-- Progress is `localStorage` only, key `wm-a-level-v1`. Nothing is sent anywhere. Any feature that would send data needs `security-architect` and `security-engineer` first.
+- Progress is `localStorage` only, key `wm-a-level-v1`. Progress is never sent anywhere; the only thing sent is what a visitor chooses to send through the page feedback box and quick rating (`docs/specs/page-feedback-form.md`). Any feature that would send data needs `security-architect` and `security-engineer` first.
 
 ## Accuracy gate
 
