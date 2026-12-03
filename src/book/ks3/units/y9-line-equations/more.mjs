@@ -1,7 +1,7 @@
 // "I want to know more" panel for Equations of straight lines (docs/extension-plan.md). Optional; nothing here is needed to pass the unit.
 export const MORE = {
   deeper: `<p>Why do two different points fix a line? Put a ruler on one point and swing it round. You get many straight lines. Add a second point, and only one position of the ruler touches both. That is why two points are enough to find the gradient and then the whole equation.</p>
-<p>Not every straight line fits the form {nb:y = mx + c}. A line that goes straight up has no gradient, because the change across is 0 and you cannot divide by 0. Its equation is written with only x, such as {nb:x = 3}, because every point on it has x equal to 3. A line along the x-axis has the equation {nb:y = 0}, and that one does fit the form, with a gradient of 0.</p>`,
+<p>Not every straight line fits the form {nb:y = mx + c}. The gradient of a line that goes straight up cannot be worked out, because the change across is 0 and you cannot divide by 0. Its equation is written with only x, such as {nb:x = 3}, because every point on it has x equal to 3. A line along the x-axis has the equation {nb:y = 0}, and that one does fit the form, with a gradient of 0.</p>`,
   next: {
     'y9-rates-of-change': `the gradient becomes a rate, such as a speed or a price for each unit.`,
   },

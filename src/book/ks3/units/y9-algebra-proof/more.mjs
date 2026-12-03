@@ -10,7 +10,7 @@ export const MORE = {
     { id: 'quadratic-equations', why: `expanding, factorising and solving equations that contain n&sup2;.` },
   ],
   subjects: [
-    { subject: `Computing`, note: `Programmers prove that a procedure always works, because testing a few cases cannot cover every possible input.` },
+    { subject: `Computing`, note: `Some programmers prove that a procedure always works, because testing a few cases cannot cover every possible input. This matters most for software in aircraft, medical equipment and banking.` },
     { subject: `Science`, note: `A scientist can show that a law fits many experiments, but a single reliable experiment that disagrees means the law must change. This is like a counter-example.` },
     { subject: `Everyday life`, note: `Card and number tricks often work because of algebra. The trick works for every starting number, which is why it never fails.` },
   ],

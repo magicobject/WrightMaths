@@ -15,8 +15,8 @@ export const MORE = {
     { subject: `Computing`, note: `A program that has to do the same calculation on many items runs faster when a common factor is taken out once instead of repeated.` },
   ],
   puzzle: {
-    q: `Factorise fully {nb:12x&sup2;y + 18xy&sup2;}, where each term has two letters. Then expand your answer to check it.`,
-    hint: `Find the highest common factor of 12 and 18 first. Then ask which letters appear in both terms and how many of each.`,
-    a: `Both numbers divide by 6. Both terms contain x and y, and each term has at least one of each. So the highest common factor is {nb:6xy}. Dividing {nb:12x&sup2;y} by {nb:6xy} gives {nb:2x}, and dividing {nb:18xy&sup2;} by {nb:6xy} gives {nb:3y}. The answer is {nb:6xy(2x + 3y)}. Check: {nb:6xy &times; 2x = 12x&sup2;y} and {nb:6xy &times; 3y = 18xy&sup2;}.`,
+    q: `Factorise {nb:n&sup2; + n}. Then use your answer to explain why {nb:n&sup2; + n} is always an even number, whatever whole number n is.`,
+    hint: `Take out the common factor n. You are left with two whole numbers next to each other. What do you know about two neighbouring whole numbers?`,
+    a: `{nb:n&sup2; + n = n(n + 1)}. The numbers n and n + 1 are next to each other, so one of them is even, and an even number times any whole number is even. So {nb:n&sup2; + n} is always even. For example, when n = 7 it is 49 + 7 = 56.`,
   },
 };

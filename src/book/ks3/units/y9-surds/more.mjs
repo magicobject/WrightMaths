@@ -7,7 +7,7 @@ export const MORE = {
   ],
   subjects: [
     { subject: `Design and technology`, note: `A4 paper is cut in half to make A5 with the same shape. The long side of every A-size sheet is about 1.41 times the short side, which is &radic;2 written as a rounded number.` },
-    { subject: `Art`, note: `Artists and architects who like a square often meet its diagonal. A square of side 1 has a diagonal of exactly &radic;2, so the {term:exact-value} is kept when a plan is drawn.` },
+    { subject: `Art`, note: `A square of side 1 has a diagonal of exactly &radic;2. Keeping the {term:exact-value} in a design plan, instead of a rounded decimal, stops small rounding errors from adding up across a large pattern.` },
     { subject: `Science`, note: `A pendulum's swing time depends on the square root of its length, so a formula in physics often contains a root that is left exact until the last step.` },
   ],
   puzzle: {

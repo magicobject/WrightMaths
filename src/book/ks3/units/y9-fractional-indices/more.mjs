@@ -6,13 +6,13 @@ export const MORE = {
     { id: 'indices', why: `the full rules for working with powers and roots, including fractional and negative indices.` },
   ],
   subjects: [
-    { subject: `Science`, note: `The pH scale uses powers of 10. A liquid with pH 4 has 10 times more acid-making particles than a liquid with pH 5.` },
+    { subject: `Science`, note: `The pH scale uses powers of 10. A liquid with pH 4 has 10 times the concentration of hydrogen ions of a liquid with pH 5, so it is more acidic.` },
     { subject: `Computing`, note: `Some programs find roots by raising a number to the power 0.5, which is the same as one half.` },
     { subject: `Finance`, note: `If money grows by a fixed multiplier each year, the multiplier for half a year is the multiplier to the power one half.` },
   ],
   puzzle: {
     q: `Find a whole number bigger than 1 and smaller than 100 that has a whole-number value for both x<sup>1/2</sup> and x<sup>1/3</sup>.`,
     hint: `Write out the square numbers up to 100 and the cube numbers up to 100, and look for one that is in both lists.`,
-    a: `The square numbers up to 100 are 4, 9, 16, 25, 36, 49, 64, 81 and 100. The cube numbers are 8, 27 and 64. Only 64 is in both lists. Check: 64<sup>1/2</sup> = 8 because 8 &times; 8 = 64, and 64<sup>1/3</sup> = 4 because 4 &times; 4 &times; 4 = 64.`,
+    a: `The square numbers bigger than 1 and smaller than 100 are 4, 9, 16, 25, 36, 49, 64 and 81. The cube numbers in that range are 8, 27 and 64. Only 64 is in both lists. Check: 64<sup>1/2</sup> = 8 because 8 &times; 8 = 64, and 64<sup>1/3</sup> = 4 because 4 &times; 4 &times; 4 = 64.`,
   },
 };

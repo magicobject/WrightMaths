@@ -11,7 +11,7 @@ export const MORE = {
   ],
   subjects: [
     { subject: `Science`, note: `A ball thrown upwards follows a curve close to a parabola when air resistance is small. It rises to a highest point and falls back along the mirror image of its path.` },
-    { subject: `Engineering`, note: `A satellite dish and a torch reflector use a parabola shape. A parabola sends all the signal or light that meets it towards one point, or away from it.` },
+    { subject: `Engineering`, note: `A satellite dish and a torch reflector use a parabola shape. Signals that arrive straight on, parallel to its line of symmetry, all bounce to one point, the focus. A bulb placed at that point sends its light out in a straight beam.` },
     { subject: `Sport`, note: `The path of a basketball shot is a curve of this kind, so players learn to aim for the right height as well as the right direction.` },
   ],
   puzzle: {
