@@ -27,7 +27,7 @@ export const LESSONS = {
       questions: '6-10',
       can: [1, 2],
       hook: `A television is sold as a "32 inch" screen. Is that the width of the screen? Take guesses, then reveal that the size is measured corner to corner, along the diagonal. Ask: why must the width be less than 32 inches? (The diagonal is the longest side of a right-angled triangle, so the width, which is a shorter side, is less.)`,
-      notes: `Start with the picture of the squares on the sides of the 3, 4, 5 triangle (9 + 16 = 25) before any algebra. Insist that students label the hypotenuse first: it is the side opposite the right angle, and it is the side that stands alone in a squared + b squared = c squared. Two slips to catch early: adding the sides instead of the squares (6 + 8 = 14, rather than 36 + 64 = 100), and stopping at c squared without taking the square root. Use the sense check every time: the hypotenuse is longer than either shorter side but shorter than the two added together (for shorter sides of 6 and 8 it must be between 8 and 14).`,
+      notes: `Start with the picture of the squares on the sides of the 3, 4, 5 triangle (9 + 16 = 25) before any algebra. Insist that students label the hypotenuse first: it is the side opposite the right angle, and it is the side that stands alone in a squared + b squared = c squared. Two slips to catch early: adding the sides instead of the squares (9 + 40 = 49, rather than 81 + 1600 = 1681), and stopping at c squared without taking the square root. Use the sense check every time: the hypotenuse is longer than either shorter side but shorter than the two added together (for shorter sides of 9 and 40 it must be between 40 and 49; it is 41).`,
     },
     {
       title: 'Finding a shorter side',
@@ -43,7 +43,7 @@ export const LESSONS = {
       questions: '19-24',
       can: [5],
       hook: `A builder pegs out a loop of rope with 12 equal gaps as a triangle with sides of 3, 4 and 5 gaps. The corner between the 3 and the 4 is a perfect right angle. Why does it work? Then ask: would sides of 3, 4 and 6 give a right angle? (3 squared + 4 squared = 25, which is 5 squared but not 6 squared, which is 36. So no.)`,
-      notes: `Flipping the theorem round means testing a triangle rather than finding a length. In the test, c must be the longest side, so students find the longest side first rather than testing the sides in the order given. If the squares of the two shorter sides add up to the square of the longest, the triangle is right-angled. If the total is bigger, the triangle has no angle of 90 degrees or more (it is acute); if smaller, the biggest angle is more than 90 degrees (obtuse). A triangle with sides 5, 6 and 8 gives 25 + 36 = 61, which is less than 64, so it is obtuse. Close is not enough: the match must be exact.`,
+      notes: `Flipping the theorem round means testing a triangle rather than finding a length. In the test, c must be the longest side, so students find the longest side first rather than testing the sides in the order given. If the squares of the two shorter sides add up to the square of the longest, the triangle is right-angled. If the total is bigger, the triangle has no angle of 90 degrees or more (it is acute); if smaller, the biggest angle is more than 90 degrees (obtuse). A triangle with sides 4, 5 and 7 gives 16 + 25 = 41, which is less than 49, so it is obtuse. Close is not enough: the match must be exact.`,
     },
     {
       title: 'Pythagoras in real problems, and mixed practice',
@@ -70,7 +70,7 @@ export const LESSONS = {
       questions: '5-8',
       can: [1, 2],
       hook: `Show a pizza cut into 4 equal slices with 1 slice eaten, then the same pizza cut into 8 equal slices with 2 slices eaten. Is the same amount eaten? Ask what "equal" has to mean here, and why 1 quarter and 2 eighths are the same amount.`,
-      notes: `Keep saying that the denominator names the size of the pieces and the numerator counts them. Equivalent fractions come from multiplying or dividing the numerator and the denominator by the same number; adding the same number to both changes the value. Simplify fully by dividing by the highest common factor, so that the fraction cannot be cut down any further. The denominator can never be 0, because you cannot cut a whole into 0 parts.`,
+      notes: `Keep saying that the denominator names the size of the pieces and the numerator counts them. Equivalent fractions come from multiplying or dividing the numerator and the denominator by the same number; adding the same number to both is not a safe method, because it usually changes the value (add 1 to the top and bottom of 1 half and you get 2 thirds). Simplify fully by dividing by the highest common factor, so that the fraction cannot be cut down any further. The denominator can never be 0, because you cannot cut a whole into 0 parts.`,
     },
     {
       title: 'Adding and subtracting fractions',
@@ -86,7 +86,7 @@ export const LESSONS = {
       questions: '13-19',
       can: [4],
       hook: `How many halves fit into 3? Draw 3 bars, split each into halves and count them: there are 6. So 3 divided by 1 half is 6. Ask what students notice about this answer and 3 times 2.`,
-      notes: `Multiplying: multiply the numerators and multiply the denominators, cancelling common factors first to keep the numbers small. Dividing: turn the second fraction upside down (use its reciprocal) and multiply. The page explains why: every whole holds 2 halves, so dividing by 1 half gives twice as many, which is the same as multiplying by 2. A common slip is multiplying when the question divides by a fraction. A useful check: dividing a positive number by a fraction smaller than 1 makes the answer bigger.`,
+      notes: `Multiplying: multiply the numerators and multiply the denominators, cancelling common factors first to keep the numbers small. Dividing: turn the second fraction upside down (use its reciprocal) and multiply. The page explains why with halves and quarters: dividing by 1 half gives twice as many, which is the same as multiplying by 2. A common slip is multiplying when the question divides by a fraction. A useful check: dividing a positive number by a fraction between 0 and 1 makes the answer bigger.`,
     },
     {
       title: 'Working backwards, and fractions as decimals',
@@ -120,8 +120,8 @@ export const LESSONS = {
       sections: ['s-1-term-to-term-rules', 's-check-your-knowledge-term-to-term-rules', 's-2-finding-any-term-from-its-position', 's-check-your-knowledge-finding-a-term'],
       questions: '6-15',
       can: [1, 2],
-      hook: `Write 5, 9, 13, 17 on the board. Ask for the next term, then for the 100th term. Which question is easier if you have a rule that works from the position?`,
-      notes: `Be exact about the two kinds of rule. A term-to-term rule says how to get from one term to the next (add 4). A position-to-term rule, the nth term, gives any term straight from its position (4n + 1 gives 5, 9, 13, 17). To find a term from the nth term, replace n by the position, then multiply before adding or subtracting (BIDMAS). Slips to expect: reading the gap wrongly (5 to 9 is 4, not 5), and counting terms instead of jumps (from the 1st term to the 6th term there are 5 jumps).`,
+      hook: `Write 3, 10, 17, 24 on the board. Ask for the next term, then for the 100th term. Which question is easier if you have a rule that works from the position?`,
+      notes: `Be exact about the two kinds of rule. A term-to-term rule says how to get from one term to the next (add 7). A position-to-term rule, the nth term, gives any term straight from its position (7n minus 4 gives 3, 10, 17, 24). To find a term from the nth term, replace n by the position, then multiply before adding or subtracting (BIDMAS). Slips to expect: reading the gap wrongly (3 to 10 is 7, not 6), and counting terms instead of jumps (from the 1st term to the 6th term there are 5 jumps).`,
     },
     {
       title: 'The nth term of a linear sequence',
@@ -136,7 +136,7 @@ export const LESSONS = {
       sections: ['s-4-is-this-number-in-the-sequence', 's-check-your-knowledge-is-it-in-the-sequen'],
       questions: '22-26',
       can: [3],
-      hook: `Is 100 in the sequence 4, 7, 10, 13, ...? Students may carry on adding 3 until they pass 100. Then show the quicker way: the nth term is 3n + 1, and 3n + 1 = 100 gives n = 33, so 100 is the 33rd term.`,
+      hook: `Is 100 in the sequence 2, 9, 16, 23, ...? Students may carry on adding 7 until they pass 100. Then show the quicker way: the nth term is 7n minus 5, and 7n minus 5 = 100 gives 7n = 105, so n = 15 and 100 is the 15th term.`,
       notes: `Undo the nth term in the opposite order. For 4n minus 1 = 99, add 1 (4n = 100), then divide by 4 (n = 25). A number is in the sequence only if n comes out as a whole number, because a position cannot be a decimal. If n is a decimal, say clearly that the number is not in the sequence. Being close to a term does not make a number a term.`,
     },
     {
@@ -152,8 +152,8 @@ export const LESSONS = {
       sections: ['s-flip-it-from-the-rule-to-the-pattern-and', 's-check-your-knowledge-flip-it', 's-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
       questions: '35-51',
       can: [2, 3, 5],
-      hook: `Give students the nth term 3n + 2 and ask them to write the first four terms. Then give them 5, 8, 11, 14 and ask for the rule. Which way round is easier, and why? (From the rule to the terms you substitute; from the terms to the rule you find the gap, then fix the start.)`,
-      notes: `Flip it asks students to move both ways between a rule and a pattern: the term-to-term rule carries a pattern on a few steps, and the nth term jumps to a far-off term or tests a number. In the exam-style questions, show students how to set out a test such as 6n + 5 = 200: 6n = 195, so n = 32.5, which is not a whole number, so 200 is not in the sequence.`,
+      hook: `Give students the nth term 3n + 4 and ask them to write the first four terms. Then give them 7, 10, 13, 16 and ask for the rule. Which way round is easier, and why? (From the rule to the terms you substitute; from the terms to the rule you find the gap, then fix the start.)`,
+      notes: `Flip it asks students to move both ways between a rule and a pattern: the term-to-term rule carries a pattern on a few steps, and the nth term jumps to a far-off term or tests a number. In the exam-style questions, show students how to set out a test such as 4n + 3 = 50: 4n = 47, so n = 11.75, which is not a whole number, so 50 is not in the sequence.`,
     },
   ],
 };
