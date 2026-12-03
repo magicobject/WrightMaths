@@ -156,4 +156,47 @@ export const LESSONS = {
       notes: `Flip it asks students to move both ways between a rule and a pattern: the term-to-term rule carries a pattern on a few steps, and the nth term jumps to a far-off term or tests a number. In the exam-style questions, show students how to set out a test such as 4n + 3 = 50: 4n = 47, so n = 11.75, which is not a whole number, so 50 is not in the sequence.`,
     },
   ],
+
+  'algebra-basics': [
+    {
+      title: 'Letters, expressions and substitution',
+      sections: ['s-1-letters-stand-for-numbers', 's-check-your-knowledge-letters-and-express', 's-2-putting-numbers-in-substitution', 's-check-your-knowledge-substitution'],
+      questions: '5-18',
+      can: [1, 2],
+      hook: `A bike hire shop charges a fixed 25 pounds plus 8 pounds for each hour. Ask the class for the cost of 1, 2 and 3 hours (33, 41 and 49 pounds). Then ask for one way to write the cost for any number of hours, h. (8h + 25 pounds.) Why is the 8 joined to the h, and why does the 25 stand on its own?`,
+      notes: `A letter stands for a number, so the usual rules of arithmetic still apply. 6n means 6 times n, and the number is written first. Word order matters when writing an expression: "multiply a number by 6, then take away 1" is 6n minus 1, but "take 1 from a number, then multiply by 6" is 6(n minus 1). When substituting, write the value in brackets, then follow the order of operations. Slips to expect: joining the digits (when n = 9, 7n is 63, not 79); losing the sign when squaring a negative (when x = minus 5, x squared is (minus 5) squared = 25, not minus 25); and squaring the number in front as well (when x = 7, 4x squared is 4 times 49 = 196, not 28 squared = 784).`,
+    },
+    {
+      title: 'Collecting like terms and expanding brackets',
+      sections: ['s-3-collecting-like-terms', 's-check-your-knowledge-simplifying', 's-4-brackets-expanding', 's-check-your-knowledge-expanding'],
+      questions: '19-30',
+      can: [3, 4],
+      hook: `A pencil costs p pence and a rubber costs r pence. Ana buys 4 pencils and 1 rubber; Ben buys 2 pencils and 3 rubbers. Ask the class to write what they spend altogether, as simply as they can. (6p + 4r.) Can it be simpler still? Why can 4p and 2p be added, but 6p and 4r cannot?`,
+      notes: `Like terms have exactly the same letter part: 5y and minus 2y are like terms, but 5y and y squared are not, and nor are 5y and 5. Each term keeps the sign in front of it, so 9m minus 4 minus 2m + 7 = 7m + 3. For expanding, draw the area model: 7(k + 4) is a rectangle 7 tall, split into widths k and 4, so its area is 7k + 28. The slip to expect is 7k + 4, multiplying only the first term. With a minus inside, keep the sign: 8(w minus 4) = 8w minus 32. Students can check an expansion by putting in a number: with k = 3, 7 times 7 = 49 and 21 + 28 = 49.`,
+    },
+    {
+      title: 'The equals sign as a balance, and running it backwards',
+      sections: ['s-5-the-equals-sign-is-a-balance', 's-check-your-knowledge-the-balance', 's-flip-it-put-numbers-in-or-find-the-numbe', 's-check-your-knowledge-flip-it'],
+      questions: '31-40',
+      can: [5, 6],
+      hook: `Draw a balance with 6 equal bags of sweets and 5 loose sweets on one pan, and 59 loose sweets on the other. How many sweets are in each bag? (9: take the 5 loose sweets off both pans to leave 6 bags balancing 54, so each bag holds 9.) Ask how students worked it out, and whether they undid the steps in the opposite order.`,
+      notes: `The equals sign means "has the same value as", not "the answer comes next". Students who read it as "makes" write chains such as 7 + 2 = 9 times 6 = 54, which is a false statement because 7 + 2 is not 54. The solution of an equation is the value that balances both sides, so check it by putting it back in. Flip it pairs substituting with solving, and expanding with factorising: 7(x + 3) = 7x + 21 read from right to left is factorising. Take out the highest common factor: 9x + 63 = 9(x + 7). Writing 3(3x + 21) is equal, but not fully factorised. Check every factorising by expanding it again.`,
+    },
+    {
+      title: 'Mixed practice and exam questions',
+      sections: ['s-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style', 's-check-your-knowledge-on-the-job'],
+      questions: '41-51,57-61',
+      can: [1, 2, 3, 4, 5, 6],
+      hook: `Is 4(n + 7) always, sometimes or never equal to 4n + 7? Ask students to try n = 0, n = 3 and n = 4 (28 and 7, 40 and 19, 44 and 23). Then ask them to explain why: 4(n + 7) is 4n + 28, so it is always 21 more. Never equal.`,
+      notes: `Mixed practice is where students choose the skill for themselves, so ask them to say first whether a question wants an expression, a value or a simpler form. In exam questions the marks go for method: ask for the substitution written out, with brackets round any negative, before the arithmetic. "Expand and simplify" is two steps: 4(y + 2) + 2(y minus 3) = 4y + 8 + 2y minus 6 = 6y + 2. Spot the mistake is a chance to test a claim with a number: one value of the letter that gives different answers proves two expressions are not equal. One value that gives the same answer does not prove they are equal. The on-the-job questions use real formulas: read what each letter stands for before substituting.`,
+    },
+    {
+      title: 'Going further: double brackets',
+      sections: ['s-going-further', 's-going-further-double-brackets', 's-check-your-knowledge-double-brackets'],
+      questions: '52-56',
+      can: [7],
+      hook: `A square garden has sides of x metres. It is made 1 m longer and 8 m wider. Ask students to sketch the new garden and split it into four rectangles. What is its area? (x squared + 8x + x + 8, which is x squared + 9x + 8 square metres.)`,
+      notes: `Every term in the first bracket multiplies every term in the second, so two brackets of two terms give four products. The box method shows the four pieces; the two middle pieces are like terms and collect. The slip to expect is (x + 3) squared = x squared + 9, leaving out the middle terms. The box shows x squared + 3x + 3x + 9 = x squared + 6x + 9. Check with a number: when x = 5, 8 squared = 64 and 25 + 30 + 9 = 64.`,
+    },
+  ],
 };
