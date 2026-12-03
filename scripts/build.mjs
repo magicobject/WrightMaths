@@ -20,7 +20,7 @@ import { EXTENSIONS } from '../src/book/extensions.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import {
   buildGraph, expandInline, addQuestionIds, countQuestions,
-  renderPrereqs, renderUnlocks, renderKnowMore, renderPyramid, renderGlossaryPage, renderWords, renderPracticeTopics,
+  renderPrereqs, renderUnlocks, renderKnowMore, checkExtensionCoverage, renderPyramid, renderGlossaryPage, renderWords, renderPracticeTopics,
   buildAutoPatterns, autoLinkQuestionTerms,
   renderAnswerKey,
   extractKey, plainText, addHeadingIds,
@@ -54,12 +54,9 @@ for (const id of Object.keys(TERM_FIGURES)) {
 }
 const usage = new Map(); // term id -> Set of topic ids that use it
 
-// "I want to know more" panels: every entry must be a live topic whose page has {know-more}, and the other way round.
+// "I want to know more" panels: every live topic needs an entry and a {know-more} marker, and every entry a live topic.
 const alevelTitles = new Map(ALEVEL_TOPICS.map((t) => [t.id, t.title]));
-for (const id of Object.keys(EXTENSIONS)) {
-  if (!graph.has(id) || graph.get(id).status !== 'live') throw new Error(`extensions: "${id}" is not a live GCSE topic`);
-  if (!read(`src/pages/courses/gcse/${id}.html`).includes('{know-more}')) throw new Error(`extensions: ${id}.html has no {know-more}`);
-}
+checkExtensionCoverage(graph, EXTENSIONS, (id) => read(`src/pages/courses/gcse/${id}.html`).includes('{know-more}'));
 
 const questionCounts = new Map(
   liveTopics.map((t) => [t.id, countQuestions(read(`src/pages/courses/gcse/${t.id}.html`))]),
