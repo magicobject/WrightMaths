@@ -223,7 +223,7 @@ export const LESSONS = {
       questions: '25-31',
       can: [5, 6],
       hook: `"I think of a number, add 26, then multiply by 3. The answer is 177. What was my number?" Ask students to write the equation, and why it needs a bracket. (3(x + 26) = 177. Undo in reverse order: 177 divided by 3 = 59, then 59 minus 26 = 33.)`,
-      notes: `A number puzzle is an equation told in words. Say what the letter stands for first, then write each step in order, with a bracket when a step acts on everything so far: "add 5, then multiply by 4" is 4(x + 5), not 4x + 5. Solve by undoing the steps in reverse. Spot the mistake is mostly about signs and brackets. Taking 2x from both sides of 5x + 9 = 2x + 33 gives 3x + 9 = 33, so 3x = 24 and x = 8; a common slip is to take the 9 from one side only. A minus in front of a bracket multiplies every term inside: minus 3(x minus 8) is minus 3x + 24, not minus 3x minus 24.`,
+      notes: `A number puzzle is an equation told in words. Say what the letter stands for first, then write each step in order, with a bracket when a step acts on everything so far: "add 5, then multiply by 4" is 4(x + 5), not 4x + 5. Solve by undoing the steps in reverse. Spot the mistake shows two slips: using the operation itself instead of its inverse, and multiplying only the first term in a bracket. Watch for sign slips too: taking 2x from both sides of 5x + 9 = 2x + 33 gives 3x + 9 = 33, so 3x = 24 and x = 8; a common slip is to take the 9 from one side only. A minus in front of a bracket multiplies every term inside: minus 3(x minus 8) is minus 3x + 24, not minus 3x minus 24.`,
     },
     {
       title: 'Mixed practice, exam questions and real problems',
@@ -258,7 +258,7 @@ export const LESSONS = {
       questions: '35-50,55-61',
       can: [1, 2, 3, 5],
       hook: `Jo makes b the subject of A = 9b + c and writes b = A divided by 9, minus c. Is Jo right? Ask students to test it with b = 7 and c = 4, so A = 67. Jo's formula gives 67 divided by 9, minus 4, which is about 3.4, not 7. The correct rearrangement is b = (A minus c) divided by 9, and (67 minus 4) divided by 9 = 7.`,
-      notes: `Before rearranging, ask which letter is wanted and what has been done to it, in order. Testing with numbers is a dependable check: choose values, work out the other letter, then see whether the rearranged formula gives back the value you started with. Spot the mistake questions mostly come from undoing in the wrong order, or from dividing only part of one side. In exam questions, write each step on a new line so that the method marks can be given. The on-the-job formulas come with units: say what each letter measures before putting numbers in.`,
+      notes: `Before rearranging, ask which letter is wanted and what has been done to it, in order. Testing with numbers is a dependable check: choose values, work out the other letter, then see whether the rearranged formula gives back the value you started with. The Spot the mistake slips are undoing in the wrong order, turning a fraction upside down, and dividing only part of one side. In exam questions, write each step on a new line so that the method marks can be given. The on-the-job formulas come with units: say what each letter measures before putting numbers in.`,
     },
     {
       title: 'Higher: squares, roots, and the letter on both sides',
@@ -359,8 +359,8 @@ export const LESSONS = {
       sections: ['s-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
       questions: '53-71',
       can: [1, 2, 3, 4, 5, 6, 7],
-      hook: `Ali solves x squared = 5x by dividing both sides by x, and gets x = 5. Is that the only solution? (No: x = 0 works too, since 0 squared = 5 times 0. Dividing by x lost it. Instead write x squared minus 5x = 0, so x(x minus 5) = 0, and x = 0 or x = 5.)`,
-      notes: `In mixed practice, students first decide what kind of question it is: expand, factorise, or solve. If it is solving, is it already factorised, is it x squared equals a number, or does it need rearranging to equal 0? The mistakes on the page are the usual ones: a sign that did not flip, a solution lost by dividing by x, and a minus sign dropped when squaring a bracket. In exam answers, show the factorised form and both solutions, and in a context say which solution is rejected and why.`,
+      hook: `Put four equations on the board: x squared + 7x = 0, x squared = 0.64, (x minus 2)(x + 9) = 0 and x squared + x = 72. Before anyone solves them, ask what the first move is for each. (Take out the common factor x; square-root both sides, plus or minus; set each bracket equal to 0; rearrange to x squared + x minus 72 = 0, then factorise.) Then solve them: x = 0 or minus 7; x = 0.8 or minus 0.8; x = 2 or minus 9; x = 8 or minus 9.`,
+      notes: `In mixed practice, students first decide what kind of question it is: expand, factorise, or solve. If it is solving, is it already factorised, is it x squared equals a number, or does it need rearranging to equal 0? The mistakes on the page are the usual ones: a squared bracket without its middle term, a sign that did not flip, the negative square root left out, a solution lost by dividing by x, and brackets set equal to a number other than 0. In exam answers, show the factorised form and both solutions, and in a context say which solution is rejected and why.`,
     },
     {
       title: 'Higher: a number in front of x squared, and the quadratic formula',
@@ -435,7 +435,7 @@ export const LESSONS = {
       questions: '42-52,56-61',
       can: [1, 2, 3, 4, 5, 6],
       hook: `Put three equations on the board: y = 5 minus 2x, 2y = 4x + 16 and y = 2x minus 9. Which two lines are parallel? (The last two: dividing 2y = 4x + 16 by 2 gives y = 2x + 8, with gradient 2. The first line has gradient minus 2.)`,
-      notes: `Mixed practice moves between pictures and equations, so ask students to sketch a quick graph when they can: it catches sign slips. The mistakes on the page come from swapping coordinates, using run divided by rise, and reading c before y is on its own. In exam questions, show the gradient calculation and state the equation in full, as y = ... . For the on-the-job graphs, say what the gradient and the y-intercept mean in the units of the job.`,
+      notes: `Mixed practice moves between pictures and equations, so ask students to sketch a quick graph when they can: it catches sign slips. The mistakes on the page come from using run divided by rise, and from reading the numbers of an equation in the order they are written instead of finding the number that multiplies x. In exam questions, show the gradient calculation and state the equation in full, as y = ... . For the on-the-job graphs, say what the gradient and the y-intercept mean in the units of the job.`,
     },
     {
       title: 'Higher: perpendicular lines, and going further',
