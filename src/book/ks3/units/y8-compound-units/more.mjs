@@ -15,7 +15,7 @@ export const MORE = {
     { subject: `Geography`, note: `Population density is the number of people for each square kilometre.` },
   ],
   puzzle: {
-    q: `A solid cube with sides of 2 cm has a mass of 16 g. A second cube is made of the same material, with sides of 4 cm. Its sides are twice as long. Is its mass twice as big? Work out its mass, and explain what you find.`,
+    q: `A solid cube with sides of 2 cm has a mass of 16 g. A second cube is made of the same material, with sides of 4 cm. Is its mass twice as big? Work out its mass, and explain what you find.`,
     hint: `Work out the volume of each cube, then the density of the material.`,
     a: `The first cube has a volume of 2 &times; 2 &times; 2 = 8 cm&sup3;, so the density is 16 &divide; 8 = 2 g/cm&sup3;. The second cube has a volume of 4 &times; 4 &times; 4 = 64 cm&sup3;. Its mass is 2 &times; 64 = 128 g. That is 8 times the first mass, not 2 times. The mass depends on the volume, and doubling every length makes the volume 8 times as big.`,
   },

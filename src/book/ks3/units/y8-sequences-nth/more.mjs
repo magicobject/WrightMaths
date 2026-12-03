@@ -10,7 +10,7 @@ export const MORE = {
     { id: 'sequences', why: `nth terms for sequences whose gaps change, and sequences that multiply each time.` },
   ],
   subjects: [
-    { subject: `Art and design`, note: `A row of squares made from matchsticks, with each square sharing a side with the next, uses 3n + 1 sticks for n squares.` },
+    { subject: `Art and design`, note: `A row of squares made from matchsticks, with each square sharing a side with the next, needs more sticks as the row grows. The nth term gives the number of sticks for n squares.` },
     { subject: `Everyday life`, note: `If you start with 20 pounds and save 5 pounds each week, your total after n weeks is 20 + 5n.` },
     { subject: `Computing`, note: `A program often builds a list of numbers from a rule and a counter that goes up by 1 each time.` },
   ],
