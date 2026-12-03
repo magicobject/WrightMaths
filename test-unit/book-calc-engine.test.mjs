@@ -172,3 +172,15 @@ test('the radians profile reads angles in radians and gives inverse functions in
   assert.equal(text('log(1000) + 2²', rad), '7'); // everything that is not an angle is unchanged
   assert.equal(text('sin(30)', { profile: SCIENTIFIC }), '0.5'); // degrees is still the default profile
 });
+
+test('the e and eˣ keys: e alone is 2.718281828, e^(x) applies to the whole bracket, and ln undoes it', () => {
+  assert.equal(text('e', { profile: SCIENTIFIC }), '2.718281828');
+  assert.equal(text('e^(1)', { profile: SCIENTIFIC }), '2.718281828');
+  assert.equal(text('e^(0)', { profile: SCIENTIFIC }), '1');
+  assert.equal(text('e^(−1)', { profile: SCIENTIFIC }), '0.3678794412');
+  assert.equal(text('e^(1+1)', { profile: SCIENTIFIC }), '7.389056099');
+  assert.equal(text('ln(e^(5))', { profile: SCIENTIFIC }), '5');
+  assert.equal(text('ln(e)', { profile: SCIENTIFIC }), '1');
+  assert.equal(text('2e', { profile: SCIENTIFIC }), '5.436563657');
+  assert.equal(text('e^(1000)', { profile: SCIENTIFIC }), 'Cannot work that out');
+});

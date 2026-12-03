@@ -306,3 +306,73 @@ test.describe('the open calculator is accessible', () => {
     expect(outline).toBe('solid 3px');
   });
 });
+
+test.describe('the e and eˣ keys', () => {
+  const result = (page: Page) => panel(page).locator('.calc-result');
+  const expr = (page: Page) => panel(page).locator('.calc-expr');
+
+  test('the keys are named for a screen reader, and eˣ 1 is e', async ({ page }) => {
+    await visit(page);
+    await fab(page).click();
+    await expect(key(page, 'eˣ, e to the power x')).toBeVisible();
+    await expect(key(page, 'e, the number e')).toBeVisible();
+    await key(page, 'eˣ, e to the power x').click(); // function first, like sin( : the bracket closes itself at equals
+    await key(page, '1').click();
+    await key(page, 'equals').click();
+    await expect(result(page)).toHaveText('2.718281828');
+  });
+
+  test('eˣ opens a bracket like the other function keys, so ln(eˣ) gives the number back', async ({ page }) => {
+    await visit(page);
+    await fab(page).click();
+    await key(page, 'ln, natural log').click();
+    await key(page, 'eˣ, e to the power x').click();
+    await key(page, '7').click();
+    await key(page, 'equals').click();
+    await expect(expr(page)).toHaveText('ln(e^(7');
+    await expect(result(page)).toHaveText('7');
+  });
+
+  test('the e key alone is 2.718281828, and it can be followed by a function key', async ({ page }) => {
+    await visit(page);
+    await fab(page).click();
+    await key(page, 'e, the number e').click();
+    await key(page, 'equals').click();
+    await expect(result(page)).toHaveText('2.718281828');
+    await key(page, 'Clear').click();
+    await key(page, 'e, the number e').click();
+    await key(page, 'ln, natural log').click();
+    await key(page, 'e, the number e').click();
+    await key(page, 'equals').click(); // e ln(e) = e
+    await expect(result(page)).toHaveText('2.718281828');
+  });
+
+  test('typing works too: e alone, and e^ with a bracket', async ({ page }) => {
+    await visit(page);
+    await fab(page).click();
+    await page.keyboard.type('e=');
+    await expect(result(page)).toHaveText('2.718281828');
+    await key(page, 'Clear').click();
+    await panel(page).focus();
+    await page.keyboard.type('e^(2)=');
+    await expect(result(page)).toHaveText('7.389056099');
+  });
+
+  for (const width of [320, 375]) {
+    test(`the keys fit the sheet at ${width}px and the sheet stays no taller than before`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await visit(page);
+      await fab(page).click();
+      const box = (await panel(page).boundingBox())!;
+      expect(box.height).toBeLessThanOrEqual(520);
+      for (const name of ['eˣ, e to the power x', 'e, the number e']) {
+        const k = (await key(page, name).boundingBox())!;
+        expect(k.x).toBeGreaterThanOrEqual(0);
+        expect(k.x + k.width).toBeLessThanOrEqual(width);
+        expect(k.width).toBeGreaterThanOrEqual(40);
+        expect(k.height).toBeGreaterThanOrEqual(36);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
+});

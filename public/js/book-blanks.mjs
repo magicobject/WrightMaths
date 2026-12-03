@@ -7,7 +7,7 @@
 // Nothing typed here is stored or sent anywhere.
 
 import { matches, splitList, parseNumber } from './book-answer.mjs?m=48';
-import { layoutFor, createCalculator, usesPageCalculator, LAYOUTS } from './book-calc.mjs?m=40';
+import { layoutFor, createCalculator, usesPageCalculator, LAYOUTS } from './book-calc.mjs?m=41';
 
 /**
  * Gaps in one step that share the same key list of two or more different numbers (such as 5;9 and 5;9 in

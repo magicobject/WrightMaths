@@ -13,7 +13,7 @@
 // question gets its own button. It keeps its sum while the page is open and starts closed on every visit.
 //
 // Keypads: data-calc="yes" (or a Calculator tag) gives the basic keypad; data-calc="scientific" gives the
-// scientific one (sin, cos, tan and inverses, log, ln, pi, cubes, roots, x10^x, angles in degrees).
+// scientific one (sin, cos, tan and inverses, log, ln, pi, e and e^x, cubes, roots, x10^x, angles in degrees).
 // To add another keypad, add an entry to LAYOUTS: rows of keys, a profile from book-calc-engine.mjs,
 // optional cols, show (how an inserted piece is displayed) and note.
 import { calculate, BASIC, SCIENTIFIC, SCIENTIFIC_RADIANS } from './book-calc-engine.mjs?m=40';
@@ -68,7 +68,7 @@ export const LAYOUTS = {
       [digit('7'), digit('8'), digit('9'), key('÷', 'divide', 'insert', '÷', 'binary'), key('×', 'times', 'insert', '×', 'binary')],
       [digit('4'), digit('5'), digit('6'), key('+', 'plus', 'insert', '+', 'binary'), key('−', 'minus', 'insert', '−', 'binary')],
       [digit('1'), digit('2'), digit('3'), digit('0'), key('.', 'decimal point', 'insert', '.', 'digit')],
-      [{ ...key('=', 'equals', 'equals', '', 'equals'), span: 5 }],
+      [fn('eˣ', 'e to the power x', 'e^('), fn('e', 'the number e', 'e'), { ...key('=', 'equals', 'equals', '', 'equals'), span: 3 }],
     ],
   },
 };
@@ -163,6 +163,9 @@ export function createCalculator(layout = LAYOUTS.basic, { floating = false } = 
     expr.scrollLeft = expr.scrollWidth; // keep the end of a long sum in view
   }
 
+  // The sum as text for the engine. A space goes between two names (the e key then sin( must not read as one word, esin).
+  const sumText = () => tokens.reduce((text, token) => (/[a-z]$/i.test(text) && /^[a-z]/i.test(token) ? `${text} ${token}` : text + token), '');
+
   function startAgain() {
     tokens = [];
     fresh = false;
@@ -186,7 +189,7 @@ export function createCalculator(layout = LAYOUTS.basic, { floating = false } = 
     }
     if (k.action === 'equals') {
       if (!tokens.length) return;
-      const out = calculate(tokens.join(''), { profile, ans });
+      const out = calculate(sumText(), { profile, ans });
       show(out.text);
       if (out.ok) { ans = out.value; fresh = true; errored = false; } else errored = true;
       return;
@@ -243,7 +246,7 @@ export function createCalculator(layout = LAYOUTS.basic, { floating = false } = 
   // Typed names: s-i-n presses the sin key, and so on, so typing sin30 is never silently read as 30.
   let letters = '';
   let justFunction = false;
-  const NAMES = { sin: 'sin(', cos: 'cos(', tan: 'tan(', log: 'log(', ln: 'ln(', pi: 'π' };
+  const NAMES = { sin: 'sin(', cos: 'cos(', tan: 'tan(', log: 'log(', ln: 'ln(', pi: 'π', e: 'e' };
 
   panel.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;

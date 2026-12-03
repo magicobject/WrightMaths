@@ -29,7 +29,7 @@ Next programme item: **challenge and extension material on the topic pages**, wh
 
 ## 2. Decisions waiting for Greg
 
-1. **Calculator has no e^x key.** Pages now say "use your own calculator's e^x key". Add an `eˣ` (and `e`) key to the on-page scientific calculator? (Small engine change.)
+1. **Calculator has no e^x key.** ~~Add an `eˣ` (and `e`) key to the on-page scientific calculator?~~ **Decided (Greg, 3 Dec 2026): yes. Done** on branch `claude/calculator-ex-key`: `eˣ` and `e` keys share the last row with `=`; pages that said "use your own calculator's e^x key" now point at the on-page key.
 2. **Typed labels.** The checker accepts `S_5=1060` when `S_10` was asked only if the question text uses that name; otherwise it now rejects. Is the current rule right, or must the label always match the question exactly?
 3. **Faded examples and the "no repeated number" rule.** The tests stop practice and exam keys repeating a worked example. Should faded-example blanks follow the same rule? (Currently only partly enforced.)
 4. **Phone calculator sheet** covers the answer box while open. Accept, or move the icon into the Check row on phones (bigger change)?
