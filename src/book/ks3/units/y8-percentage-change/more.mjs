@@ -2,7 +2,7 @@
 export const MORE = {
   deeper: `<p>A percentage change depends on where you start. A price that goes from 50 to 60 has risen by 10, which is 20% of 50. If it then goes back from 60 to 50, it has fallen by the same 10, but 10 is only about 16.7% of 60. The change in pounds is the same. The percentage is different, because the starting amount is different.</p>
 <p>Percentage changes do not add up. They multiply, using the {term:multiplier}. Two rises of 20% in a row use the multiplier 1.2 twice. {nb:1.2 &times; 1.2 = 1.44}, so the total rise is 44%, not 40%.</p>
-<p>Because multiplying can be done in any order, a set of changes gives the same final amount whichever order you do them in.</p>`,
+<p>Because multiplying can be done in any order, a set of percentage changes gives the same final amount whichever order you do them in.</p>`,
   next: {
     'y8-money-interest': 'discounts, VAT and interest are all percentage changes, and each one has a multiplier.',
     'y9-percentage-multipliers': 'repeating a change, and working backwards to the amount you started with, both use the multiplier again.',

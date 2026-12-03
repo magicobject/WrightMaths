@@ -13,7 +13,7 @@ export const MORE = {
   subjects: [
     { subject: 'Everyday life', note: 'Working out 12 packs of 8 and 3 more packs of 8 is {nb:8(12 + 3)}, one multiplication instead of two.' },
     { subject: 'Computing', note: 'A programmer can write {nb:3 &times; (x + 4)} or {nb:3 &times; x + 12}. Both give the same answer for every x, so the programmer can choose the one that is easier to read.' },
-    { subject: 'Design and technology', note: 'A fence with 6 panels and 6 posts has a length of {nb:6(w + p)}, where w is the width of a panel and p is the width of a post. Expanding gives {nb:6w + 6p}.' },
+    { subject: 'Design and technology', note: 'A fence is built from 6 matching sections, and each section is a panel of width w joined to one post of width p. Its length is {nb:6(w + p)}, and expanding gives {nb:6w + 6p}.' },
   ],
   puzzle: {
     q: 'Try this number trick. Think of a number. Add 2. Multiply by 3. Subtract 6. Divide by the number you first thought of. What do you get? Try three different numbers. Then use brackets to explain why. Finally, make up your own trick that always ends with 5.',

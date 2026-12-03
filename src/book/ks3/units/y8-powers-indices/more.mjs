@@ -20,6 +20,6 @@ export const MORE = {
   puzzle: {
     q: 'The number 16 can be written as {nb:2<sup>4</sup>} and also as {nb:4<sup>2</sup>}. Find every whole number from 2 to 100 that can be written as a power in more than one way. The base must be a whole number and the index must be at least 2. What do the numbers you find have in common?',
     hint: 'List the powers of 2, 3, 4, 5 and so on that are 100 or less. Look for numbers that appear in two of your lists.',
-    a: 'There are three: 16, 64 and 81. They are {nb:16 = 2<sup>4</sup> = 4<sup>2</sup>}, {nb:64 = 2<sup>6</sup> = 4<sup>3</sup> = 8<sup>2</sup>} and {nb:81 = 3<sup>4</sup> = 9<sup>2</sup>}. In each case the index is 4 or 6, which is not a prime number, so it splits into two whole numbers multiplied together. For example, {nb:2<sup>4</sup> = (2<sup>2</sup>)<sup>2</sup> = 4<sup>2</sup>}, using the rule for a power of a power. A prime index such as 5 cannot be split, so {nb:2<sup>5</sup> = 32} has only one form.',
+    a: 'There are three: 16, 64 and 81. They are {nb:16 = 2<sup>4</sup> = 4<sup>2</sup>}, {nb:64 = 2<sup>6</sup> = 4<sup>3</sup> = 8<sup>2</sup>} and {nb:81 = 3<sup>4</sup> = 9<sup>2</sup>}. In each case, with the smallest base, the index is 4 or 6, which is not a prime number, so it splits into two whole numbers multiplied together. For example, {nb:2<sup>4</sup> = (2<sup>2</sup>)<sup>2</sup> = 4<sup>2</sup>}, using the rule for a power of a power. A prime index such as 5 cannot be split, so {nb:2<sup>5</sup> = 32} has only one form.',
   },
 };
