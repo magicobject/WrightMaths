@@ -43,4 +43,11 @@ export const ALEVEL_TOPICS: BookPage[] = topicData
     heading: new RegExp(`^${escapeForRegExp(topic.title)}$`),
   }));
 
+// If the page folder path or the child process ever breaks, every topic would be 'planned' and the specs would quietly
+// run nothing. 47 topics were live when the list became derived; the number only goes up.
+const MINIMUM_LIVE_TOPICS = 47;
+if (ALEVEL_TOPICS.length < MINIMUM_LIVE_TOPICS) {
+  throw new Error(`alevel-pages: only ${ALEVEL_TOPICS.length} live A-level topics found, expected at least ${MINIMUM_LIVE_TOPICS}`);
+}
+
 export const ALEVEL_PAGES: BookPage[] = [...ALEVEL_HUB_PAGES, ...ALEVEL_TOPICS];

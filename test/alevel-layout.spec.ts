@@ -56,6 +56,11 @@ const FIGURES_NOT_YET_CHECKED = [
   '/courses/a-level/curve-sketching.html',
 ];
 
+test('every FIGURES_NOT_YET_CHECKED entry is a live topic page (a stale or misspelt entry would hide a page from the check)', () => {
+  const livePaths = ALEVEL_TOPICS.map((topic) => topic.path);
+  expect(FIGURES_NOT_YET_CHECKED.filter((path) => !livePaths.includes(path))).toEqual([]);
+});
+
 test.describe('A-level figures at 320px', () => {
   for (const bookPage of ALEVEL_TOPICS.filter((t) => !FIGURES_NOT_YET_CHECKED.includes(t.path))) {
     test(`${bookPage.path}: no two labels in a figure overlap`, async ({ page }) => {

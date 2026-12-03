@@ -17,6 +17,7 @@ The book lives at `/courses/a-level/` (early preview since 26 Nov 2026, at Greg'
 
 ## Add a topic
 
+0. **Going live:** a page goes live when its file exists, unless the topic is marked draft. Add `draft: true` to the topic's extra object (for example `{ aka: '...', draft: true }`) while you write the page, and use draft until the maths accuracy gate is passed (someone other than the author has checked every answer, wrong-answer message, hint and solution); remove it to release. A draft topic stays "planned": its page is not built, linked or listed, and the build does not complain that it has a page.
 1. In `src/book/alevel/topics.mjs` fill in the topic's `words` (its `status` is not written by hand: it becomes `'live'` when step 2's page file exists) (the glossary ids shown in "Words you need").
 2. Create `src/pages/courses/a-level/<id>.html` (copy the page shape from `docs/book-authoring.md`; same sections: hero, `{prereqs}`, `{words}`, warm-up and recap, numbered lessons with Key idea / Worked / faded example, a Check-your-knowledge set after every chunk, one Flip-it section, spot the mistake, mixed review, exam style, why it works, common traps, "I can", `{unlocks}`). The root element is `<main class="book strand-<area-id>" data-book-page="topic" data-topic="<id>">`, for example `strand-al-algebra`.
 3. Every term in its `words` list and every `{term:id}` must exist in `src/book/alevel/glossary.mjs`.

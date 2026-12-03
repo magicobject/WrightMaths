@@ -35,7 +35,7 @@ export function buildGraph(topics, { hasPage = null } = {}) {
     if (hasPage && t.status === 'live' && !hasPage(t.id)) {
       throw new Error(`topics: "${t.id}" is live but has no page`);
     }
-    if (hasPage && t.status === 'planned' && hasPage(t.id)) {
+    if (hasPage && t.status === 'planned' && !t.draft && hasPage(t.id)) {
       throw new Error(`topics: "${t.id}" has a page but is marked planned`);
     }
   }

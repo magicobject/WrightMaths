@@ -31,9 +31,11 @@ export const STRANDS = {
 // load from a Playwright TypeScript file converts it to CommonJS and breaks every later import() of it:
 // test/support/alevel-pages.ts asks a child Node process for the topic list instead.
 const pageFolder = join(dirname(fileURLToPath(import.meta.url)), '../../pages/courses/a-level');
-const statusOf = (id) => (existsSync(join(pageFolder, `${id}.html`)) ? 'live' : 'planned');
+// A page goes live when its file exists, unless the topic is marked `draft: true` (its page can be written and tested
+// but stays 'planned': not built, not linked). Use draft until the maths accuracy gate has been passed.
+export const topicStatus = (id, { draft = false } = {}) => (!draft && existsSync(join(pageFolder, `${id}.html`)) ? 'live' : 'planned');
 
-const t = (id, title, strand, year, needs, flip, extra = {}) => ({ id, title, strand: `al-${strand}`, year, tier: 'F', status: statusOf(id), needs, flip, words: [], ...extra });
+const t = (id, title, strand, year, needs, flip, extra = {}) => ({ id, title, strand: `al-${strand}`, year, tier: 'F', status: topicStatus(id, extra), needs, flip, words: [], ...extra });
 
 export const TOPICS = [
   // Proof
