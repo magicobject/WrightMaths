@@ -234,4 +234,39 @@ export const LESSONS = {
       notes: `In mixed practice students choose the first move: expand the brackets, clear the fractions, or collect the x terms. Ask them to say the first move aloud before writing. In "show that" questions the answer is given, so every step must be written and the last line must match it. In "form and solve" questions there are marks for the equation as well as for the answer, so write the equation down before solving it. Check a solution in the equation as first written, not in a later line where a slip may already have crept in. The on-the-job questions have units: put them in the answer.`,
     },
   ],
+
+  'rearranging-formulae': [
+    {
+      title: 'Using a formula, and making a letter the subject',
+      sections: ['s-1-formulae-and-putting-numbers-in', 's-check-your-knowledge-putting-numbers-in', 's-2-making-a-letter-the-subject', 's-check-your-knowledge-one-step'],
+      questions: '5-16',
+      can: [1, 2],
+      hook: `The perimeter of a square is P = 4s. A square paddock needs 108 m of fencing. How long is each side? (27 m.) Ask students how they found it, then ask for a formula that gives the side straight from the perimeter. (s = P divided by 4.)`,
+      notes: `A formula is a rule linking quantities, and each letter stands for something real, so say the units. Substitute with the order of operations: in P = 2(l + w) with l = 9 and w = 4, P = 2 times 13 = 26, not 2 times 9 + 4 = 22. To make a letter the subject, undo what has been done to it, on both sides, exactly as in solving an equation. In P = 4s, s is multiplied by 4, so divide both sides by 4. The slip to expect is s = P minus 4, from reading 4s as "4 add s". Ask for a check with numbers each time: a side of 27 m gives a perimeter of 108 m, and 108 divided by 4 = 27.`,
+    },
+    {
+      title: 'Two-step rearranging, and using a formula backwards',
+      sections: ['s-3-two-steps', 's-check-your-knowledge-two-steps', 's-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it'],
+      questions: '17-23,28-34',
+      can: [3, 5],
+      hook: `A rough rule for changing miles to kilometres is k = 8m divided by 5. How many kilometres is 80 miles? (128.) A road sign in France says 112 km. How many miles is that? Ask: if you had to convert a whole page of signs, what would you do first? (Rearrange once: m = 5k divided by 8, so 112 km is 70 miles.)`,
+      notes: `Undo in the reverse order of what was done to the letter. In y = 6x + 13, x was multiplied by 6 and then 13 was added, so take 13 from both sides first, then divide by 6: x = (y minus 13) divided by 6. The bracket matters: without it only the 13 is divided. A fraction line works like a bracket too: in y = (x + 5) divided by 3 the whole of x + 5 is divided, so multiply both sides by 3 first, then take 5 away: x = 3y minus 5. Check a rearrangement with numbers: when x = 3, y = 31, and (31 minus 13) divided by 6 = 3. Running a formula backwards asks what must go in; if you need that many times, rearrange once and then substitute.`,
+    },
+    {
+      title: 'Mixed practice, exam questions and formulas at work',
+      sections: ['s-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style', 's-check-your-knowledge-on-the-job'],
+      questions: '35-50,55-61',
+      can: [1, 2, 3, 5],
+      hook: `Jo makes b the subject of A = 9b + c and writes b = A divided by 9, minus c. Is Jo right? Ask students to test it with b = 7 and c = 4, so A = 67. Jo's formula gives 67 divided by 9, minus 4, which is about 3.4, not 7. The correct rearrangement is b = (A minus c) divided by 9, and (67 minus 4) divided by 9 = 7.`,
+      notes: `Before rearranging, ask which letter is wanted and what has been done to it, in order. Testing with numbers is a dependable check: choose values, work out the other letter, then see whether the rearranged formula gives back the value you started with. Spot the mistake questions mostly come from undoing in the wrong order, or from dividing only part of one side. In exam questions, write each step on a new line so that the method marks can be given. The on-the-job formulas come with units: say what each letter measures before putting numbers in.`,
+    },
+    {
+      title: 'Higher: squares, roots, and the letter on both sides',
+      sections: ['s-4-squares-and-roots-higher', 's-check-your-knowledge-squares-and-roots-h', 's-going-further'],
+      questions: '24-27,51-54',
+      can: [4],
+      hook: `A stone dropped from a cliff falls roughly d = 5t squared metres in t seconds. How long does it take to fall 245 m? (t squared = 245 divided by 5 = 49, so t = 7 seconds.) Ask students to write t as the subject: t = the square root of (d divided by 5).`,
+      notes: `Undo in reverse order: get the squared letter on its own first, then take the square root of both sides. For y = 3k squared, divide by 3 and then take the root: k = the square root of (y divided by 3). The slip is taking the root of y alone and dividing afterwards. A square root has a positive and a negative value; for a length or a time, take the positive one. When the letter is on both sides, collect the terms with that letter on one side and factorise it out. From px = qx + 7: px minus qx = 7, so x(p minus q) = 7 and x = 7 divided by (p minus q). This works only when p and q are different, because you cannot divide by 0.`,
+    },
+  ],
 };
