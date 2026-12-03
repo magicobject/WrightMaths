@@ -24,7 +24,7 @@ export const EXTENSIONS = {
 
   'proof-methods': {
     deeper: `<p>Checking cases is not proof, and the best-known warning is a formula. {m:n^2+n+41} gives a prime for every whole number from {m:n=0} up to {m:n=39}: forty primes in a row. Then {m:n=40} gives {m:1681}, which is {m:41^2}. A pattern that holds forty times can still fail on the forty-first.</p>
-<p>Exhaustion can still be a real proof when the list of cases is finite. The four colour theorem (any map can be coloured with four colours so that neighbouring regions differ) was proved in 1976 by reducing the problem to a large but finite list of cases and checking them by computer. Mathematicians argued for a while about whether a proof nobody can read in one sitting counts; most now accept it.</p>
+<p>Exhaustion can still be a real proof when the list of cases is finite. The four colour theorem (any map can be coloured with four colours so that regions sharing a border differ) was proved in 1976 by reducing the problem to a large but finite list of cases and checking them by computer. Mathematicians argued for a while about whether a proof nobody can read in one sitting counts; most now accept it.</p>
 <p>The words &ldquo;for all&rdquo; and &ldquo;there exists&rdquo; matter. To disprove a &ldquo;for all&rdquo; statement, one counterexample is enough. To prove a &ldquo;there exists&rdquo; statement, one example is enough. Mixing the two up is one of the commonest mistakes in proof.</p>`,
     next: {
       'proof-contradiction': 'assume the opposite of what you want, and show that it leads to something impossible. It uses the same logic of &ldquo;implies&rdquo; and &ldquo;if and only if&rdquo; that you have practised here.',
@@ -46,7 +46,7 @@ export const EXTENSIONS = {
         a: `Check: {m:1*2*3*4+1=25=5^2}. In general, {m:n(n+3)=n^2+3n} and {m:(n+1)(n+2)=n^2+3n+2}. Let {m:m=n^2+3n}. Then the product plus 1 is {m:m(m+2)+1=m^2+2m+1=(m+1)^2}, which is {m:(n^2+3n+1)^2}: a perfect square, for every whole number {m:n}.`,
       },
       {
-        q: `<p>Using the {m:n^2+n+41} pattern above: why can the formula never give a prime when {m:n=41}, even without calculating it? Explain, and say why {m:n=40} is the smallest positive whole number that fails.</p>`,
+        q: `<p>Using the {m:n^2+n+41} pattern above: why is the formula not prime when {m:n=41}, even without calculating it? Explain, and say why {m:n=40} is the smallest positive whole number that fails.</p>`,
         a: `When {m:n=41}, every term has a factor of 41: {m:41^2+41+41=41(41+1+1)=41*43}, so it is not prime. That explains why the formula must fail somewhere by {m:n=41}. The first failure is earlier: {m:40^2+40+41=1681=41*41}. For {m:n} from 1 to 39 the values are all prime (a calculator or a short program confirms this, and it is the case-by-case checking that exhaustion allows), so 40 is the smallest positive whole number that fails.`,
       },
     ],
@@ -71,7 +71,7 @@ export const EXTENSIONS = {
       { name: 'Complex numbers', why: 'a new number {m:i} with {m:i^2=-1} lets you take the square root of a negative number, in the same spirit as surds extend the whole numbers.' },
     ],
     university: [
-      { name: 'Number systems', why: 'numbers of the form {m:a+b*sqrt(2)} with whole-number {m:a} and {m:b} can be added, subtracted and multiplied without leaving the set, and dividing works too once you rationalise. Degrees in pure maths study this kind of structure.' },
+      { name: 'Number systems', why: 'numbers of the form {m:a+b*sqrt(2)} with whole-number {m:a} and {m:b} can be added, subtracted and multiplied without leaving the set; with rational {m:a} and {m:b} you can divide as well, once you rationalise the denominator. Degrees in pure maths study this kind of structure.' },
       { name: 'Analysis', why: 'defines {m:a^x} for any real {m:x} carefully, and proves that the index laws still hold.' },
     ],
     subjects: [
@@ -95,7 +95,7 @@ export const EXTENSIONS = {
 
   quadratics: {
     deeper: `<p>If a quadratic {m:ax^2+bx+c=0} has roots {m:alpha} and {m:beta}, then {m:alpha+beta=-frac(b, a)} and {m:alpha*beta=frac(c, a)}. These come from comparing {m:ax^2+bx+c} with {m:a(x-alpha)(x-beta)}. They let you answer questions about the roots without finding them, and they stay true when the roots are not real (the discriminant is negative), as you will see with complex numbers.</p>
-<p>Completing the square is where the quadratic formula comes from: do it on {m:ax^2+bx+c=0} with letters instead of numbers and the formula drops out. Historians think that clay tablets from Babylon about four thousand years old contain methods equivalent to solving quadratics, though not written with letters.</p>
+<p>Completing the square is where the quadratic formula comes from: do it on {m:ax^2+bx+c=0} with letters instead of numbers and the formula drops out. Historians think that clay tablets from Babylon nearly four thousand years old contain methods equivalent to solving quadratics, though not written with letters.</p>
 <p>There are formulas for cubic and quartic equations, but they are long. For fifth-degree equations there is no formula using only {m:+}, {m:-}, {m:*}, division and roots that solves every one. This is the Abel&ndash;Ruffini theorem, from the early nineteenth century. Particular quintics can still be solved; it is the general formula that cannot exist.</p>`,
     gcse: [
       { id: 'quadratic-equations', why: 'factorising and the formula, which now get completing the square and the discriminant.' },
@@ -118,7 +118,7 @@ export const EXTENSIONS = {
     ],
     subjects: [
       { subject: 'Physics', note: 'The height of a thrown object, {m:h=ut-frac(1, 2)*g*t^2}, is a quadratic in time, so it reaches the same height on the way up and on the way down.' },
-      { subject: 'Engineering', note: 'A satellite dish or torch reflector is a paraboloid: turn a parabola about its axis. Its quadratic shape sends parallel rays to one point.' },
+      { subject: 'Engineering', note: 'A satellite dish or torch reflector is a paraboloid: turn a parabola about its axis. Its quadratic shape sends rays parallel to its axis to one point.' },
       { subject: 'Economics', note: 'A simple model of profit against price is a quadratic, so the best price is at its maximum. Real markets are more complicated than the model.' },
     ],
     puzzle: {
@@ -128,7 +128,7 @@ export const EXTENSIONS = {
   },
 
   simultaneous: {
-    deeper: `<p>Two lines meet at one point, never (they are parallel) or everywhere (they are the same line). A line and a parabola can meet twice, once (the line is a tangent) or not at all, and the discriminant tells you which. Two parabolas, and more generally two curves of degree two, can meet in up to four points.</p>
+    deeper: `<p>Two lines meet at one point, never (they are parallel) or everywhere (they are the same line). A line and a parabola can meet twice, once (the line is a tangent) or not at all, and the discriminant tells you which. Two curves of degree two (conics, such as ellipses or parabolas turned at an angle) can meet in up to four points, but two parabolas of the form {m:y=ax^2+bx+c} meet at most twice.</p>
 <p>Some pairs of equations look hard but are quadratics in disguise. If you are told {m:x+y} and {m:xy}, then {m:x} and {m:y} are the two roots of {m:t^2-(x+y)t+xy=0}. Equations that stay the same when {m:x} and {m:y} swap are called symmetric, and they often yield to this idea.</p>
 <p>Elimination is the first step of a general method. Applied to three equations in three unknowns, or a hundred in a hundred, the same idea (subtract a multiple of one equation from another to remove an unknown) is what computers do, and it is called Gaussian elimination.</p>`,
     gcse: [
@@ -136,7 +136,7 @@ export const EXTENSIONS = {
     ],
     further: [
       { name: 'Matrices', why: 'a system of linear equations can be written as one matrix equation, and the determinant says whether there is exactly one solution.' },
-      { name: 'Planes and systems in three unknowns', why: 'three equations in three unknowns describe three planes, which can meet at a point, along a line, or not at all.' },
+      { name: 'Vectors: lines and planes', why: 'three equations in three unknowns describe three planes, which can meet at a point, along a line, or not at all.' },
     ],
     university: [
       { name: 'Linear algebra', why: 'treats solving linear systems of any size, including when there is no solution or infinitely many, using Gaussian elimination and rank.' },
@@ -209,8 +209,8 @@ export const EXTENSIONS = {
       { name: 'Numerical analysis', why: 'fitting a polynomial through given data points, and understanding how good the fit is.' },
     ],
     subjects: [
-      { subject: 'Computer science', note: 'Error-correcting codes of the Reed&ndash;Solomon type, used in QR codes and on discs, are built from polynomials.' },
-      { subject: 'Design and engineering', note: 'Cubic curves (B&eacute;zier curves) draw smooth shapes in fonts and vector graphics.' },
+      { subject: 'Computer science', note: 'Error-correcting codes of the Reed&ndash;Solomon type, used in QR codes and on discs, are built from polynomials over a finite set of numbers.' },
+      { subject: 'Design and engineering', note: 'B&eacute;zier curves, which are polynomial curves (often cubic), draw smooth shapes in fonts and vector graphics.' },
       { subject: 'Physics', note: 'Complicated functions are often replaced by a polynomial close to them near a chosen point, which is the idea behind Taylor series.' },
     ],
     puzzle: [
@@ -252,14 +252,14 @@ export const EXTENSIONS = {
     puzzle: {
       q: `<p>For which values of {m:k} does {m:x^3-3x+k=0} have three different real roots? Use the identities {m:x^3-3x+2=(x-1)^2(x+2)} and {m:x^3-3x-2=(x+1)^2(x-2)} to sketch {m:y=x^3-3x}.</p>`,
       hint: 'Where does {m:y=x^3-3x} touch the lines {m:y=-2} and {m:y=2}?',
-      a: `From the first identity, {m:x^3-3x=-2} has a double root at {m:x=1}, so the graph touches {m:y=-2} there and stays above it, so the graph has a minimum point {m:(1, -2)}. From the second, it touches {m:y=2} at {m:x=-1}, a maximum point {m:(-1, 2)}. The equation {m:x^3-3x+k=0} says {m:x^3-3x=-k}, so we need the horizontal line {m:y=-k} to cut the curve three times. That happens when {m:-2<-k<2}, that is {m:-2<k<2}. At {m:k=2} or {m:k=-2} two of the roots coincide.`,
+      a: `From the first identity, {m:x^3-3x=-2} has a double root at {m:x=1}, so the graph touches {m:y=-2} there and stays above it nearby, so the graph has a local minimum point {m:(1, -2)}. From the second, it touches {m:y=2} at {m:x=-1}, a local maximum point {m:(-1, 2)}. The equation {m:x^3-3x+k=0} says {m:x^3-3x=-k}, so we need the horizontal line {m:y=-k} to cut the curve three times. That happens when {m:-2<-k<2}, that is {m:-2<k<2}. At {m:k=2} or {m:k=-2} two of the roots coincide.`,
     },
   },
 
   'graph-transformations': {
-    deeper: `<p>The order of transformations matters. To sketch {m:y=f(2x+4)}, notice that {m:2x+4=2(x+2)}: stretch {m:y=f(x)} horizontally by scale factor {m:frac(1, 2)} to get {m:f(2x)}, then translate by 2 to the left. Doing the translation first gives a different graph.</p>
+    deeper: `<p>The order of transformations matters. To sketch {m:y=f(2x+4)}, notice that {m:2x+4=2(x+2)}: stretch {m:y=f(x)} horizontally by scale factor {m:frac(1, 2)} to get {m:f(2x)}, then translate by 2 to the left. The order matters because the size of the translation changes: translate first and you need 4 to the left and then stretch by scale factor {m:frac(1, 2)}; stretch first and you need only 2 to the left. Translating by 2 and then stretching gives {m:f(2x+2)}, which is a different graph.</p>
 <p>Some functions are even, with {m:f(-x)=f(x)}: the graph reflects onto itself in the {m:y}-axis. Others are odd, with {m:f(-x)=-f(x)}: the graph looks the same turned by half a turn about the origin. Every function can be split into an even part and an odd part, {m:frac(f(x)+f(-x), 2)} and {m:frac(f(x)-f(-x), 2)}, which is the starting point of Fourier analysis.</p>
-<p>Transformations explain why all parabolas are the same shape. Every curve {m:y=ax^2+bx+c} is {m:y=x^2} stretched, reflected if {m:a} is negative, and moved; and parabolas of different sizes are similar (enlargements of each other). The same is not true of ellipses, which have a shape that stretches cannot all reach.</p>`,
+<p>Transformations explain why all parabolas are the same shape. Every curve {m:y=ax^2+bx+c} is {m:y=x^2} stretched, reflected if {m:a} is negative, and moved; and parabolas of different sizes are similar (enlargements of each other). The same is not true of ellipses: a long thin one and a nearly round one are not similar, so they are different shapes, not simply different sizes.</p>`,
     gcse: [
       { id: 'functions-graphs', why: 'the first look at moving graphs, now written with function notation.' },
     ],
@@ -352,7 +352,7 @@ export const EXTENSIONS = {
       { name: 'Differential geometry', why: 'curvature measures how fast a curve bends; a circle has the same curvature at every point, and the circle that best fits a curve at a point is used to define it.' },
     ],
     subjects: [
-      { subject: 'GPS and navigation', note: 'A receiver that knows its distance from a satellite lies on a sphere around it; with several satellites the position is where the spheres meet, the three-dimensional version of finding where circles intersect.' },
+      { subject: 'GPS and navigation', note: 'A receiver that knows its distance from a satellite lies on a sphere around it; with several satellites the position is where the spheres meet, the three-dimensional version of finding where circles intersect. (In practice a fourth satellite is used too, to correct the receiver\'s clock.)' },
       { subject: 'Physics', note: 'An object moving at constant speed in a circle of radius {m:r} stays on {m:x^2+y^2=r^2}, and its velocity is along the tangent.' },
     ],
     puzzle: {
