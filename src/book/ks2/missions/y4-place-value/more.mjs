@@ -15,8 +15,8 @@ export const MORE = {
     { where: `Sport`, note: `A race of 1500 metres is a number with a thousands place, and each digit is worth a different amount.` },
   ],
   puzzle: {
-    q: `<p>A 4-digit number has four different digits. What is the smallest it could be? What is the biggest?</p>`,
-    hint: `<p>Start with the thousands place. A 4-digit number cannot start with 0. Then work along, always choosing the smallest (or the biggest) digit you have not used yet.</p>`,
-    a: `<p>The smallest is 1023 and the biggest is 9876. For the smallest, the thousands digit must be 1, because it cannot be 0. Then 0 is the smallest digit left for the hundreds, then 2 for the tens and 3 for the ones. For the biggest, take 9, then 8, then 7, then 6.</p>`,
+    q: `<p>Make a 4-digit number with four different digits, where the thousands digit is the biggest and each digit after it is 1 less than the one before, like 5432. How many numbers like this are there? Which is the smallest?</p>`,
+    hint: `<p>Choose the ones digit first. What is the smallest digit it can be? What is the biggest?</p>`,
+    a: `<p>There are 7 numbers: 3210, 4321, 5432, 6543, 7654, 8765 and 9876. The smallest is 3210. The ones digit can be any digit from 0 to 6. It cannot be 7 or more, because then the thousands digit would be 10 or more.</p>`,
   },
 };

@@ -13,7 +13,7 @@ export const MORE = {
   ],
   puzzle: {
     q: `<p>Use each of the letters I, V, X and L exactly once to write a Roman numeral. Follow the rules in this mission. Which different numbers can you make?</p>`,
-    hint: `<p>Two pairs of letters may go with the smaller letter first and take away: I before V, and X before L. Try each pair, and then think about where the other two letters can go.</p>`,
+    hint: `<p>Under the rules in this mission, I may go before V or X, and X may go before L. Try putting XL or LX at the start, then IV or VI at the end. Can IX be used? Check where the V and the L would have to go.</p>`,
     a: `<p>You can make 4 numbers: XLIV is 44, XLVI is 46, LXIV is 64 and LXVI is 66. In XLIV, XL is 40 and IV is 4. In XLVI, XL is 40 and VI is 6. In LXIV, L is 50, X is 10 and IV is 4. In LXVI, L is 50, X is 10 and VI is 6.</p>`,
   },
 };

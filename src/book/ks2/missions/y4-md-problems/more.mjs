@@ -5,7 +5,7 @@ export const MORE = {
     'y5-short-div': `you will share bigger numbers into equal groups, with short division.`,
   },
   ks3: [
-    { id: 'y8-expand', why: `splitting a number into parts to multiply is the idea behind multiplying out brackets.` },
+    { id: 'y8-expand', why: `you will multiply out brackets such as 3(x + 4), which works the same way as splitting 3 &times; 14 into 3 &times; 10 + 3 &times; 4.` },
   ],
   everyday: [
     { where: `Parties`, note: `A party planner works out how many packs of food to buy for lots of guests.` },

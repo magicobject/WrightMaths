@@ -16,6 +16,6 @@ export const MORE = {
   puzzle: {
     q: `<p>Pip rounds 449 to the nearest 10, and then rounds that answer to the nearest 100. Dot rounds 449 straight to the nearest 100. Who is right? Can you find another number where the two ways give different answers?</p>`,
     hint: `<p>Do Pip's two steps one at a time. Then do Dot's one step. Which answer is nearer to 449?</p>`,
-    a: `<p>Pip gets 500 and Dot gets 400, and Dot is right. 449 is nearer to 400 than to 500, because its tens digit is 4. Pip rounded 449 up to 450, and then rounded 450 up to 500, which went too far. Rounding in two steps can give a different answer from rounding in one step. Other numbers that go wrong in the same way are 345, 346, 347, 348 and 349.</p>`,
+    a: `<p>Pip gets 500 and Dot gets 400, and Dot is right. 449 is nearer to 400 than to 500, because its tens digit is 4. Pip rounded 449 up to 450, and then rounded 450 up to 500, which went too far. Rounding in two steps can give a different answer from rounding in one step. The same thing happens for every number whose last two digits are 45, 46, 47, 48 or 49, such as 145, 346 or 2448. Each one rounds up to a number ending in 50 to the nearest 10, and that rounds up again, but the number itself should round down to the nearest 100.</p>`,
   },
 };
