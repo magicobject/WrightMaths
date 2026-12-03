@@ -78,6 +78,7 @@ const PILOT_LESSON_COUNTS: Record<string, number> = {
   'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4, 'simultaneous-equations': 6, 'quadratic-equations': 9,
   'coordinates-graphs': 6,
   inequalities: 8, 'algebraic-fractions': 6, iteration: 5, 'functions-graphs': 5,
+  ratio: 7, 'percentage-change': 5, 'direct-inverse-proportion': 7, 'compound-measures': 13,
 };
 const PILOT_TOPIC_NAMES: Record<string, string> = {
   pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences',
@@ -87,6 +88,7 @@ const PILOT_TOPIC_NAMES: Record<string, string> = {
   'algebra-basics': 'Algebra basics', 'solving-equations': 'Solving equations', 'rearranging-formulae': 'Rearranging formulae',
   'simultaneous-equations': 'Simultaneous equations', 'quadratic-equations': 'Quadratic equations', 'coordinates-graphs': 'Coordinates and straight-line graphs',
   inequalities: 'Inequalities', 'algebraic-fractions': 'Algebraic fractions', iteration: 'Iteration', 'functions-graphs': 'Functions and graphs',
+  ratio: 'Ratio', 'percentage-change': 'Repeated percentage change', 'direct-inverse-proportion': 'Direct and inverse proportion', 'compound-measures': 'Speed, density and other compound measures',
 };
 export const LESSON_PAGES: BookPage[] = [
   { path: '/courses/gcse/lessons/', titleContains: 'Lesson plans', heading: /^Lesson plans$/ },

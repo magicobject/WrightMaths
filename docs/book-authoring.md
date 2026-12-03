@@ -115,7 +115,7 @@ No accounts, no analytics, no cookies, nothing sent anywhere except what a visit
 - Every `.q` has an accessible name, every answer box and Listen button a distinct name, hints keep focus on the Help button and are announced politely, the term pop-up works by keyboard (Enter moves into it, Escape closes and returns focus), a skip link is the first Tab stop, and the footer headings follow the heading order.
 
 
-## Teacher lesson plans (Number strand and Algebra strand done; the index text counts topics and lessons itself)
+## Teacher lesson plans (Number, Algebra and Ratio strands done; the index text counts topics and lessons itself)
 Plan: `docs/gcse-lesson-plans-plan.md`. A plan page per lesson is generated at `courses/gcse/lessons/<topic>-<n>.html` (with an index) by `scripts/lessons-lib.mjs`, called from `scripts/build.mjs`. The pages are `noindex` and not in `sitemap.xml` or the search index, like `key/`.
 - **Hand-written:** only `src/book/lessons.mjs`: per lesson a title, the topic page's heading ids (`sections`), the question numbers (`questions`), a `hook` and `notes`, and optionally `can` (which "I can" statements), `lookBack` and `lookAhead` (narrow the starter and plenary links). Write hooks and notes in plain words so the file stays ASCII. Use numbers that are not on the topic page (grep the page for each one), and check every number by computation.
 - **Generated:** objectives, prior knowledge (`needs`), key words, timings, the teaching sequence, "watch for these slips" (from the page's wrong-answer messages), the plenary's look-ahead (derived unlocks plus the extension panel's `next` and `also`), the Flip it, the exit check and the links list.
