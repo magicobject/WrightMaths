@@ -4,6 +4,8 @@ Status: draft for Greg (written 3 Dec 2026 by the business analyst; revised 3 De
 
 **Review record.** The security-architect gave a PASS on this design (round 2, 3 Dec 2026), subject to four required amendments, A1 to A4 (fail closed, no error text in logs, ticket timing, a kill switch that survives deploys). They are written in below (AC30, AC40, AC43, AC48 and AC60), along with recommendations R7 to R14 (AC38, AC46, AC47, AC55 to AC59). The security-engineer verifies A1 to A4 at release.
 
+**Addition, 3 Dec 2026: quick rating (section 3.6, AC61 to AC78, Q19 to Q27).** Greg's new idea: three faces on every course page (Happy, Not sure, Unhappy) that count anonymously and open the fuller form. **This addition has NOT been reviewed by the security-architect. It needs that check before anything is built** (it adds a public write endpoint, a second counter store and a scheduled email). The DPIA draft is in `docs/dpia-page-feedback.md`.
+
 This is the first file in `docs/specs/`, so there is no earlier numbering or format to match. Sections follow the standard MediaWright spec order. Acceptance criteria AC1 to AC29 keep their numbers (some reworded); the review's additions are AC30 onwards (AC55 onwards for the second round).
 
 > Greg's request: "A feedback form on every page of each course. It emails the form data to Greg. It goes via the server, not the user's email. The form auto-fills with the name of the page and suggested prompts, e.g. what you like, any problems with the page, how to improve."
@@ -118,9 +120,46 @@ The suggested prompts are the field labels, not pre-typed text the person has to
 ### 3.5 Privacy page wording
 There is no site-wide privacy page in `src/pages`. The KS2 and KS3 parents pages each have a section headed "Privacy: what is kept, and where"; the GCSE and A-level equivalents and `book-authoring.md` ("Privacy and accessibility rules") hold the other statements. All of these say, in effect, that nothing is sent anywhere. That becomes untrue for these pages once the form exists, so they must be updated in the same change (AC22). Proposed plain-English wording, for Greg to approve:
 
-> "Every course page has a box called 'Tell us about this page'. If you use it, the words you type, the name and address of the page, and whether you said you are a student, parent or teacher are sent to Greg by email. We don't ask for your name or email and we don't keep your note on this website: it goes to Greg's inbox and nowhere else. Your device's internet address is used for a moment to stop spam and is not kept. Please don't type your name, school or contact details. If a note does contain someone's personal details, Greg deletes it straight away. Greg keeps notes for [retention period, suggested 90 days: Q11]. If you don't use the box, nothing is sent. Your answers and progress in the books still stay on your own device."
+> "Every course page has a box called 'Tell us about this page', and three faces you can click to say Happy, Not sure or Unhappy. If you use the box, the words you type, the name and address of the page, and whether you said you are a student, parent or teacher are sent to Greg by email. If you click a face, only the page and your choice are counted, with no name or address of yours. We don't ask for your name or email and we don't keep your note on this website: it goes to Greg's inbox and nowhere else. Your device's internet address is used for a moment to stop spam and is not kept. Please don't type your name, school or contact details. If a note does contain someone's personal details, Greg deletes it straight away. Greg keeps notes for [retention period, suggested 90 days: Q11]. If you don't use the box or the faces, nothing is sent. Your device remembers which faces you have clicked, so you can only click once on each page; that stays on your own device. Your answers and progress in the books also stay on your own device." (The sentence about the device remembering applies only if Q21 is answered "store it".)
 
-Final wording needs Greg's approval (outward-facing words are drafts), and must match the DPIA.
+Final wording needs Greg's approval (outward-facing words are drafts), and must match the DPIA (`docs/dpia-page-feedback.md`, which also has a short child-friendly version).
+
+### 3.6 Quick rating (proposed addition; needs security-architect review before build)
+
+**What it is.** Above the "Tell us about this page" disclosure, a row of three buttons: Happy, Not sure, Unhappy. One click counts the rating anonymously and opens the fuller form. It collects no personal data.
+
+**Look and feel.**
+- Three real `button` elements in a labelled group ("How do you feel about this page?"). Each has a **visible text label** (Happy, Not sure, Unhappy) and a small inline SVG face marked `aria-hidden`. Not emoji alone, and colour is never the only difference between them.
+- Pressed state is shown with `aria-pressed="true"` and a visible style (not colour alone). After a click a polite live-region message says "Thanks, your rating was counted." (or "You have already rated this page." if the browser remembers one).
+- Works at 320px wide (all three fit, or wrap, with no sideways scrolling), in light and dark mode, with every colour pairing computed against WCAG AA and recorded with the colour tokens. Touch targets are sized with the `ux-designer`.
+- Hidden until its script has attached its handlers, like the form (3.1). Added once in the shared template. No third-party icons, fonts or requests.
+
+**What a click does.**
+1. The script marks the button pressed, sends `POST /api/rating` as `application/json` with exactly `{pagePath, rating}` (`rating` is one of `happy`, `not-sure`, `unhappy`), and opens the fuller form with focus on its first box.
+2. The Worker applies the same controls as the form, in this order: kill switch; same-origin and `Sec-Fetch-Site`; method and content type; body limit (small, for example 1 KB, to be confirmed) and strict JSON with no unknown fields; `pagePath` in the build's list; per-address burst limit; the daily write cap on rating counts. Only then does it add one to the count.
+3. It fails closed (any check or the counter unavailable: nothing is counted, 503), sends nothing by email, logs only the fixed `{outcome, status, errorCode}` line (AC40), carries the AC36 headers and echoes nothing (AC37).
+4. If counting fails or is refused, the person is not blocked: the fuller form still opens, and a small note says "Your rating didn't count this time."
+
+**Where the counts live.** Anonymous counts per page per UTC day, `{utcDay, pagePath, happy, notSure, unhappy}`, in a **second Durable Object** (`RatingCounts`) so that `FeedbackQuota` keeps exactly its five counters (AC32) and the existing cap logic is untouched. The architect may prefer to reuse `FeedbackQuota`: that is a design choice for the review. No IP address, hash, ticket, timestamp finer than the day, user-agent or identifier is stored with a count.
+
+**No email per click.** A click never sends an email. Instead a scheduled Worker (a Cloudflare cron trigger) sends Greg **one short digest email** of the counts, worst-rated pages first, using the same `send_email` binding and fixed `from` and `to`. The email is plain text and contains only page titles (from the build's list), the page links built as in AC35, and counts. Daily or weekly: Q19. Ranking and what counts as "worst": Q20. If there were no ratings in the period, nothing is sent (Q20).
+
+**Once per page per browser.** Greg's request is that each browser can click once per page. Two ways to do that (Q21):
+- **(a) Store it (recommended):** a `localStorage` key `wm-page-rating-v1`, **separate from the progress key `wm-gcse-v1`**, holding only a map of page path to the rating chosen. It is never sent anywhere, and the page shows the remembered choice as pressed. AC23 changes to allow exactly this key and nothing else. This is a courtesy to stop accidental double counts, not a security control: clearing browser data, private browsing or another browser lets the same person click again.
+- **(b) Store nothing:** each page load starts fresh, a person could click repeatedly, and the daily write cap and per-address limit are the only brake. Simpler for privacy wording, weaker for accuracy.
+
+**With the fuller form.** If a rating has been chosen (this visit, or remembered), the form's `POST /api/feedback` may carry it as one extra optional field `rating` (same three values). The email gets one extra line "Rating: Happy". Sending the note does not add to the counts again (the click already counted). The form works without a rating exactly as before, and the form's unknown-field rule (AC13) allows `rating` only, with only those three values.
+
+**Edge cases.**
+| Situation | What happens |
+|---|---|
+| Person clicks a different face on the same page | Q21 answers it: with (a), the first choice stands and the buttons show it; the form still opens. With (b), it counts again. |
+| Person clicks, then does not write anything | Nothing more is sent. The count is already in. |
+| Rating counter or Worker unavailable | Form still opens; "Your rating didn't count this time." Nothing is queued. |
+| Kill switch off | Faces are hidden or show "paused" like the form (AC48 applies to the rating route). |
+| JavaScript off | Faces not shown (same as the form: AC9). |
+| Daily rating cap reached | 503; the same "didn't count" note. One alert email a day, as AC31 (Q23). |
+| Page path not in the build's list | 400, nothing counted. |
 
 ---
 
@@ -153,13 +192,13 @@ Test types: "Playwright" = browser test in `test/`; "unit" = `test-unit/`; "Work
 - **AC16.** The email contains only the fields listed in 3.3. It contains no IP address, no user-agent and no cookie. *Worker test inspecting the message handed to the fake sender.*
 - **AC17.** User text in the email is treated as plain text: markup and header-injection tests (line breaks, control and bidi characters in any box or role) change nothing. *Worker test.*
 - **AC18.** The recipient address is not in any file in git, any built page, or any response, unless Greg picks R1 option (a) (see section 7), in which case it is a dedicated feedback alias committed as `destination_address` in `wrangler.json`. Greg's personal address is never in the repo in either case. *A repo-wide search test for Greg's personal address and for `mailto`-style text near the form; manual check of the deployed page source and responses.*
-- **AC19.** The Worker stores no note text and no identity: no KV, R2 or D1 binding exists, and the only stored state is the `FeedbackQuota` object's five counters (AC32). *Config test on `wrangler.json`; manual review of the log output.*
+- **AC19.** The Worker stores no note text and no identity: no KV, R2 or D1 binding exists, and the only stored state is the `FeedbackQuota` object's five counters (AC32), plus, if the quick rating is built, the anonymous rating counts (AC63). *Config test on `wrangler.json`; manual review of the log output.*
 
 **Security and privacy of the page**
 - **AC20.** Content-Security-Policy on static pages is no looser than today: `connect-src 'self'` and `form-action 'self'` remain, `script-src 'self'` remains, and no new third-party host is added. *Unit test that parses `public/_headers`; Playwright console shows no CSP violations on a page with the form open.*
 - **AC21.** A page with the form open makes no request to any other website (the existing "no third-party requests" test still passes with the form included). *Existing book test, extended to every course.*
 - **AC22.** The statements that say nothing is sent are updated to describe the form (3.5): KS2 parents, KS3 parents, the GCSE and A-level parents/teachers pages, the A-level `how-to-use` page, `docs/book-authoring.md`, and the repo `CLAUDE.md` line under "The GCSE book" that says "Children's data: no accounts, no analytics, nothing sent anywhere". *A test that the old "nothing is sent" sentences no longer appear without the form note; Greg reads the wording.*
-- **AC23.** The form adds no cookie and no `localStorage` key. *Playwright inspects storage before and after a send.*
+- **AC23.** The form adds no cookie and no `localStorage` key. If the quick rating is built with option (a) of Q21, the one permitted exception is `wm-page-rating-v1`, written only after a rating click (AC65); `wm-gcse-v1` is untouched. *Playwright inspects storage before and after a send, and after a rating click.*
 
 **Accessibility**
 - **AC24.** Every box and the picker has a visible label tied to it; errors are text, tied to the field and announced; the thank-you is announced. *Playwright role queries; manual screen-reader check by someone other than the author.*
@@ -222,6 +261,26 @@ Test types: "Playwright" = browser test in `test/`; "unit" = `test-unit/`; "Work
 - **AC59.** The form is shown only after its submit handler is attached, and pressing Enter can never cause a native submit. *Playwright test: block the script after the form shows, press Enter in a box, and assert the URL still has no query string.*
 - **AC60.** `FEEDBACK_ENABLED` is a Worker secret and is not set in `wrangler.json` `vars`; if it is missing, the Worker fails closed (AC48). *Config test that `wrangler.json` does not set it. Manual release check: set it off, deploy, and confirm the form is still paused after the deploy.*
 
+*Quick rating (proposed addition, 3 Dec 2026; security-architect review required before build)*
+- **AC61.** Every built course page has exactly one rating group of three `button` elements with visible text labels "Happy", "Not sure" and "Unhappy", placed above the "Tell us about this page" disclosure, from the shared template (no markup in `src/pages/`). *Playwright loop over every course page; unit test over source files.*
+- **AC62.** A click makes exactly one `POST /api/rating` with a JSON body of exactly `{pagePath, rating}` and nothing else (no ticket, title, cookie or identifier), then opens the fuller form with focus on its first box. No email is sent by a click. *Playwright with the request captured and its body compared; Worker test that the fake email sender is never called.*
+- **AC63.** `RatingCounts` stores only `{utcDay, pagePath, happyCount, notSureCount, unhappyCount}` per page per day: no IP, hash, ticket, finer time, user-agent or identifier. If the architect reuses `FeedbackQuota`, its existing five counters (AC32) still hold exactly. *Worker test dumping the stored keys and asserting the exact set.*
+- **AC64.** The rating route applies the same controls as the form: same-origin and `Sec-Fetch-Site` (AC38), `POST` and `application/json` only (AC12, AC39), a small body limit read as a stream, strict JSON with unknown fields and wrong values refused (AC13, AC46), `pagePath` checked against the build's list including look-alikes (AC34), the AC36 headers on every response, nothing echoed (AC37), and the kill switch (AC48). *Worker test with the same bad-input tables, applied to this route.*
+- **AC65.** Under option (a) of Q21: the page remembers the chosen rating in `localStorage` key `wm-page-rating-v1` only (page path to rating, nothing else), never sends it anywhere, never touches `wm-gcse-v1`, and on a remembered page shows that choice as pressed and does not send a second rating. Under option (b): no key is written. Whichever is chosen, AC23 states it. *Playwright inspects storage before and after a click, reloads, and checks the request count.*
+- **AC66.** Fail closed and capped: a per-address burst limit (key as AC42) and a daily write cap on rating counts apply; if the counter, rate limiter or page list errors, nothing is counted and the answer is 503. The only log line is the fixed `{outcome, status, errorCode}` (AC40), never the path, rating or IP. *Worker test with each fake dependency throwing in turn; marker strings in the body never appear in the fake logger; handler never throws.*
+- **AC67.** If a rating is chosen, the fuller form's `POST /api/feedback` may include one optional `rating` field with one of the three values, and the email shows one extra line "Rating: Happy" (or the other values). Sending the note does not change the counts. A different value, a duplicate or a missing rating is handled as AC13. *Worker test of the email and counts; Playwright for the form with and without a rating.*
+- **AC68.** A scheduled Worker sends one plain-text digest per period (frequency: Q19) listing pages with ratings in that period, worst first (ordering: Q20), showing the page title from the build's list, a link built as in AC35, and the three counts. It contains no other data. If there were no ratings, nothing is sent (subject to Q20). The same fixed `from` and `to` apply; if the counter or sender fails, nothing is sent and one fixed log line is written. *Worker test with a fake clock, fake counts and a fake sender: ordering, content, empty period, failure.*
+- **AC69.** Accessibility: real buttons with visible text labels and a labelled group; `aria-pressed` reflects the choice; a polite live region announces "Thanks, your rating was counted." (or the already-rated or "didn't count" messages); fully usable by keyboard with a visible focus ring; the face icons are `aria-hidden`; meaning does not rely on colour alone. *Playwright role and keyboard queries; manual screen-reader check by someone other than the author.*
+- **AC70.** At 320px wide the three buttons fit or wrap with no sideways scroll; zero axe-core violations in light and dark, in every state (none chosen, one pressed, thanks message, error message); every new colour pairing is computed against WCAG AA and recorded with the colour tokens. *Existing `test/accessibility.spec.ts` extended; a unit test of the recorded pairings.*
+- **AC71.** The rating adds no third-party request, no new CSP host, and no `/api` request on page load (it fires only on a click). *The existing no-third-party test over every course; `_headers` unit test (AC20); Playwright request count on load (extends AC44).*
+- **AC72.** With the kill switch off or missing, the rating route counts nothing and answers "paused", and the faces are hidden or show the paused message. *Worker test; Playwright with a stubbed reply.*
+- **AC73.** If counting fails, is refused (429, 503) or is paused, the fuller form still opens and the person sees "Your rating didn't count this time." *Playwright with stubbed 429, 500 and 503.*
+- **AC74.** Abuse test: one address sending the same rating for one page repeatedly is stopped by the burst limit (and the daily write cap), and no single browser, address or page can move the global write cap's counter beyond the cap. The digest wording says counts are indicative and can be inflated. *Worker test with fake limiter and clock; manual read of the first digest.*
+- **AC75.** The privacy wording (3.5) mentions the faces and any device memory, and matches `docs/dpia-page-feedback.md`; the statements listed in AC22 are updated. *The AC22 test, extended; Greg reads the wording.*
+- **AC76.** With JavaScript off, the faces are not shown and nothing posts to `/api/rating`. *Playwright with JS disabled, one page per course (as AC9).*
+- **AC77.** A change to the shared rating markup, script, styles or the Worker route counts as "shared" in `scripts/test-scope.mjs`, so the full suite runs. *Unit test for the scope rule.*
+- **AC78.** Precondition to build: the security-architect has reviewed section 3.6, AC61 to AC77 and the abuse cases in section 5, and their findings are folded in here. The security-engineer then adds this route to the release test list. *Manual: recorded in this spec's review record.*
+
 ---
 
 ## 5. Security and privacy rules
@@ -274,6 +333,20 @@ No CAPTCHA script (it would need a CSP change and a third party; Greg would deci
 16. A burst that fills the cap on purpose to stop real notes ("denial of feedback"). Accepted risk, limited by the cap and the one-a-day alert; Greg can raise limits or pause.
 17. The sending domain's mail setup being changed in a way that breaks other mail (R2).
 
+**Quick rating: personal data and review.** The click sends no personal data on its face: a page path and one of three words. The sender's IP address is used for a moment as the same HMAC burst key (AC42) and is not stored. The optional device memory (Q21) holds no personal data and never leaves the device. **Needs `security-architect` review before it is built (AC78):** it is a new public write endpoint, a second Durable Object, and a scheduled job that sends email. The security-engineer then tests it before release. The DPIA covers it.
+
+**Quick rating: abuse cases to test (R-prefixed; security-architect and security-engineer to expand).**
+- R-A. Inflating one page's counts (or deflating a rival page) with a script. Mitigation: burst limit per address, daily write cap, digest labelled indicative (AC66, AC74). Residual: many addresses can still skew a page within the cap. Accepted unless Greg wants more (Q23, Q24).
+- R-B. Filling the daily write cap on purpose so real ratings are refused (denial of ratings). Accepted, as abuse case 16 above; one alert a day.
+- R-C. Cross-site posting to `/api/rating` from another website or a form elsewhere. (AC64.)
+- R-D. A forged `pagePath` to create junk counter entries and grow storage. (AC64, AC34: only listed paths are counted, so the store is bounded by the number of pages times days.)
+- R-E. Extra fields (such as free text or an identifier) smuggled into the rating body in the hope they are stored or emailed. (Strict JSON, unknown fields refused, stored keys asserted: AC63, AC64.)
+- R-F. A rating value outside the three words, or markup in the value or path. (AC64.)
+- R-G. The digest used as a way to put attacker text into Greg's email. (It contains only titles from the build's list and numbers: AC68.)
+- R-H. Rating requests used to learn whether a path is valid or what the Worker's configuration is. (AC36, AC37.)
+- R-I. A browser's remembered ratings read by another site. (`localStorage` is per site; nothing sensitive is held.)
+- R-J. Re-identifying a person by joining a rating with a note. (Only the fuller form's optional `rating` line travels with a note, and it carries no more than the three words.)
+
 **Release test list for the security-engineer.** Release is blocked until all of these pass or Greg accepts a named gap:
 - every blocker's test: B1 (AC30 to AC32), B2 (AC33 to AC35), B3 (AC36, AC37, AC9), B4 (AC38, AC39), B5 (AC40), B6 (AC41);
 - the extended input-abuse cases: oversize body, invalid and duplicate-key JSON, unknown fields, wrong types, each box at 999, 1,000 and 1,001 code points, emoji and combining marks, control and bidi characters, line breaks in role, encoded and look-alike paths, a full URL as the path, wrong and missing Origin, wrong `Sec-Fetch-Site`, `OPTIONS`, `GET` on the post route, other content types, forged and expired tickets (AC13, AC34, AC38, AC39, AC43, AC46);
@@ -292,8 +365,10 @@ No CAPTCHA script (it would need a CSP change and a third party; Greg would deci
 - Accounts, logins, names, emails, phone numbers, school names as form fields.
 - Storing, listing, searching or displaying feedback on the website; a dashboard; a database of notes.
 - A no-JavaScript fallback (dropped: Q8).
-- Public comments or ratings ("stars", "was this helpful"), or showing other people's feedback.
-- Analytics of any kind, including counting form use (the quota counters exist only to enforce the cap).
+- Public comments or ratings ("stars", "was this helpful") shown on the site, or showing other people's feedback. (The private quick rating of 3.6 is not shown to visitors, only counted for Greg.)
+- Analytics of any kind, including counting form use (the quota counters exist only to enforce the cap). The one exception is the anonymous rating counts of 3.6, which hold only page, day and the three ratings, and no visits, clicks elsewhere, timings or identifiers.
+- Any email per rating click, a live dashboard of ratings, charts, or showing rating counts on the site.
+- Linking a rating to a person, a session or a note beyond the optional `rating` line in the fuller form's email.
 - CAPTCHA or any third-party script (unless the architect requires it and Greg agrees).
 - Attachments, screenshots, or automatic capture of the browser, device or answers the student gave in the book.
 - Automatic detection or removal of personal details or offensive words (see Q4, Q12), and checking whether typed links are safe (they are only defanged).
@@ -334,7 +409,19 @@ No CAPTCHA script (it would need a CSP change and a third party; Greg would deci
 - **Q14. Privacy page wording** in 3.5: approve or edit. Also: should there be one site-wide privacy page, since none exists today?
 - **Q15. Priority and schedule.** Where this sits against the rest of the backlog. No date is promised here.
 - **Q16. Cost.** I don't know whether the email route or the Durable Object has a cost or free-tier limit at your expected volume. Needs the architect's check and your approval for any spend.
-- **DPIA (B6).** You complete it before release (AC41). I can draft a template on request.
+- **DPIA (B6).** Drafted in `docs/dpia-page-feedback.md` (3 Dec 2026). You complete the open items and sign it before release (AC41). It has a safeguarding question for you (its section 8).
+
+**Quick rating (3.6): for Greg**
+
+- **Q19. Digest frequency.** One email a day, or one a week? (A daily one is more current but more mail; a weekly one is easier to act on. Your call.)
+- **Q20. Digest content.** (a) What does "worst-rated first" mean: most Unhappy clicks, or the highest share Unhappy with a minimum number of ratings (so one click on a quiet page doesn't top the list)? I suggest the second, with a minimum you choose. (b) Send nothing when there were no ratings (proposed), or a one-line "no ratings"? (c) Include only the worst N pages, or all rated pages?
+- **Q21. Once per page per browser.** (a) Remember it on the device in a separate `localStorage` key `wm-page-rating-v1`, with a plain mention in the privacy wording (recommended; AC23 then allows that one key), or (b) store nothing, so the only brakes are the rate limits? Either way it is not a strong control. I cannot say whether remembering this on the device needs any treatment under cookie or similar-technology rules; I have not checked, so you may want advice (Q13). I also assumed the key is not cleared or read by the book's existing progress code.
+- **Q22. How long to keep rating counts.** Suggest the same 90 days as notes, then delete, or keep them as a longer history of how each page is rated? They hold no personal data, so either is possible. I don't know the storage cost (Q16).
+- **Q23. Numbers.** Burst limit for ratings (the form's is 20 a minute per address; a class clicking together may need more, since a click is cheap), daily write cap for ratings, and the body limit. I have not proposed figures, so these are for you and the architect.
+- **Q24. How strict on inflation?** Accept that determined people with many addresses can skew a page (proposed), or require a signed ticket on the rating click too (slower, more moving parts)?
+- **Q25. Should a click always open the form?** (Proposed: yes, as you asked, with focus moved to the first box; a person who only wants to rate can ignore it and close it. Some may find an opening form annoying after a quick click.)
+- **Q26. Face designs and wording.** The three icons and labels need a design pass from the `ux-designer`; the words "Happy / Not sure / Unhappy" are yours. Confirm.
+- **Q27. Which pages.** Follow the form's answer to Q6 (answer-key pages, recordings review, hidden previews) and Q7 (main-site pages)?
 
 **For the client:** none. This is Greg's own site.
 
@@ -342,6 +429,7 @@ No CAPTCHA script (it would need a CSP change and a third party; Greg would deci
 
 ## Related
 
+- `docs/dpia-page-feedback.md`: the draft data protection impact assessment (AC41).
 - `CLAUDE.md` (repo): children's data rule, privacy rules, accessibility rules, per-course test gate.
 - `docs/book-authoring.md`: "Privacy and accessibility rules".
 - `public/_headers`: current Content-Security-Policy (`connect-src 'self'`, `form-action 'self'`, `script-src 'self'`). Does not cover Worker-generated responses.
