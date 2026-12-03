@@ -100,15 +100,15 @@ export const EXTENSIONS = {
     },
   },
   ratio: {
-    deeper: `<p>A ratio compares quantities without caring about the units. A ratio of 3 : 5 says the parts are 3/8 and 5/8 of the whole. Two ratios are the same when you can scale one into the other, which is why 3 : 5 and 6 : 10 describe the same recipe.</p>
+    deeper: `<p>A ratio compares two quantities of the same kind, so the units cancel. A ratio of 3 : 5 says the parts are 3/8 and 5/8 of the whole. Two ratios are the same when you can scale one into the other, which is why 3 : 5 and 6 : 10 describe the same recipe.</p>
 <p>Some ratios are special. A sheet of A4 paper is 297 mm by 210 mm, and the longer side to the shorter side is about 1.414 : 1. That number is &radic;2 (an {term:irrational} number). It makes the sheet's shape survive a fold: cut an A4 sheet in half and the two halves, A5 sheets, have the same shape as the original.</p>
 <p>Ratios of lengths also tell you about areas and volumes. If every length is multiplied by k, every area is multiplied by k&sup2; and every volume by k&sup3;. Doubling the lengths of a box makes its surface 4 times bigger and it holds 8 times as much.</p>`,
     next: {
       trigonometry: 'sine, cosine and tangent are ratios of the sides of a right-angled triangle.',
       'direct-inverse-proportion': 'in direct proportion, two quantities always stay in the same ratio.',
       similarity: 'similar shapes have all their lengths in the same ratio.',
-      'compound-measures': 'speed and density compare one quantity with another, so they are ratios with units.',
-      bearings: 'a scale drawing uses a ratio of lengths to turn a bearing into a map.',
+      'compound-measures': 'speed and density compare one quantity with a different one, so they are ratios with units.',
+      bearings: 'scale drawings of bearings use a ratio of lengths.',
     },
     also: [
       { id: 'sine-cosine-rules', why: 'the sine rule says the sides of a triangle are in the same ratio as the sines of the angles opposite them.' },
@@ -159,7 +159,7 @@ export const EXTENSIONS = {
 
   'simultaneous-equations': {
     deeper: `<p>Each linear equation in x and y is a straight line on a graph, and solving two equations at once means finding where the lines cross. Two lines usually cross once. But they can be parallel and never meet (no solution), or be the same line written two ways (infinitely many solutions).</p>
-<p>The method still works when one equation is a curve. A line and a circle or a parabola can meet twice, touch once, or miss completely, and that is the discriminant again: substituting gives a quadratic equation.</p>
+<p>The method still works when one equation is a curve. A line and a circle (or most lines and a parabola) can meet twice, touch once, or miss completely. Substituting usually gives a quadratic equation, where the discriminant of the quadratic decides how many points there are.</p>
 <p>Three unknowns need three equations, and ten need ten. Computers solve very large sets of equations with the same idea you use: eliminate one letter at a time.</p>`,
     next: {},
     also: [
@@ -183,8 +183,8 @@ export const EXTENSIONS = {
 
   'quadratic-equations': {
     deeper: `<p>The quadratic formula comes from completing the square on ax&sup2; + bx + c = 0. The part under the square root, b&sup2; &minus; 4ac, is the {term:discriminant}. If it is positive there are two solutions, if it is zero there is one, and if it is negative there are none among the ordinary (real) numbers.</p>
-<p>Mathematicians do not leave it there. They invented a number i with i&sup2; = &minus;1, and then every quadratic equation has a solution. Numbers like this are called complex numbers, and they are used in electronics and engineering.</p>
-<p>The solutions are linked to the numbers in the equation. If x&sup2; + bx + c = 0 has solutions p and q, then p + q = &minus;b and p &times; q = c. Equations with x&sup3; or x&sup4; have formulas too, but they are much longer. For x&#8309; it has been proved that no formula exists that uses only +, &minus;, &times;, &divide; and roots.</p>`,
+<p>Mathematicians do not leave it there. They introduced a number i with i&sup2; = &minus;1, and then every quadratic equation has a solution. Numbers like this are called complex numbers, and they are used in electronics and engineering.</p>
+<p>The solutions are linked to the numbers in the equation. If x&sup2; + bx + c = 0 has solutions p and q, then p + q = &minus;b and p &times; q = c. Equations with x&sup3; or x&sup4; have formulas too, but they are much longer. For equations with x&#8309; in them, it has been proved that no single formula using only +, &minus;, &times;, &divide; and roots can solve every one.</p>`,
     next: {
       inequalities: 'a quadratic inequality is solved by first finding where the curve crosses the x-axis.',
       'algebraic-fractions': 'factorising quadratics is what lets you cancel and simplify.',
@@ -201,7 +201,7 @@ export const EXTENSIONS = {
     subjects: [
       { subject: 'Physics', note: 'The height of a ball thrown upwards is a quadratic in the time, so when it lands is found by solving a quadratic equation.' },
       { subject: 'Business', note: 'If the number sold falls steadily as the price rises, then income = price &times; number sold is a quadratic in the price.' },
-      { subject: 'Engineering', note: 'A satellite dish has a parabolic cross-section: the same shape as the graph of a quadratic.' },
+      { subject: 'Engineering', note: 'Many satellite dishes have a parabolic cross-section: the same shape as the graph of a quadratic.' },
     ],
     puzzle: {
       q: 'Can two real numbers add up to 10 and multiply to give 30?',
@@ -239,7 +239,7 @@ export const EXTENSIONS = {
   'percentage-change': {
     deeper: `<p>Percentage changes do not simply undo each other. Increase 100 by 20% and you get 120. Decrease 120 by 20% and you get 96, not 100. That is because the multipliers 1.2 and 0.8 are multiplied together: 1.2 &times; 0.8 = 0.96, a fall of 4%.</p>
 <p>Be careful with the words. If an interest rate rises from 2% to 3%, it has gone up by 1 percentage point, but the rate itself has gone up by 50%. News stories mix these up.</p>
-<p>When money grows by a fixed percentage each year, the time it takes to double is roughly 72 divided by the rate. At 6% a year, 72 &divide; 6 = 12 years (the true figure is about 11.9 years). It gives a good estimate for rates of a few percent.</p>`,
+<p>When money grows by a fixed percentage each year, the time it takes to double is roughly 72 divided by the rate. At 6% a year, 72 &divide; 6 = 12 years (the true figure is about 11.9 years). It gives a good estimate for rates of roughly 4% to 10%.</p>`,
     next: {},
     also: [
       { id: 'sequences', why: 'repeated percentage changes make a geometric sequence.' },
@@ -268,7 +268,7 @@ export const EXTENSIONS = {
     next: {
       circles: 'the circumference and area of a circle are the perimeter and area of a curved shape.',
       'sine-cosine-rules': 'the area of any triangle is &frac12;ab sin C.',
-      solids: 'surface area is the total area of the faces, and volume is the cross-section area times the length.',
+      solids: 'surface area is the total area of the faces, and the volume of a prism is the cross-section area times the length.',
     },
     also: [
       { id: 'similarity', why: 'areas of similar shapes are in the ratio of the squares of their lengths.' },
@@ -276,7 +276,7 @@ export const EXTENSIONS = {
       { id: 'quadratic-equations', why: 'a problem that gives an area with an unknown side often leads to a quadratic equation.' },
     ],
     alevel: [
-      { id: 'definite-integrals', why: 'integration finds the area under a curve, which no formula for straight sides can do.' },
+      { id: 'definite-integrals', why: 'integration finds the area under a curve, which the formulae for straight-sided shapes cannot do.' },
       { id: 'trapezium-rule', why: 'it estimates an area by cutting it into trapeziums, using the trapezium area formula.' },
       { id: 'radians', why: 'with angles in radians, the area of a sector is (1/2)r&sup2;&theta;.' },
     ],
@@ -313,13 +313,13 @@ export const EXTENSIONS = {
     ],
     puzzle: {
       q: 'A sheet of paper is 0.1 mm thick. If you could fold it in half 42 times, about how thick would the stack be? The Moon is about 384 000 km away.',
-      a: 'After 42 folds there are 2<sup>42</sup> layers, which is 4 398 046 511 104. Multiply by 0.1 mm to get about 4.4 &times; 10<sup>11</sup> mm. That is 4.4 &times; 10<sup>8</sup> m, or about 440 000 km, which is further than the Moon. (In real life, ordinary paper is very hard to fold more than 7 or 8 times.)',
+      a: 'After 42 folds there are 2<sup>42</sup> layers, which is 4 398 046 511 104. Multiply by 0.1 mm to get about 4.4 &times; 10<sup>11</sup> mm. That is 4.4 &times; 10<sup>8</sup> m, or about 440 000 km, which is further than the Moon. (In real life, an ordinary sheet is very hard to fold more than 7 or 8 times.)',
     },
   },
 
   'coordinates-graphs': {
     deeper: `<p>Coordinates turn geometry into algebra. A line is a rule linking x and y, and a point is a pair of numbers. Cartesian coordinates are named after the mathematician Ren&eacute; Descartes, who helped to bring this idea into mathematics in the 1600s.</p>
-<p>The idea reaches further than the flat page. Add a third number, z, for height and you can name any point in space. Or give a point by its distance from the origin and the angle to turn through. These are polar coordinates, and a bearing with a distance is very similar.</p>
+<p>The idea reaches further than the flat page. Add a third number, z, for height and you can name any point in space. Or give a point by its distance from the origin and the angle to turn through. These are polar coordinates, and a bearing with a distance is very similar, except that bearings are measured clockwise from north.</p>
 <p>Coordinates let you measure with algebra. The distance between (x&#8321;, y&#8321;) and (x&#8322;, y&#8322;) is &radic;((x&#8322; &minus; x&#8321;)&sup2; + (y&#8322; &minus; y&#8321;)&sup2;), which is Pythagoras. The midpoint is the mean of the x-values and the mean of the y-values.</p>`,
     next: {
       inequalities: 'the solutions of an inequality in x and y are shown as a shaded region on the graph.',
@@ -350,7 +350,7 @@ export const EXTENSIONS = {
   },
 
   'probability-basics': {
-    deeper: `<p>Probability began as a puzzle about games. In 1654 Blaise Pascal and Pierre de Fermat exchanged letters about how to share the prize fairly when a game of chance was stopped early.</p>
+    deeper: `<p>Probability grew out of questions about games of chance. In 1654 Blaise Pascal and Pierre de Fermat exchanged letters about how to share the prize fairly when a game was stopped early, and their ideas helped to start the subject.</p>
 <p>The more times you repeat an experiment, the closer the relative frequency usually gets to the theoretical probability. This is called the law of large numbers. It does not mean the past evens out the future: a fair coin that has landed heads five times in a row still has a probability of 1/2 of heads next time. Believing otherwise is the gambler's fallacy.</p>
 <p>It is often easier to find the chance that something does not happen. The probabilities of all the outcomes add up to 1, so P(at least one) = 1 &minus; P(none). Every answer also depends on the model: the sample space and whether the outcomes are equally likely.</p>`,
     next: {
