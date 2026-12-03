@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LESSON_MINUTES, checkLesson, checkLessonLinks, outlineTopicPage, pickMisconceptions, planLessons, renderLessonPage, resolveQuestionRange, shortStem, splitMainMinutes } from '../scripts/lessons-lib.mjs';
+import { LESSON_MINUTES, checkLesson, checkLessonLinks, outlineTopicPage, pickMisconceptions, planLessons, renderLessonIndex, renderLessonPage, resolveQuestionRange, shortStem, splitMainMinutes } from '../scripts/lessons-lib.mjs';
 import { buildGraph } from '../scripts/book-lib.mjs';
 import { LESSONS } from '../src/book/lessons.mjs';
 import { TOPICS, STRANDS } from '../src/book/topics.mjs';
@@ -130,10 +130,11 @@ const realPlans = planLessons(LESSONS, {
   outlineOf: (id) => outlineTopicPage(readFileSync(new URL(`../src/pages/courses/gcse/${id}.html`, import.meta.url), 'utf8')),
 });
 
-test('the pilot, the Number strand and the first Algebra topics are covered, with every lesson planned', () => {
+test('the pilot, the Number strand and the Algebra strand are covered, with every lesson planned', () => {
   assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], ['pythagoras', 'fractions', 'sequences', 'place-value', 'four-operations', 'negative-numbers', 'order-of-operations', 'factors-multiples', 'squares-roots', 'percentages', 'indices', 'surds', 'bounds',
-    'algebra-basics', 'solving-equations', 'rearranging-formulae', 'simultaneous-equations', 'quadratic-equations', 'coordinates-graphs']);
-  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6);
+    'algebra-basics', 'solving-equations', 'rearranging-formulae', 'simultaneous-equations', 'quadratic-equations', 'coordinates-graphs',
+    'inequalities', 'algebraic-fractions', 'iteration', 'functions-graphs']);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6 + 8 + 6 + 5 + 5);
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);
@@ -219,4 +220,71 @@ test('a rendered lesson makes no request to another site and has no inline scrip
     assert.doesNotMatch(html, /https?:\/\//, plan.slug);
     assert.doesNotMatch(html, /<script|<iframe|<img/, plan.slug);
   }
+});
+
+test('the index says how many topics and lessons it really covers, so it cannot go stale', () => {
+  const topicCount = new Set(realPlans.map((p) => p.topicId)).size;
+  const html = renderLessonIndex(realPlans);
+  assert.ok(html.includes(`There are ${realPlans.length} lesson plans, for ${topicCount} topics.`));
+  assert.ok(!html.includes('three topics'));
+});
+
+// ---------- no copying from the topic page ----------
+
+const SYMBOL_WORDS = { '−': ' minus ', '×': ' times ', '÷': ' divided by ', '²': ' squared ', '³': ' cubed ', '≤': ' less than or equal to ', '≥': ' greater than or equal to ', '&lt;': ' less than ', '&gt;': ' greater than ', '&minus;': ' minus ', '&times;': ' times ', '&divide;': ' divided by ', '&sup2;': ' squared ', '&sup3;': ' cubed ', '&le;': ' less than or equal to ', '&ge;': ' greater than or equal to ' };
+
+/** Lower-case words of a text, with maths symbols and HTML entities turned into the words a lesson plan uses. */
+function wordsOf(text) {
+  let plain = text.replace(/<[^>]*>/g, ' ');
+  for (const [symbol, word] of Object.entries(SYMBOL_WORDS)) plain = plain.split(symbol).join(word);
+  plain = plain.replace(/&[a-z]+;|&#\d+;/gi, ' ');
+  return plain.toLowerCase().replace(/(\d),(\d)/g, '$1$2').split(/[^a-z0-9.]+/).map((w) => w.replace(/^\.+|\.+$/g, '')).filter(Boolean);
+}
+
+const COPY_RUN_WORDS = 5;
+const COPY_RUN_NUMBERS = 3;
+
+// Runs that are the same on any page because they are standard facts or plain counting lists (the 3 4 5 triangle, the
+// first primes, the first multiples of 3, consecutive integers). A run is copying when the numbers are a particular example.
+const STANDARD_RUNS = new Set([
+  'of the 3 4 5', 'the 3 4 5 triangle','3 squared 4 squared 25', '16 25 41 which is', 'by 10 100 or 1000',
+  '5 8 11 14 the', '8 11 14 the gap', '3n gives 3 6 9', 'gives 3 6 9 12', 'is negative 20 17 14', 'negative 20 17 14 has',
+  'put n 1 2 3', 'n 1 2 3 into', '1 2 3 into the', 'for 4n minus 1 99', '4n minus 1 99 add', 'minus 1 99 add 1',
+  '1 2 3 and 4', '2 6 18 54 multiplies', '6 18 54 multiplies by', '18 54 multiplies by 3', '3 4 7 11 18',
+  '2 3 5 and 7', '3 5 and 7 the', '2 times 2 times 3', '5 times 5 times 5', '3x 6 and x 2',
+  'minus 5 minus 4 minus 3', '5 minus 4 minus 3 minus', 'minus 4 minus 3 minus 2', '4 minus 3 minus 2 minus', 'minus 3 minus 2 minus 1',
+  '5 minus 4 minus 3', '4 minus 3 minus 2', '3 minus 2 minus 1',
+]);
+
+/** Every run of COPY_RUN_WORDS words that has at least COPY_RUN_NUMBERS numbers in it. */
+function numberedRuns(words) {
+  const found = new Set();
+  for (let i = 0; i + COPY_RUN_WORDS <= words.length; i += 1) {
+    const run = words.slice(i, i + COPY_RUN_WORDS);
+    if (run.filter((w) => /\d/.test(w)).length >= COPY_RUN_NUMBERS) found.add(run.join(' '));
+  }
+  return found;
+}
+
+test('no hook or note copies a run of words and numbers from its topic page', () => {
+  const copies = [];
+  for (const [topicId, lessons] of Object.entries(LESSONS)) {
+    const pageRuns = numberedRuns(wordsOf(readFileSync(new URL(`../src/pages/courses/gcse/${topicId}.html`, import.meta.url), 'utf8')));
+    lessons.forEach((lesson, index) => {
+      for (const field of ['hook', 'notes']) {
+        for (const run of numberedRuns(wordsOf(lesson[field]))) {
+          if (pageRuns.has(run) && !STANDARD_RUNS.has(run)) copies.push(`${topicId} lesson ${index + 1} ${field}: "${run}"`);
+        }
+      }
+    });
+  }
+  assert.deepEqual(copies, []);
+});
+
+test('the copying check does catch a copied example (and ignores the entities and symbols a page uses)', () => {
+  const page = wordsOf('<p>Show that x&sup3; &minus; 4x + 1 = 0 has a solution between 1 and 2.</p>');
+  const lesson = wordsOf('Show that x cubed minus 4x + 1 = 0 has a solution between 1 and 2.');
+  const pageRuns = numberedRuns(page);
+  assert.ok([...numberedRuns(lesson)].some((run) => pageRuns.has(run)));
+  assert.equal([...numberedRuns(wordsOf('Show that x cubed minus 9x + 7 = 0 has a root between 0 and 1.'))].some((run) => pageRuns.has(run)), false);
 });
