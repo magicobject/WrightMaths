@@ -13,8 +13,8 @@ export const MORE = {
     { where: `Cooking`, note: `A recipe might give 500 g, and a bag of flour might say 1.5 kg. A good cook switches between the two.` },
   ],
   puzzle: {
-    q: `<p>Here is a handy fact: 1 litre of water weighs about 1 kilogram. A jug full of water weighs 2.35 kg. The empty jug weighs 850 g. About how many millilitres of water are in the jug?</p>`,
-    hint: `<p>Use the same unit for both weights before you do any taking away.</p>`,
-    a: `<p>Change both weights to grams: 2.35 kg is 2350 g. Then 2350 &minus; 850 = 1500 g, so there is about 1500 g of water. Since 1 litre of water weighs about 1000 g, 1 g of water takes up about 1 ml. So the jug holds about 1500 ml, which is 1.5 litres.</p>`,
+    q: `<p>A dripping tap lets 1 ml of water fall every 4 seconds. How many millilitres drip out in 1 minute? How many litres drip out in 1 hour? A bucket holds 9 litres. How long would the tap take to fill the bucket?</p>`,
+    hint: `<p>Change the time first: how many drips are there in 1 minute, and then in 60 minutes? Then change millilitres into litres.</p>`,
+    a: `<p>There are 60 seconds in a minute, and 60 &divide; 4 = 15 drips, so 15 ml drips out in 1 minute. In 1 hour there are 60 minutes, so 15 &times; 60 = 900 ml. That is 0.9 litres, because 1000 ml make 1 litre. The bucket holds 9 litres, and 9 &divide; 0.9 = 10. So the tap would take 10 hours to fill the bucket.</p>`,
   },
 };
