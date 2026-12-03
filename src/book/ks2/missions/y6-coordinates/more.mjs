@@ -12,6 +12,6 @@ export const MORE = {
   puzzle: {
     q: `<p>Start with the point (3, 2). Reflect it in the x-axis. Then reflect the new point in the y-axis. Where does it finish? Now try the same two reflections on (&minus;4, 1). What do you notice about the numbers?</p>`,
     hint: `<p>Write down the point after the first reflection before you do the second one. Which of the two numbers changes sign each time?</p>`,
-    a: `<p>(3, 2) reflects in the x-axis to (3, &minus;2). Reflecting that in the y-axis gives (&minus;3, &minus;2).</p><p>(&minus;4, 1) reflects in the x-axis to (&minus;4, &minus;1). Reflecting that in the y-axis gives (4, &minus;1).</p><p>Both numbers change sign. The point finishes on the opposite side of the origin, in the same straight line from the start, the same distance away.</p>`,
+    a: `<p>(3, 2) reflects in the x-axis to (3, &minus;2). Reflecting that in the y-axis gives (&minus;3, &minus;2).</p><p>(&minus;4, 1) reflects in the x-axis to (&minus;4, &minus;1). Reflecting that in the y-axis gives (4, &minus;1).</p><p>Both numbers change sign. The point finishes on the opposite side of the origin, the same distance away from it. The same two reflections do this to any point you try.</p>`,
   },
 };

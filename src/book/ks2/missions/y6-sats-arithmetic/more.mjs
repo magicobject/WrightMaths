@@ -13,8 +13,8 @@ export const MORE = {
     { where: `Calculators`, note: `A calculator is quick, but you still need to know roughly what the answer should be.` },
   ],
   puzzle: {
-    q: `<p>Here is a number trick. Pick a three-digit number whose first and last digits are at least 2 apart, such as 832. Reverse its digits (238). Subtract the smaller number from the bigger. Then reverse your answer and add the two together. Try it with 832, then 541 and then 951. What do you notice?</p>`,
-    hint: `<p>Take your time with each subtraction, and check each step. For the reversing step, write the digits of your answer backwards.</p>`,
-    a: `<p>832 &minus; 238 = 594. Reverse 594 to get 495, and 594 + 495 = 1089.</p><p>541 &minus; 145 = 396. Reverse 396 to get 693, and 396 + 693 = 1089.</p><p>951 &minus; 159 = 792. Reverse 792 to get 297, and 792 + 297 = 1089.</p><p>All three end at 1089. The trick works for many numbers like these. It does not work if the first and last digits are the same, because then the subtraction gives 0. Mathematicians can use algebra to explain why it works, and you may meet that in secondary school.</p>`,
+    q: `<p>Take the digits 8, 5 and 3. Make the biggest 3-digit number you can and the smallest, and subtract. Now try 7, 2 and 1: subtract, then do the same with the digits of your answer. Keep going. What happens?</p>`,
+    hint: `<p>For 7, 2 and 1, the first answer is 721 &minus; 127. Use its digits to make a new biggest and smallest number.</p>`,
+    a: `<p>853 &minus; 358 = 495. For 7, 2 and 1: 721 &minus; 127 = 594, then 954 &minus; 459 = 495. Once you reach 495 you stay there, because 954 &minus; 459 = 495 again. Try other digits that are not all the same. You will keep landing on 495.</p>`,
   },
 };

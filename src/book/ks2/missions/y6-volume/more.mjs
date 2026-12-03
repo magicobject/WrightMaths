@@ -10,8 +10,8 @@ export const MORE = {
     { where: `Delivery vans`, note: `Drivers pack boxes so that the volume of the van is used well.` },
   ],
   puzzle: {
-    q: `<p>A cube has sides of 3 cm. What is its volume? Now make a bigger cube by doubling every side, so its sides are 6 cm. How many times bigger is the volume of the new cube? Is it 2 times bigger?</p>`,
-    hint: `<p>Work out both volumes. Then ask how many times the small volume fits into the big one. Think about length, width and height. How many of them did you double?</p>`,
-    a: `<p>The small cube has a volume of 3 &times; 3 &times; 3 = 27 cm&sup3;. The big cube has a volume of 6 &times; 6 &times; 6 = 216 cm&sup3;. Now 216 &divide; 27 = 8, so the volume is 8 times bigger, not 2 times bigger.</p><p>You doubled the length, the width and the height. That is 3 doublings, and 2 &times; 2 &times; 2 = 8. In fact, 8 small cubes fit together to make the big one.</p>`,
+    q: `<p>A box is 4 cm long, 3 cm wide and 2 cm high. How many 1 cm cubes fill it? Can you find two other boxes, with whole-number sides, that hold exactly the same number of cubes? Which of your boxes would need the least card to make?</p>`,
+    hint: `<p>Work out 4 &times; 3 &times; 2 first. Then look for three whole numbers that multiply to the same answer.</p>`,
+    a: `<p>4 &times; 3 &times; 2 = 24, so 24 cubes fill it. Other boxes that hold 24 cubes include 6 by 2 by 2, 4 by 6 by 1, 3 by 8 by 1 and 2 by 12 by 1.</p><p>To find the card, add up the areas of the six faces. The 4 by 3 by 2 box needs 2 &times; (12 + 8 + 6) = 52 square centimetres. The 2 by 12 by 1 box needs 2 &times; (24 + 12 + 2) = 76 square centimetres. Boxes that are closer to a cube need less card for the same volume.</p>`,
   },
 };
