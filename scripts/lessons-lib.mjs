@@ -169,7 +169,7 @@ const MINUTES_STEP = 5;
 /**
  * The main lesson's minutes for each step of the teaching sequence, shared by how many questions each step sets:
  * whole multiples of 5, at least 5 each, adding up to exactly LESSON_MINUTES.main. Steps with no questions get 5;
- * when nothing has questions the time is shared evenly. Ties go to the earlier step.
+ * when nothing has questions the time is shared evenly. A tie favours the earlier step.
  * @param {number[]} questionCounts one count per step
  * @returns {number[]}
  */
@@ -389,7 +389,7 @@ export function renderLessonPage(plan) {
   const misconceptions = main.misconceptions.length
     ? `<h3>Watch for these slips</h3>
     <p>From the wrong-answer messages students see on the page.</p>
-    ${list(main.misconceptions.map((m) => `<b><a href="${m.href}">Question ${m.n}</a></b>${m.stem ? ` <span class="lesson-stem">(&ldquo;${esc(m.stem)}&rdquo;)</span>` : ''}: ${esc(m.text)} <a href="${m.keyHref}" aria-label="Question ${m.n} answer">(answer)</a>`))}`
+    ${list(main.misconceptions.map((m) => `<b><a href="${m.href}">Question ${m.n}</a>:</b>${m.stem ? ` <span class="lesson-stem">${esc(m.stem)}</span>` : ''} <b>Slip:</b> ${esc(m.text)} <a href="${m.keyHref}" aria-label="Question ${m.n} answer">(answer)</a>`))}`
     : '';
   const higher = main.higherSections.length ? `<p>Higher tier only: ${main.higherSections.map(esc).join('; ')}.</p>` : '';
   const stretch = main.hasGoingFurther ? ` For stretch, use <a href="../${plan.topicId}.html#s-going-further">Going further</a>.` : '';

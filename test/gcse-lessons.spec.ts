@@ -78,6 +78,48 @@ test.describe('teacher lesson plans', () => {
     }
   });
 
+  test('in print the starter follows the summary on side 1, in black 10pt text, with the topic address and no screen controls', async ({ page }) => {
+    await page.goto('/courses/gcse/lessons/pythagoras-2.html');
+    await expect(page.locator('.read-tools')).toBeVisible();
+    await expect(page.locator('.lesson-pager')).toBeVisible();
+    await expect(page.locator('.lesson-address')).toBeHidden();
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.read-tools')).toBeHidden();
+    await expect(page.locator('.lesson-pager')).toBeHidden();
+    await expect(page.locator('.lesson-address')).toHaveText('Topic page: wrightmaths.uk/courses/gcse/pythagoras.html');
+    await expect(page.locator('.lesson-summary')).not.toHaveCSS('break-after', 'page');
+    await expect(page.locator('.lesson-summary')).not.toHaveCSS('page-break-after', 'always');
+    // 10pt is 13.33px; 9.5pt is 12.67px.
+    await expect(page.locator('main.lesson-plan')).toHaveCSS('font-size', /^13\.3/);
+    for (const selector of ['.lesson-steps', '.lesson-key', '.lesson-hook', '.lesson-sequence > li', '.lesson-fact li']) {
+      const sizes = await page.$$eval(selector, (els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+      for (const size of sizes) expect(size, selector).toBeGreaterThanOrEqual(12.66);
+    }
+    const colours = await page.$$eval('main.lesson-plan *', (els) => [...new Set(els.filter((el) => el.textContent?.trim()).map((el) => `${getComputedStyle(el).color} on ${getComputedStyle(el).backgroundColor}`))]);
+    expect(colours).toEqual(['rgb(0, 0, 0) on rgb(255, 255, 255)']);
+  });
+
+  test('previous and next lesson links sit at the top, and every slip names its question and its answer link', async ({ page }) => {
+    await page.goto('/courses/gcse/lessons/pythagoras-2.html');
+    const pager = page.getByRole('navigation', { name: 'Other lessons on this topic' });
+    await expect(pager.getByRole('link', { name: /^Previous lesson:/ })).toHaveAttribute('href', 'pythagoras-1.html');
+    await expect(pager.getByRole('link', { name: /^Next lesson:/ })).toHaveAttribute('href', 'pythagoras-3.html');
+    await page.goto('/courses/gcse/lessons/pythagoras-1.html');
+    await expect(page.getByRole('link', { name: /^Previous lesson:/ })).toHaveCount(0);
+    for (const lesson of LESSON_PAGES.slice(1)) {
+      await page.goto(lesson.path);
+      const slips = page.locator('h3:text-is("Watch for these slips") ~ ul > li');
+      const count = await slips.count();
+      expect(count, lesson.path).toBeGreaterThan(0);
+      for (let i = 0; i < count; i += 1) {
+        const slip = slips.nth(i);
+        const n = (await slip.locator('a').first().textContent())?.replace('Question ', '');
+        await expect(slip.locator('.lesson-stem'), `${lesson.path} question ${n}`).not.toBeEmpty();
+        await expect(slip.getByRole('link', { name: `Question ${n} answer`, exact: true }), lesson.path).toHaveText('(answer)');
+      }
+    }
+  });
+
   test('the teachers page links the pilot lesson plans and the index lists every lesson', async ({ page }) => {
     await page.goto('/courses/gcse/teachers.html');
     const row = page.locator('.key-table tbody tr', { has: page.getByRole('link', { name: "Pythagoras' theorem", exact: true }) });
