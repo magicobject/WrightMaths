@@ -6,9 +6,9 @@ Everything still to do, in the order I would do it. "PR" numbers are `magicobjec
 
 A collapsed "Tell us about this page" form on every course page (GCSE, A-level, KS3, KS2): the page name is filled in, three prompts (what you like, any problems, how to improve), and the note is emailed to Greg by a Cloudflare Worker on the same site. No name or email is asked for, nothing is stored, no third-party script. Requested by Greg, 3 Dec 2026.
 
-- Spec: [specs/page-feedback-form.md](specs/page-feedback-form.md) (draft; open questions for Greg at the end, first is the email route: Cloudflare Email Routing vs a third-party email service).
-- **Gates:** `security-architect` reviews the design **before any build** (this sends children's typed text off the device); `security-engineer` reviews **before release**. The tester checks the acceptance criteria.
-- Needs from Greg: the email route and destination address (a Cloudflare account setting only he can make), the privacy wording, and the open questions in the spec.
+- Spec: [specs/page-feedback-form.md](specs/page-feedback-form.md) (draft, revised 3 Dec 2026 for the security-architect's BLOCK: worldwide cap, page list from the build, no no-JS fallback, same-origin only, fixed logging, DPIA before release).
+- **Gates:** `security-architect` confirms PASS on the revised design **before any build** (this sends children's typed text off the device); `security-engineer` reviews **before release**. The tester checks the acceptance criteria.
+- Needs from Greg: the recipient address (R1), the sending-domain DNS change (R2), the numbers (Q18), the DPIA, the privacy wording, and the open questions in the spec.
 
 ## 0. In flight
 

@@ -1,12 +1,14 @@
 # Spec: "Tell us about this page" feedback form
 
-Status: draft for Greg (written 3 Dec 2026 by the business analyst). Nothing here is built. Request: Greg, 3 Dec 2026.
+Status: draft for Greg (written 3 Dec 2026 by the business analyst; revised 3 Dec 2026 to fold in the security-architect's design review, which was BLOCK on the first draft and expects PASS with these changes). Nothing here is built. Request: Greg, 3 Dec 2026.
 
-This is the first file in `docs/specs/`, so there is no earlier numbering or format to match. Sections follow the standard MediaWright spec order.
+This is the first file in `docs/specs/`, so there is no earlier numbering or format to match. Sections follow the standard MediaWright spec order. Acceptance criteria AC1 to AC29 keep their numbers (some reworded); the review's additions are AC30 onwards.
 
 > Greg's request: "A feedback form on every page of each course. It emails the form data to Greg. It goes via the server, not the user's email. The form auto-fills with the name of the page and suggested prompts, e.g. what you like, any problems with the page, how to improve."
 
 Ethics check (`charter/ethics.md`): a free maths-teaching site gathering improvement comments harms no one and is not an excluded sector. The only risk is children's data, handled in section 5. No doubt to flag.
+
+**Changes from the security-architect's review (blockers B1 to B6 and the recommendations).** B1 worldwide cap (AC30, AC31, AC32). B2 page details come from the build, not the browser (AC33 to AC35). B3 no no-JavaScript fallback, and the Worker sets its own headers (AC9, AC36, AC37). B4 same-origin requests only (AC38, AC39). B5 logging (AC40). B6 a data protection impact assessment (DPIA) by Greg before release (AC41). Everything else is recorded in 3.3, section 5 and AC42 to AC54.
 
 ---
 
@@ -26,11 +28,11 @@ Ethics check (`charter/ethics.md`): a free maths-teaching site gathering improve
 
 | Who | What they are trying to do | What they see | What they cannot see or do |
 |---|---|---|---|
-| **Student, including under 13** | Say what they like, or report that something is wrong or confusing, in a few seconds. | A collapsed "Tell us about this page" section at the foot of each course page. When open: the page title and address (read-only), three prompt boxes, an optional "I am a..." picker, a Send button, a note not to type their name, school or contact details. | Anyone else's feedback. Any reply (there is no reply: see section 6). Greg's email address. |
+| **Student, including under 13** | Say what they like, or report that something is wrong or confusing, in a few seconds. | A collapsed "Tell us about this page" section at the foot of each course page (only when JavaScript is running). When open: the page title (read-only), three prompt boxes, an optional "I am a..." picker, a Send button, a note not to type their name, school or contact details. | Anyone else's feedback. Any reply (there is no reply: see section 6). Greg's email address. |
 | **Parent** | Same, from an adult point of view (for example "my child found question 4 unclear"). | Same form. | Same. |
 | **Teacher** | Report errors in answers or keys, suggest improvements. | Same form. | Same. |
 | **Greg (recipient)** | Receive each note labelled with course, page and role, and act on it. | An email in his inbox. | Who sent it: the form collects no identity. He cannot reply to the sender. |
-| **Greg as site owner** | Change the destination address or turn the form off without editing pages. | Worker configuration in his Cloudflare account. | n/a |
+| **Greg as site owner** | Turn the form off in a hurry, change the limits, or change the destination without editing pages. | Worker configuration in his Cloudflare account. | n/a |
 
 Nobody logs in. The site has no accounts and the form must not add any.
 
@@ -42,83 +44,111 @@ Nobody logs in. The site has no accounts and the form must not add any.
 - On every page of the four courses: GCSE, A-level, KS3 and KS2 (topic pages, practice and mixed pages, hubs, glossaries, parents/teachers pages). Whether it also appears on teacher answer-key pages is an open question (Q6). It does not appear on the main marketing pages (Home, Contact and so on), which already have a contact route (Q7 asks if Greg wants it there too).
 - It is added once, in the shared page template or builder (`templates/`, `scripts/page-shell.mjs` and the per-course build scripts), not hand-copied into page sources. A new page gets it automatically.
 - Placed after the main content and before the footer. Collapsed by default, as a native disclosure ("details" element) headed "Tell us about this page", so it never pushes content down or distracts a child mid-question.
+- **It is hidden until its script starts**, in the same way the book search is. With JavaScript off, nothing is shown (decision on Q8: the no-JavaScript fallback is dropped).
 
 ### 3.2 What the open form contains
 1. A short, plain sentence: "We read every note. Please don't type your name, school, or any way to contact you. We can't reply."
-2. **About this page** (read-only): page title and page address, filled in by the page. The values are set when the page is built, so they work without JavaScript. Shown as text so the sender can see exactly what will be sent.
+2. **About this page** (read-only text): the page title, so the sender can see what the note is about. The page's path (for example `/courses/gcse/...`) is set when the page is built. **The browser sends only the path.** The title shown is for the sender's benefit; the Worker ignores any title and looks the title up itself (3.3).
 3. Three text boxes with suggested prompts as visible labels:
    - "What do you like about this page?"
    - "Is anything wrong, confusing or broken?"
    - "How could we make it better?"
-   Each is optional, but at least one must have text. Each has a character limit shown as the person types. The exact limit is for the architect to set (section 5), with the form and server using the same figure.
+   Each is optional, but at least one must have text. Each is limited to 1,000 characters (counted as code points: one emoji counts as one), shown as the person types. The form and the server use the same figure.
 4. **"I am a..."** choice: Student / Parent / Teacher / Rather not say (default "Rather not say"). Optional.
 5. A **Send** button.
-6. A hidden spam trap field that people never see (section 5).
+6. A hidden spam trap field that people never see (3.3 and section 5).
 
 The suggested prompts are the field labels, not pre-typed text the person has to delete. (Greg said "auto-fills ... suggested prompts". Reading it as visible prompts plus a prefilled page name. Q5 asks him to confirm.)
 
 ### 3.3 Sending
-- The browser sends the form to the site's own address (proposed `POST /api/feedback`, same origin). The server checks it, then emails Greg.
-- With JavaScript: the form sends in the background, the button shows "Sending...", then the form is replaced by "Thank you. Your note has been sent." Focus moves to that message, which is announced to screen readers.
-- Without JavaScript: the form still works as an ordinary form post and the server answers with a small plain "Thank you" page with a link back to the page they came from. (Q8: Greg may prefer to drop this and show the form only when JavaScript is on. The spec recommends keeping it, since the book pages work without a server.)
-- The email Greg receives contains: course, page title, page address, role, the three answers, and the time received. Nothing else about the sender (no IP address, no browser details, no cookies). The subject line names the page, for example "Feedback: [page title]".
+- **Getting a ticket.** On the person's first keystroke in any box, the script fetches a signed ticket from `GET /api/feedback/ticket` (signed with a secret, `TICKET_KEY`). The ticket records when it was issued and is not tied to the person. A note is only accepted if the ticket is at least 3 seconds old and at most 2 hours old. If the ticket is too old the Worker answers 409; the script fetches a fresh ticket and resends once, so the person never notices. (A fresh ticket that is under 3 seconds old is treated as a bot: see "Silent drops".)
+- **Posting.** The script sends `POST /api/feedback` on the site's own address, as `application/json`, with the ticket, the page path, the role, the three answers and the empty spam-trap field. Nothing else. The browser does not send a page title or a full address.
+- **What the Worker checks, in order.** Kill switch on? Same-origin request? Method and content type right? Body no bigger than 16 KB and strict JSON with no unknown fields? Ticket valid? Honeypot empty? Path in the build's page list? Per-address burst limit? Worldwide cap? Only then does it send the email.
+- **Page list from the build.** The build writes a file (an asset) listing every course page path with its title. The Worker rejects any path not in that list with 400, and takes the title from the list. This stops a forged page name or link reaching Greg.
+- **Worldwide cap.** One Durable Object, `FeedbackQuota`, holds a strict global counter for the whole site: at most 60 notes an hour and 200 a UTC day (numbers for Greg to confirm: Q18). It stores only `{utcDay, dayCount, hourStart, hourCount, capAlertSent}`. Over the cap the Worker answers 503 and sends one "cap reached" alert email per day (using `capAlertSent`), so Greg knows without being flooded.
+- **Per-address burst limit.** The Workers rate-limit binding, 20 a minute per key. The key is an HMAC of the UTC date plus the sender's IP address, made with a secret `IP_HASH_KEY`. The raw IP address is never stored or logged. Note: this binding only allows a 10- or 60-second period and counts per Cloudflare location, so it cannot give a per-hour limit; that is why the worldwide cap above exists.
+- **Silent drops.** A filled honeypot or a bad ticket (wrong signature, or too fresh) gets 202 and sends nothing, so bots learn nothing.
+- **Honeypot.** A neutral field name (not "website" or "email"), autocomplete off, tabindex -1, hidden with CSS.
+- **Text cleaning.** Each box is normalised to Unicode NFC; control characters and bidirectional-text characters are removed; at most 1,000 code points per box; request body at most 16 KB; JSON is parsed strictly and unknown fields are rejected.
+- **The email.** Plain text only: no HTML, no `replyTo`, no `cc`, no `bcc`, no custom headers. `from` and `to` are fixed in Worker configuration and nothing the sender typed can change them. The subject is fixed text plus the build's page title (for example "Feedback: [title from the page list]"); **nothing the sender typed goes in the subject**. The body contains: course, page title (from the list), a link made of `https://wrightmaths.uk` plus the checked path, role, the three answers, and the time received. Links the sender typed are defanged (`hxxps`, `[.]`) so they cannot be clicked by accident, under the warning line "Typed by an anonymous visitor. Links are not checked." There is nothing else about the sender: no IP address, no browser details, no cookies.
+- **Kill switch.** A `FEEDBACK_ENABLED` variable. When not "true", `/api/feedback` and the ticket route answer with a polite "paused" JSON reply and send nothing. Greg can flip it in Cloudflare without a deploy.
+- **The Worker's replies (JSON only).** Every response, success or error, is JSON and carries the Worker's own headers (the site's `_headers` file does not apply to responses a Worker generates, so the Worker must set them itself):
+  - `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'`
+  - `X-Content-Type-Options: nosniff`
+  - `X-Frame-Options: DENY`
+  - `Referrer-Policy: no-referrer`
+  - `Strict-Transport-Security` (HSTS)
+  - `Cache-Control: no-store`
+  - `Content-Type: application/json`
+  No response echoes any value from the request.
+- **Same-origin only.** `POST` with `application/json` only. `OPTIONS` gets 405 with no CORS headers. The `Origin` host must equal the request's host; a missing `Origin` gets 403. If `Sec-Fetch-Site` is present, it must be `same-origin`.
+- **With JavaScript running:** the form sends in the background, the button shows "Sending...", then the form is replaced by "Thank you. Your note has been sent." Focus moves to that message, which is announced to screen readers.
+- **Without JavaScript:** the form is not shown. There is no plain form post and no thank-you page.
 
 ### 3.4 Errors, empty states and edge cases
 | Situation | What happens |
 |---|---|
 | All three boxes empty | Not sent. A message beside the boxes: "Please write something in at least one box." Focus goes to the first box. |
-| Text over the limit | Counter turns to a warning at the limit; the server also refuses it with the same message. |
+| Text over the limit | Counter turns to a warning at the limit; the server also refuses it (400). |
 | Server unreachable or error | "Sorry, that didn't send. Your words are still here, please try again in a minute." Text is kept in the boxes. |
-| Too many sends from one place (rate limit) | "You have sent a few notes already. Please try again later." Text kept. |
-| Email provider failure on the server side | The visitor sees the "didn't send" message. Nothing is queued or stored. The server's own log (see section 5) records the failure without the note's text. |
-| Honeypot filled or sent impossibly fast | The server pretends success (shows thank-you) and sends nothing, so bots learn nothing. |
+| Too many sends from one place (burst limit, 429) | "You have sent a few notes already. Please try again later." Text kept. |
+| Worldwide cap reached (503) | "Notes are paused for now. Please try again later." Text kept. Greg gets one alert email that day. |
+| Form switched off by Greg (kill switch) | The same "paused" message. Nothing is sent. |
+| Ticket too old (409) | The script quietly fetches a new ticket and resends once. If that fails too, the "didn't send" message shows. |
+| Email provider failure on the server side | The visitor sees the "didn't send" message. Nothing is queued or stored. The Worker's one log line records the outcome and an error code, never the note. |
+| Honeypot filled, or bad or too-fresh ticket | The Worker answers 202 as if it worked and sends nothing. |
+| Page path not in the build's list | 400. Nothing sent. |
+| Request from another website, or without an Origin | 403. Nothing sent. |
 | Offline | Same as server unreachable. |
-| Page has unusual characters in its title | Treated as plain text everywhere (never as markup) in the form, the email and the thank-you page. |
+| Page has unusual characters in its title | Treated as plain text everywhere (never as markup). The title comes from the build's list. |
 | Two quick double-clicks on Send | The button disables while sending; one note only. |
-| Someone types a name, phone number or email address anyway | See Q4: the spec proposes a visible warning only, no automatic detection. The email goes to Greg regardless; Greg should not reply or store such details. |
+| Someone types a name, phone number or email address anyway | See Q4: the spec proposes a visible warning only, no automatic detection. Greg's handling rule (Q11 and the DPIA, AC41) says to delete at once any note containing a child's identifying details. |
+| Someone types a link | Defanged in the email under the "not checked" warning line. |
+| Unknown address under `/api/` | A JSON 404 from the Worker. |
+| Any address not under `/api/` | Passed straight to the static site, so the normal pages and the 404 page behave exactly as today. |
 
 ### 3.5 Privacy page wording
 There is no site-wide privacy page in `src/pages`. The KS2 and KS3 parents pages each have a section headed "Privacy: what is kept, and where"; the GCSE and A-level equivalents and `book-authoring.md` ("Privacy and accessibility rules") hold the other statements. All of these say, in effect, that nothing is sent anywhere. That becomes untrue for these pages once the form exists, so they must be updated in the same change (AC22). Proposed plain-English wording, for Greg to approve:
 
-> "Every course page has a box called 'Tell us about this page'. If you use it, the words you type, the name and address of the page, and whether you said you are a student, parent or teacher are sent to Greg by email. We don't ask for your name or email and we don't keep your note on this website: it goes to Greg's inbox and nowhere else. Please don't type your name, school or contact details. If you don't use the box, nothing is sent. Your answers and progress in the books still stay on your own device."
+> "Every course page has a box called 'Tell us about this page'. If you use it, the words you type, the name and address of the page, and whether you said you are a student, parent or teacher are sent to Greg by email. We don't ask for your name or email and we don't keep your note on this website: it goes to Greg's inbox and nowhere else. Your device's internet address is used for a moment to stop spam and is not kept. Please don't type your name, school or contact details. If a note does contain someone's personal details, Greg deletes it straight away. Greg keeps notes for [retention period, suggested 90 days: Q11]. If you don't use the box, nothing is sent. Your answers and progress in the books still stay on your own device."
 
-Final wording needs Greg's approval (outward-facing words are drafts).
+Final wording needs Greg's approval (outward-facing words are drafts), and must match the DPIA.
 
 ---
 
 ## 4. Acceptance criteria
 
-Test types: "Playwright" = browser test in `test/`; "unit" = `test-unit/`; "Worker test" = tests of the Worker code with a stubbed email sender (no real email sent in CI); "manual" = someone does it by hand on a preview deployment.
+Test types: "Playwright" = browser test in `test/`; "unit" = `test-unit/`; "Worker test" = tests of `handleFeedbackRequest(request, deps)` with fake dependencies (email sender, quota, rate limiter, clock), so no real email is sent in CI; "manual" = someone does it by hand on a preview deployment.
 
 **Placement**
-- **AC1.** Every built page under `courses/gcse/`, `courses/a-level/`, `courses/ks3/` and `courses/ks2/` (except any the open question Q6 excludes) contains exactly one "Tell us about this page" form, collapsed on load. *Playwright: loop the existing page lists, assert one disclosure per page, closed.*
+- **AC1.** Every built page under `courses/gcse/`, `courses/a-level/`, `courses/ks3/` and `courses/ks2/` (except any the open question Q6 excludes) contains exactly one "Tell us about this page" form, collapsed on load once its script has started. *Playwright: loop the existing page lists, assert one disclosure per page, closed.*
 - **AC2.** No main-site page outside the courses has the form (unless Greg answers Q7 otherwise). *Playwright: same loop over the other pages.*
 - **AC3.** The form comes from the shared template, not from page sources: no file in `src/pages/` contains the form markup. *Unit test over source files.*
-- **AC4.** The page title and address fields hold the correct values for each page, are read-only, and are present in the HTML with JavaScript off. *Playwright with JS disabled, on one page per course.*
+- **AC4.** Each page's form carries that page's correct path and title, set by the build, and the path is one of the paths in the build's page list. The browser sends only the path. *Playwright, one page per course, plus a unit test that every built course page appears in the list.*
 
 **Form content**
-- **AC5.** The open form shows the three labelled boxes, the role picker defaulting to "Rather not say", a Send button, and the "don't type your name, school or contact details" note. There is no field for name, email, phone or school. *Playwright asserts the field list is exactly the expected set.*
+- **AC5.** The open form shows the three labelled boxes, the role picker defaulting to "Rather not say", a Send button, and the "don't type your name, school or contact details" note. There is no field for name, email, phone or school. The only extra field is the hidden spam trap. *Playwright asserts the field list is exactly the expected set.*
 - **AC6.** Sending with all boxes empty shows the "write something" message, sends nothing, and moves focus to the first box. *Playwright, with the network request counted.*
-- **AC7.** Text over the limit is refused by both the page and the server. *Playwright and Worker test.*
+- **AC7.** Text over 1,000 code points in a box is refused by both the page and the server. *Playwright and Worker test.*
 
 **Sending**
 - **AC8.** A valid submission makes one `POST` to the site's own `/api/feedback` and shows the thank-you with focus moved to it. *Playwright with the endpoint intercepted.*
-- **AC9.** With JavaScript off, a valid submission works as a normal form post and returns a thank-you page with a link back. *Playwright with JS disabled against the local Worker.*
-- **AC10.** On a server error or rate limit the visitor's text is still in the boxes and a plain message is shown. *Playwright with a stubbed 500 and 429.*
+- **AC9.** There is no no-JavaScript fallback. With JavaScript off, the form is not visible on any course page, and nothing in the page can post to `/api/feedback`. *Playwright with JS disabled, one page per course.*
+- **AC10.** On a server error, rate limit (429), cap (503) or pause, the visitor's text is still in the boxes and a plain message is shown. *Playwright with stubbed 500, 429 and 503.*
 - **AC11.** The Send button is disabled while sending; a double click produces one request. *Playwright.*
 
 **Server**
-- **AC12.** The Worker accepts only `POST` with the expected content type; any other method or type returns an error and sends nothing. *Worker test.*
-- **AC13.** The Worker rejects unknown fields, wrong types, over-size bodies, an invalid role value, and a page address that is not a path on this site. *Worker test with a table of bad inputs.*
-- **AC14.** A filled honeypot, or a submission faster than the minimum time, sends no email but returns the same success reply as a real one. *Worker test.*
-- **AC15.** More than the allowed number of submissions from one network address in the window is refused with a clear status. The numbers are set by the architect (Q10). *Worker test with a stubbed clock.*
-- **AC16.** The email contains only the fields listed in 3.3. It contains no IP address, no user-agent and no cookie. *Worker test inspecting the message handed to the stubbed sender.*
-- **AC17.** User text in the email and in any HTML reply is treated as plain text: markup and header-injection tests (line breaks in the page title or role) change nothing. *Worker test.*
-- **AC18.** The recipient address is not in any file in git, any built page, or any response. It exists only as Worker configuration. *A repo-wide search test for the address and for `mailto`-style text near the form; manual check of the deployed page source and responses.*
-- **AC19.** The Worker stores nothing: no database, KV or R2 binding is configured for it, and its logs contain no note text. *Config test on `wrangler.json`; manual review of the log output.*
+- **AC12.** The Worker accepts only `POST` (and `GET` for the ticket route) with the expected content type; any other method or type returns an error and sends nothing. *Worker test.*
+- **AC13.** The Worker rejects unknown fields, wrong types, over-size bodies (over 16 KB), an invalid role value, and a page path that is not in the build's list. *Worker test with a table of bad inputs.*
+- **AC14.** A filled honeypot, or a bad or too-fresh ticket, sends no email but returns 202, the same success reply as a real one. *Worker test.*
+- **AC15.** More than 20 submissions a minute for one hashed address key is refused with 429. A different address is not affected. *Worker test with a fake rate limiter and clock.*
+- **AC16.** The email contains only the fields listed in 3.3. It contains no IP address, no user-agent and no cookie. *Worker test inspecting the message handed to the fake sender.*
+- **AC17.** User text in the email is treated as plain text: markup and header-injection tests (line breaks, control and bidi characters in any box or role) change nothing. *Worker test.*
+- **AC18.** The recipient address is not in any file in git, any built page, or any response, unless Greg picks R1 option (a) (see section 7), in which case it is a dedicated feedback alias committed as `destination_address` in `wrangler.json`. Greg's personal address is never in the repo in either case. *A repo-wide search test for Greg's personal address and for `mailto`-style text near the form; manual check of the deployed page source and responses.*
+- **AC19.** The Worker stores no note text and no identity: no KV, R2 or D1 binding exists, and the only stored state is the `FeedbackQuota` object's five counters (AC32). *Config test on `wrangler.json`; manual review of the log output.*
 
 **Security and privacy of the page**
-- **AC20.** Content-Security-Policy is no looser than today: `connect-src 'self'` and `form-action 'self'` remain, `script-src 'self'` remains, and no new third-party host is added. *Unit test that parses `public/_headers`; Playwright console shows no CSP violations on a page with the form open.*
+- **AC20.** Content-Security-Policy on static pages is no looser than today: `connect-src 'self'` and `form-action 'self'` remain, `script-src 'self'` remains, and no new third-party host is added. *Unit test that parses `public/_headers`; Playwright console shows no CSP violations on a page with the form open.*
 - **AC21.** A page with the form open makes no request to any other website (the existing "no third-party requests" test still passes with the form included). *Existing book test, extended to every course.*
 - **AC22.** The statements that say nothing is sent are updated to describe the form (3.5): KS2 parents, KS3 parents, the GCSE and A-level parents/teachers pages, the A-level `how-to-use` page, and `docs/book-authoring.md`. *A test that the old "nothing is sent" sentences no longer appear without the form note; Greg reads the wording.*
 - **AC23.** The form adds no cookie and no `localStorage` key. *Playwright inspects storage before and after a send.*
@@ -130,45 +160,112 @@ Test types: "Playwright" = browser test in `test/`; "unit" = `test-unit/`; "Work
 - **AC27.** The form does not break the heading order on any page (no skipped levels). *Existing heading test, plus axe.*
 
 **Delivery**
-- **AC28.** On a preview deployment with the real email route, one real test note reaches Greg's inbox with the right page title and address, and the sender's details are absent. *Manual, by Greg, once the route is set up.*
-- **AC29.** `npm test` and `npm audit --omit=dev` pass, and the per-course test scoping (`scripts/test-scope.mjs`) treats a change to the shared form as "shared" (so the full suite runs). *CI gate; unit test for the scope rule.*
+- **AC28.** On a preview deployment with the real email route, one real test note reaches Greg's inbox with the right page title and link, and the sender's details are absent. *Manual, by Greg, once the route is set up.*
+- **AC29.** `npm test` and `npm audit --omit=dev` pass, and the per-course test scoping (`scripts/test-scope.mjs`) treats a change to the shared form or the Worker as "shared" (so the full suite runs). *CI gate; unit test for the scope rule.*
+
+**Added by the security-architect's review**
+
+*B1 Worldwide cap*
+- **AC30.** The `FeedbackQuota` Durable Object enforces at most 60 accepted notes in an hour and 200 in a UTC day, across the whole site. The 61st note in an hour, or 201st in a day, gets 503 and no email. The hour and day roll over correctly. *Worker test against a fake quota with a stubbed clock, and a test of the real object's logic under `wrangler dev`.*
+- **AC31.** The first time the cap is hit on a UTC day, exactly one "cap reached" alert email goes to Greg (plain text, no note content); further refusals that day send none. *Worker test counting alert sends.*
+- **AC32.** `FeedbackQuota` stores only `{utcDay, dayCount, hourStart, hourCount, capAlertSent}`: no IP, no hash, no text. *Worker test that dumps the object's stored keys and asserts the exact set.*
+
+*B2 Page details from the build*
+- **AC33.** The build writes an asset listing every course page path and its title, and a build check fails if a built course page is missing from it or a listed path has no page. *Unit test on the build output.*
+- **AC34.** The Worker rejects any path not in the list with 400, including look-alikes (trailing slash differences, `..`, encoded characters, a full URL, another site's address, an empty value). The title in the email always comes from the list, even if the request supplies one (which is itself an unknown field and rejected). *Worker test with a table of paths.*
+- **AC35.** The link in the email is exactly `https://wrightmaths.uk` plus the checked path. Nothing the sender typed appears in the subject, `from` or `to`. *Worker test inspecting the message handed to the fake sender.*
+
+*B3 JSON only, own headers*
+- **AC36.** Every response from the Worker (success, every error, the ticket, the 404, a refusal) carries all of: the CSP `default-src 'none'; frame-ancestors 'none'; base-uri 'none'`, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, HSTS, `Cache-Control: no-store` and `Content-Type: application/json`. *Worker test that loops every code path and checks every header; manual `curl` against the deployed Worker.*
+- **AC37.** No response echoes any request value (path, role, text, headers, origin). *Worker test sending distinctive marker strings in every field and header and asserting none appears in any response body or header.*
+
+*B4 Same-origin only*
+- **AC38.** `OPTIONS` returns 405 with no CORS headers; no response ever has an `Access-Control-*` header. A `POST` with a different `Origin` host, or no `Origin`, gets 403. If `Sec-Fetch-Site` is present and is not `same-origin`, the request gets 403. *Worker test with a table of header combinations.*
+- **AC39.** `POST` with any content type other than `application/json` (form-encoded, multipart, text/plain) is refused and sends nothing. *Worker test.*
+
+*B5 Logging*
+- **AC40.** The Worker's configuration sets observability on with `invocation_logs` false. The Worker writes exactly one fixed-shape log line per request, `{outcome, status, errorCode}`, and never logs the request, body, headers or IP. *Config test on `wrangler.json`; Worker test with a fake logger fed marker strings; manual log check after one real send (see the release list).*
+
+*B6 DPIA*
+- **AC41.** Release precondition: Greg has completed a data protection impact assessment, recording the lawful basis (legitimate interests), a retention period (suggested 90 days, and delete at once any note with a child's identifying details), and privacy wording saying the IP address is used briefly to stop spam and is not kept. The wording in 3.5 matches it. *Manual: Greg confirms in the PR before release; the security-engineer checks that it exists.*
+
+*Other review recommendations*
+- **AC42.** The per-address key is an HMAC of the UTC date plus the IP, keyed with `IP_HASH_KEY`; the raw IP is never stored, logged, emailed or placed in the quota object; the same IP gives a different key on a different UTC day. *Worker test with a fake limiter recording the keys it was given.*
+- **AC43.** `GET /api/feedback/ticket` returns a signed ticket (key `TICKET_KEY`). A ticket under 3 seconds old or over 2 hours old, one with a bad signature, or a missing one is not accepted: too old gets 409 (and the script refreshes and resends once); bad or too fresh is a silent drop (AC14). *Worker test with a stubbed clock; Playwright test that a stale ticket is refreshed and the note still goes.*
+- **AC44.** The ticket is fetched on the first keystroke, not on page load, so pages that never use the form make no `/api` request. *Playwright counts requests on a page load.*
+- **AC45.** The honeypot field has a neutral name, `autocomplete="off"`, `tabindex="-1"`, and is hidden with CSS (not `type="hidden"`); it is not announced to screen readers or reachable by keyboard. *Playwright and axe.*
+- **AC46.** Text cleaning: each box is NFC-normalised; control and bidirectional-override characters are removed; over 1,000 code points is refused (counting code points, so emoji and combining marks are not miscounted); a body over 16 KB is refused (413 or 400); invalid JSON, duplicate or unknown fields are refused. *Worker test with an extended input-abuse table (see the release list).*
+- **AC47.** The email is plain text only: the message handed to the sender has no HTML part, no `replyTo`, no `cc`, no `bcc` and no custom headers; `from` and `to` are fixed. Typed links are defanged (`hxxps`, `[.]`) and the body carries the line "Typed by an anonymous visitor. Links are not checked." *Worker test inspecting the message.*
+- **AC48.** With `FEEDBACK_ENABLED` not "true", the form route and the ticket route send nothing and answer with a "paused" JSON reply; the form shows the "paused" message. *Worker test; Playwright with a stubbed reply.*
+- **AC49.** Code structure: the Worker has no runtime dependencies (`dependencies` is empty; `wrangler` and `@cloudflare/workers-types` are pinned dev dependencies); the logic lives in `handleFeedbackRequest(request, deps)`, a pure function of the request and injected fakes. *Unit test over `package.json`; the Worker tests themselves run without Cloudflare.*
+- **AC50.** `wrangler.json`: `main` points at the Worker; `assets` has `run_worker_first: ["/api/*"]` and keeps `not_found_handling: "404-page"`; `"previews": {}` is present; bindings exist for `send_email`, `ratelimits`, `durable_objects` (SQLite class `FeedbackQuota`) and observability. *Config test.*
+- **AC51.** Every path outside `/api/` goes to `env.ASSETS.fetch` untouched; an unknown path under `/api/` gets a JSON 404 with the AC36 headers. *Worker test; check under `wrangler dev`.*
+- **AC52.** Under `wrangler dev`: the 404 page still shows for an unknown page, `/api/nope` gives the JSON 404, static pages still carry their CSP and other `_headers`, and no third-party request is made by a page with the form open. *Manual/scripted check by the security-engineer.*
+
+*Release tests (security-engineer)*
+- **AC53.** A classroom burst: 30 submissions in under a minute, from one address, against `wrangler dev` or a preview. The result is recorded and reported to Greg: with a 20-a-minute limit, up to 10 of 30 would be told to wait (their text is kept), and 30 would use half of the 60-an-hour cap (see Q18). Greg decides whether the numbers suit. *Manual/scripted.*
+- **AC54.** After one real send on the deployed Worker, the log is read and contains only the fixed line `{outcome, status, errorCode}`: no text, no path, no IP, no headers. *Manual, by the security-engineer.*
 
 ---
 
 ## 5. Security and privacy rules
 
-**Review gates (binding, repo `CLAUDE.md`).** This sends data from children's browsers to a server. It needs `security-architect` review of the design **before any build**, and `security-engineer` review **before release**. A failed gate blocks it. The tester reviews the acceptance criteria. `ux-designer` should look at the form on phones.
+**Review gates (binding, repo `CLAUDE.md`).** This sends data from children's browsers to a server. It needed `security-architect` review of the design **before any build**: that review returned BLOCK on the first draft, and these changes answer it (blockers B1 to B6). The architect should confirm PASS on this revision before any build starts. `security-engineer` reviews **before release**, using the release test list below. A failed gate blocks it. The tester reviews the acceptance criteria. `ux-designer` should look at the form on phones.
 
 **Personal data involved.** None is asked for. But free text typed by children can contain personal data (a name, a school, a phone number) however clearly we ask them not to. So the design treats every note as possibly containing personal data:
 - the form states plainly not to type name, school or contact details;
-- the server keeps nothing: no store, no logging of note text;
-- the only copy is the email in Greg's inbox. Greg's own handling (do not forward, delete when no longer needed) is a question for him (Q11).
-- The server must not record the sender's IP address anywhere except transiently for rate limiting (Q10 covers how, without storing it).
+- the server keeps nothing: no store of notes, no logging of note text;
+- the only copy is the email in Greg's inbox. Greg's handling: keep for the DPIA retention period (suggested 90 days) and delete at once any note containing a child's identifying details (AC41);
+- the sender's IP address is used for a moment, as part of a keyed hash (HMAC with the UTC date, secret `IP_HASH_KEY`), to count bursts. It is never stored, logged or emailed. The privacy wording says so.
+- The only state the Worker keeps is the five counters in `FeedbackQuota`.
+
+**Lawful basis and impact assessment (B6).** Greg's DPIA, done before release, records: lawful basis legitimate interests; retention period (suggest 90 days, and delete at once any note with a child's identifying details); privacy wording as in 3.5. Whether UK data-protection rules for children's services (for example the ICO's Children's code) add requirements: I can't cite them from here (Q13).
 
 **Who may do what.**
 - Anyone on the internet can submit (no login). That is why abuse controls matter.
-- Only Greg (Cloudflare account) can set or change the destination address and the email route. Those account settings stay Greg's (guardrails).
-- The recipient address lives only in Worker configuration or a Worker secret, never in page source, the repo, test output, or responses. (The repo already has a plain `mailto:` address in `templates/footer.html`; that is existing, outside this spec, and is flagged only because the global rule is "no plain email in page source".)
+- Only Greg (Cloudflare account) can set or change the destination address, the email route, DNS and the secrets (`TICKET_KEY`, `IP_HASH_KEY`). Those account settings stay Greg's (guardrails).
+- Greg's personal address is never in the repo, page source, test output or responses. The destination is either a dedicated feedback alias committed as `destination_address`, or a `FEEDBACK_TO` secret (R1). (The repo already has a plain `mailto:` address in `templates/footer.html`; that is existing, outside this spec, and flagged only because the global rule is "no plain email in page source".)
 
-**Spam and abuse controls without third-party scripts.** A hidden honeypot field; a minimum time-to-submit measured by the server (a signed timestamp issued with the page or a build-time-independent check, for the architect to design, since pages are static); a size limit on the body and each field; an allowed-values check on role; a per-network-address rate limit. No CAPTCHA script unless the architect insists (then Greg decides, as it needs a CSP change and a third party).
+**Spam and abuse controls without third-party scripts.** Layered, from cheapest to last:
+1. kill switch (`FEEDBACK_ENABLED`);
+2. same-origin checks (Origin, Sec-Fetch-Site), method and content-type checks;
+3. 16 KB body limit, strict JSON, unknown fields rejected, text cleaning;
+4. signed ticket aged 3 seconds to 2 hours; hidden honeypot (both are silent drops);
+5. page path checked against the build's list;
+6. per-address burst limit (20 a minute, Workers rate-limit binding, HMAC key);
+7. worldwide cap (60 an hour, 200 a UTC day, `FeedbackQuota`), with one alert email a day;
+8. plain-text email with fixed `from` and `to`.
+No CAPTCHA script (it would need a CSP change and a third party; Greg would decide).
+
+**Worker responses.** `_headers` does not apply to responses a Worker generates, so the Worker sets its own headers on every response (3.3, AC36). It returns JSON only, never HTML, and never echoes request values.
 
 **Abuse cases to test (security-engineer to expand).**
-1. A script posting thousands of notes to flood Greg's inbox or exhaust the email quota.
-2. Notes crafted to inject extra email headers (line breaks in the subject, page title or role) and so redirect the message or add recipients.
-3. Markup or script in any field, in the email body (HTML mail) or any reply page.
-4. A forged "page address" aimed at a different site, to make Greg open a malicious link from an email.
-5. Using the endpoint as an email relay: choosing the recipient, subject or sender through the form. Nothing but the three notes, role and page may be influenced by the sender.
-6. Cross-site posting from another website, or a form hosted elsewhere that posts to ours (consider checking the origin).
-7. Very large or oddly encoded bodies, to crash or slow the Worker.
-8. Someone deliberately posting offensive or abusive text. Greg receives it; no one else can see it. (Q12: does he want any filtering? The spec proposes none.)
-9. A child posting their own personal details despite the warning. Mitigation: the warning, no storage, Greg's handling rule.
+1. A script posting thousands of notes to flood Greg's inbox or exhaust the email quota. (Cap, burst limit, alert: AC15, AC30, AC31.)
+2. Notes crafted to inject extra email headers (line breaks in any box or role). (AC17, AC46, AC47.)
+3. Markup or script in any field, in the email body or any reply. (Plain text only, JSON only: AC36, AC47.)
+4. A forged "page address" or title aimed at a different site, to make Greg open a malicious link from an email. (Path list, title from the list, fixed link prefix: AC34, AC35.)
+5. Using the endpoint as an email relay: choosing the recipient, subject or sender through the form. Nothing but the three notes, role and a listed path may be influenced by the sender. (AC35, AC47.)
+6. Cross-site posting from another website, a form hosted elsewhere, or a request with no Origin. (AC38, AC39.)
+7. Very large or oddly encoded bodies, over-long text, odd Unicode, control and bidi characters, duplicate JSON keys, deeply nested JSON, to crash or slow the Worker. (AC46.)
+8. Someone deliberately posting offensive or abusive text. Greg receives it; no one else can see it. (Q12: no filtering proposed.)
+9. A child posting their own personal details despite the warning. Mitigation: the warning, no storage, Greg's retention and delete-at-once rule.
 10. Probing the deployed page and responses for the recipient address.
-11. Rate-limit bypass using many addresses, and the opposite: a school sharing one address getting blocked, because many pupils share one public IP. Limits must be generous enough for a classroom.
-12. Error messages or status codes that reveal configuration (route names, bindings, address).
+11. Rate-limit bypass using many addresses (the worldwide cap still holds), and the opposite: a school sharing one address getting blocked. See AC53 and Q18.
+12. Error messages or status codes that reveal configuration (route names, bindings, address). (AC37, AC36.)
+13. Reflecting a request value in a response, or a response being cached or framed. (AC36, AC37.)
+14. A hostile page loading the Worker's responses in an iframe or sniffing them as HTML. (CSP, X-Frame-Options, nosniff.)
+15. Replaying or forging a ticket; fetching tickets in bulk and holding them to bypass the 3-second wait. (Signature check, 2-hour life, rate and cap still apply.)
+16. A burst that fills the cap on purpose to stop real notes ("denial of feedback"). Accepted risk, limited by the cap and the one-a-day alert; Greg can raise limits or pause.
+17. The sending domain's mail setup being changed in a way that breaks other mail (R2).
 
-**Items the architect must settle.** Worker plus static assets setup (the repo today has a static `assets` directory only, with no Worker script; it must route `/api/*` to a Worker while pages stay static); where the rate-limit counter lives without storing personal data; how the time-to-submit check works on static pages; origin checking; email route (Q1); whether the email is plain text only (recommended). Also: `wrangler.json` currently has no `"previews": {}`; the repo rule says to add it whenever the file is edited.
-
-**Children's data law.** Whether UK data-protection rules for children's services (for example the ICO's Children's code) apply and what they require of a form that children can type free text into: I can't cite it from here. Q13.
+**Release test list for the security-engineer.** Release is blocked until all of these pass or Greg accepts a named gap:
+- every blocker's test: B1 (AC30 to AC32), B2 (AC33 to AC35), B3 (AC36, AC37, AC9), B4 (AC38, AC39), B5 (AC40), B6 (AC41);
+- the extended input-abuse cases: oversize body, invalid and duplicate-key JSON, unknown fields, wrong types, each box at 999, 1,000 and 1,001 code points, emoji and combining marks, control and bidi characters, line breaks in role, encoded and look-alike paths, a full URL as the path, wrong and missing Origin, wrong `Sec-Fetch-Site`, `OPTIONS`, `GET` on the post route, other content types, forged and expired tickets (AC13, AC34, AC38, AC39, AC43, AC46);
+- checks under `wrangler dev` (AC52): the 404 page, `/api/nope`, CSP still on static pages, no third-party requests;
+- the classroom burst of 30 (AC53);
+- the log check after one real send (AC54);
+- AC23 (no cookie or `localStorage`) and AC28 (one real note reaches Greg with the right title and link, sender details absent);
+- the DPIA in place (AC41).
 
 ---
 
@@ -176,41 +273,51 @@ Test types: "Playwright" = browser test in `test/`; "unit" = `test-unit/`; "Work
 
 - Replies to the sender, or any way to contact them back (we collect no address on purpose).
 - Accounts, logins, names, emails, phone numbers, school names as form fields.
-- Storing, listing, searching or displaying feedback on the website; a dashboard; a database.
+- Storing, listing, searching or displaying feedback on the website; a dashboard; a database of notes.
+- A no-JavaScript fallback (dropped: Q8).
 - Public comments or ratings ("stars", "was this helpful"), or showing other people's feedback.
-- Analytics of any kind, including counting form use.
+- Analytics of any kind, including counting form use (the quota counters exist only to enforce the cap).
 - CAPTCHA or any third-party script (unless the architect requires it and Greg agrees).
 - Attachments, screenshots, or automatic capture of the browser, device or answers the student gave in the book.
-- Automatic detection or removal of personal details or offensive words (see Q4, Q12).
+- Automatic detection or removal of personal details or offensive words (see Q4, Q12), and checking whether typed links are safe (they are only defanged).
 - Translations.
 - The main marketing pages, unless Greg says otherwise (Q7).
 - Any change to answer checking, progress storage or the existing `localStorage` data.
+- HTML email, reply-to, cc, bcc or custom email headers.
 
 ---
 
 ## 7. Open questions
 
-**For Greg**
+**Decisions for Greg (new, from the architect's review)**
 
-- **Q1. How does the email get sent? (needs your decision and an account setting.)** Option A: Cloudflare Email Routing with a `send_email` binding on the Worker. This keeps everything inside Cloudflare, with no extra account or key, but the destination address must be verified in your Cloudflare account (an account setting only you can make), and the sending/routing setup must be confirmed against Cloudflare's current rules by the architect. Option B: a third-party email service with an API key held as a Worker secret. This needs you to create an account and agree to the provider, and brings a new third party that receives children's free text; its terms, location and price are unknown to me. The spec recommends A, subject to the architect. I haven't checked either provider's current limits or price.
-- **Q2. Which address receives the notes**, and is it a normal inbox or a dedicated one (for example one that can be turned off if it gets spammed)? Only you can say; it must not appear in the repo.
-- **Q3. Who else, if anyone, may read these notes?** (A tutor assistant, a second author.) Affects the privacy wording.
+- **R1. Recipient address.** (a) A dedicated feedback alias, committed in `wrangler.json` as `destination_address` (recommended: it keeps your personal address out of the repo, and the alias can be turned off if it is spammed). (b) A `FEEDBACK_TO` secret holding any address, set by you in Cloudflare, so nothing is in git. Either way your personal address must not be in the repo. Which, and which alias?
+- **R2. Onboarding the sending domain.** Sending from `wrightmaths.uk` through Cloudflare needs the domain onboarded for email sending. That adds DNS records and may involve a DMARC policy as strict as `p=reject`, which could affect how mail from `info@wrightmaths.uk` is treated. DNS is yours (guardrails). Please check how your mail for that address is set up today, then make the DNS change yourself or tell me to prepare the exact records for you to review. I have not checked the live records.
+- **Q18. Confirm the numbers.** Worldwide cap 60 notes an hour and 200 a UTC day; burst limit 20 a minute per address; ticket age 3 seconds to 2 hours; 1,000 code points per box; 16 KB body. One caution: a class of 30 sharing one address would hit the 20-a-minute limit (10 would be told to wait) and use half the hourly cap. Do these numbers suit how classes use the site? The cost and free-tier limits of the email route and the Durable Object are not known to me (see Q16).
+
+**Settled by Greg's request or the architect's review (kept for the record)**
+
+- **Q1. Email route.** Recommended: Cloudflare Email Service, a `send_email` binding on the Worker, sending to a verified destination address. This keeps everything inside Cloudflare, with no extra account or key; verifying the destination is an account setting only you can make. A third-party email service (API key as a Worker secret) is not recommended: it would add a new third party receiving children's free text. I have not checked current Cloudflare limits or price (Q16). Please confirm.
+- **Q8. No-JavaScript fallback.** Answer: dropped. The form is hidden until its script starts.
+- **Q17 (for the architect).** Settled in this revision: Worker plus assets with `run_worker_first: ["/api/*"]`; per-address limit via the rate-limit binding with an HMAC key, global limit via `FeedbackQuota`; signed ticket for time-to-submit; same-origin checks; destination in Worker configuration (R1). The architect re-checks on PASS.
+
+**For Greg (still open)**
+
+- **Q2.** Now covered by R1.
+- **Q3. Who else, if anyone, may read these notes?** (A tutor assistant, a second author.) Affects the privacy wording and the DPIA.
 - **Q4. When a child types personal details anyway:** warning only (proposed), or also a simple on-page check that blocks text that looks like an email address or phone number? The check would catch some but not all.
 - **Q5. Confirm the reading of "auto-fills ... suggested prompts":** visible prompt labels over empty boxes (proposed) rather than text already typed in the boxes.
 - **Q6. Answer-key pages** (teacher keys, noindex): include the form, or leave it off? And the recordings review page and hidden previews?
 - **Q7. Main-site pages** (Home, Books, Contact...): leave without the form (proposed)?
-- **Q8. No-JavaScript behaviour:** keep the plain-post fallback (proposed) or show the form only when JavaScript is on?
 - **Q9. Role picker:** keep "Student / Parent / Teacher / Rather not say"? Does it matter to you for under-13s that this is collected at all?
-- **Q10. Rate-limit numbers and spam thresholds** (notes per hour per address, minimum seconds before sending, maximum length per box). Technical; the architect proposes, you approve. A classroom sharing one public IP must not be locked out.
-- **Q11. Your own handling rule** for what arrives: how long you keep the emails, and what you do if one contains a child's personal details. This should be written in the privacy wording.
+- **Q10.** Mostly answered by Q18; confirm.
+- **Q11. Your own handling rule** for what arrives. Suggested: keep notes 90 days, delete at once any that contain a child's identifying details. Confirm, and it goes in the DPIA and the privacy wording.
 - **Q12. Offensive messages:** accept that you may receive them, with no filtering (proposed)?
-- **Q13. Legal check.** Do you want a legal or data-protection check of the wording and the under-13 position before release? I can't cite the requirements, so the spec makes no legal claim.
+- **Q13. Legal check.** Do you want a legal or data-protection check of the wording and the under-13 position before release? I can't cite the requirements, so the spec makes no legal claim beyond what you stated (lawful basis: legitimate interests).
 - **Q14. Privacy page wording** in 3.5: approve or edit. Also: should there be one site-wide privacy page, since none exists today?
 - **Q15. Priority and schedule.** Where this sits against the rest of the backlog. No date is promised here.
-- **Q16. Cost.** I don't know whether the chosen email route has a cost or free-tier limit at your expected volume. Needs the architect's check and your approval for any spend.
-
-**For the security architect (design gate)**
-- Q17. Worker plus static assets configuration, rate-limit design without storing identities, time-to-submit method on static pages, origin checking, and whether a verified destination address can be set only in Worker configuration.
+- **Q16. Cost.** I don't know whether the email route or the Durable Object has a cost or free-tier limit at your expected volume. Needs the architect's check and your approval for any spend.
+- **DPIA (B6).** You complete it before release (AC41). I can draft a template on request.
 
 **For the client:** none. This is Greg's own site.
 
@@ -220,5 +327,5 @@ Test types: "Playwright" = browser test in `test/`; "unit" = `test-unit/`; "Work
 
 - `CLAUDE.md` (repo): children's data rule, privacy rules, accessibility rules, per-course test gate.
 - `docs/book-authoring.md`: "Privacy and accessibility rules".
-- `public/_headers`: current Content-Security-Policy (`connect-src 'self'`, `form-action 'self'`, `script-src 'self'`).
+- `public/_headers`: current Content-Security-Policy (`connect-src 'self'`, `form-action 'self'`, `script-src 'self'`). Does not cover Worker-generated responses.
 - `docs/backlog.md`: "Next: page feedback form".
