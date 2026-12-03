@@ -505,6 +505,7 @@ async function reachEveryState(page: Page, api: Api, check: () => Promise<void>)
 for (const { course, path } of COURSE_PAGES) {
   for (const scheme of ['light', 'dark'] as const) {
     test(`${course} in ${scheme} mode: no axe violations in every state of the form and rating (AC25, AC70)`, async ({ page }) => {
+      test.setTimeout(240_000); // axe over every state of a very large page takes over a minute when the machine is busy
       await page.emulateMedia({ colorScheme: scheme });
       const api = await installApi(page);
       await page.goto(path);

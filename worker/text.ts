@@ -9,11 +9,8 @@ const REMOVED_CHARACTERS = new RegExp(`(?![\\n${ZERO_WIDTH_JOINER}])[\\p{Cc}\\p{
 /** Blanked in single-line text: all of the above including the line break. */
 const SINGLE_LINE_CHARACTERS = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu;
 
-/** Invisible characters, which defanging removes so they cannot split a web address in two. */
-const INVISIBLE_CHARACTERS = new RegExp(`(?!${ZERO_WIDTH_JOINER})[\\p{Cf}\\p{Zl}\\p{Zp}]`, 'gu');
-
-/** A joiner touching a letter, digit, dot or hyphen is hiding inside an address; one between emoji is left alone. */
-const JOINER_NEXT_TO_ADDRESS_CHARACTER = new RegExp(`(?<=[\\p{L}\\p{N}.-])${ZERO_WIDTH_JOINER}|${ZERO_WIDTH_JOINER}(?=[\\p{L}\\p{N}.-])`, 'gu');
+/** Invisible format characters (including the joiner) and combining marks: a probe drops them so they cannot hide a link. */
+const PROBE_IGNORED_CHARACTERS = /[\p{Cf}\p{M}]/gu;
 
 /**
  * Full stops that look like dots: one dot leader (U+2024), small full stop (U+FE52), ideographic full stop (U+3002),
@@ -21,8 +18,8 @@ const JOINER_NEXT_TO_ADDRESS_CHARACTER = new RegExp(`(?<=[\\p{L}\\p{N}.-])${ZERO
  */
 const LOOKALIKE_DOTS = new RegExp(`[${String.fromCodePoint(0x2024, 0xfe52, 0x3002, 0xff0e, 0xff61)}]`, 'g');
 
-/** A web address: dotted labels of letters (any script), digits and hyphens, ending in a label that contains a letter (so "1.2.3" and dates are left alone). */
-const WEB_ADDRESS = /(?<![\p{L}\p{N}_.-])(?:[\p{L}\p{N}-]+\.)+(?=[\p{L}\p{N}-]*\p{L})[\p{L}\p{N}-]{2,}(?![\p{L}\p{N}_-])/giu;
+/** A dotted IPv4 address such as 192.168.1.1, possibly followed by a path. Three-part numbers such as 1.2.3 or a date do not match. */
+const DOTTED_IPV4_ADDRESS = /(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?!\d)/;
 
 /** How many code points the text has once normalised: one emoji counts as one, a letter plus accent as one. */
 export function countCodePoints(text: string): number {
@@ -40,20 +37,29 @@ export function toSingleLine(text: string): string {
 }
 
 /**
- * Makes links that the visitor typed unclickable in the email: "http" becomes "hxxp", "ftp" becomes "fxp", and the
- * dots in anything that looks like a web address or a bare IPv4 address become "[.]". Invisible characters are removed
- * and lookalike full stops are treated as dots first, so they cannot be used to dodge the rules. Links are not checked,
- * only defanged.
+ * Makes links that the visitor typed unclickable in the email, word by word (words are separated by whitespace).
+ * Each word gets a throwaway "probe": NFKC-normalised, with format characters and combining marks removed, lookalike
+ * full stops turned into ".", and lowercased. A word is link-like when its probe holds "://", a "." followed by a
+ * letter, or a dotted IPv4 address. A link-like word is written as its probe with every "." shown as "[.]" and
+ * "http"/"ftp" broken into "hxxp"/"fxp"; any other word is left exactly as typed. Links are not checked, only defanged.
  */
 export function defangLinks(text: string): string {
-  // NFKC folds fullwidth and other compatibility lookalikes (letters, digits, dots, slashes) to plain characters.
   return text
+    .split(/(\s+)/)
+    .map((piece, index) => (index % 2 === 1 ? piece : defangWord(piece)))
+    .join('');
+}
+
+function defangWord(word: string): string {
+  const probe = word
     .normalize('NFKC')
-    .replace(INVISIBLE_CHARACTERS, '')
-    .replace(JOINER_NEXT_TO_ADDRESS_CHARACTER, '')
+    .replace(PROBE_IGNORED_CHARACTERS, '')
     .replace(LOOKALIKE_DOTS, '.')
-    .replace(/\bhttp(s?):\/\//gi, (_match, secure: string) => `hxxp${secure.toLowerCase()}://`)
-    .replace(/\bftp(s?):\/\//gi, (_match, secure: string) => `fxp${secure.toLowerCase()}://`)
-    .replace(WEB_ADDRESS, (address) => address.replaceAll('.', '[.]'))
-    .replace(/(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?!\d)/g, (address) => address.replaceAll('.', '[.]'));
+    .toLowerCase();
+  const isLinkLike = probe.includes('://') || /\.\p{L}/u.test(probe) || DOTTED_IPV4_ADDRESS.test(probe);
+  if (!isLinkLike) return word;
+  return probe
+    .replace(/http(s?):\/\//g, 'hxxp$1://')
+    .replace(/ftp(s?):\/\//g, 'fxp$1://')
+    .replaceAll('.', '[.]');
 }

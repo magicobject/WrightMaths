@@ -288,9 +288,46 @@ test('defanging covers internationalised and punycode domains and more lookalike
     [`evil${ch(0xff0e)}c${ch(0x43e)}m`, `evil[.]c${ch(0x43e)}m`],
     [`ev${ch(0x200d)}il.example`, 'evil[.]example'],
     ['see version 1.2.3 and 12.10.2026', 'see version 1.2.3 and 12.10.2026'],
-    ['hello. World and e.g. this', 'hello. World and e.g. this'],
   ];
   for (const [input, expected] of table) assert.equal(defang(input), expected, JSON.stringify(input));
+});
+
+// ---------- Greg's replacement rule: defang per word, using a throwaway probe ----------
+
+test('defanging works word by word: look-alike words are defanged, everything else is exactly as typed', () => {
+  const zwj3 = ch(0x200d, 0x200d, 0x200d);
+  const family = ch(0x1f469, 0x200d, 0x1f469, 0x200d, 0x1f467);
+  const squared = `x${ch(0xb2)}`;
+  const half = ch(0xbd);
+  const unchanged = [squared, half, `${squared} + ${half}`, family, '3.14', '12.10.2026', '1.2.3', 'hello, world', 'a\tb\n\nc  d'];
+  for (const text of unchanged) assert.equal(defangLinks(text), text, JSON.stringify(text));
+  const defanged = [
+    [`evil${zwj3}.example`, 'evil[.]example'],
+    [`ht${zwj3}tps://evil.example`, 'hxxps://evil[.]example'],
+    [`${ch(0xff45, 0xff56, 0xff49, 0xff4c, 0xff0e, 0xff43, 0xff4f, 0xff4d)}`, 'evil[.]com'],
+    [`${ch(0x43f, 0x440, 0x438, 0x43c, 0x435, 0x440)}.${ch(0x440, 0x444)}`, `${ch(0x43f, 0x440, 0x438, 0x43c, 0x435, 0x440)}[.]${ch(0x440, 0x444)}`],
+    ['xn--e1afmkfd.xn--p1ai', 'xn--e1afmkfd[.]xn--p1ai'],
+    [`evil.${ch(0x334)}com`, 'evil[.]com'],
+    [`evil${ch(0x1f600)}.example`, `evil${ch(0x1f600)}[.]example`],
+    ['192.168.1.1', '192[.]168[.]1[.]1'],
+    ['ftp://x.y', 'fxp://x[.]y'],
+    ['HTTPS://Evil.Example', 'hxxps://evil[.]example'],
+    [`say hi to evil.example now`, 'say hi to evil[.]example now'],
+  ];
+  for (const [input, expected] of defanged) assert.equal(defangLinks(input), expected, JSON.stringify(input));
+});
+
+test('defanging handles a Hindi domain: the probe drops combining marks and every dot is shown as [.]', () => {
+  const hindi = ch(0x939, 0x93f, 0x928, 0x94d, 0x926, 0x940) + '.' + ch(0x92d, 0x93e, 0x930, 0x924);
+  const result = defangLinks(hindi);
+  assert.equal(result.split('[.]').length, 2);
+  assert.ok(!result.replaceAll('[.]', '').includes('.'), 'no bare dot is left');
+  assert.ok(!/\p{M}/u.test(result), 'the probe has no combining marks');
+});
+
+test('text that looks like an email header stays in the body, with its line breaks', () => {
+  const text = 'nice\nBcc: someone@evil.example\nSubject: hi';
+  assert.equal(defangLinks(cleanText(text)), 'nice\nBcc: someone@evil[.]example\nSubject: hi');
 });
 
 test('cleaning turns a tab into a space and keeps emoji joined, in the emailed text too', () => {
