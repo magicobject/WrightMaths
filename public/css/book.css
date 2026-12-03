@@ -276,7 +276,9 @@ html.read-easy .rungs li::before,html.read-easy .q .ladder li::before{position:s
 /* ---------- reading options ---------- */
 .read-tools{max-width:800px;margin:0 auto;padding:6px 24px;}
 .read-tools summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0;}
-.read-tools{box-sizing:border-box;max-width:100%;}
+/* Reading options, "On this page" and the fast-route bar share the content's column: 800px like .wrap.narrow, or the
+   full .wrap width when book.mjs finds the content under them uses it (data-content-column on <main>). */
+.book[data-content-column="wide"] > :is(.read-tools,.toc,.fast-route){max-width:var(--maxw);}
 .read-row{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px;max-width:100%;}
 .read-row > *{max-width:100%;}
 .read-row select{max-width:100%;}
