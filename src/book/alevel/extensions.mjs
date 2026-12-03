@@ -3,8 +3,8 @@
 //
 // One entry per topic id. The build (scripts/build-alevel.mjs) expands `{know-more}` on the topic's page from the
 // entry, and fails on an unknown topic, a field the A-level profile does not allow, an unknown link target, or a page
-// and entry that do not match. While the course is being written (ENFORCE_COVERAGE is false) a topic may have no panel;
-// the final batch turns the flag on so that a live topic with no panel fails the build.
+// and entry that do not match. ENFORCE_COVERAGE is on (3 Dec 2026, all 47 topics done): a live topic with no panel
+// fails the build.
 //
 //   deeper:     HTML paragraphs, one level beyond the A-level specification. {term:...} shorthands work.
 //   next:       { topicId: 'why it builds on this' } for A-level topics this one unlocks (checked against the topic graph).
@@ -17,7 +17,7 @@
 // No links to other websites: panels stay inside wrightmaths.uk (Greg, 29 Nov 2026).
 // Every panel goes through the maths accuracy gate (someone other than its author checks it).
 
-export const ENFORCE_COVERAGE = false;
+export const ENFORCE_COVERAGE = true;
 
 export const EXTENSIONS = {
   // ---------- Year 1, batch 1 (the first 11 Year 1 topics, in topic-graph order) ----------
