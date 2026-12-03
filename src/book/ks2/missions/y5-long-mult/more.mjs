@@ -22,7 +22,7 @@ export const MORE = {
     {
       q: `<p>Use the digits 1, 2, 3, 4 and 5 once each to make a 3-digit number and a 2-digit number. Multiply them together. What is the biggest answer you can make?</p>`,
       hint: `<p>Try a few different ways of placing the digits, and compare the products. Does the biggest digit do more work as a hundreds digit or as a tens digit?</p>`,
-      a: `<p>The biggest answer is 431 &times; 52 = 22,412. Other tries give less: 521 &times; 43 = 22,403, 421 &times; 53 = 22,313 and 531 &times; 42 = 22,302. The best answer is not the one that puts the biggest digit in the hundreds place. Because the 2-digit number is multiplied by the whole 3-digit number, its tens digit matters a lot.</p>`,
+      a: `<p>The biggest answer is 431 &times; 52 = 22,412. Other tries give less: 521 &times; 43 = 22,403, 421 &times; 53 = 22,313 and 531 &times; 42 = 22,302. The best answer does not put the biggest digit, 5, in the hundreds place. The 5 does more work as the tens digit of the 2-digit number, because that digit is multiplied by the whole 3-digit number.</p>`,
     },
   ],
 };

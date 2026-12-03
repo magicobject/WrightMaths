@@ -16,9 +16,9 @@ export const MORE = {
       a: `<p>The two ways are 1 + 64 and 16 + 49. The square numbers up to 64 are 1, 4, 9, 16, 25, 36, 49 and 64. Taking each in turn and asking what is needed to reach 65 gives 65 &minus; 1 = 64 and 65 &minus; 16 = 49, and both of those are squares. In symbols, 1&sup2; + 8&sup2; = 65 and 4&sup2; + 7&sup2; = 65.</p>`,
     },
     {
-      q: `<p>A big cube is built from 27 small cubes, 3 along each edge. The outside of the big cube is painted red, then it is taken apart. How many of the small cubes have exactly one red face?</p>`,
-      hint: `<p>Sort the 27 small cubes by where they sit in the big cube: the corners, the middles of the edges, the middles of the faces, and the one in the centre. Which group shows exactly one face?</p>`,
-      a: `<p>There are 6 of them. Each big face is a 3 by 3 square of small faces. The middle small cube of each big face has only one painted face, and the big cube has 6 faces. The 8 corner cubes have 3 red faces and the 12 edge cubes have 2. The one in the centre has none. As a check, 6 + 8 + 12 + 1 = 27.</p>`,
+      q: `<p>Work out the square numbers from 1 &times; 1 to 10 &times; 10. Look at the last digit of each one. Which digits from 0 to 9 never appear as the last digit of a square number?</p>`,
+      hint: `<p>Write the ten square numbers in a list, then circle the last digit of each. The last digit of a square depends only on the last digit of the number you multiply by itself. For example, 12 &times; 12 ends the same way as 2 &times; 2.</p>`,
+      a: `<p>The digits 2, 3, 7 and 8 never appear. The squares are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100, so their last digits are 1, 4, 9, 6, 5, 6, 9, 4, 1 and 0. Any whole number ends in one of the digits 0 to 9, and its square ends the same way as the square of that digit. So no square number, however big, ends in 2, 3, 7 or 8.</p>`,
     },
   ],
 };
