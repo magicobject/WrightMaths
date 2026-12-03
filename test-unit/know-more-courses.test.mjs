@@ -226,3 +226,32 @@ test('the print and Word pipelines leave panels out: the walker skips whatever p
   const walker = read('scripts/print/walker-page.js');
   assert.match(walker, /getComputedStyle\(el\)\.display === 'none'/);
 });
+
+// ---------- review fixes ----------
+
+test('a panel rejects any off-site link or source hidden in an author field, in every course', () => {
+  const graph = graphOf([node('a'), node('b', ['a'], { leadsTo: ['gcse-topic'] })]);
+  const bad = ['<a href="https://example.org">x</a>', '<a href=\'//example.org\'>x</a>', '<a href="mailto:a@b.c">x</a>', '<a href="javascript:alert(1)">x</a>', '<img src="http://example.org/i.png">', '<a href = "HTTPS://example.org">x</a>'];
+  const ks2 = (wonder) => renderKnowMore('a', { wonder, puzzle: { q: 'q', a: 'a' } }, { course: 'ks2', graph, resolveOther });
+  const gcse = (deeper) => renderKnowMore('a', { deeper, subjects: SUBJECTS, next: { b: 'n' } }, { course: 'gcse', graph, resolveOther });
+  for (const link of bad) {
+    assert.throws(() => ks2(`<p>${link}</p>`), /leaves it/, link);
+    assert.throws(() => gcse(`<p>${link}</p>`), /leaves it/, link);
+  }
+  assert.throws(() => renderKnowMore('a', { wonder: 'w', puzzle: { q: 'q', hint: '<a href="https://example.org">h</a>', a: 'a' } }, { course: 'ks2', graph, resolveOther }), /leaves it/);
+  assert.throws(() => renderKnowMore('a', { wonder: 'w', puzzle: { q: 'q', a: 'a' }, everyday: [{ where: 'w', note: '<a href="https://example.org">n</a>' }] }, { course: 'ks2', graph, resolveOther }), /leaves it/);
+  assert.doesNotThrow(() => ks2('<p>See <a href="y5-b.html">another mission</a> and <a href="../ks3/y7-unit.html#top">a unit</a>.</p>'));
+});
+
+test('an enforced KS3 coverage check ignores the KS2 stub nodes and passes when every KS3 unit has an entry', async () => {
+  const { loadUnits, buildUnitGraph } = await import('../src/book/ks3/load.mjs');
+  const units = await loadUnits();
+  const graph = await buildUnitGraph(units);
+  const stubs = [...graph.values()].filter((t) => t.strand === 'ks2');
+  assert.ok(stubs.length > 0 && stubs.every((t) => t.status === 'live'), 'the KS3 graph holds live KS2 stubs');
+  const live = units.filter((u) => u.status === 'live');
+  const entries = Object.fromEntries(live.map((u) => [u.id, {}]));
+  const liveIds = new Set(live.map((u) => u.id));
+  assert.doesNotThrow(() => checkExtensionCoverage(graph, entries, (id) => liveIds.has(id), { courseLabel: 'KS3', enforce: true, file: 'more.mjs' }));
+  assert.throws(() => checkExtensionCoverage(graph, { ...entries, [stubs[0].id]: {} }, (id) => liveIds.has(id), { courseLabel: 'KS3', enforce: true }), /is not a live KS3 topic/);
+});

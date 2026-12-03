@@ -5,10 +5,11 @@
 // never carry an A-level link and a renamed topic can never leave a dead one. No profile ever produces an external link,
 // and nothing here uses question markup (qtext, qtag, data-q), so a panel puzzle can never be counted, tracked or
 // recorded as a question.
+/** A graph node that stands for a topic of another book (the KS2 stubs in the KS3 graph carry an `href` into that book). */
+const isOtherBook = (topic) => Boolean(topic.href);
 
-/** Courses that have panels. */
-export const KNOW_MORE_COURSES = /** @type {const} */ (['gcse', 'alevel', 'ks3', 'ks2']);
-
+/** Any link or source that leaves the site (a scheme such as https:, mailto: or javascript:, or a // address). */
+const OFF_SITE = /\b(?:href|src)\s*=\s*["']?\s*(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
 
 /**
  * A `resolveOther` for the books that are named but not linked (a hidden preview): `titlesByBook` maps a book name to a
@@ -29,10 +30,10 @@ export const namesOnly = (titlesByBook) => (book, id) => {
 export function checkExtensionCoverage(graph, extensions, pageHasMarker, { courseLabel = 'GCSE', enforce = true, file = 'src/book/extensions.mjs' } = {}) {
   const fail = (msg) => { throw new Error(`extensions: ${msg}`); };
   for (const id of Object.keys(extensions)) {
-    if (!graph.has(id) || graph.get(id).status !== 'live') fail(`"${id}" is not a live ${courseLabel} topic`);
+    if (!graph.has(id) || graph.get(id).status !== 'live' || isOtherBook(graph.get(id))) fail(`"${id}" is not a live ${courseLabel} topic`);
   }
   for (const topic of graph.values()) {
-    if (topic.status !== 'live') continue;
+    if (topic.status !== 'live' || isOtherBook(topic)) continue;
     const hasEntry = Boolean(extensions[topic.id]);
     const hasMarker = pageHasMarker(topic.id);
     if (enforce && !hasEntry) fail(`live topic "${topic.id}" has no entry in ${file}`);
@@ -247,9 +248,12 @@ export function renderKnowMore(id, ext, ctx) {
   }
   const sections = profile.build(id, ext, ctx, fail);
   const body = sections.map((s) => `<h3>${s.heading}</h3>\n      ${s.body}`).join('\n      ');
-  return `<details class="know-more" data-know-more="${id}">
+  const panel = `<details class="know-more" data-know-more="${id}">
       <summary>I want to know more <span class="know-more-sub">${profile.subtitle}</span></summary>
       ${body}
     </details>`;
+  const offSite = OFF_SITE.exec(panel);
+  if (offSite) fail(`panels stay inside this site, but found a link or source that leaves it: ${offSite[0]}`);
+  return panel;
 }
 
