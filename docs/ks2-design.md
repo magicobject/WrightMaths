@@ -32,6 +32,14 @@ All pairings clear 4.5:1 (normal text). Strands are shown by **icon and label**,
 | tick text `--white` on `--c-right` | "Right!" badge on a correct question | 6.19 (#ffffff on #15702f) | 10.54 (#1d1a2b on #7be0a0) |
 | `--c-right` on the question card | green border of a correct question | 6.19 on #ffffff, 5.95 on the tinted page #fffaf0 | 10.54 on #1d1a2b |
 
+### Added 3 Dec 2026: hero intro paragraph and the "Swipe sideways" hint
+| Pairing | Where | Light | Dark |
+|---|---|---|---|
+| `--white` on the hero gradient | `.hero p.lead` (mission, parents, teachers) | 15.59 (#ffffff on navy #0f2440); 14.99 on the cream reading tint | 14.14 / 15.38 (#1d1a2b on #e6e9ff / #f4f2ff) |
+| ink on paper or year tint | `.ks2-scroll-hint` (above a chart or number line that scrolls) | 16.82 on paper; 13.5 or better on the tints | 16.59 on paper; 14.1 or better on the tints |
+
+The lead paragraph was book.css's fixed `#d9e0ea`: 1.11:1 on the pale dark-mode hero. `test/ks2-layout.spec.ts` now computes the contrast of every hero paragraph on the gradient's colour stops, in both colour schemes.
+
 Hero controls (Start, Voice) and the progress track use `--white` for their ring, border and fill: white on the navy hero in light mode, dark ink `#1d1a2b` on the pale hero in dark mode, both far above 3:1 (about 15:1). An ink ring would vanish on the navy hero. The fold summaries and the hub switch are ink on paper (16.82 / 16.59) with an ink border. The badge animation runs only under `prefers-reduced-motion: no-preference`.
 
 ## Mission page (top to bottom)
