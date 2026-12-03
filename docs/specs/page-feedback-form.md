@@ -8,6 +8,14 @@ Status: draft for Greg (written 3 Dec 2026 by the business analyst; revised 3 De
 
 **Review record, quick rating.** The security-architect PASSED the quick rating in round 3 (3 Dec 2026), subject to amendments A5 to A10, which are now written in (AC63, AC50, AC79 to AC83, AC89 and the numbers in 3.6). The same round fixed three contradictions (AC72 against AC71, the kill switches, AC67) and adopted recommendations R15 to R22. AC78's precondition is met. One change to Greg's own idea needs his confirmation: the recommended answer to Q25 is that a click does **not** open the form automatically (R16). The security-engineer adds the rating route to the release list (abuse cases R-K to R-O, section 5).
 
+**Greg's decisions, 3 Dec 2026.** These settle Q19, Q22, Q25, R1 and R2, and set the notes limit (Q18). Where they differ from text further down, these win.
+- **Q25 / R16: no automatic opening.** A rating click never opens the form; a "Tell us more" button does (AC85 as written).
+- **Q19: daily digest.** The single cron schedule runs once a day.
+- **Q22: rating counts kept for 1 month.** The daily purge deletes count rows older than 31 days.
+- **Q18: notes limited to one every 10 seconds per address.** The per-address burst limit for notes is the rate-limit binding at 1 per 10 seconds per HMAC key (replacing 20 a minute). The worldwide cap (60 an hour, 200 a day) and the rating numbers in Q23 (60 per 60 seconds, 2,000 a day) stay as starting defaults. Known effect: pupils sharing one school address can send only one note per 10 seconds between them; the others see "please wait a moment and try again", and their text stays in the box.
+- **R1: recipient is a `FEEDBACK_TO` secret (option b).** It holds Greg's personal address, set by Greg in Cloudflare. The address is not in git, built pages, tests or responses (AC18). Cloudflare sends only to a verified destination address, so Greg verifies it in Cloudflare first.
+- **R2: sender is `feedback@wrightmaths.uk`.** Greg chose the main domain rather than a subdomain, so this replaces AC57's subdomain wording. Onboarding `wrightmaths.uk` for sending adds mail DNS records (SPF and DKIM, possibly DMARC). Before and after the DNS change, Greg sends a test mail to `info@wrightmaths.uk` and confirms it still arrives. DNS stays Greg's (guardrails).
+
 This is the first file in `docs/specs/`, so there is no earlier numbering or format to match. Sections follow the standard MediaWright spec order. Acceptance criteria AC1 to AC29 keep their numbers (some reworded); the review's additions are AC30 onwards (AC55 onwards for the second round).
 
 > Greg's request: "A feedback form on every page of each course. It emails the form data to Greg. It goes via the server, not the user's email. The form auto-fills with the name of the page and suggested prompts, e.g. what you like, any problems with the page, how to improve."
