@@ -846,7 +846,7 @@ export const LESSONS = {
       sections: ['s-going-further-higher'],
       questions: '72-83',
       can: [8],
-      hook: `Ask students to factorise x squared + 6x + 1 using whole numbers. After a minute ask: are there two whole numbers that multiply to 1 and add to 6? (No.) So some quadratics need another method. The quadratic formula gives x = minus 3 plus or minus the square root of 8, which is about minus 0.17 or minus 5.83.`,
+      hook: `Ask students to factorise x squared + 8x + 1 using whole numbers. After a minute ask: are there two whole numbers that multiply to 1 and add to 8? (No.) So some quadratics need another method. The quadratic formula gives x = minus 4 plus or minus the square root of 15, which is about minus 0.13 or minus 7.87.`,
       notes: `To factorise ax squared + bx + c, find two numbers that multiply to a times c and add to b, and use them to split the middle term. For 3x squared + 7x + 2: a times c is 6, and 6 and 1 add to 7, so 3x squared + 6x + x + 2 = 3x(x + 2) + (x + 2) = (3x + 1)(x + 2). For the formula, write down a, b and c with their signs before substituting, and put a negative b in brackets when squaring it: if b = minus 3, b squared is 9, not minus 9. The part under the square root, b squared minus 4ac, says how many solutions there are: two if it is positive, one if it is 0, none if it is negative. Round only at the end.`,
     },
     {
@@ -898,7 +898,7 @@ export const LESSONS = {
       questions: '23-27,30-32',
       can: [4, 5],
       hook: `Show y = 4x + 2, y = 4x minus 5 and y = 4x + 7 drawn on one grid, without labels. Ask what they have in common and what is different. Then ask students to match each equation to its line, and to say how they knew. (They are parallel, all with gradient 4; the number on its own says where each crosses the y-axis.)`,
-      notes: `In y = mx + c, m is the number that multiplies x, with its sign, and c is the number on its own. Rearrange first if y is not on its own: 2y = 8x minus 2 becomes y = 4x minus 1, dividing every term by 2. In 5x + y = 2, y = minus 5x + 2, so the gradient is minus 5, not 5. Parallel lines have the same gradient. To find where two lines cross, put the two expressions for y equal: for y = 5x + 3 and y = 2x + 9, 5x + 3 = 2x + 9, so 3x = 6 and x = 2. Then y = 13, and the check in both equations gives 13.`,
+      notes: `In y = mx + c, m is the number that multiplies x, with its sign, and c is the number on its own. Rearrange first if y is not on its own: 3y = 21x minus 6 becomes y = 7x minus 2, dividing every term by 3. In 5x + y = 2, y = minus 5x + 2, so the gradient is minus 5, not 5. Parallel lines have the same gradient. To find where two lines cross, put the two expressions for y equal: for y = 5x + 3 and y = 2x + 9, 5x + 3 = 2x + 9, so 3x = 6 and x = 2. Then y = 13, and the check in both equations gives 13.`,
     },
     {
       title: 'Real-life graphs, and from the line to the equation',
