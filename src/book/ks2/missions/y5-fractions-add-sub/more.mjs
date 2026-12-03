@@ -12,8 +12,8 @@ export const MORE = {
     { where: `Cooking`, note: `If a recipe needs {frac:1/2} cup of milk and then {frac:1/4} cup more, you need {frac:3/4} cup in all.` },
   ],
   puzzle: {
-    q: `<p>Add the fractions {frac:1/4}, {frac:3/4}, {frac:5/4}, {frac:7/4}, and keep going with the next in the list. After each one, write down the running total, so the first is {frac:1/4} and the second is {frac:1/4} + {frac:3/4}. Write each total as a mixed number if it is more than 1. What will the running total be after you have added five fractions? What about ten?</p>`,
-    hint: `<p>Write every running total as a fraction with a denominator of 4. Then look at the numerators and see what kind of numbers they are.</p>`,
-    a: `<p>The running totals are {frac:1/4}, then 1, then 2 and {frac:1/4}, then 4. In quarters they are {frac:1/4}, {frac:4/4}, {frac:9/4} and {frac:16/4}. The numerators 1, 4, 9 and 16 are the square numbers. The pattern carries on, so after five fractions the numerator is 25 and the total is {frac:25/4}, which is 6 and {frac:1/4}. After ten fractions the numerator is 100, so the total is {frac:100/4}, which is 25.</p>`,
+    q: `<p>Pip stands at 0 on a number line. On each move, Pip may either add {frac:3/8} or take away {frac:1/8}. What is the fewest number of moves Pip needs to land exactly on 1 whole? Then find the fewest moves to land exactly on {frac:1/2}.</p>`,
+    hint: `<p>Count in eighths. For each target, think about how many lots of 3 eighths to add, and then how many single eighths to take away.</p>`,
+    a: `<p>Write 1 as {frac:8/8}. Adding {frac:3/8} three times reaches {frac:9/8}, which is one eighth too far. Taking away {frac:1/8} once then lands exactly on 1. That is 4 moves. It cannot be done in fewer: 3 moves can only reach {frac:9/8}, {frac:5/8}, {frac:1/8} or a number below zero, 2 moves can only reach {frac:6/8}, {frac:2/8} or a number below zero, and 1 move reaches {frac:3/8} or a number below zero. For {frac:1/2}, write it as {frac:4/8}. Adding {frac:3/8} twice reaches {frac:6/8}, and taking away {frac:1/8} twice lands on {frac:4/8}. That is 4 moves again, and the same check shows that nothing shorter works.</p>`,
   },
 };
