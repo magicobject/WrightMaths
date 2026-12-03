@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkLesson, checkLessonLinks, outlineTopicPage, pickMisconceptions, planLessons, renderLessonPage, resolveQuestionRange } from '../scripts/lessons-lib.mjs';
+import { LESSON_MINUTES, checkLesson, checkLessonLinks, outlineTopicPage, pickMisconceptions, planLessons, renderLessonPage, resolveQuestionRange, shortStem, splitMainMinutes } from '../scripts/lessons-lib.mjs';
 import { buildGraph } from '../scripts/book-lib.mjs';
 import { LESSONS } from '../src/book/lessons.mjs';
 import { TOPICS, STRANDS } from '../src/book/topics.mjs';
@@ -45,7 +45,8 @@ test('the page outline gives heading ids, question numbers, wrong-answer message
   assert.equal(outline.sections[1].title, '1. The idea');
   assert.equal(outline.sections[1].keyIdea, 'Key idea: add the squares.');
   assert.deepEqual(outline.sections[1].steps, ['Worked example']);
-  assert.deepEqual(outline.sections[0].questions[0], { n: 1, wrong: ['That is 3 + 5. Square first.'] });
+  assert.deepEqual(outline.sections[0].questions[0], { n: 1, stem: 'Q1', wrong: ['That is 3 + 5. Square first.'] });
+  assert.equal(outline.sections[2].questions[0].stem, '', 'a question with no qtext has an empty stem');
   assert.deepEqual(outline.checklist, ['do the first thing', 'do the second thing']);
 });
 
@@ -109,7 +110,7 @@ test('resolveQuestionRange reads lists of ranges', () => {
 test('misconceptions: the first real slip of each question, no repeats, no "right value" nudges, at most six', () => {
   const picked = pickMisconceptions(outline.sections, [1, 3, 4]);
   assert.deepEqual(picked.map((m) => m.n), [1, 4]); // question 3 only has a nudge about form
-  const many = [{ questions: Array.from({ length: 20 }, (_, i) => ({ n: i + 1, wrong: [`Slip number ${'x'.repeat(i)} here.`] })) }];
+  const many = [{ questions: Array.from({ length: 20 }, (_, i) => ({ n: i + 1, stem: `Question ${i + 1}`, wrong: [`Slip number ${'x'.repeat(i)} here.`] })) }];
   assert.equal(pickMisconceptions(many, many[0].questions.map((q) => q.n)).length, 6);
 });
 
@@ -146,6 +147,67 @@ test('a rendered lesson has one h1, then h2 parts with h3 inside, never skipping
     assert.equal(levels.filter((l) => l === 1).length, 1);
     levels.forEach((level, i) => { if (i > 0) assert.ok(level - levels[i - 1] <= 1, `${plan.slug}: heading ${i + 1}`); });
   }
+});
+
+test('splitMainMinutes shares 35 minutes by question count, in fives, at least 5 each', () => {
+  assert.deepEqual(splitMainMinutes([0, 10]), [5, 30]);
+  assert.deepEqual(splitMainMinutes([1, 1, 1, 1, 1, 1, 1]), [5, 5, 5, 5, 5, 5, 5]);
+  assert.deepEqual(splitMainMinutes([5]), [35]);
+  assert.deepEqual(splitMainMinutes([0, 0]), [20, 15]); // no questions at all: shared evenly, earlier steps first
+  assert.deepEqual(splitMainMinutes([3, 3]), [20, 15]);
+  assert.throws(() => splitMainMinutes([1, 1, 1, 1, 1, 1, 1, 1]), /8 steps cannot each have 5 of 35 minutes/);
+});
+
+test('every real lesson: the main steps add up to exactly 35 minutes, each at least 5', () => {
+  for (const plan of realPlans) {
+    const minutes = plan.main.sections.map((s) => s.minutes);
+    assert.equal(minutes.reduce((a, b) => a + b, 0), LESSON_MINUTES.main, plan.slug);
+    for (const m of minutes) assert.ok(m >= 5 && m % 5 === 0, `${plan.slug}: ${minutes}`);
+    const html = renderLessonPage(plan);
+    assert.equal((html.match(/class="lesson-minutes">about \d+ min</g) ?? []).length, plan.main.sections.length, plan.slug);
+  }
+});
+
+test('the three part headings carry running clock times, and there is no separate Timings card', () => {
+  for (const plan of realPlans) {
+    const html = renderLessonPage(plan);
+    assert.match(html, /<h2 id="lesson-starter">Starter: look back \(0:00 to 0:10\)<\/h2>/, plan.slug);
+    assert.match(html, /<h2 id="lesson-main">Main lesson \(0:10 to 0:45\)<\/h2>/, plan.slug);
+    assert.match(html, /<h2 id="lesson-plenary">Plenary: look ahead \(0:45 to 1:00\)<\/h2>/, plan.slug);
+    assert.doesNotMatch(html, /<h3>Timings<\/h3>|twenty-minute/, plan.slug);
+  }
+});
+
+test('the teaching sequence never shows a doubled number or a doubled "Key idea"', () => {
+  for (const plan of realPlans) {
+    const html = renderLessonPage(plan);
+    const sequence = /<ol class="lesson-sequence">([\s\S]*?)<\/ol>/.exec(html)[1];
+    assert.doesNotMatch(sequence, /<li><a [^>]*>\d+\.\s/, `${plan.slug}: numbered heading inside a numbered list`);
+    assert.doesNotMatch(html, /Key idea:<\/b>\s*Key idea/i, plan.slug);
+  }
+  const pythagoras = realPlans.find((p) => p.slug === 'pythagoras-1');
+  assert.equal(pythagoras.main.sections[0].title, 'The theorem');
+  assert.doesNotMatch(pythagoras.main.sections[0].keyIdea, /^key idea/i);
+});
+
+test('each slip shows what the question asked, and its answer link has an accessible name', () => {
+  for (const plan of realPlans) {
+    const html = renderLessonPage(plan);
+    for (const m of plan.main.misconceptions) {
+      assert.ok(m.stem.length > 0, `${plan.slug}: question ${m.n} has no stem`);
+      assert.ok(m.stem.length <= 80, `${plan.slug}: question ${m.n} stem is too long`);
+      assert.ok(html.includes(`aria-label="Question ${m.n} answer"`), `${plan.slug}: question ${m.n} answer link`);
+    }
+  }
+  assert.equal(shortStem('Work out 7^2.'), 'Work out 7^2.');
+  assert.equal(shortStem(`A ${'long '.repeat(30)}question`), `A ${'long '.repeat(13).trim()}\u2026`);
+});
+
+test('side 1 of the print gives the topic page address as plain text, and the top has previous and next lessons', () => {
+  const second = realPlans.find((p) => p.slug === 'pythagoras-2');
+  const html = renderLessonPage(second);
+  assert.match(html, /<p class="lesson-address">Topic page: wrightmaths\.uk\/courses\/gcse\/pythagoras\.html<\/p>/);
+  assert.match(html, /<nav class="lesson-pager" aria-label="Other lessons on this topic">[\s\S]*href="pythagoras-1\.html"[\s\S]*href="pythagoras-3\.html"[\s\S]*<\/nav>/);
 });
 
 test('a rendered lesson makes no request to another site and has no inline script', () => {
