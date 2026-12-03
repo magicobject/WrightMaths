@@ -10,7 +10,7 @@ import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs?m=39';
 import { splitSentences } from './book-speech.mjs?m=53';
 import { unitText, playClip, stopClip } from './book-audio.mjs?m=54';
 import { enhanceFaded } from './book-blanks.mjs?m=48';
-import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=40';
+import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs?m=41';
 import { parseRanges, rangeBanner } from './book-ranges.mjs?m=39';
 import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs?m=39';
 

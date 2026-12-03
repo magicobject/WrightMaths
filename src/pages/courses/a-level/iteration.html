@@ -19,7 +19,7 @@
     <div class="key"><p>This page builds on <a href="roots-change-of-sign.html">Locating roots</a>, <a href="differentiation-standard.html">Differentiating standard functions</a> and <a href="sequences.html">Sequences and recurrence relations</a>. From Locating roots you need the change-of-sign test and how to show that a root is correct to a stated number of decimal places. From Differentiating standard functions you need the derivatives of powers of x, of {m:e^(kx)}, of {m:ln x}, and of {m:sin x} and {m:cos x} for angles in radians. From Sequences you need a recurrence relation such as {m:u_(n+1)=2u_n+1}, and the idea of a limit. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Formula sheet.</b> Learn the Newton&ndash;Raphson formula in lesson 5, so that you can use it without looking it up. AQA and OCR A print the Newton&ndash;Raphson iteration in their formula booklets, and other boards may too; check your own board&rsquo;s booklet. No other formula in this topic is a learn-it formula: the other results are methods, and each is explained where it is used.</p></div>
     <div class="key"><p><b>Boards.</b> This topic follows the content that the English A-level specifications share. One part is board-specific, and it is marked <b>[OCR]</b>: that part is needed for OCR A only. A part marked <b>[Extra]</b> is not asked by any board in this book&rsquo;s check of the specifications. Check your own specification for its exact wording.</p></div>
-    <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -2.5. Write a power with ^, as in x^3, and write brackets round a {term:numerator|numerator}, as in (x^2+3)/4. Type only the number, such as 1.3224, not x_3 = 1.3224. The calculator on this page has no {m:e^x} key, so where a question needs {m:e^x}, use your own calculator&rsquo;s {m:e^x} key. Where an angle appears in a function such as {m:sin x} or {m:cos x}, set the calculator on this page to RAD.</p></div>
+    <div class="key"><p><b>How to type your answers.</b> Where the question gives a number of decimal places, give exactly that many, and round only at the end. Keep every digit on your calculator while you work, because the Ans key does this for you. A negative number is typed with a minus sign, as in -2.5. Write a power with ^, as in x^3, and write brackets round a {term:numerator|numerator}, as in (x^2+3)/4. Type only the number, such as 1.3224, not x_3 = 1.3224. Where a question needs {m:e^x}, use the e<sup>x</sup> key on the calculator on this page (the e key gives the number e itself). Where an angle appears in a function such as {m:sin x} or {m:cos x}, set the calculator on this page to RAD.</p></div>
   </div>
 </section>
 
@@ -36,7 +36,7 @@
     </div>
     <div class="q" data-answers="58.257" data-mode="value">
       <p class="qtext">The function f is given by {m:f(x)=e^(3x)-x^2}. Work out {m:f'(1)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>Differentiate each term first. The derivative of {m:e^(kx)} is {m:k e^(kx)}, and the derivative of {m:x^n} is {m:n x^(n-1)}. The topic <a href="differentiation-standard.html">Differentiating standard functions</a> lists them.</li><li>Then put {m:x=1} into the derivative and use your own calculator&rsquo;s {m:e^x} key, because the calculator on this page does not have one.</li></ol>
+      <ol class="ladder"><li>Differentiate each term first. The derivative of {m:e^(kx)} is {m:k e^(kx)}, and the derivative of {m:x^n} is {m:n x^(n-1)}. The topic <a href="differentiation-standard.html">Differentiating standard functions</a> lists them.</li><li>Then put {m:x=1} into the derivative and use the e<sup>x</sup> key on the calculator on this page.</li></ol>
       <ul class="wrong">
         <li data-if="18.086">You left out the 3 that comes down from the power. The derivative of {m:e^(3x)} is {m:3e^(3x)}, not {m:e^(3x)}.</li>
         <li data-if="19.086">That is {m:f(1)}, the value of the function. The question asks for {m:f'(1)}, the value of the derivative.</li>
@@ -476,7 +476,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: which root does it find?</h3>
-      <p>The equation {m:e^x=3x} has two roots, 0.619 and 1.512, to 3 decimal places. Two rearrangements are {m:x=ln(3x)} and {m:x=frac(e^x, 3)}. Where do their values go? Use your own calculator&rsquo;s {m:e^x} key.</p>
+      <p>The equation {m:e^x=3x} has two roots, 0.619 and 1.512, to 3 decimal places. Two rearrangements are {m:x=ln(3x)} and {m:x=frac(e^x, 3)}. Where do their values go? Use the e<sup>x</sup> key on the calculator.</p>
       <ol class="steps">
         <li>{m:x_(n+1)=ln(3x_n)} from {m:x_0=1}: 1.0986, 1.1927, 1.2748, 1.3414, &hellip; and {m:x_10=1.4952}. The values climb towards 1.512.</li>
         <li>{m:x_(n+1)=frac(e^(x_n), 3)} from {m:x_0=0}: 0.3333, 0.4652, 0.5308, 0.5668, &hellip; The values climb towards 0.619.</li>
@@ -619,7 +619,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: an equation with e<sup>x</sup></h3>
-      <p>Use Newton&ndash;Raphson to solve {m:e^x=3x} near {m:x=1.5}. Give {m:x_1} and {m:x_2} to 4 decimal places. Use your own calculator&rsquo;s {m:e^x} key.</p>
+      <p>Use Newton&ndash;Raphson to solve {m:e^x=3x} near {m:x=1.5}. Give {m:x_1} and {m:x_2} to 4 decimal places. Use the e<sup>x</sup> key on the calculator.</p>
       <ol class="steps">
         <li>Write the equation as {m:f(x)=0}: {m:f(x)=e^x-3x}, so {m:f'(x)=e^x-3}.</li>
         <li>With {m:x_0=1.5}: {m:f(1.5)=e^(1.5)-4.5=-0.0183} and {m:f'(1.5)=e^(1.5)-3=1.4817}.</li>
@@ -667,7 +667,7 @@
     </div>
     <div class="q" data-answers="0.9737" data-mode="value">
       <p class="qtext">Use Newton&ndash;Raphson on {m:f(x)=e^(2x)-7} with {m:x_0=1}. Work out {m:x_1}. Give your answer to 4 decimal places.</p>
-      <ol class="ladder"><li>The derivative of {m:e^(2x)} is {m:2e^(2x)}. Work out {m:f(1)} and {m:f'(1)}, using your own calculator&rsquo;s {m:e^x} key.</li><li>Put them into the formula. {m:f(1)} is positive, so {m:x_1} is smaller than 1.</li></ol>
+      <ol class="ladder"><li>The derivative of {m:e^(2x)} is {m:2e^(2x)}. Work out {m:f(1)} and {m:f'(1)}, using the e<sup>x</sup> key on the calculator.</li><li>Put them into the formula. {m:f(1)} is positive, so {m:x_1} is smaller than 1.</li></ol>
       <ul class="wrong"><li data-if="1.0263">You added the fraction. The formula takes it away, and {m:f(1)} is positive, so {m:x_1} is below 1.</li></ul>
       <div class="solution"><p>{m:f'(x)=2e^(2x)}. {m:f(1)=e^2-7=0.3891} and {m:f'(1)=2e^2=14.7781}. So {m:x_1=1-frac(0.3891, 14.7781)=0.9737}.</p></div>
     </div>
@@ -856,7 +856,7 @@
     </div>
     <div class="worked">
       <h3>Worked example: an equation with e<sup>x</sup></h3>
-      <p>Newton&ndash;Raphson on {m:e^x=3x} gave 1.5121. Show that the root is 1.512 to 3 decimal places. Use your own calculator&rsquo;s {m:e^x} key.</p>
+      <p>Newton&ndash;Raphson on {m:e^x=3x} gave 1.5121. Show that the root is 1.512 to 3 decimal places. Use the e<sup>x</sup> key on the calculator.</p>
       <ol class="steps">
         <li>Let {m:f(x)=e^x-3x}. The numbers to test are 1.5115 and 1.5125.</li>
         <li>{m:f(1.5115)=-0.0010} and {m:f(1.5125)=0.0006}, to 4 decimal places. Both are close to 0, so 4 decimal places are needed to show the signs.</li>
