@@ -166,7 +166,7 @@ export const LESSONS = {
       questions: '5-9',
       can: [1, 2],
       hook: `Write "seven thousand two hundred and five" in digits and read it back to a partner. What is the 0 for? Take it out to leave 725 and ask what has happened to the 7: it was worth 7,000 and is now worth only a tenth as much.`,
-      notes: `Ask for the value of a digit as a number ("thirty", not "the tens column"): in 7,205 the 2 is worth 200. The zero is a spacer: it holds the hundreds column open so that the 6 keeps its value. The usual slip when writing a number from words is to write the pieces side by side, so "nine thousand and seven" comes out as 90007 instead of 9,007. Teach commas in groups of three from the right, and read the number aloud in the same groups. Keep comparing the value of a digit with the digit itself: a 2 can be worth 2, 200 or 2,000.`,
+      notes: `Ask for the value of a digit as a number ("thirty", not "the tens column"): in 7,205 the 2 is worth 200. The zero is a spacer: it holds the tens column open so that the 2 keeps its value of 200. The usual slip when writing a number from words is to write the pieces side by side, so "nine thousand and seven" comes out as 90007 instead of 9,007. Teach commas in groups of three from the right, and read the number aloud in the same groups. Keep comparing the value of a digit with the digit itself: a 2 can be worth 2, 200 or 2,000.`,
     },
     {
       title: 'Decimals, and multiplying and dividing by 10, 100 and 1,000',
@@ -276,7 +276,7 @@ export const LESSONS = {
       questions: '36-46',
       can: [1, 2, 3, 4, 5],
       hook: `True or false: subtracting always makes a number smaller. Ask for a counter-example: 3 minus minus 2 is 5, which is bigger than 3. What kind of number must you subtract for the answer to get bigger?`,
-      notes: `In mixed questions students must choose the rule: add, subtract, multiply or divide. Ask them to write the sign of each number before they calculate. When a calculation has more than one step, multiplication comes before subtraction (BIDMAS), so 4 minus 3 times minus 2 is 4 minus minus 6, which is 10. On a calculator use the minus key, not the subtract key, and check against an estimate. Several of the Spot the mistake questions are sign slips: ask where the sign first goes wrong.`,
+      notes: `In mixed questions students must choose the rule: add, subtract, multiply or divide. Ask them to write the sign of each number before they calculate. When a calculation has more than one step, multiplication comes before subtraction (BIDMAS), so 4 minus 3 times minus 2 is 4 minus minus 6, which is 10. On a calculator use the negative key, often marked (-), not the subtract key, and check against an estimate. Several of the Spot the mistake questions are sign slips: ask where the sign first goes wrong.`,
     },
   ],
 
@@ -482,7 +482,7 @@ export const LESSONS = {
       questions: '5-13',
       can: [1],
       hook: `A chain letter is sent to 5 people. Each of them sends it on to 5 new people, and so on. How many letters are sent in the fourth round? Students may multiply 5 by 4. Build it up round by round on the board instead, and introduce 5 to the power 4, which is 625.`,
-      notes: `A power is repeated multiplication: the base is the number being multiplied and the index counts how many times it is written. 5 to the power 4 is 5 times 5 times 5 times 5, which is 625, not 5 times 4, and 2 cubed is 8, not 6. With a negative base, an even power gives a positive and an odd power gives a negative, so minus 3 to the power 6 is 729 and minus 3 to the power 7 is minus 2,187. Students should find the power key on their calculator and check one answer by hand.`,
+      notes: `A power is repeated multiplication: the base is the number being multiplied and the index counts how many times it is written. 5 to the power 4 is 5 times 5 times 5 times 5, which is 625, not 5 times 4, and 2 cubed is 8, not 6. With a negative base, an even power gives a positive and an odd power gives a negative, so (minus 3) to the power 6 is 729 and (minus 3) to the power 7 is minus 2,187. Students should find the power key on their calculator and check one answer by hand.`,
     },
     {
       title: 'The index laws',
@@ -498,7 +498,7 @@ export const LESSONS = {
       questions: '29-36',
       can: [3],
       hook: `Write the powers of 10 down a list: 10 cubed is 1,000, 10 squared is 100, 10 to the power 1 is 10. Each step down divides by 10. Continue the pattern: what should 10 to the power 0 be, and 10 to the power minus 1? (1 and one tenth.)`,
-      notes: `Any number except 0 to the power 0 is 1, because dividing a power by itself gives 1: 4 cubed divided by 4 cubed is 1, and the subtraction law gives 4 to the power 0. A negative index means a reciprocal, not a negative answer: 10 to the power minus 5 is 1 over 10 to the power 5, which is 0.00001. For a fraction, flip it: (1 over 3) to the power minus 2 is 3 squared, which is 9. Slip to expect: 3 to the power minus 2 given as minus 9 or minus 6; it is 1 over 9.`,
+      notes: `Any number except 0, raised to the power 0, is 1, because dividing a power by itself gives 1: 4 cubed divided by 4 cubed is 1, and the subtraction law gives 4 to the power 0. A negative index means a reciprocal, not a negative answer: 10 to the power minus 5 is 1 over 10 to the power 5, which is 0.00001. For a fraction, flip it: (1 over 3) to the power minus 2 is 3 squared, which is 9. Slip to expect: 3 to the power minus 2 given as minus 9 or minus 6; it is 1 over 9.`,
     },
     {
       title: 'Higher: fractional indices',
@@ -538,7 +538,7 @@ export const LESSONS = {
       questions: '81-101',
       can: [1, 2, 3, 4, 5, 6],
       hook: `True or false: 3 squared plus 3 squared equals 3 to the power 4; 3 squared times 3 squared equals 3 to the power 4; 2 times 3 squared equals 6 squared. (False, because adding two copies of 3 squared gives 2 times 3 squared, not a power of 3 with index 4; true, because the indices add; false, because only the 3 is squared in 2 times 3 squared.)`,
-      notes: `The index laws apply to multiplying and dividing, not to adding and subtracting: 3 squared plus 3 squared is 2 times 3 squared. In exam questions, write the law used on each line; for standard form, give the answer in the right form (a number from 1 up to 10, times a power of 10); and keep the units, such as metres or watts. Check any calculator answer against a rough estimate using powers of 10.`,
+      notes: `The index laws apply to multiplying and dividing, not to adding and subtracting: 3 squared plus 3 squared is 2 times 3 squared. In exam questions, write the law used on each line; for standard form, give the answer in the right form (a number that is at least 1 and less than 10, times a power of 10); and keep the units, such as metres or watts. Check any calculator answer against a rough estimate using powers of 10.`,
     },
   ],
 
