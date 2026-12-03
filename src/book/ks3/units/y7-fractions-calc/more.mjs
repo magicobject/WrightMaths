@@ -14,7 +14,7 @@ export const MORE = {
   subjects: [
     { subject: `Cooking`, note: `To halve a recipe that needs {frac:3/4} of a cup of flour, work out {frac:3/4} &divide; 2 = {frac:3/8}.` },
     { subject: `Building`, note: `A 3 metre plank cut into pieces of {frac:3/4} metre gives 4 pieces, because 3 &divide; {frac:3/4} = 4.` },
-    { subject: `Music`, note: `In 4/4 time a bar holds a whole note's worth of music. A minim and two crotchets fit: {frac:1/2} + {frac:1/4} + {frac:1/4} = 1.` },
+    { subject: `Music`, note: `In 4/4 time a bar holds one semibreve's worth of music, which is the same as four crotchets. A minim and two crotchets fit: {frac:1/2} + {frac:1/4} + {frac:1/4} = 1.` },
   ],
   puzzle: {
     q: `You eat half of a cake. Then you eat half of what is left. Then half of what is left again. How much of the whole cake have you eaten after 5 steps? Could you ever eat the whole cake this way?`,

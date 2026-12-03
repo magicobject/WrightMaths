@@ -17,6 +17,6 @@ export const MORE = {
   puzzle: {
     q: `Three numbers add up to exactly 10. Round each one to the nearest whole number, then add the rounded numbers. Can the answer be 9? Can it be 11? Can it be 10? Find examples.`,
     hint: `Try numbers that are each a little more than a whole number, or a little less.`,
-    a: `Yes to all three. 3.4 + 3.3 + 3.3 = 10, and the rounded numbers give 3 + 3 + 3 = 9. 3.6 + 3.6 + 2.8 = 10, and they give 4 + 4 + 3 = 11. 3 + 3 + 4 = 10 gives 10, because whole numbers do not change. Each rounding moves a number by up to a half, and small moves can build up. That is why you round at the end.`,
+    a: `Yes to all three. 3.4 + 3.3 + 3.3 = 10, and the rounded numbers give 3 + 3 + 3 = 9. 3.6 + 3.6 + 2.8 = 10, and they give 4 + 4 + 3 = 11. 3.2 + 3.2 + 3.6 = 10, and the rounded numbers give 3 + 3 + 4 = 10. Each rounding moves a number by up to a half, and small moves can build up. That is why you round at the end.`,
   },
 };

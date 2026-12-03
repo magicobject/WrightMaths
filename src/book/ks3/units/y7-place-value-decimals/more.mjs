@@ -15,7 +15,7 @@ export const MORE = {
   subjects: [
     { subject: `Sport`, note: `Sprint times are often given to hundredths of a second, so the second place after the point can decide a race.` },
     { subject: `Science`, note: `Temperatures can fall below 0 degrees Celsius. A temperature of &minus;5 is colder than 2.` },
-    { subject: `Geography`, note: `Some places on land are below sea level, so their height is a negative number.` },
+    { subject: `Money`, note: `A 10p coin is one tenth of a pound and a 1p coin is one hundredth of a pound, so &pound;0.10 and &pound;0.01 are place value in action.` },
   ],
   puzzle: {
     q: `Is there a smallest positive number? Start with 0.1. Can you find a smaller positive number? Then a smaller one still? Keep going. What happens?`,
