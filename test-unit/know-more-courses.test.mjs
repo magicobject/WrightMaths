@@ -14,7 +14,7 @@ import { speechUnits } from '../public/js/book-audio.mjs';
 import { TOPICS, STRANDS } from '../src/book/topics.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import { EXTENSIONS } from '../src/book/extensions.mjs';
-import { ENFORCE_COVERAGE as ALEVEL_ENFORCE_COVERAGE } from '../src/book/alevel/extensions.mjs';
+import { EXTENSIONS as ALEVEL_EXTENSIONS, ENFORCE_COVERAGE as ALEVEL_ENFORCE_COVERAGE } from '../src/book/alevel/extensions.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
@@ -169,8 +169,10 @@ test('checkExtensionCoverage with enforce:false validates the entries that exist
   assert.throws(() => checkExtensionCoverage(g, { a: {} }, hasMarker, { ...opts, enforce: true }), /live topic "b" has no entry in more\.mjs/);
 });
 
-test('the A-level coverage flag stays off until the last batch of panels', () => {
+test('the A-level coverage flag is off until the last batch, and every panel written so far is for a live A-level topic', () => {
   assert.equal(ALEVEL_ENFORCE_COVERAGE, false);
+  const liveIds = new Set(ALEVEL_TOPICS.filter((topic) => topic.status === 'live').map((topic) => topic.id));
+  for (const id of Object.keys(ALEVEL_EXTENSIONS)) assert.ok(liveIds.has(id), `${id} is not a live A-level topic`);
 });
 
 test('expandKnowMore: marker and entry must come as a pair, once', () => {
