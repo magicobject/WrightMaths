@@ -133,8 +133,9 @@ const realPlans = planLessons(LESSONS, {
 test('the pilot, the Number strand and the Algebra strand are covered, with every lesson planned', () => {
   assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], ['pythagoras', 'fractions', 'sequences', 'place-value', 'four-operations', 'negative-numbers', 'order-of-operations', 'factors-multiples', 'squares-roots', 'percentages', 'indices', 'surds', 'bounds',
     'algebra-basics', 'solving-equations', 'rearranging-formulae', 'simultaneous-equations', 'quadratic-equations', 'coordinates-graphs',
-    'inequalities', 'algebraic-fractions', 'iteration', 'functions-graphs']);
-  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6 + 8 + 6 + 5 + 5);
+    'inequalities', 'algebraic-fractions', 'iteration', 'functions-graphs',
+    'ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures']);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13);
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);
