@@ -297,4 +297,204 @@ export const EXTENSIONS = {
       a: `The midpoints have position vectors {m:p = frac(1, 2)(a + b)}, {m:q = frac(1, 2)(b + c)}, {m:r = frac(1, 2)(c + d)} and {m:s = frac(1, 2)(d + a)}.</p><p>Then {m:vec(PQ) = q - p = frac(1, 2)(c - a)} and {m:vec(SR) = r - s = frac(1, 2)(c - a)}. These are equal, so {m:PQ} and {m:SR} are parallel and the same length. A four-sided shape with one pair of opposite sides equal and parallel is a parallelogram. The proof never used the shape of {m:ABCD}, so it holds for any four-sided shape, even one with an angle bigger than 180 degrees.`,
     },
   },
+
+  'integration-substitution': {
+    deeper: `<p>Substitution is the chain rule run backwards. If {m:F'(x) = f(x)}, the chain rule gives {m:frac(d, dx) F(g(x)) = f(g(x)) g'(x)}, so {m:int() f(g(x)) g'(x) dx = F(g(x)) + c}. Writing {m:u = g(x)} and {m:du = g'(x) dx} is a way of keeping track of this. The symbol {m:frac(du, dx)} is a single name for a derivative, not a fraction, but the notation is designed so that treating it like a fraction gives the right result.</p>
+<p>A good substitution turns an integral you cannot do into one you can. The area of a quarter of a circle of radius 1 is {m:int(0, 1) sqrt(1 - x^2) dx}. The substitution {m:x = sin theta} changes it into {m:int(0, frac(pi, 2)) cos^2 theta dtheta}, because {m:cos theta} is not negative between 0 and {m:frac(pi, 2)}. The double-angle formula finishes the job and gives {m:frac(pi, 4)}, a quarter of the area {m:pi} of the whole circle.</p>
+<p>Take care when the new variable is not one-to-one on the range. With {m:u = x^2} and {m:x} running from -1 to 1, both limits become 1, so the substitution cannot be used over that whole range in one go. Split the range at 0 and substitute on each half.</p>`,
+    next: {
+      'differential-equations': 'separating the variables often leaves an integral that needs a substitution.',
+    },
+    further: [
+      { name: 'Trigonometric substitutions', why: 'a substitution such as x = sin theta removes a square root of the form sqrt(1 - x^2).' },
+    ],
+    university: [
+      { name: 'Multivariable calculus', why: 'changing variables in a double or triple integral, for example to polar coordinates, scales the area or volume by a factor found from the derivatives of the change.' },
+      { name: 'Probability', why: 'the area under the curve of e to the power of minus x squared, over the whole number line, is found by a change to polar coordinates, and it gives the constant in the normal distribution.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'when acceleration is given in terms of position, the chain rule gives {m:a = v frac(dv, dx)}, which swaps time for distance as the variable.' },
+      { subject: 'Statistics', note: 'every normal distribution is changed into the standard one by the substitution {m:z = frac(x - mu, sigma)}.' },
+    ],
+    puzzle: {
+      q: `Let {m:I = int(0, frac(pi, 2)) frac(sin x, sin x + cos x) dx}. Use the substitution {m:u = frac(pi, 2) - x} to write {m:I} as a second integral. Then add the two forms of {m:I} together to find its exact value.`,
+      hint: `When {m:x = 0}, {m:u = frac(pi, 2)}, and when {m:x = frac(pi, 2)}, {m:u = 0}. Also {m:sin(frac(pi, 2) - u) = cos u}, and {m:du = -dx}.`,
+      a: `With {m:u = frac(pi, 2) - x}, {m:sin x} becomes {m:cos u}, {m:cos x} becomes {m:sin u}, and the minus sign in {m:du = -dx} turns the limits the right way round. So {m:I = int(0, frac(pi, 2)) frac(cos u, sin u + cos u) du}.</p><p>Both forms of {m:I} are integrals over the same range, so they add to {m:2I = int(0, frac(pi, 2)) frac(sin x + cos x, sin x + cos x) dx = int(0, frac(pi, 2)) 1 dx = frac(pi, 2)}. Hence {m:I = frac(pi, 4)}.`,
+    },
+  },
+
+  'integration-parts': {
+    deeper: `<p>Integration by parts is the product rule run backwards. Integrating {m:frac(d, dx)(uv) = u frac(dv, dx) + v frac(du, dx)} gives {m:uv = int() u frac(dv, dx) dx + int() v frac(du, dx) dx}, which rearranges to the formula. Each use of the formula trades one integral for another, so it only helps when the new integral is easier.</p>
+<p>Some integrals come back to themselves. After two rounds of parts, {m:int() e^x sin x dx} appears again on the right-hand side, and the equation is solved for it like an unknown, as in the puzzle below.</p>
+<p>Repeated use of parts gives a pattern. For {m:I_n = int(0, infinity) x^n e^(-x) dx}, one use of parts gives {m:I_n = n I_(n-1)} for {m:n >= 1}, and {m:I_0 = 1}. So for every whole number {m:n} from 0 upwards, {m:I_n = n!}. The same integral with a number that is not whole defines a factorial for it, in the Gamma function.</p>`,
+    further: [
+      { name: 'Reduction formulae', why: 'a rule that steps an integral with a power n down to the same integral with power n - 1, found by parts.' },
+    ],
+    university: [
+      { name: 'Fourier series', why: 'the sizes of the sine and cosine waves that build up a repeating function are integrals, and many need parts.' },
+      { name: 'The Gamma function', why: 'extends the factorial to numbers that are not whole, using the integral described above.' },
+    ],
+    subjects: [
+      { subject: 'Statistics', note: 'for a waiting-time model with density {m:lambda e^(-lambda x)}, the mean waiting time is found by parts and comes out as {m:frac(1, lambda)}.' },
+      { subject: 'Physics', note: 'a sound or other vibration can be split into sine waves, and the amount of each is an integral that often needs parts.' },
+    ],
+    puzzle: {
+      q: `Find {m:int() e^x sin x dx}. Use parts twice, then notice that the original integral reappears.`,
+      hint: `Let {m:I = int() e^x sin x dx}. Take {m:u = sin x} and {m:frac(dv, dx) = e^x}, then do the same again with {m:cos x}. You should get an equation containing {m:I}.`,
+      a: `First, {m:I = e^x sin x - int() e^x cos x dx}. Using parts again, {m:int() e^x cos x dx = e^x cos x + int() e^x sin x dx = e^x cos x + I}.</p><p>So {m:I = e^x sin x - e^x cos x - I}, which gives {m:2I = e^x(sin x - cos x)}. Therefore {m:I = frac(1, 2) e^x(sin x - cos x) + c}.</p><p>Check by differentiating: the product rule gives {m:frac(1, 2) e^x * 2 sin x}, which is {m:e^x sin x}.`,
+    },
+  },
+
+  'integration-fractions': {
+    deeper: `<p>Every term of a partial-fraction split with a straight-line bracket integrates to a logarithm. For example {m:frac(1, x^2 - 1) = frac(1, 2)(frac(1, x - 1) - frac(1, x + 1))}, so {m:int() frac(1, x^2 - 1) dx = frac(1, 2) ln abs(frac(x - 1, x + 1)) + c}. The modulus matters: the curve has a vertical asymptote at each bracket, and the answer must be valid on either side of it.</p>
+<p>Every polynomial with real coefficients can be written as a product of straight-line and quadratic factors. Because of this, every fraction of two polynomials can be split into pieces of a few standard kinds. The integral of such a fraction is always built from simpler fractions, logarithms and inverse tangents.</p>
+<p>Splitting a fraction is also a way to add up a list. A sum in which each term is a difference of two pieces that also appear in neighbouring terms, as in the puzzle below, cancels almost everything.</p>`,
+    further: [
+      { name: 'Quadratic factors and inverse tangent', why: 'a denominator such as x squared plus 4 cannot be split into straight-line brackets, and it integrates to an inverse tangent.' },
+    ],
+    university: [
+      { name: 'Laplace transforms', why: 'partial fractions are the usual way to turn a transformed answer back into a function of time.' },
+      { name: 'Calculus', why: 'the result that every fraction of polynomials can be integrated using a few standard pieces is proved and used.' },
+    ],
+    subjects: [
+      { subject: 'Chemistry', note: 'for a reaction in which two substances combine, and the rate depends on both amounts, finding the amount left after a given time can need partial fractions.' },
+      { subject: 'Engineering', note: 'the response of an electrical circuit or a control system is often split into simple pieces with partial fractions.' },
+    ],
+    gcse: [
+      { id: 'algebraic-fractions', why: 'combining fractions over a common denominator is the reverse of splitting them.' },
+    ],
+    puzzle: {
+      q: `Write {m:frac(1, n(n + 2))} as a difference of two fractions. Use this to find the sum of the first {m:N} terms of {m:frac(1, 1*3) + frac(1, 2*4) + frac(1, 3*5) + frac(1, 4*6)}, continued in the same pattern, and say what happens to the sum as {m:N} gets very large.`,
+      hint: `Look for {m:frac(1, n(n + 2)) = frac(1, 2)(frac(1, n) - frac(1, n + 2))}. Write out the first few terms and see which ones cancel.`,
+      a: `The split is {m:frac(1, n(n + 2)) = frac(1, 2)(frac(1, n) - frac(1, n + 2))}, which you can check by putting the right-hand side over a common denominator.</p><p>Add the terms for {m:n = 1} to {m:N}. Each {m:frac(1, n + 2)} cancels the {m:frac(1, n)} two terms later, so only {m:1}, {m:frac(1, 2)}, {m:-frac(1, N + 1)} and {m:-frac(1, N + 2)} survive inside the brackets. The sum is {m:frac(1, 2)(1 + frac(1, 2) - frac(1, N + 1) - frac(1, N + 2))}.</p><p>As {m:N} gets very large, the last two fractions get close to 0 and the sum gets close to {m:frac(1, 2) * frac(3, 2) = frac(3, 4)}.`,
+    },
+  },
+
+  'differential-equations': {
+    deeper: `<p>A first-order equation with one starting condition has a solution through that starting point, but is it the only one? Usually yes, and a theorem at university says when. It can fail: {m:frac(dy, dx) = 2 sqrt(y)} with {m:y = 0} at {m:x = 0} has the solution {m:y = 0} and also the solution {m:y = x^2} for {m:x >= 0}. Check the second: its gradient is {m:2x}, and {m:2 sqrt(y) = 2x} for {m:x >= 0}.</p>
+<p>Most differential equations cannot be solved with a formula at all. Numerical methods follow the gradient step by step instead, and computers use them for weather and flight simulations.</p>
+<p>Solutions can also stop existing. The model {m:frac(dy, dx) = ky} gives steady exponential growth, but a model where the growth rate itself gets bigger as {m:y} grows, such as the one in the puzzle, can reach infinity at a finite value of {m:x}. The model of limited growth, {m:frac(dy, dx) = ky(1 - frac(y, M))}, does the opposite: for a start between 0 and {m:M}, the curve flattens out near {m:M}.</p>`,
+    further: [
+      { name: 'First-order linear equations', why: 'an equation such as dy/dx + 2y = x cannot be separated, and is solved with an integrating factor.' },
+      { name: 'Second-order equations', why: 'equations with a second derivative describe springs and circuits, and have solutions made from sines, cosines and exponentials.' },
+    ],
+    university: [
+      { name: 'Differential equations', why: 'existence and uniqueness theorems say when a starting condition gives exactly one solution, and later courses study equations that cannot be solved exactly.' },
+      { name: 'Dynamical systems', why: 'the long-term behaviour of a model is studied directly from the equation, without solving it.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'radioactive decay follows {m:frac(dN, dt) = -lambda N}, and a cooling object follows a similar equation, as a good model for small temperature differences.' },
+      { subject: 'Biology', note: 'population models that grow and then level off, such as the limited-growth equation above, are first-order differential equations.' },
+      { subject: 'Economics', note: 'money earning interest that is added continuously grows according to {m:frac(dA, dt) = rA}.' },
+    ],
+    puzzle: {
+      q: `A model says {m:frac(dy, dx) = y^2}, with {m:y = 1} when {m:x = 0}. Solve it for {m:y}. Then say what happens to {m:y} as {m:x} gets closer to 1 from below. How is this different from {m:frac(dy, dx) = y}?`,
+      hint: `Separate the variables: {m:int() frac(1, y^2) dy = int() 1 dx}. Use the starting condition to find the constant.`,
+      a: `Separating gives {m:-frac(1, y) = x + c}. When {m:x = 0}, {m:y = 1}, so {m:c = -1}, and {m:-frac(1, y) = x - 1}. Therefore {m:y = frac(1, 1 - x)}.</p><p>As {m:x} gets closer to 1 from below, {m:1 - x} gets close to 0 and {m:y} grows without limit. The solution is only valid for {m:x < 1}.</p><p>For {m:frac(dy, dx) = y} with the same start, {m:y = e^x}, which is finite for every {m:x}. In {m:frac(dy, dx) = y^2} the growth rate itself grows faster as {m:y} gets bigger, which is what makes the solution run away.`,
+    },
+  },
+
+  'roots-change-of-sign': {
+    deeper: `<p>The change-of-sign test rests on the idea that a continuous curve has no gaps, so it cannot get from below the axis to above it without crossing. This is the intermediate value theorem. It depends on the number line having no gaps. Among the rational numbers alone it fails: {m:f(x) = x^2 - 2} has {m:f(1) = -1} and {m:f(2) = 2}, but its only roots, {m:sqrt(2)} and {m:-sqrt(2)}, are not rational, so among the rational numbers there is no root between 1 and 2.</p>
+<p>The halving method is slow but sure. Each step halves the interval, so ten steps shrink it to about a thousandth of its original width, because {m:2^10 = 1024}. Computers use the same idea in binary search, which finds an item in a sorted list by halving the list each time.</p>
+<p>The test can mislead. A change of sign does not always mean a root, as the graph of {m:frac(1, x)} between -1 and 1 shows, and a root does not always give a change of sign, as the graph of {m:x^2} at 0 shows. Both are met in the lessons.</p>`,
+    further: [
+      { name: 'Linear interpolation', why: 'on some specifications, the new estimate is placed by the sizes of the two values, not at the midpoint of the interval.' },
+    ],
+    university: [
+      { name: 'Real analysis', why: 'the intermediate value theorem is proved from the definition of the real numbers, and the proof is where the idea of no gaps becomes exact.' },
+      { name: 'Numerical analysis', why: 'how many correct digits each step of a method gains, and why a method can be fast but fail.' },
+    ],
+    subjects: [
+      { subject: 'Computer science', note: 'binary search on a sorted list uses the same halving idea as the halving method for a root.' },
+      { subject: 'Physics', note: 'an equation such as {m:x = cos x}, which has no formula for its solution, can be solved by a sign change and halving; its solution is about 0.739 (in radians).' },
+    ],
+    gcse: [
+      { id: 'iteration', why: 'showing that a solution lies in an interval, by testing both ends, is the same test.' },
+    ],
+    puzzle: {
+      q: `Start the halving method for {m:f(x) = x^2 - 2} on the interval from 1 to 2. Do three halvings and say which interval the root lies in. How many halvings are needed before the interval is narrower than 0.001?`,
+      hint: `Test the midpoint each time and keep the half where the sign changes. The width after {m:n} halvings is {m:frac(1, 2^n)}.`,
+      a: `{m:f(1) = -1} and {m:f(2) = 2}. The midpoint 1.5 gives {m:f(1.5) = 0.25}, which is positive, so the root is in 1 to 1.5. The midpoint 1.25 gives {m:f(1.25) = -0.4375}, negative, so the root is in 1.25 to 1.5. The midpoint 1.375 gives {m:f(1.375) = -0.109375}, negative, so the root is in 1.375 to 1.5.</p><p>After {m:n} halvings the width is {m:frac(1, 2^n)}. For {m:n = 9} it is {m:frac(1, 512)}, about 0.00195, which is too wide. For {m:n = 10} it is {m:frac(1, 1024)}, about 0.00098, which is narrower than 0.001. So 10 halvings are needed.`,
+    },
+  },
+
+  iteration: {
+    deeper: `<p>Newton&ndash;Raphson, applied to {m:f(x) = x^2 - k}, gives the rule {m:x_(n+1) = frac(1, 2)(x_n + frac(k, x_n))}: the new estimate is the average of {m:x_n} and {m:frac(k, x_n)}. If {m:x_n} is too small, {m:frac(k, x_n)} is too big, and the average sits between them. For {m:k = 2} and a start of 1, the first estimates are 1.5, then about 1.4167, then 1.41422, then 1.4142136 (each rounded). Near a root where the method works well, the number of correct digits roughly doubles with each step.</p>
+<p>A rule can fail to settle at all. The rule {m:x_(n+1) = r x_n(1 - x_n)} is a simple model of a population. For {m:r = 2} it settles to one value. For {m:r = 3.2} it ends up swinging between two values, about 0.513 and 0.799. For some larger values of {m:r} it never repeats. This is the beginning of the study of chaos.</p>
+<p>Calculators and computers need a way to find answers such as square roots, and a method of this kind is a natural choice. The rule above is often called the Babylonian method, a name that reflects how long ago similar methods are thought to have been used.</p>`,
+    further: [
+      { name: 'Taylor series', why: 'the tangent line that Newton-Raphson uses is the first step of an approximation by a series of powers.' },
+      { name: 'Numerical methods', why: 'further methods include numerical solution of differential equations and other rules for integrals and roots.' },
+    ],
+    university: [
+      { name: 'Numerical analysis', why: 'the speed of a method is measured by how fast the error shrinks, and a condition on the gradient of the rule says when a fixed-point iteration is certain to settle.' },
+      { name: 'Dynamical systems', why: 'repeating a rule many times, and what happens in the long run, including chaos, is a whole subject.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'finding where a planet is on its orbit uses Kepler&rsquo;s equation, {m:M = E - e sin E}, which has no formula for {m:E} and is solved by iteration.' },
+      { subject: 'Biology', note: 'population models that use the same rule year after year, such as the one above, can settle, swing or look random.' },
+    ],
+    gcse: [
+      { id: 'iteration', why: 'repeating a rule to home in on a solution is the starting point.' },
+    ],
+    puzzle: {
+      q: `Use Newton&ndash;Raphson on {m:f(x) = x^2 - 10} to show that {m:x_(n+1) = frac(1, 2)(x_n + frac(10, x_n))}. Starting with {m:x_0 = 3}, find {m:x_1} and {m:x_2} as exact fractions, and work out how close {m:x_2^2} is to 10.`,
+      hint: `Newton&ndash;Raphson gives {m:x_(n+1) = x_n - frac(f(x_n), f'(x_n))}, with {m:f'(x) = 2x}. For the closeness, find {m:x_2^2 - 10} as a fraction.`,
+      a: `With {m:f'(x) = 2x}, {m:x_(n+1) = x_n - frac(x_n^2 - 10, 2 x_n) = frac(x_n^2 + 10, 2 x_n) = frac(1, 2)(x_n + frac(10, x_n))}.</p><p>With {m:x_0 = 3}, {m:x_1 = frac(1, 2)(3 + frac(10, 3)) = frac(19, 6)}. Then {m:x_2 = frac(1, 2)(frac(19, 6) + frac(60, 19)) = frac(721, 228)}.</p><p>Squaring the numerator and the denominator of {m:frac(721, 228)} gives 519841 and 51984, and {m:10 * 51984 = 519840}. So {m:x_2^2 = 10 + frac(1, 51984)}. After only two steps, the square is within about 0.00002 of 10.`,
+    },
+  },
+
+  'trapezium-rule': {
+    deeper: `<p>The trapezium rule gives the exact area when the curve is a straight line, and an error that depends on the curvature otherwise. When the curve bends upwards the straight tops lie above it and the rule is too big; when it bends downwards the rule is too small. For a smooth curve, halving the width of each strip makes the error about four times smaller.</p>
+<p>Surprisingly, for a smooth curve that repeats, integrated over a whole period, the rule can be far better than this. Take {m:int(0, 2 pi) cos^2 x dx}, whose exact value is {m:pi}. The rule with 3 strips, or with 4, gives exactly {m:pi}. The reason is that the errors cancel when the strips are spread evenly round a full cycle.</p>
+<p>The rule fits a straight line to each strip. Simpson&rsquo;s rule fits a parabola, which follows the curve more closely, and it needs the number of strips to be even.</p>`,
+    further: [
+      { name: 'Simpson&rsquo;s rule', why: 'fits small parabolas, and is exact for a cubic curve.' },
+    ],
+    university: [
+      { name: 'Numerical analysis', why: 'the way the error shrinks as the strips narrow, and methods that combine estimates to cancel the main part of the error.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'from a table of measured speeds, the distance travelled is the area under the speed-time graph, estimated with trapezia.' },
+      { subject: 'Geography', note: 'the area of a river&rsquo;s cross-section can be estimated from depths measured at equal spacing across the river.' },
+      { subject: 'Computer science', note: 'software that finds an area under a curve with no formula often uses a rule of this kind, with many narrow strips.' },
+    ],
+    gcse: [
+      { id: 'area-perimeter', why: 'the area of one trapezium is where the rule starts.' },
+    ],
+    puzzle: {
+      q: `Use the trapezium rule with 4 strips to estimate {m:int(0, 2 pi) cos^2 x dx}, and compare it with the exact value {m:pi}. Then try 2 strips. What do you find?`,
+      hint: `With 4 strips the width is {m:frac(pi, 2)}, and the values of {m:cos^2 x} are needed at {m:x = 0}, {m:frac(pi, 2)}, {m:pi}, {m:frac(3, 2) pi} and {m:2 pi}.`,
+      a: `With 4 strips, {m:h = frac(pi, 2)}. The values of {m:cos^2 x} are 1, 0, 1, 0, 1. The rule gives {m:frac(pi, 4) * (1 + 1 + 2*1)}, which is {m:pi}, exactly right. (The two end values are 1 and 1, and the middle values 0, 1 and 0 add to 1.)</p><p>With 2 strips, {m:h = pi} and the values are 1, 1, 1, so the estimate is {m:frac(1, 2) * pi * (1 + 1 + 2*1) = 2 pi}, twice the true value. Too few strips cannot see the shape.</p><p>Why 4 strips work: {m:cos^2 x = frac(1, 2)(1 + cos 2x)}, and the rule gives the constant part exactly. With 3 strips or with 4, the values of {m:cos 2x} at the evenly spaced points add up to zero, so the wave part contributes nothing, as the exact integral of the wave over its whole cycle does.`,
+    },
+  },
+
+  'vectors-3d': {
+    deeper: `<p>Adding a third component changes little in the rules. Vectors add, scale and have a length found by Pythagoras twice, as {m:abs(vec(OP)) = sqrt(x^2 + y^2 + z^2)}. The same rules hold with four or more components, which cannot be drawn but can be calculated. A unit square has a diagonal of length {m:sqrt(2)}, a unit cube has a diagonal of length {m:sqrt(3)}, and in four dimensions the matching diagonal has length {m:sqrt(4) = 2}.</p>
+<p>Something new happens in three dimensions. Two lines in a plane either meet or are parallel, but two lines in space can be neither. Such lines are called skew. For example, the line through {m:(0, 0, 0)} and {m:(1, 0, 0)} and the line through {m:(0, 0, 1)} and {m:(0, 1, 1)} never meet, because their {m:z}-values are always different, and they are not parallel, because their directions differ.</p>
+<p>Three-dimensional space also has a handedness: a left glove does not fit a right hand. The vector product, met in Further Maths, follows a right-hand rule to decide which of two opposite directions it points in.</p>`,
+    further: [
+      { name: 'Scalar product', why: 'gives the angle between two vectors in space.' },
+      { name: 'Vector product', why: 'gives a vector at right angles to two others, and the area of a parallelogram.' },
+      { name: 'Lines and planes', why: 'vector equations describe lines and flat surfaces in space, and where they meet.' },
+    ],
+    university: [
+      { name: 'Linear algebra', why: 'vectors with any number of components, and the matrices that act on them.' },
+      { name: 'Geometry', why: 'the shapes of curved surfaces, and what straight and angle mean on them.' },
+    ],
+    subjects: [
+      { subject: 'Computer graphics', note: 'every point in a 3D game or film is stored as three numbers, and movements are vector additions.' },
+      { subject: 'Chemistry', note: 'the four hydrogen atoms of methane sit like four alternate corners of a cube, with the carbon atom at the centre, and the angle between two bonds is about 109.5 degrees.' },
+      { subject: 'Physics', note: 'forces and velocities in space are added as three-component vectors.' },
+    ],
+    gcse: [
+      { id: 'vectors', why: 'column vectors and vector journeys are the same ideas in two dimensions.' },
+    ],
+    puzzle: {
+      q: `A cube has corners at {m:(0, 0, 0)} and {m:(1, 1, 1)} and the six others. One diagonal runs from {m:O(0, 0, 0)} to {m:(1, 1, 1)}, and another from {m:A(1, 0, 0)} to {m:(0, 1, 1)}. Show that they cross at the centre {m:C} of the cube, and find the acute angle between them.`,
+      hint: `Find the midpoint of each diagonal. For the angle, look at the triangle {m:OCA}: find its three side lengths, then use the cosine rule for the angle at {m:C}.`,
+      a: `The midpoint of the first diagonal is {m:(frac(1, 2), frac(1, 2), frac(1, 2))}, and so is the midpoint of the second. So the diagonals cross at {m:C(frac(1, 2), frac(1, 2), frac(1, 2))}.</p><p>In triangle {m:OCA}, {m:OC = sqrt(frac(1, 4) + frac(1, 4) + frac(1, 4)) = frac(sqrt(3), 2)}. By the same working {m:CA = frac(sqrt(3), 2)}, and {m:OA = 1}.</p><p>Let {m:theta} be the angle at {m:C}. The cosine rule gives {m:cos theta = frac(frac(3, 4) + frac(3, 4) - 1, 2 * frac(3, 4)) = frac(1, 3)}, so {m:theta} is about 70.5 degrees. This is the acute angle between the diagonals; the other angle between the lines is 109.5 degrees, the same as the bond angle in methane.`,
+    },
+  },
 };
