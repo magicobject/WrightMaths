@@ -44,3 +44,4 @@ audio-work/
 public/**/*.html
 public/courses/*/search-index.json
 test-timings/
+worker/generated/

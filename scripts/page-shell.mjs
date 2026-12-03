@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
+import { feedbackCourseFor, renderFeedback } from './feedback-pages.mjs';
 
 // Links that already point somewhere absolute are left alone; site-relative
 // ones get the page's base ("" for top-level pages, "../../" for a book).
@@ -25,6 +26,7 @@ export function loadShell(root) {
     pageTemplate: read('templates/page.html'),
     headerTemplate: read('templates/header.html').trimEnd(),
     footerTemplate: read('templates/footer.html').trimEnd(),
+    feedbackTemplate: read('templates/feedback.html').trimEnd(),
     buildId: readBuildId(),
   };
 }
@@ -36,7 +38,7 @@ export function loadShell(root) {
  * searchBox: HTML for the header search box ('' when not a book page).
  */
 export function renderShell({ shell, nav, merged, content, isBook, searchBox = '' }) {
-  const { pageTemplate, headerTemplate, footerTemplate, buildId } = shell;
+  const { pageTemplate, headerTemplate, footerTemplate, feedbackTemplate, buildId } = shell;
   const base = merged.base ?? '';
   const cta = merged.cta ?? { href: 'contact.html', text: 'Get in touch' };
 
@@ -63,7 +65,10 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
   for (const font of merged.preloadFonts ?? []) {
     extraHead += `<link rel="preload" href="${base}${font}" as="font" type="font/woff2" crossorigin>\n`;
   }
-  for (const css of merged.extraCss ?? []) {
+  // Every course page gets the feedback form and quick rating (not the answer keys): see scripts/feedback-pages.mjs.
+  const feedback = renderFeedback({ template: feedbackTemplate, slug: merged.slug, fullTitle: merged.title, base, buildId });
+  const extraCss = feedbackCourseFor(merged.slug) ? [...(merged.extraCss ?? []), 'css/page-feedback.css'] : (merged.extraCss ?? []);
+  for (const css of extraCss) {
     extraHead += `<link rel="stylesheet" href="${base}${css}?v={{BUILD_ID}}">\n`;
   }
   for (const js of merged.extraBootScripts ?? []) {
@@ -91,6 +96,7 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
     .replace('{{EXTRA_HEAD}}', () => extraHead)
     .replace('{{HEADER}}', () => header)
     .replace('{{CONTENT}}', () => body)
+    .replace('{{FEEDBACK}}', () => (feedback ? `${feedback}\n\n` : ''))
     .replace('{{FOOTER}}', () => footer)
     .replace('{{EXTRA_SCRIPTS}}', () => extraScripts)
     .replaceAll('{{BASE}}', base)

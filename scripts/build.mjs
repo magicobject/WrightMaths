@@ -28,6 +28,7 @@ import {
 } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
+import { writeFeedbackPageList } from './feedback-pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
@@ -235,3 +236,6 @@ console.log(`built public/courses/gcse/search-index.json (${searchIndex.length} 
 await import('./build-alevel.mjs');
 await import('./build-ks2.mjs');
 await import('./build-ks3.mjs');
+
+// The list of pages that have the feedback form, for the Worker (bundled into it, never served).
+writeFeedbackPageList(root);
