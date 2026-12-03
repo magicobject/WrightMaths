@@ -691,6 +691,8 @@ section[hidden]{display:none !important;}
 .know-more-sub{display:block;font-weight:400;font-size:.92rem;color:var(--ink-soft);margin-top:2px;}
 .know-more > :nth-child(2){margin-top:14px;}
 .know-more h3{margin-top:22px;margin-bottom:8px;}
+.know-more ul{padding-left:1.1rem;}
+.know-more .keep-together{white-space:nowrap;}
 .know-more-answer,.know-more-hint{background:var(--paper-dim);color:var(--ink);border-radius:8px;padding:8px 12px;}
 .know-more-hint{margin-bottom:8px;}
 .know-more-answer > summary,.know-more-hint > summary{cursor:pointer;font-weight:700;}
