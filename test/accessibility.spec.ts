@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
-import { BOOK_PAGES } from './support/book-pages';
+import { BOOK_PAGES, LESSON_PAGES } from './support/book-pages';
 import { ALEVEL_PAGES } from './support/alevel-pages';
 
 // WCAG 2.1 A and AA rules (colour contrast included). Each page is checked as
@@ -36,6 +36,19 @@ for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES]) {
     test.setTimeout(bookPage.path.includes('glossary') ? 150_000 : 60_000);
     await page.goto(bookPage.path);
     expect(await violations(page)).toEqual([]);
+  });
+}
+
+// The teacher lesson plans, light and dark and at a 320px phone width.
+for (const lessonPage of LESSON_PAGES) {
+  test(`${lessonPage.path} has no axe violations, light and dark, at 320px wide`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto(lessonPage.path);
+      expect(await violations(page), `${lessonPage.path} ${scheme}`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    }
   });
 }
 

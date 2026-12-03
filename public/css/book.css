@@ -697,3 +697,67 @@ section[hidden]{display:none !important;}
 .know-more-hint{margin-bottom:8px;}
 .know-more-answer > summary,.know-more-hint > summary{cursor:pointer;font-weight:700;}
 @media print{.know-more{display:none !important;}}
+
+/* ---------- teacher lesson plans (courses/gcse/lessons/) ----------
+   A plan is one page of summary, then three parts and the links. It prints on two sides of A4.
+   Colour pairs used here, all computed (WCAG relative luminance), none new to the book:
+     navy #0f2440 on paper #f8f5ee   14.32     body ink #1b2430 on white 15.65
+     ink-soft #4a5568 on paper 6.91, on white 7.53
+     strand colour on white (the eyebrow pill and the fact headings): geometry #1c7338 5.90,
+       number #1a5bb0 6.63, algebra #6a3aa2 7.66; the other strands are 6.28 or better (table at the top of this file)
+     ink on a strand tint (the teacher-notes box, as on .key): 13.01 or better. */
+/* The index has no strand of its own: navy on white is 15.59. A plan's .strand-* class (two classes) wins over this. */
+.lesson-plan{--strand:var(--navy);}
+.lesson-head{background:var(--paper);padding:22px 0 14px;border-bottom:4px solid var(--strand);}
+.lesson-head .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+.lesson-head h1{color:var(--navy);margin:.2em 0 .25em;}
+.lesson-head .lead{color:var(--ink-soft);max-width:70ch;}
+.lesson-plan .eyebrow{background:var(--white);color:var(--strand);border:1.5px solid var(--strand);}
+.lesson-plan .lesson-head .btn-ghost{background:var(--white);color:var(--navy);border:2px solid var(--navy-mid);}
+.lesson-summary,.lesson-part,.lesson-links{padding:22px 0;}
+.lesson-summary .wrap,.lesson-part .wrap,.lesson-links .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+.lesson-summary h2,.lesson-part h2,.lesson-links h2{color:var(--navy);margin-top:0;}
+.lesson-part{border-top:1px solid var(--line);}
+.lesson-part > .wrap{border-left:6px solid var(--strand);padding-left:20px;}
+.lesson-part h3{color:var(--navy);margin:1.1em 0 .3em;font-size:1.05rem;}
+.lesson-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;}
+.lesson-fact{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--strand);border-radius:var(--radius);padding:4px 18px 12px;}
+.lesson-fact h3{color:var(--strand);margin:.7em 0 .3em;font-size:1.05rem;}
+.lesson-fact ul{margin:.2em 0;padding-left:1.1em;}
+.lesson-fact li,.lesson-part li{margin:.25em 0;color:var(--ink);}
+.lesson-hook{font-size:1.08rem;color:var(--ink);}
+.lesson-sequence{padding-left:1.4em;}
+.lesson-sequence > li{margin:.7em 0;}
+.lesson-steps,.lesson-key{margin:.25em 0 0;font-size:.95rem;color:var(--ink-soft);}
+.lesson-qs{white-space:nowrap;}
+.lesson-checks{list-style:none;padding-left:0;}
+.lesson-checks li{padding-left:2em;position:relative;}
+.lesson-checks li::before{content:"";position:absolute;left:0;top:.3em;width:1.1em;height:1.1em;border:2px solid var(--navy);border-radius:3px;background:var(--white);}
+.lesson-links ul{columns:2 320px;column-gap:28px;padding-left:1.1em;}
+.lesson-links li{margin:.2em 0;break-inside:avoid;}
+.lesson-list{padding-left:1.4em;}
+.lesson-list li{margin:.4em 0;}
+@media print{
+  .lesson-plan{font-size:8.5pt;line-height:1.25;}
+  .lesson-steps,.lesson-key{font-size:8pt;margin:0;}
+  .lesson-part{border-top:0;}
+  .lesson-plan .wrap{max-width:none;padding:0;}
+  .lesson-head{padding:0 0 6px;border-bottom-width:2px;}
+  .lesson-head h1{font-size:18pt;margin:.1em 0;}
+  .lesson-head .eyebrow{margin-bottom:4px;}
+  .lesson-head .lead{font-size:9pt;margin:0;}
+  .lesson-summary,.lesson-part,.lesson-links{padding:6px 0;}
+  .lesson-summary{break-after:page;}
+  .lesson-summary h2,.lesson-part h2,.lesson-links h2{font-size:12pt;margin:0 0 4px;}
+  .lesson-part h3,.lesson-fact h3{font-size:9.5pt;margin:6px 0 2px;}
+  .lesson-facts{grid-template-columns:1fr 1fr;gap:8px;}
+  .lesson-fact{break-inside:avoid;padding:0 10px 6px;}
+  .lesson-part > .wrap{padding-left:10px;border-left-width:4px;}
+  .lesson-plan p,.lesson-plan ul,.lesson-plan ol{margin:2px 0;}
+  .lesson-plan li{margin:1px 0;}
+  .lesson-sequence > li{margin:3px 0;}
+  .lesson-plan .key{padding:4px 10px;margin:4px 0;}
+  .lesson-plan a{color:inherit;text-decoration:none;}
+  /* Links do nothing on paper, so the list stays on screen only; that keeps the plan to two sides. */
+  .lesson-links{display:none;}
+}

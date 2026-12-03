@@ -17,6 +17,8 @@ import { SPEC_REFS, SPEC_STATEMENTS } from '../src/book/spec-refs.mjs';
 import { ROUTES, EXTRA, nextInRoute } from '../src/book/route.mjs';
 import { TERM_FIGURES, figuresFor } from '../src/book/term-figures.mjs';
 import { EXTENSIONS } from '../src/book/extensions.mjs';
+import { LESSONS } from '../src/book/lessons.mjs';
+import { outlineTopicPage, planLessons, renderLessonIndex, renderLessonPage, lessonPlansCell } from './lessons-lib.mjs';
 import { namesOnly } from './know-more-lib.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import {
@@ -123,21 +125,55 @@ const keyPages = [...liveTopics, ...PAPERS].map((t) => ({
   description: `Answers and mark schemes for every question on the ${t.title} page.`,
 }));
 
+// Teacher lesson plans: generated from each topic page's own source plus the hand-written hooks and notes in
+// src/book/lessons.mjs. The build fails if a lesson points at a section or question the page does not have.
+const outlines = new Map();
+const outlineOf = (id) => {
+  if (!outlines.has(id)) outlines.set(id, outlineTopicPage(read(`src/pages/courses/gcse/${id}.html`)));
+  return outlines.get(id);
+};
+const lessonPlans = planLessons(LESSONS, {
+  graph,
+  glossaryById,
+  extensions: EXTENSIONS,
+  outlineOf,
+  alevelTitles,
+  sessionsOf: (id) => Math.max(1, Math.ceil(questionCounts.get(id) / 12)),
+});
+const lessonIndexPage = {
+  slug: 'courses/gcse/lessons/index',
+  book: 'lesson',
+  lessonHtml: renderLessonIndex(lessonPlans),
+  base: '../../../',
+  robots: 'noindex, nofollow',
+  title: 'Lesson plans | GCSE Maths Book | Wright Maths Tuition',
+  description: 'Teacher lesson plans for the GCSE maths book: a starter, a main lesson and a plenary for each lesson.',
+};
+const lessonPages = [lessonIndexPage, ...lessonPlans.map((plan) => ({
+  slug: `courses/gcse/lessons/${plan.slug}`,
+  book: 'lesson',
+  lessonHtml: renderLessonPage(plan),
+  base: '../../../',
+  robots: 'noindex, nofollow', // pilot: like the answer keys, kept out of search results and the sitemap
+  title: `${plan.topicTitle}, lesson ${plan.number}: ${plan.title} | Teacher lesson plan | GCSE Maths Book | Wright Maths Tuition`,
+  description: `A teacher's lesson plan for ${plan.topicTitle}, lesson ${plan.number}: a starter, a main lesson and a plenary, with links into the book.`,
+}))];
+
 function renderTeacherTable() {
   const rows = [...liveTopics].sort((a, b) => a.layer - b.layer || a.title.localeCompare(b.title)).map((t) => {
     const items = extractKey(read(`src/pages/courses/gcse/${t.id}.html`));
     const marked = items.filter((r) => r.marks).length;
     const marks = items.reduce((n, r) => n + r.marks, 0);
     const refs = (SPEC_REFS[t.id] ?? []).join(', ') || '–';
-    return `<tr><th scope="row"><a href="${t.id}.html">${t.title}</a></th><td>${t.tier === 'H' ? 'Higher' : 'Foundation and Higher'}</td><td>${t.strandName}</td><td>${items.length}</td><td>${marked} (${marks} marks)</td><td>${Math.max(1, Math.ceil(items.length / 12))}</td><td>${refs}</td><td><a href="key/${t.id}.html">Answer key</a></td></tr>`;
+    return `<tr><th scope="row"><a href="${t.id}.html">${t.title}</a></th><td>${t.tier === 'H' ? 'Higher' : 'Foundation and Higher'}</td><td>${t.strandName}</td><td>${items.length}</td><td>${marked} (${marks} marks)</td><td>${Math.max(1, Math.ceil(items.length / 12))}</td><td>${refs}</td><td><a href="key/${t.id}.html">Answer key</a></td><td>${lessonPlansCell(t.id, lessonPlans)}</td></tr>`;
   });
   for (const p of PAPERS) {
     const items = extractKey(read(`src/pages/courses/gcse/${p.id}.html`));
     const marked = items.filter((r) => r.marks).length;
     const marks = items.reduce((n, r) => n + r.marks, 0);
-    rows.push(`<tr><th scope="row"><a href="${p.id}.html">${p.title}</a></th><td>${p.id === 'stretch' ? 'Higher' : 'Foundation and Higher'}</td><td>Mixed</td><td>${items.length}</td><td>${marked} (${marks} marks)</td><td>${Math.max(1, Math.ceil(marks / 20))}</td><td>\u2013</td><td><a href="key/${p.id}.html">Answer key</a></td></tr>`);
+    rows.push(`<tr><th scope="row"><a href="${p.id}.html">${p.title}</a></th><td>${p.id === 'stretch' ? 'Higher' : 'Foundation and Higher'}</td><td>Mixed</td><td>${items.length}</td><td>${marked} (${marks} marks)</td><td>${Math.max(1, Math.ceil(marks / 20))}</td><td>\u2013</td><td><a href="key/${p.id}.html">Answer key</a></td><td>&ndash;</td></tr>`);
   }
-  return `<div class="qtable-wide" tabindex="0" role="region" aria-label="Topics table (scroll sideways if it does not fit)"><table class="key-table"><caption>Every topic, with its answer key</caption><thead><tr><th scope="col">Topic</th><th scope="col">Tier</th><th scope="col">Strand</th><th scope="col">Questions</th><th scope="col">Marked questions</th><th scope="col">About (20-minute sessions)</th><th scope="col">Curriculum statements (DfE)</th><th scope="col">Key</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  return `<div class="qtable-wide" tabindex="0" role="region" aria-label="Topics table (scroll sideways if it does not fit)"><table class="key-table"><caption>Every topic, with its answer key</caption><thead><tr><th scope="col">Topic</th><th scope="col">Tier</th><th scope="col">Strand</th><th scope="col">Questions</th><th scope="col">Marked questions</th><th scope="col">About (20-minute sessions)</th><th scope="col">Curriculum statements (DfE)</th><th scope="col">Key</th><th scope="col">Lesson plans</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
 function renderSpecKey() {
@@ -190,7 +226,7 @@ const bookPageDefaults = {
 
 // Hub, glossary and grade-guide pages are listed in PAGES (flagged with `book`);
 // topic pages come from the graph above.
-const allPages = [...PAGES, ...bookTopicPages, ...keyPages];
+const allPages = [...PAGES, ...bookTopicPages, ...keyPages, ...lessonPages];
 
 // Glossary last: it needs the term usage collected from every other book page.
 const ordered = [
@@ -201,10 +237,12 @@ const ordered = [
 for (const page of ordered) {
   const isBook = Boolean(page.book || page.bookTopic);
   const merged = isBook ? { ...bookPageDefaults, ...page } : page;
-  let content = merged.keyTopic
+  let content = merged.lessonHtml
+    ? merged.lessonHtml
+    : merged.keyTopic
     ? renderAnswerKey(graph.get(merged.keyTopic) ?? PAPERS.find((p) => p.id === merged.keyTopic), read(`src/pages/courses/gcse/${merged.keyTopic}.html`))
     : read(`src/pages/${merged.slug}.html`).trimEnd();
-  if (isBook && !merged.keyTopic) {
+  if (isBook && !merged.keyTopic && !merged.lessonHtml) {
     content = renderBookContent(merged, content);
     if (merged.book === 'glossary') {
       const { jump, groups, count } = renderGlossaryPage(GLOSSARY, usage, graph, STRANDS, TERM_FIGURES, autoPatterns);
@@ -216,7 +254,7 @@ for (const page of ordered) {
     }
   }
 
-  if (isBook && !merged.keyTopic) searchPages.push(searchPageFor(merged, content));
+  if (isBook && !merged.keyTopic && !merged.lessonHtml) searchPages.push(searchPageFor(merged, content));
 
   const html = renderShell({ shell, nav: NAV, merged, content, isBook, searchBox: isBook ? renderSearchBox(merged.base ?? '') : '' });
 

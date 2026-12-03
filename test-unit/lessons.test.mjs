@@ -1,0 +1,157 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { checkLesson, checkLessonLinks, outlineTopicPage, pickMisconceptions, planLessons, renderLessonPage, resolveQuestionRange } from '../scripts/lessons-lib.mjs';
+import { buildGraph } from '../scripts/book-lib.mjs';
+import { LESSONS } from '../src/book/lessons.mjs';
+import { TOPICS, STRANDS } from '../src/book/topics.mjs';
+import { GLOSSARY } from '../src/book/glossary.mjs';
+import { EXTENSIONS } from '../src/book/extensions.mjs';
+
+// A small topic page: warm-up (2 questions), a teaching section with 2 questions, a Flip it with 1, and an "I can" list.
+const PAGE = `<main>
+<section><h2>Warm-up: what do you know?</h2>
+<div class="q" data-answers="4"><p class="qtext">Q1</p><ul class="wrong"><li data-if="8">That is 3 + 5. Square first.</li></ul></div>
+<div class="q" data-answers="9"><p class="qtext">Q2</p></div></section>
+<section><h2>1. The idea <span class="chip chip-higher">Higher</span></h2>
+<div class="key"><p><b>Key idea:</b> add the squares.</p></div><h3>Worked example</h3></section>
+<section><h2>Check your knowledge: the idea</h2>
+<div class="q" data-type="mc"><ul class="options"><li data-why="Right value, but it can be simplified.">A</li><li data-correct>B</li></ul></div>
+<div class="q" data-answers="1"><p class="qtext">Q4</p><ul class="wrong"><li data-if="2">That is 1 + 1. Add the squares.</li></ul></div></section>
+<section><h2>Flip it: backwards</h2><div class="q" data-answers="5"><p class="qtext">Q5</p></div></section>
+<section><h2>I can&hellip;</h2><ul class="checklist"><li><label><input type="checkbox"> do the first thing</label></li><li><label><input type="checkbox"> do the second thing</label></li></ul></section>
+</main>`;
+
+const outline = outlineTopicPage(PAGE);
+const graph = buildGraph([
+  { id: 'base', title: 'Base', strand: 'n', status: 'live', needs: [], words: [] },
+  { id: 'mid', title: 'Mid', strand: 'n', status: 'live', needs: ['base'], words: [] },
+  { id: 'top', title: 'Top', strand: 'n', status: 'live', needs: ['mid'], words: [] },
+  { id: 'other', title: 'Other', strand: 'n', status: 'live', needs: [], words: [] },
+]);
+const extension = { next: { top: 'it builds on this.' }, also: [] };
+const goodLesson = {
+  title: 'The idea', sections: ['s-1-the-idea-higher', 's-check-your-knowledge-the-idea'], questions: '3-4', hook: 'A hook.', notes: 'Some notes.',
+};
+const context = { graph, outline, extension };
+const fails = (lesson, pattern) => assert.throws(() => checkLesson('mid', 1, { ...goodLesson, ...lesson }, context), pattern);
+
+test('the page outline gives heading ids, question numbers, wrong-answer messages and the "I can" list', () => {
+  assert.equal(outline.questionCount, 5);
+  assert.deepEqual(outline.sections.map((s) => [s.id, s.firstQuestion, s.lastQuestion]), [
+    ['s-warm-up-what-do-you-know', 1, 2], ['s-1-the-idea-higher', 3, 2], ['s-check-your-knowledge-the-idea', 3, 4], ['s-flip-it-backwards', 5, 5], ['s-i-can', 6, 5],
+  ]);
+  assert.equal(outline.sections[1].isHigher, true);
+  assert.equal(outline.sections[1].title, '1. The idea');
+  assert.equal(outline.sections[1].keyIdea, 'Key idea: add the squares.');
+  assert.deepEqual(outline.sections[1].steps, ['Worked example']);
+  assert.deepEqual(outline.sections[0].questions[0], { n: 1, wrong: ['That is 3 + 5. Square first.'] });
+  assert.deepEqual(outline.checklist, ['do the first thing', 'do the second thing']);
+});
+
+test('a well-formed lesson passes', () => {
+  assert.doesNotThrow(() => checkLesson('mid', 1, goodLesson, context));
+  assert.doesNotThrow(() => checkLesson('mid', 1, { ...goodLesson, lookBack: ['base'], lookAhead: ['top'], can: [1, 2] }, context));
+});
+
+test('the build fails when a sections id is not on the topic page', () => {
+  fails({ sections: ['s-1-the-idea-higher', 's-no-such-heading'] }, /section "s-no-such-heading" is not on the mid page/);
+});
+
+test('the build fails when a questions range does not resolve', () => {
+  fails({ questions: '3-9' }, /not all on the page/);
+  fails({ questions: '0-2' }, /not all on the page/);
+  fails({ questions: '4-3' }, /runs backwards/);
+  fails({ questions: 'three' }, /not a list of numbers/);
+  fails({ questions: '' }, /not a list of numbers/);
+  fails({ questions: undefined }, /not a list of numbers/);
+});
+
+test('questions must come from the lesson\'s own sections (lesson 1 may also use the warm-up)', () => {
+  fails({ questions: '5' }, /question 5 is not in the lesson's own sections/);
+  assert.doesNotThrow(() => checkLesson('mid', 1, { ...goodLesson, questions: '1-4' }, context));
+  assert.throws(() => checkLesson('mid', 2, { ...goodLesson, questions: '1-4' }, context), /question 1 is not in the lesson's own sections/);
+});
+
+test('a lesson needs a title, a hook, notes and sections', () => {
+  fails({ title: '' }, /needs a title/);
+  fails({ hook: '' }, /needs a hook/);
+  fails({ notes: undefined }, /needs teacher notes/);
+  fails({ sections: [] }, /at least one section/);
+});
+
+test('"can" must point at statements the page has', () => {
+  fails({ can: [3] }, /can 3 is not one of the 2/);
+  fails({ can: [] }, /can is empty/);
+});
+
+test('the build fails when a starter links outside needs', () => {
+  fails({ lookBack: ['other'] }, /lookBack "other" is not one of the topics mid needs/);
+  const plan = { slug: 'mid-1', topicId: 'mid', starter: { links: [{ topicId: 'other' }] }, plenary: { links: [] } };
+  assert.throws(() => checkLessonLinks(plan, context), /starter links to "other", which mid does not need/);
+  assert.doesNotThrow(() => checkLessonLinks({ ...plan, starter: { links: [{ topicId: 'base' }, { topicId: 'mid' }] } }, context));
+});
+
+test('the build fails when a plenary links outside unlocks or extension links', () => {
+  fails({ lookAhead: ['other'] }, /lookAhead "other" is not something mid unlocks/);
+  const plan = { slug: 'mid-1', topicId: 'mid', starter: { links: [] }, plenary: { links: [{ topicId: 'base' }] } };
+  assert.throws(() => checkLessonLinks(plan, context), /plenary links to "base"/);
+  assert.doesNotThrow(() => checkLessonLinks({ ...plan, plenary: { links: [{ topicId: 'top' }, { topicId: 'mid' }] } }, context));
+  // A topic named only by the extension panel's "also" list is allowed too.
+  const withAlso = { ...context, extension: { next: {}, also: [{ id: 'other', why: 'x' }] } };
+  assert.doesNotThrow(() => checkLessonLinks({ ...plan, plenary: { links: [{ topicId: 'other' }] } }, withAlso));
+});
+
+test('resolveQuestionRange reads lists of ranges', () => {
+  assert.deepEqual(resolveQuestionRange('1-3,5', 5, 'x'), [1, 2, 3, 5]);
+});
+
+test('misconceptions: the first real slip of each question, no repeats, no "right value" nudges, at most six', () => {
+  const picked = pickMisconceptions(outline.sections, [1, 3, 4]);
+  assert.deepEqual(picked.map((m) => m.n), [1, 4]); // question 3 only has a nudge about form
+  const many = [{ questions: Array.from({ length: 20 }, (_, i) => ({ n: i + 1, wrong: [`Slip number ${'x'.repeat(i)} here.`] })) }];
+  assert.equal(pickMisconceptions(many, many[0].questions.map((q) => q.n)).length, 6);
+});
+
+test('planLessons rejects a topic that is not live and a topic with no lessons', () => {
+  const planContext = { graph, glossaryById: new Map(), extensions: {}, outlineOf: () => outline };
+  assert.throws(() => planLessons({ nowhere: [goodLesson] }, planContext), /"nowhere" is not a live topic/);
+  assert.throws(() => planLessons({ mid: [] }, planContext), /has no lessons/);
+});
+
+// ---------- the real pilot data ----------
+
+const realGraph = buildGraph(TOPICS.map((t) => ({ ...t, strandName: STRANDS[t.strand].short })));
+const realPlans = planLessons(LESSONS, {
+  graph: realGraph,
+  glossaryById: new Map(GLOSSARY.map((g) => [g.id, g])),
+  extensions: EXTENSIONS,
+  outlineOf: (id) => outlineTopicPage(readFileSync(new URL(`../src/pages/courses/gcse/${id}.html`, import.meta.url), 'utf8')),
+});
+
+test('the pilot covers Pythagoras, Fractions and Sequences, with every lesson planned', () => {
+  assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], ['pythagoras', 'fractions', 'sequences']);
+  assert.equal(realPlans.length, 5 + 6 + 5);
+  for (const plan of realPlans) {
+    assert.ok(plan.summary.objectives.length > 0, plan.slug);
+    assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);
+    assert.ok(plan.summary.words.length > 0, `${plan.slug} has key words`);
+  }
+});
+
+test('a rendered lesson has one h1, then h2 parts with h3 inside, never skipping a level', () => {
+  for (const plan of realPlans) {
+    const levels = [...renderLessonPage(plan).matchAll(/<h([1-6])[ >]/g)].map((m) => Number(m[1]));
+    assert.equal(levels[0], 1);
+    assert.equal(levels.filter((l) => l === 1).length, 1);
+    levels.forEach((level, i) => { if (i > 0) assert.ok(level - levels[i - 1] <= 1, `${plan.slug}: heading ${i + 1}`); });
+  }
+});
+
+test('a rendered lesson makes no request to another site and has no inline script', () => {
+  for (const plan of realPlans) {
+    const html = renderLessonPage(plan);
+    assert.doesNotMatch(html, /https?:\/\//, plan.slug);
+    assert.doesNotMatch(html, /<script|<iframe|<img/, plan.slug);
+  }
+});
