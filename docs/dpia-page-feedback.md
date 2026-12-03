@@ -44,7 +44,7 @@ Decision: do the DPIA. **[Greg to confirm]**
 | Page path and title | The page, checked against the build's list | No | In the email | As above |
 | Time received | The server | No | In the email | As above |
 | IP address | Sent automatically by the browser with any request | **Yes** (it can identify a household) | Used for a moment to make a rate-limit key (an HMAC, a one-way keyed scramble, mixed with the UTC date). The address itself is never stored, logged or emailed | The key lives only as long as the rate limiter's counting window (seconds to a minute) **[Greg to confirm with the security-engineer once built]** |
-| Rating click: page path and rating (rating) | The page | No. No IP address, no identity, no cookie is stored with it | Counted per page per day in the Worker's own storage, and a digest email to Greg | **[Greg to confirm: retention is Q22 in the spec; digest frequency Q19]** |
+| Rating click: page path and rating (rating) | The page | No. No IP address, no identity, no cookie is stored with it | Counted per page per day in the Worker's own storage, and a digest email to Greg | 1 month (31 days), then deleted by the daily clean-up; one digest email a day (Greg, 3 Dec 2026) |
 | Per-browser "already rated" memory (rating) | The visitor's own browser, in `localStorage` | Stays on the device; never sent | The visitor's device | Until the visitor clears their browser data |
 | Worldwide counters (hour and day counts, one alert flag) | The server | No | The Worker's `FeedbackQuota` store | Rolls over hourly and daily |
 
@@ -173,7 +173,7 @@ Retention: **90 days** from receipt **[Greg to confirm]**. A note that identifie
 
 **Monthly 90-day sweep:** once a month, search the feedback mailbox for mail older than 90 days (sender is the site's feedback address, subject starts "Feedback:") and delete them permanently, as in steps 2 and 3. Set a recurring calendar reminder. **[Greg to confirm the sender address and subject text once built. I have not written your address here and will not.]**
 
-**On the site:** nothing to delete. The Worker keeps no notes. The only stored counters are the hour and day totals, which hold no personal data (AC32). (rating) The rating counts hold no personal data and are kept as decided in spec Q22 **[Greg to confirm the retention period; a daily clean-up deletes older rows]**.
+**On the site:** nothing to delete. The Worker keeps no notes. The only stored counters are the hour and day totals, which hold no personal data (AC32). (rating) The rating counts hold no personal data and are kept for 1 month (31 days); a daily clean-up deletes older rows (Greg, 3 Dec 2026).
 
 ---
 
