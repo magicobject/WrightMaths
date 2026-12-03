@@ -14,7 +14,7 @@ import { speechUnits } from '../public/js/book-audio.mjs';
 import { TOPICS, STRANDS } from '../src/book/topics.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import { EXTENSIONS } from '../src/book/extensions.mjs';
-import { EXTENSIONS as ALEVEL_EXTENSIONS } from '../src/book/alevel/extensions.mjs';
+import { ENFORCE_COVERAGE as ALEVEL_ENFORCE_COVERAGE } from '../src/book/alevel/extensions.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
@@ -169,8 +169,8 @@ test('checkExtensionCoverage with enforce:false validates the entries that exist
   assert.throws(() => checkExtensionCoverage(g, { a: {} }, hasMarker, { ...opts, enforce: true }), /live topic "b" has no entry in more\.mjs/);
 });
 
-test('the A-level book has no panels yet and its coverage flag is off until the last batch', () => {
-  assert.deepEqual(ALEVEL_EXTENSIONS, {});
+test('the A-level coverage flag stays off until the last batch of panels', () => {
+  assert.equal(ALEVEL_ENFORCE_COVERAGE, false);
 });
 
 test('expandKnowMore: marker and entry must come as a pair, once', () => {
