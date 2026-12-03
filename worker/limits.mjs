@@ -36,3 +36,9 @@ export const RATING_STORAGE_KEY = 'wm-page-rating-v1';
 
 /** The wording used for each rating (the page, the email and the digest). */
 export const RATING_LABELS = /** @type {const} */ ({ happy: 'Happy', 'not-sure': 'Not sure', unhappy: 'Unhappy' });
+
+/**
+ * The only host names the Worker answers on. Anywhere else (a workers.dev preview, localhost) every route behaves
+ * as if paused, because preview builds of this Worker run with the production secrets and bindings.
+ */
+export const ALLOWED_HOSTNAMES = /** @type {const} */ (['wrightmaths.uk', 'www.wrightmaths.uk']);

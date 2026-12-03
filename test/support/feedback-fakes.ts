@@ -138,12 +138,13 @@ export function makeFakes(options: { pageList?: PageList; ratingDailyCap?: numbe
 /** A request the way the page's script makes it: same origin, JSON. */
 export function makeRequest(
   path: string,
-  init: { method?: string; headers?: Record<string, string | null>; body?: BodyInit | null } = {},
+  init: { method?: string; host?: string; headers?: Record<string, string | null>; body?: BodyInit | null } = {},
 ): Request {
   const method = init.method ?? 'POST';
+  const host = init.host ?? TEST_ORIGIN_HOST;
   const headers = new Headers();
   const defaults: Record<string, string | null> = method === 'POST'
-    ? { Origin: `https://${TEST_ORIGIN_HOST}`, 'Content-Type': 'application/json', 'Sec-Fetch-Site': 'same-origin', 'CF-Connecting-IP': '203.0.113.7' }
+    ? { Origin: `https://${host}`, 'Content-Type': 'application/json', 'Sec-Fetch-Site': 'same-origin', 'CF-Connecting-IP': '203.0.113.7' }
     : { 'Sec-Fetch-Site': 'same-origin', 'CF-Connecting-IP': '203.0.113.7' };
   for (const [name, value] of Object.entries({ ...defaults, ...init.headers })) if (value !== null) headers.set(name, value);
   const requestInit: RequestInit & { duplex?: 'half' } = { method, headers };
@@ -151,5 +152,5 @@ export function makeRequest(
     requestInit.body = init.body;
     if (typeof init.body !== 'string') requestInit.duplex = 'half';
   }
-  return new Request(`https://${TEST_ORIGIN_HOST}${path}`, requestInit);
+  return new Request(`https://${host}${path}`, requestInit);
 }

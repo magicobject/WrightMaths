@@ -514,6 +514,7 @@ for (const { course, path } of COURSE_PAGES) {
   }
 
   test(`${course} at 320px: no sideways scroll and no axe violations (AC25, AC70)`, async ({ page }) => {
+    test.setTimeout(240_000); // axe over every state of a very large page takes over a minute when the machine is busy
     await page.setViewportSize({ width: 320, height: 700 });
     const api = await installApi(page);
     await page.goto(path);

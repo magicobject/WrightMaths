@@ -139,7 +139,7 @@ test('wrangler.json: entry, assets and the exact set of bindings (AC50)', () => 
   assert.equal(wrangler.assets.not_found_handling, '404-page');
   assert.equal(wrangler.assets.binding, 'ASSETS');
   assert.ok('previews' in wrangler, 'previews is present');
-  assert.deepEqual(wrangler.send_email, [{ name: 'EMAIL' }]);
+  assert.deepEqual(wrangler.send_email, [{ name: 'EMAIL', allowed_sender_addresses: ['feedback@wrightmaths.uk'] }], 'the binding can only send from the feedback address');
   assert.deepEqual(wrangler.ratelimits.map((limiter) => limiter.name).sort(), ['FEEDBACK_RATE_LIMITER', 'RATING_RATE_LIMITER']);
   const [feedbackLimiter, ratingLimiter] = ['FEEDBACK_RATE_LIMITER', 'RATING_RATE_LIMITER'].map((name) => wrangler.ratelimits.find((limiter) => limiter.name === name));
   assert.notEqual(feedbackLimiter.namespace_id, ratingLimiter.namespace_id, 'two different namespaces (AC79)');

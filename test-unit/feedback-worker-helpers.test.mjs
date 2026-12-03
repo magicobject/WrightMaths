@@ -236,3 +236,41 @@ test('digest: rows from several days add up per page', () => {
   assert.ok(digest.text.includes('Happy 1, Not sure 0, Unhappy 3'));
   assert.ok(digest.text.includes('2026-12-01 to 2026-12-02'));
 });
+
+// ---------- security review R1: IPv6 /64 ----------
+
+test('address key: IPv6 addresses count by their /64, IPv4-mapped ones as IPv4 (R1)', async () => {
+  const key = (address) => makeAddressKey('secret', '2026-12-03', address);
+  assert.equal(await key('2001:db8::1'), await key('2001:db8::2'));
+  assert.equal(await key('2001:db8:0:0:aaaa:bbbb:cccc:dddd'), await key('2001:0DB8::1'));
+  assert.notEqual(await key('2001:db8::1'), await key('2001:db8:0:1::1'));
+  assert.equal(await key('::ffff:203.0.113.7'), await key('203.0.113.7'));
+  assert.notEqual(await key('203.0.113.7'), await key('203.0.113.8'));
+  assert.equal(await key('2001:db8::1'), await key('2001:db8:0:0:1::'));
+  assert.notEqual(await key('not an address'), await key('2001:db8::1'));
+});
+
+// ---------- security review R2: cleaning before defanging ----------
+
+const ch = (...codes) => String.fromCodePoint(...codes);
+
+test('defanging survives lookalike dots, invisible characters, bare IPv4 and ftp (R2)', () => {
+  const defang = (text) => defangLinks(cleanText(text));
+  const table = [
+    [`evil${ch(0x3002)}example`, 'evil[.]example'],
+    [`evil${ch(0xff0e)}example`, 'evil[.]example'],
+    [`evil${ch(0xff61)}example`, 'evil[.]example'],
+    [`evil.${ch(0x200b)}example`, 'evil[.]example'],
+    [`ev${ch(0x2060)}il.exam${ch(0xad)}ple`, 'evil[.]example'],
+    ['192.168.1.1/x', '192[.]168[.]1[.]1/x'],
+    ['ftp://x', 'fxp://x'],
+    ['FTPS://host.example', 'fxps://host[.]example'],
+    ['http://a.example', 'hxxp://a[.]example'],
+  ];
+  for (const [input, expected] of table) assert.equal(defang(input), expected, JSON.stringify(input));
+  assert.equal(defangLinks(`evil${ch(0x3002)}example`), 'evil[.]example', 'defanging is safe on its own too');
+});
+
+test('cleaning removes format, line and paragraph separators but keeps ordinary newlines (R2)', () => {
+  assert.equal(cleanText(`a${ch(0x200b)}b${ch(0x200d)}c${ch(0xfeff)}d${ch(0x2028)}e${ch(0x2029)}f\nq`), 'abcdef\nq');
+});

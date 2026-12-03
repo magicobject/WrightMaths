@@ -555,3 +555,41 @@ test('a rating chosen with a note adds nothing to the counts, and a note works w
   assert.ok(fakes.sent[1].text.includes('Rating: Not sure'));
   assert.equal(fakes.ratingKv.entries.size, 0);
 });
+
+// ---------- the host allow-list (security review F1) ----------
+
+const PREVIEW_HOSTS = ['abc123-wrightmaths.magicobject.workers.dev', 'branch-wrightmaths.magicobject.workers.dev', 'wrightmaths.magicobject.workers.dev', 'localhost', 'example.com', 'wrightmaths.uk.evil.example'];
+
+test('on any host but the live site every route answers exactly as if paused, and nothing is sent or counted (F1)', async () => {
+  for (const host of PREVIEW_HOSTS) {
+    const fakes = makeFakes();
+    const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+    const note = await handle(fakes, makeRequest('/api/feedback', { host, body: JSON.stringify({ ticket, pagePath: TEST_PAGE_PATH, role: 'student', liked: 'x', problem: '', improve: '', reference: '' }) }));
+    const ticketRoute = await handle(fakes, makeRequest('/api/feedback/ticket', { method: 'GET', host }));
+    const rating = await handle(fakes, makeRequest('/api/rating', { host, body: JSON.stringify({ pagePath: TEST_PAGE_PATH, rating: 'happy' }) }));
+    for (const response of [note, ticketRoute, rating]) {
+      assert.equal(response.status, 503, host);
+      assert.deepEqual(await json(response), { status: 'paused' }, host);
+      assertWorkerHeaders(response, host);
+    }
+    assert.equal(fakes.sent.length, 0, host);
+    assert.equal(fakes.ratingKv.entries.size, 0, host);
+    assert.equal(fakes.quotaKv.entries.size, 0, host);
+  }
+});
+
+test('the live site and its www name work (F1)', async () => {
+  for (const host of ['wrightmaths.uk', 'www.wrightmaths.uk']) {
+    const fakes = makeFakes();
+    const ticket = await issueTicket(TEST_SETTINGS.ticketKey, fakes.clock.nowMs - 5000);
+    const note = await handle(fakes, makeRequest('/api/feedback', { host, body: JSON.stringify({ ticket, pagePath: TEST_PAGE_PATH, role: 'student', liked: 'x', problem: '', improve: '', reference: '' }) }));
+    assert.equal(note.status, 202, host);
+    assert.equal(fakes.sent.length, 1, host);
+    assert.equal((await handle(fakes, makeRequest('/api/rating', { host, body: JSON.stringify({ pagePath: TEST_PAGE_PATH, rating: 'happy' }) }))).status, 200, host);
+  }
+});
+
+test('static pages are still served on any host (F1)', async () => {
+  const fakes = makeFakes();
+  assert.equal((await handle(fakes, makeRequest('/index.html', { method: 'GET', host: 'wrightmaths.magicobject.workers.dev' }))).status, 200);
+});

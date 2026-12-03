@@ -4,7 +4,7 @@
 // Fail closed: a missing switch, secret or number, or a dependency that errors, means "nothing is sent or counted".
 // Every response is JSON with the Worker's own headers (the site's _headers file does not apply to Worker replies),
 // echoes nothing from the request, and the Worker writes exactly one fixed log line per request.
-import { FEEDBACK_BODY_MAX_BYTES } from './limits.mjs';
+import { ALLOWED_HOSTNAMES, FEEDBACK_BODY_MAX_BYTES } from './limits.mjs';
 import { checkTicket, issueTicket, makeAddressKey } from './crypto.ts';
 import { buildCapAlertEmail, buildFeedbackEmail, looksLikeSingleAddress } from './email.ts';
 import { parseStrictJson } from './strict-json.ts';
@@ -125,9 +125,13 @@ export async function handleFeedbackRequest(request: Request, settings: Feedback
   }
   if (!url.pathname.startsWith('/api/')) return dependencies.serveAsset(request);
 
+  // On any host but the live site, behave exactly as if both switches were off (nothing is sent or counted).
+  const hostIsAllowed = (ALLOWED_HOSTNAMES as readonly string[]).includes(url.hostname);
+  const effectiveSettings: FeedbackSettings = hostIsAllowed ? settings : { ...settings, feedbackEnabled: undefined, ratingEnabled: undefined };
+
   let verdict: Verdict;
   try {
-    verdict = await route(request, url, settings, dependencies);
+    verdict = await route(request, url, effectiveSettings, dependencies);
   } catch {
     verdict = url.pathname.startsWith('/api/rating')
       ? ratingVerdict(500, 'error', 'error', 'internal')

@@ -24,7 +24,7 @@ function fromHex(hex: string): Uint8Array<ArrayBuffer> | undefined {
  */
 export async function makeAddressKey(ipHashKey: string, utcDate: string, address: string): Promise<string> {
   const key = await importHmacKey(ipHashKey, ['sign']);
-  return toHex(await crypto.subtle.sign('HMAC', key, encoder.encode(`${utcDate}|${address}`)));
+  return toHex(await crypto.subtle.sign('HMAC', key, encoder.encode(`${utcDate}|${addressBucket(address)}`)));
 }
 
 const TICKET_PREFIX = 'v1';
@@ -68,4 +68,27 @@ export async function checkTicket(
   if (ageMs < TICKET_MIN_AGE_MS) return 'tooFresh';
   if (ageMs > TICKET_MAX_AGE_MS) return 'tooOld';
   return 'ok';
+}
+
+/**
+ * The part of an address that identifies one household or site: an IPv4 address as it is, an IPv4-mapped IPv6 address
+ * as the IPv4 address inside it, and any other IPv6 address as its /64 (the first four groups), because one customer
+ * usually holds a whole /64. Text that is not an address is returned unchanged.
+ */
+export function addressBucket(address: string): string {
+  const text = address.trim().toLowerCase();
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(text)) return text;
+  const mapped = /^(?:0{0,4}:){0,5}:?ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(text);
+  if (mapped?.[1]) return mapped[1];
+  if (!/^[0-9a-f:.]+$/.test(text) || !text.includes(':')) return text;
+  const [head = '', tail, ...extra] = text.split('::');
+  if (extra.length > 0) return text;
+  const groupsOf = (part: string): string[] => (part === '' ? [] : part.split(':'));
+  const headGroups = groupsOf(head);
+  const tailGroups = tail === undefined ? [] : groupsOf(tail);
+  const missing = 8 - headGroups.length - tailGroups.length;
+  if (tail === undefined ? headGroups.length !== 8 : missing < 1) return text;
+  const groups = tail === undefined ? headGroups : [...headGroups, ...Array<string>(missing).fill('0'), ...tailGroups];
+  if (groups.some((group) => !/^[0-9a-f]{1,4}$/.test(group))) return text;
+  return `${groups.slice(0, 4).map((group) => group.padStart(4, '0')).join(':')}::/64`;
 }
