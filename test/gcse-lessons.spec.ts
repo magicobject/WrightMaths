@@ -86,7 +86,11 @@ test.describe('teacher lesson plans', () => {
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('.read-tools')).toBeHidden();
     await expect(page.locator('.lesson-pager')).toBeHidden();
-    await expect(page.locator('.lesson-address')).toHaveText('Topic page: wrightmaths.uk/courses/gcse/pythagoras.html');
+    await expect(page.locator('.lesson-address')).toHaveText('Topic page: wrightmaths.uk/courses/gcse/pythagoras.html \u00b7 Answer key: wrightmaths.uk/courses/gcse/key/pythagoras.html');
+    // The hook is body text on paper: 10pt (13.33px), like the rest.
+    await expect(page.locator('.lesson-hook')).toHaveCSS('font-size', /^13\.3/);
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await expect(page.locator('.lesson-summary')).not.toHaveCSS('break-after', 'page');
     await expect(page.locator('.lesson-summary')).not.toHaveCSS('page-break-after', 'always');
     // 10pt is 13.33px; 9.5pt is 12.67px.

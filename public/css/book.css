@@ -747,12 +747,15 @@ section[hidden]{display:none !important;}
 .lesson-stem{color:var(--ink-soft);font-style:italic;}
 .lesson-pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin:.6em 0;}
 .lesson-pager a{color:var(--navy);font-weight:700;}
-/* The topic page's address is for the printed copy; on screen the "Open the topic page" button does the job. */
+/* The topic page's and answer key's addresses are for the printed copy; on screen the "Open the topic page" button does the job. */
 .lesson-address{display:none;}
 @media print{
   /* Black on white, 10pt body: the plan is read on paper, often photocopied. */
   .lesson-plan,.lesson-plan *{color:#000 !important;background:#fff !important;}
+  /* "html body", not "body": book.css loads before style.css, whose body{background:var(--paper)} would otherwise win. */
+  html,html body{background:#fff;}
   .lesson-plan{font-size:10pt;line-height:1.3;}
+  .lesson-hook{font-size:10pt;}
   .lesson-steps,.lesson-key{font-size:9.5pt;margin:0;}
   .lesson-plan .read-tools,.lesson-pager{display:none !important;}
   .lesson-address{display:block;font-size:10pt;margin:2px 0 0;}

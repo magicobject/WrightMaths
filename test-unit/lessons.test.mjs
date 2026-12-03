@@ -195,18 +195,20 @@ test('each slip shows what the question asked, and its answer link has an access
     const html = renderLessonPage(plan);
     for (const m of plan.main.misconceptions) {
       assert.ok(m.stem.length > 0, `${plan.slug}: question ${m.n} has no stem`);
-      assert.ok(m.stem.length <= 80, `${plan.slug}: question ${m.n} stem is too long`);
+      assert.ok(m.stem.length <= 121, `${plan.slug}: question ${m.n} stem is too long`);
       assert.ok(html.includes(`aria-label="Question ${m.n} answer"`), `${plan.slug}: question ${m.n} answer link`);
     }
   }
   assert.equal(shortStem('Work out 7^2.'), 'Work out 7^2.');
-  assert.equal(shortStem(`A ${'long '.repeat(30)}question`), `A ${'long '.repeat(13).trim()}\u2026`);
+  const wholeStem = 'A 6.5 m ladder leans against a vertical wall with its foot 2.5 m from the wall. How high up the wall does it reach?';
+  assert.equal(shortStem(wholeStem), wholeStem, 'a stem up to 120 characters is shown whole');
+  assert.equal(shortStem(`A ${'long '.repeat(30)}question`), `A ${'long '.repeat(23).trim()}\u2026`);
 });
 
 test('side 1 of the print gives the topic page address as plain text, and the top has previous and next lessons', () => {
   const second = realPlans.find((p) => p.slug === 'pythagoras-2');
   const html = renderLessonPage(second);
-  assert.match(html, /<p class="lesson-address">Topic page: wrightmaths\.uk\/courses\/gcse\/pythagoras\.html<\/p>/);
+  assert.match(html, /<p class="lesson-address">Topic page: wrightmaths\.uk\/courses\/gcse\/pythagoras\.html &middot; Answer key: wrightmaths\.uk\/courses\/gcse\/key\/pythagoras\.html<\/p>/);
   assert.match(html, /<nav class="lesson-pager" aria-label="Other lessons on this topic">[\s\S]*href="pythagoras-1\.html"[\s\S]*href="pythagoras-3\.html"[\s\S]*<\/nav>/);
 });
 

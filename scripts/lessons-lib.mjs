@@ -38,7 +38,7 @@ function wrongMessagesOf(questionHtml) {
 /** What a question asks, as plain text without its "[2 marks]" prefix (as the answer key reads it), or ''. */
 const questionStemOf = (questionHtml) => plainText(/<p class="qtext"[^>]*>([\s\S]*?)<\/p>/.exec(questionHtml)?.[1] ?? '').replace(/^\[\d+ marks?\]\s*/, '');
 
-const LONGEST_STEM = 70;
+const LONGEST_STEM = 120;
 
 /** The start of a question's text, cut at a word and marked with an ellipsis when it runs past LONGEST_STEM characters. */
 export function shortStem(text) {
@@ -356,7 +356,7 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
 
 const list = (items, className = '') => `<ul${className ? ` class="${className}"` : ''}>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const higherTag = ' <span class="tier-tag">Higher</span>';
-// Printed on side 1 so a teacher holding the paper can find the topic page. page-shell.mjs names the same host for canonical links.
+// Printed on side 1 so a teacher holding the paper can find the topic page and its answer key. page-shell.mjs names the same host for canonical links.
 const SITE_ADDRESS = 'wrightmaths.uk';
 
 /** The printable lesson plan: a summary, the three parts with their clock times, then the links (screen only). */
@@ -417,7 +417,7 @@ export function renderLessonPage(plan) {
     <span class="eyebrow">Teacher lesson plan &middot; ${esc(plan.strandName)} &middot; ${plan.tierName}</span>
     <h1>${esc(plan.topicTitle)}: ${esc(plan.title)}</h1>
     <p class="lead">Lesson ${plan.number} of ${plan.count}. About ${minutes.starter + minutes.main + minutes.plenary} minutes: ${minutes.starter} to start, ${minutes.main} for the main lesson, ${minutes.plenary} to finish.</p>
-    <p class="lesson-address">Topic page: ${SITE_ADDRESS}/courses/gcse/${plan.topicId}.html</p>
+    <p class="lesson-address">Topic page: ${SITE_ADDRESS}/courses/gcse/${plan.topicId}.html &middot; Answer key: ${SITE_ADDRESS}/courses/gcse/key/${plan.topicId}.html</p>
     ${pager}
     <p class="hero-actions"><a class="btn btn-navy" href="../${plan.topicId}.html">Open the topic page</a> <a class="btn btn-ghost" href="index.html">All lesson plans</a></p>
   </div>
