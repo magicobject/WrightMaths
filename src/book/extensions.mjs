@@ -370,4 +370,215 @@ export const EXTENSIONS = {
       a: 'The answer is 23. Find the chance that all the birthdays are different: 365/365 &times; 364/365 &times; 363/365 and so on, down to 343/365 for the 23rd person. That multiplies to about 0.493. So the chance that at least two share a birthday is 1 &minus; 0.493 = 0.507, a little over a half. With 22 people it is about 0.476, so 23 is the first number that works.',
     },
   },
+
+  'sine-cosine-rules': {
+    deeper: `<p>The {term:sine-rule|sine rule} hides a circle. Draw the circle through all three corners of any triangle. Then a &divide; sin A, b &divide; sin B and c &divide; sin C all equal the diameter of that circle. For example, if a side of 10 cm is opposite an angle of 30&deg;, the diameter is 10 &divide; sin 30&deg; = 20 cm.</p>
+<p>The {term:cosine-rule|cosine rule} is Pythagoras with a correction. In c&sup2; = a&sup2; + b&sup2; &minus; 2ab cos C, the last term vanishes when C = 90&deg;, because cos 90&deg; = 0, and you are back to a&sup2; + b&sup2;. If C is obtuse, cos C is negative, so c&sup2; is bigger than a&sup2; + b&sup2;. If C is acute, c&sup2; is smaller. So the rule tells you what kind of angle a triangle has before you find it.</p>
+<p>Surveyors use both rules together. Measure one baseline carefully, then measure angles to a far-off point from each end. The rules give every other length without walking there. This method is called triangulation.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'trig-triangles', why: 'the rules again, with the area formula &frac12;ab sin C, and proofs of why they work.' },
+      { id: 'radians', why: 'angles measured in a new unit, so that arcs and sectors become simple.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'Surveyors have long mapped land by triangulation, measuring angles from known points.' },
+      { subject: 'Physics', note: 'The size of the resultant of two forces that are not at right angles to each other can be found with the cosine rule.' },
+      { subject: 'Navigation', note: 'A ship that has sailed two legs at different bearings can find its distance from the start using the cosine rule.' },
+    ],
+    puzzle: {
+      q: 'A triangle has sides 7 cm, 8 cm and 9 cm. Find its largest angle. Then use the sine rule to find the diameter of the circle that passes through all three corners.',
+      a: 'The largest angle is opposite the longest side, 9 cm. cos C = (7&sup2; + 8&sup2; &minus; 9&sup2;) &divide; (2 &times; 7 &times; 8) = 32 &divide; 112 = 2/7, so C = 73.4&deg; (1 dp). The diameter is 9 &divide; sin 73.4&deg; = 9.39 cm (3 sf). Check with another side: 7 &divide; sin A should give the same, where cos A = (64 + 81 &minus; 49) &divide; (2 &times; 8 &times; 9) = 2/3, so A = 48.2&deg; and 7 &divide; sin 48.2&deg; = 9.39 cm.',
+    },
+  },
+
+  solids: {
+    deeper: `<p>A cone holds exactly one third of the volume of the cylinder with the same base and height. A pyramid holds one third of the prism with the same base and height. Why one third? A proof needs the idea of adding up very many thin slices, which is what calculus does at A level.</p>
+<p>The sphere formulas are V = 4/3 &pi;r&sup3; and surface area 4&pi;r&sup2;. The surface area is exactly four times the area of the sphere's biggest flat circle. Archimedes, an ancient Greek mathematician, is traditionally credited with first working out how a sphere compares with the cylinder that fits snugly around it. His result is the puzzle below.</p>
+<p>Scaling is the big idea. Make a solid k times longer in every direction and its lengths grow by k, its areas by k&sup2; and its volumes by k&sup3;. That is why a mouse and an elephant cannot be scaled copies of each other: the elephant's weight grows faster than the strength of its bones.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'definite-integrals', why: 'integration adds up thin slices, which is how the volume formulae are proved.' },
+      { id: 'vectors-3d', why: 'points and lines in 3D space, with distances found by using Pythagoras twice.' },
+    ],
+    subjects: [
+      { subject: 'Biology', note: 'Small cells have a large surface area compared with their volume, which helps them take in what they need.' },
+      { subject: 'Chemistry', note: 'Powder reacts faster than a lump of the same mass because far more of its surface is exposed.' },
+      { subject: 'Physics', note: 'Of all shapes with the same volume, the sphere has the smallest surface area. This is one reason why soap bubbles are round.' },
+    ],
+    puzzle: {
+      q: 'A sphere of radius 3 cm fits snugly inside a cylinder, touching the curved side, the lid and the base. What fraction of the cylinder is filled by the sphere?',
+      a: 'The cylinder has radius 3 cm and height 6 cm, so its volume is &pi; &times; 3&sup2; &times; 6 = 54&pi; cm&sup3;. The sphere is 4/3 &times; &pi; &times; 3&sup3; = 36&pi; cm&sup3;. The fraction is 36&pi; &divide; 54&pi; = 2/3. The &pi; cancels, and the answer is 2/3 whatever the radius.',
+    },
+  },
+
+  'circle-theorems': {
+    deeper: `<p>Most circle theorems come from one fact about isosceles triangles. Two radii of a circle are equal, so the triangle they make is isosceles. Use that on a few triangles inside a circle and you can prove the {term:angle-at-centre|angle at the centre} theorem. The {term:angle-in-semicircle|angle in a semicircle} and the angles in the same segment follow from it. The angle in a semicircle theorem is traditionally credited to Thales, an ancient Greek mathematician.</p>
+<p>Several theorems also work backwards. If a quadrilateral has opposite angles adding to 180&deg;, a circle can be drawn through all four corners. Any triangle has such a circle, but four points chosen at random usually do not.</p>
+<p>The same angle appears all along an arc. Choose any two points A and B, and the points that see AB at a fixed angle form an arc of a circle through A and B.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'circles', why: 'the equation of a circle, and why a tangent is at right angles to the radius.' },
+      { id: 'proof-methods', why: 'writing a chain of reasons that leaves no gaps, as you do in circle theorem proofs.' },
+    ],
+    subjects: [
+      { subject: 'Sport', note: 'The angle at which a footballer sees the two goalposts is the same at every point on a circle through the posts.' },
+      { subject: 'Engineering', note: 'To find the centre of a round object, place a set square with its right angle on the edge. The points where its sides cross the edge are the ends of a diameter.' },
+      { subject: 'Navigation', note: 'Sailors have used the angle between two landmarks as a danger angle. Keep the angle the same and the ship follows a circular arc.' },
+    ],
+    puzzle: {
+      q: 'You have a ruler, a pencil and a set square (it has a right angle), and a circle drawn on paper with its centre not marked. How can you find the centre?',
+      a: 'Put the corner of the set square on the circle, and mark the two points where its sides cross the circle again. The angle in a semicircle is 90&deg;, so the line joining those two points is a diameter. Draw it. Move the set square to a different place on the circle and draw a second diameter. The two diameters cross at the centre.',
+    },
+  },
+
+  bounds: {
+    deeper: `<p>A measurement is really an interval. A length given as 12 cm to the nearest cm could be anywhere from 11.5 cm up to, but not including, 12.5 cm. So a measurement is not one number, and a calculation using it is not one number either.</p>
+<p>Errors can pile up or cancel, so you must be careful which bound you use. The largest possible sum uses the upper bounds of both. The smallest possible difference a &minus; b uses the lower bound of a and the upper bound of b. The same care applies when dividing.</p>
+<p>Subtracting two nearly equal measurements can wipe out most of what you know. Two lengths of 10.0 m and 9.9 m, each to the nearest 0.1 m, have a difference of 0.1 m, but the true difference could be anywhere from 0 m to nearly 0.2 m. Computers store most decimals only approximately, so scientists have to watch out for this in their programs.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'roots-change-of-sign', why: 'showing that an equation has a solution in a small interval.' },
+      { id: 'trapezium-rule', why: 'an estimate of an area, where you judge whether it is too big or too small.' },
+    ],
+    subjects: [
+      { subject: 'Science', note: 'Every experimental result has an uncertainty, which is the same idea as bounds.' },
+      { subject: 'Engineering', note: 'A part is made to a tolerance: it passes if its size is between two limits.' },
+      { subject: 'Sport', note: 'Races are timed to a hundredth of a second, so a time is only as accurate as the measuring system allows.' },
+    ],
+    puzzle: {
+      q: 'A rectangle is measured as 8 cm by 5 cm, each to the nearest cm. Find the greatest and the least possible perimeter and area.',
+      a: 'The length is between 7.5 cm and 8.5 cm, and the width between 4.5 cm and 5.5 cm. Greatest perimeter: 2 &times; (8.5 + 5.5) = 28 cm. Least perimeter: 2 &times; (7.5 + 4.5) = 24 cm. Greatest area: 8.5 &times; 5.5 = 46.75 cm&sup2;. Least area: 7.5 &times; 4.5 = 33.75 cm&sup2;. So the area from the rounded measurements, 40 cm&sup2;, could be out by more than 6 cm&sup2; in either direction.',
+    },
+  },
+
+  'algebraic-fractions': {
+    deeper: `<p>{term:algebraic-fraction|Algebraic fractions} follow the same rules as number fractions: find a {term:common-denominator|common denominator} to add, and cancel common factors to simplify. The one new trap is that you can only cancel a factor that multiplies everything above and below, not a term that is added.</p>
+<p>Cancelling has a hidden cost. (x&sup2; &minus; 1) &divide; (x &minus; 1) simplifies to x + 1, but only when x is not 1, because you may never divide by zero. The graph of the original is the line y = x + 1 with a single point missing, a hole at x = 1.</p>
+<p>Adding is easy, but you can also go backwards. 1/(x &minus; 1) &minus; 1/(x + 1) = 2/(x&sup2; &minus; 1). Splitting a fraction into simpler pieces like this, called partial fractions, is a useful trick at A level.</p>`,
+    next: {},
+    also: [
+      { id: 'functions-graphs', why: 'the graph of y = 1/x is an algebraic fraction drawn, with a curve that never touches the axes.' },
+    ],
+    alevel: [
+      { id: 'algebraic-fractions', why: 'the same skills with harder fractions, and splitting a fraction into partial fractions.' },
+      { id: 'integration-fractions', why: 'partial fractions make some fractions possible to integrate.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'When two resistors are joined side by side, the total resistance R satisfies 1/R = 1/R<sub>1</sub> + 1/R<sub>2</sub>.' },
+      { subject: 'Physics', note: 'A simple lens obeys 1/u + 1/v = 1/f, a sum of three fractions linking distances and focal length.' },
+      { subject: 'Everyday maths', note: 'If one tap fills a bath in a minutes and another in b minutes, together they fill 1/a + 1/b of the bath each minute.' },
+    ],
+    puzzle: {
+      q: 'Tap A fills a tank in x minutes. Tap B is slower and takes 3 minutes longer. Together they fill it in 2 minutes. Find x.',
+      a: 'In one minute the taps fill 1/x and 1/(x + 3) of the tank, and together they fill 1/2. So 1/x + 1/(x + 3) = 1/2. Multiply by 2x(x + 3): 2(x + 3) + 2x = x(x + 3), which gives 4x + 6 = x&sup2; + 3x, so x&sup2; &minus; x &minus; 6 = 0, or (x &minus; 3)(x + 2) = 0. A time cannot be negative, so x = 3: tap A takes 3 minutes and tap B takes 6. Check: 1/3 + 1/6 = 1/2.',
+    },
+  },
+
+  iteration: {
+    deeper: `<p>An {term:iterative-formula|iterative formula} feeds each answer back in to get the next. Whether it settles down depends on the graph. Draw y = g(x) and the line y = x. Where they cross is the value the iteration is looking for. If the curve is shallower than the line there, the steps close in on it. If it is steeper, they move away.</p>
+<p>A famous example finds a square root. To approach &radic;2, start with a guess x and replace it by the average of x and 2 &divide; x. It is often called the Babylonian method, and it homes in remarkably fast: the number of correct digits roughly doubles with each step.</p>
+<p>A later refinement, the Newton-Raphson method, uses the gradient of a curve to improve a guess. Iteration can also behave wildly. For some simple formulae, such as models of animal populations, the values never settle but jump about unpredictably.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'iteration', why: 'when iterations work, how fast they work, and the Newton-Raphson method.' },
+      { id: 'roots-change-of-sign', why: 'proving a solution lies in an interval before you start iterating.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'Many numerical methods, such as finding roots, repeat a step until the answer stops changing in the digits you care about.' },
+      { subject: 'Biology', note: 'Population models often work year by year: this year\'s population is calculated from last year\'s, which is iteration.' },
+      { subject: 'Finance', note: 'A loan balance is updated every month: add the interest, take off the payment, and repeat.' },
+    ],
+    puzzle: {
+      q: 'Start with x<sub>0</sub> = 1 and use x<sub>n+1</sub> = (x<sub>n</sub> + 2 &divide; x<sub>n</sub>) &divide; 2. Work out x<sub>1</sub>, x<sub>2</sub> and x<sub>3</sub>, and compare with &radic;2 = 1.41421356...',
+      a: 'x<sub>1</sub> = (1 + 2) &divide; 2 = 1.5. x<sub>2</sub> = (1.5 + 2 &divide; 1.5) &divide; 2 = 17/12 = 1.41667 (5 dp). x<sub>3</sub> = (17/12 + 24/17) &divide; 2 = 577/408 = 1.414216 (6 dp). The true value is 1.414214 (6 dp), so after only three steps the answer is correct to 5 decimal places.',
+    },
+  },
+
+  'functions-graphs': {
+    deeper: `<p>A graph is a picture of a rule. The same few moves change many graphs in the same way: f(x) + a slides the graph up, f(x + a) slides it sideways, and &minus;f(x) flips it over the x-axis. Learn these moves once and they work for every curve.</p>
+<p>The shape of a graph tells you about its equation. A cubic always crosses the x-axis at least once, but may cross it three times. A graph that is the same on both sides of the y-axis, such as y = x&sup2;, is called even. One that looks the same after a half turn about the origin, such as y = x&sup3;, is called odd.</p>
+<p>Calculus asks one more question: how steep is a curve at one exact point? The answer is the gradient of the tangent there, found at A level by differentiating. It connects the shape of a curve to its equation.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'functions', why: 'domain, range, inverse and composite functions, written with proper notation.' },
+      { id: 'graph-transformations', why: 'stretches as well as slides and flips, shown on any graph.' },
+      { id: 'graphs-polynomials', why: 'sketching cubics and quartics from their factors, and graphs of reciprocals.' },
+      { id: 'differentiation-basics', why: 'the exact gradient of a curve at any point.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'Ignoring air resistance, the path of a thrown ball is a parabola, the graph of a quadratic.' },
+      { subject: 'Biology', note: 'A population with plenty of food can grow exponentially, and its graph curves steeply upwards.' },
+      { subject: 'Economics', note: 'Supply and demand are drawn as curves, and the price where they cross is the point where the market balances.' },
+    ],
+    puzzle: {
+      q: 'The curve y = x&sup2; + k and the line y = 2x touch at exactly one point. Find k and the point where they touch.',
+      a: 'Where they meet, x&sup2; + k = 2x, so x&sup2; &minus; 2x + k = 0. Touching at one point means one solution, so the discriminant is zero: (&minus;2)&sup2; &minus; 4 &times; 1 &times; k = 4 &minus; 4k = 0, so k = 1. Then x&sup2; &minus; 2x + 1 = (x &minus; 1)&sup2; = 0, so x = 1 and y = 2. They touch at (1, 2). Check: 1&sup2; + 1 = 2 and 2 &times; 1 = 2.',
+    },
+  },
+
+  'histograms-cumulative-frequency': {
+    deeper: `<p>In a {term:histogram|histogram} it is the area of a bar, not its height, that shows the frequency. Frequency density is frequency &divide; class width, so a wide class is not made to look more important than a narrow one.</p>
+<p>A cumulative frequency graph gives an estimate of the median and quartiles. It assumes the values in each class are spread evenly, which is rarely exactly true. So an answer read from the graph is an estimate, and you should say so.</p>
+<p>Now imagine a histogram with more and more data and narrower and narrower bars. The tops of the bars start to look like a smooth curve, and the total area under it stays equal to the total frequency. Probabilities for measurements such as height are found from areas like this. That idea is behind the normal distribution, which you meet at A level.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'definite-integrals', why: 'area under a curve is found by adding up thin strips, much like the bars of a histogram.' },
+    ],
+    subjects: [
+      { subject: 'Health', note: 'Child growth charts use percentile lines, which come from cumulative frequency in a large group of children.' },
+      { subject: 'Geography', note: 'A population pyramid is a histogram of ages, laid on its side and split into male and female.' },
+      { subject: 'Economics', note: 'Incomes usually have a long tail of high earners, so the mean is above the median.' },
+    ],
+    puzzle: {
+      q: 'A histogram has three bars. For 0 &lt; x &le; 10 the height is 2. For 10 &lt; x &le; 30 the height is 1.5. For 30 &lt; x &le; 60 the height is 0.5. Find the total frequency, and estimate how many values are 20 or less.',
+      a: 'Frequency = frequency density &times; class width. The three classes have 2 &times; 10 = 20, 1.5 &times; 20 = 30 and 0.5 &times; 30 = 15 values, so the total is 65. For the number 20 or less, take all 20 from the first class, plus half of the second class, because 10 to 20 is half of its width: 1.5 &times; 10 = 15. The estimate is 20 + 15 = 35.',
+    },
+  },
+
+  'conditional-probability': {
+    deeper: `<p>The rule behind the tree diagram is P(A given B) = P(A and B) &divide; P(B). The order matters: P(A given B) is usually not the same as P(B given A). Most people mix these up without noticing.</p>
+<p>Here is a famous example. A disease affects 1 person in 100. A test is correct 95% of the time, whether or not you have the disease. You test positive. What is the chance you have it? Many people say 95%, but it is only about 16%. In 2000 people, 20 are ill and 19 of them test positive. Of the 1980 healthy people, 5% (99 people) also test positive. So 19 of the 118 positive tests are for ill people, which is about 16%. A {term:frequency-tree|frequency tree} makes it clear.</p>
+<p>Turning P(positive given ill) into P(ill given positive) is called Bayes' theorem, named after Thomas Bayes, an 18th-century minister and mathematician.</p>`,
+    next: {},
+    also: [],
+    alevel: [
+      { id: 'binomial-positive', why: 'the chance of exactly r successes in n repeated trials uses the numbers from a binomial expansion.' },
+    ],
+    subjects: [
+      { subject: 'Medicine', note: 'Doctors must think about how common a condition is, as well as how accurate a test is, before they interpret a positive result.' },
+      { subject: 'Computing', note: 'Some email spam filters use Bayes\' theorem: how likely is a message to be spam, given the words in it?' },
+      { subject: 'Law', note: 'The prosecutor\'s fallacy is mixing up P(evidence given innocent) with P(innocent given evidence).' },
+    ],
+    puzzle: {
+      q: 'A school has 1000 students. 40 of them play in the orchestra, and 30 of those 40 are in Year 10 or below. Of the 960 who do not play in the orchestra, 480 are in Year 10 or below. A student chosen at random is in Year 10 or below. What is the probability that they play in the orchestra?',
+      a: 'Count the students in Year 10 or below: 30 + 480 = 510. Of those, 30 play in the orchestra, so the probability is 30 &divide; 510 = 1/17, which is about 0.059. Notice that P(Year 10 or below given orchestra) = 30/40 = 0.75 is a very different number. P(A given B) and P(B given A) are not the same.',
+    },
+  },
+
+  averages: {
+    deeper: `<p>The {term:mean|mean}, {term:median|median} and {term:mode|mode} answer different questions, and they can disagree. Think of the data as equal weights on a ruler: the mean is where the ruler balances. The median is the middle value, which hardly cares how extreme the biggest values are. In maths terms, the median is the value with the smallest total distance to all the data, and the mean is the one with the smallest total of squared distances.</p>
+<p>That is why one huge {term:outlier|outlier} moves the mean a lot and the median very little. Imagine five salaries of &pound;30 000 and one of &pound;300 000. The mean is &pound;75 000, but the median is &pound;30 000. Neither is wrong, but each tells a different story, so ask which story you want.</p>
+<p>An average does not say how spread out the data is. Two classes can both have a mean of 60% but one has everyone near 60% and the other has pupils at 20% and 100%. At A level, a number called the standard deviation measures spread.</p>`,
+    next: {
+      'histograms-cumulative-frequency': 'these charts show the whole spread of the data, not only the middle.',
+    },
+    also: [],
+    alevel: [],
+    subjects: [
+      { subject: 'Sport', note: 'A cricketer\'s batting average is their total runs divided by the number of times they were out, not the number of innings.' },
+      { subject: 'Geography', note: 'Climate figures are usually given as averages over many years, so one wet or dry year does not distort them.' },
+      { subject: 'Economics', note: 'Reports of average income can mean the mean or the median, and the two can be very different.' },
+    ],
+    puzzle: {
+      q: 'Five whole numbers have a mean of 6, a median of 5 and a mode of 4. Find a set of five that works, then find how many different sets there are.',
+      a: 'Put them in order: a, b, c, d, e. The median is the middle one, so c = 5. The total is 5 &times; 6 = 30. For 4 to be the mode, it must appear at least twice, so a = b = 4. That leaves d + e = 30 &minus; 4 &minus; 4 &minus; 5 = 17. Neither d nor e can be 4 or 5 (or 5 would appear twice and tie with 4), so d is at least 6 and d is less than e. The sets are 4, 4, 5, 6, 11 and 4, 4, 5, 7, 10 and 4, 4, 5, 8, 9. There are exactly 3.',
+    },
+  },
 };
