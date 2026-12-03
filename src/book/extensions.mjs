@@ -416,7 +416,7 @@ export const EXTENSIONS = {
   'circle-theorems': {
     deeper: `<p>Most circle theorems come from one fact about isosceles triangles. Two radii of a circle are equal, so the triangle they make is isosceles. Use that on a few triangles inside a circle and you can prove the {term:angle-at-centre|angle at the centre} theorem. The {term:angle-in-semicircle|angle in a semicircle} and the angles in the same segment follow from it. The angle in a semicircle theorem is traditionally credited to Thales, an ancient Greek mathematician.</p>
 <p>Several theorems also work backwards. If a quadrilateral has opposite angles adding to 180&deg;, a circle can be drawn through all four corners. Any triangle has such a circle, but four points chosen at random usually do not.</p>
-<p>The same angle appears all along an arc. Choose any two points A and B, and the points that see AB at a fixed angle form an arc of a circle through A and B.</p>`,
+<p>The same angle appears all along an arc. Choose any two points A and B. On one side of AB, the points that see AB at a fixed angle form an arc of a circle through A and B.</p>`,
     next: {},
     also: [],
     alevel: [
@@ -424,7 +424,7 @@ export const EXTENSIONS = {
       { id: 'proof-methods', why: 'writing a chain of reasons that leaves no gaps, as you do in circle theorem proofs.' },
     ],
     subjects: [
-      { subject: 'Sport', note: 'The angle at which a footballer sees the two goalposts is the same at every point on a circle through the posts.' },
+      { subject: 'Sport', note: 'The angle at which a footballer sees the two goalposts is the same at every point on one arc of a circle through the posts.' },
       { subject: 'Engineering', note: 'To find the centre of a round object, place a set square with its right angle on the edge. The points where its sides cross the edge are the ends of a diameter.' },
       { subject: 'Navigation', note: 'Sailors have used the angle between two landmarks as a danger angle. Keep the angle the same and the ship follows a circular arc.' },
     ],
@@ -437,7 +437,7 @@ export const EXTENSIONS = {
   bounds: {
     deeper: `<p>A measurement is really an interval. A length given as 12 cm to the nearest cm could be anywhere from 11.5 cm up to, but not including, 12.5 cm. So a measurement is not one number, and a calculation using it is not one number either.</p>
 <p>Errors can pile up or cancel, so you must be careful which bound you use. The largest possible sum uses the upper bounds of both. The smallest possible difference a &minus; b uses the lower bound of a and the upper bound of b. The same care applies when dividing.</p>
-<p>Subtracting two nearly equal measurements can wipe out most of what you know. Two lengths of 10.0 m and 9.9 m, each to the nearest 0.1 m, have a difference of 0.1 m, but the true difference could be anywhere from 0 m to nearly 0.2 m. Computers store most decimals only approximately, so scientists have to watch out for this in their programs.</p>`,
+<p>Subtracting two nearly equal measurements can wipe out most of what you know. Two lengths of 10.0 m and 9.9 m, each to the nearest 0.1 m, have a difference of 0.1 m, but the true difference could be anywhere from almost 0 m to almost 0.2 m. Computers store most decimals only approximately, so scientists have to watch out for this in their programs.</p>`,
     next: {},
     also: [],
     alevel: [
@@ -479,9 +479,9 @@ export const EXTENSIONS = {
   },
 
   iteration: {
-    deeper: `<p>An {term:iterative-formula|iterative formula} feeds each answer back in to get the next. Whether it settles down depends on the graph. Draw y = g(x) and the line y = x. Where they cross is the value the iteration is looking for. If the curve is shallower than the line there, the steps close in on it. If it is steeper, they move away.</p>
+    deeper: `<p>An {term:iterative-formula|iterative formula} feeds each answer back in to get the next. Whether it settles down depends on the graph. Draw y = g(x) and the line y = x. Where they cross is the value the iteration is looking for. If the curve is less steep than the line there (its gradient is between &minus;1 and 1), the steps close in on it. If it is steeper, they move away.</p>
 <p>A famous example finds a square root. To approach &radic;2, start with a guess x and replace it by the average of x and 2 &divide; x. It is often called the Babylonian method, and it homes in remarkably fast: the number of correct digits roughly doubles with each step.</p>
-<p>A later refinement, the Newton-Raphson method, uses the gradient of a curve to improve a guess. Iteration can also behave wildly. For some simple formulae, such as models of animal populations, the values never settle but jump about unpredictably.</p>`,
+<p>A close relative, the Newton-Raphson method (the square-root trick above is a special case of it), uses the gradient of a curve to improve a guess. Iteration can also behave wildly. For some simple formulae, such as models of animal populations, the values never settle but jump about unpredictably.</p>`,
     next: {},
     also: [],
     alevel: [
@@ -495,13 +495,13 @@ export const EXTENSIONS = {
     ],
     puzzle: {
       q: 'Start with x<sub>0</sub> = 1 and use x<sub>n+1</sub> = (x<sub>n</sub> + 2 &divide; x<sub>n</sub>) &divide; 2. Work out x<sub>1</sub>, x<sub>2</sub> and x<sub>3</sub>, and compare with &radic;2 = 1.41421356...',
-      a: 'x<sub>1</sub> = (1 + 2) &divide; 2 = 1.5. x<sub>2</sub> = (1.5 + 2 &divide; 1.5) &divide; 2 = 17/12 = 1.41667 (5 dp). x<sub>3</sub> = (17/12 + 24/17) &divide; 2 = 577/408 = 1.414216 (6 dp). The true value is 1.414214 (6 dp), so after only three steps the answer is correct to 5 decimal places.',
+      a: 'x<sub>1</sub> = (1 + 2) &divide; 2 = 1.5. x<sub>2</sub> = (1.5 + 2 &divide; 1.5) &divide; 2 = 17/12 = 1.41667 (5 dp). x<sub>3</sub> = (17/12 + 24/17) &divide; 2 = 577/408 = 1.414216 (6 dp). The true value is 1.414214 (6 dp), so after only three steps x<sub>3</sub> is within 0.000003 of &radic;2, and the first five decimal places (1.41421) already match.',
     },
   },
 
   'functions-graphs': {
     deeper: `<p>A graph is a picture of a rule. The same few moves change many graphs in the same way: f(x) + a slides the graph up, f(x + a) slides it sideways, and &minus;f(x) flips it over the x-axis. Learn these moves once and they work for every curve.</p>
-<p>The shape of a graph tells you about its equation. A cubic always crosses the x-axis at least once, but may cross it three times. A graph that is the same on both sides of the y-axis, such as y = x&sup2;, is called even. One that looks the same after a half turn about the origin, such as y = x&sup3;, is called odd.</p>
+<p>The shape of a graph tells you about its equation. A cubic always crosses the x-axis at least once, but may cross it three times. A graph that is a mirror image of itself in the y-axis, such as y = x&sup2;, is called even. One that looks the same after a half turn about the origin, such as y = x&sup3;, is called odd.</p>
 <p>Calculus asks one more question: how steep is a curve at one exact point? The answer is the gradient of the tangent there, found at A level by differentiating. It connects the shape of a curve to its equation.</p>`,
     next: {},
     also: [],
@@ -537,7 +537,7 @@ export const EXTENSIONS = {
       { subject: 'Economics', note: 'Incomes usually have a long tail of high earners, so the mean is above the median.' },
     ],
     puzzle: {
-      q: 'A histogram has three bars. For 0 &lt; x &le; 10 the height is 2. For 10 &lt; x &le; 30 the height is 1.5. For 30 &lt; x &le; 60 the height is 0.5. Find the total frequency, and estimate how many values are 20 or less.',
+      q: 'A histogram has three bars. For 0 &lt; x &le; 10 the frequency density is 2. For 10 &lt; x &le; 30 the frequency density is 1.5. For 30 &lt; x &le; 60 the frequency density is 0.5. Find the total frequency, and estimate how many values are 20 or less.',
       a: 'Frequency = frequency density &times; class width. The three classes have 2 &times; 10 = 20, 1.5 &times; 20 = 30 and 0.5 &times; 30 = 15 values, so the total is 65. For the number 20 or less, take all 20 from the first class, plus half of the second class, because 10 to 20 is half of its width: 1.5 &times; 10 = 15. The estimate is 20 + 15 = 35.',
     },
   },
@@ -578,7 +578,7 @@ export const EXTENSIONS = {
     ],
     puzzle: {
       q: 'Five whole numbers have a mean of 6, a median of 5 and a mode of 4. Find a set of five that works, then find how many different sets there are.',
-      a: 'Put them in order: a, b, c, d, e. The median is the middle one, so c = 5. The total is 5 &times; 6 = 30. For 4 to be the mode, it must appear at least twice, so a = b = 4. That leaves d + e = 30 &minus; 4 &minus; 4 &minus; 5 = 17. Neither d nor e can be 4 or 5 (or 5 would appear twice and tie with 4), so d is at least 6 and d is less than e. The sets are 4, 4, 5, 6, 11 and 4, 4, 5, 7, 10 and 4, 4, 5, 8, 9. There are exactly 3.',
+      a: 'Put them in order: a, b, c, d, e. The median is the middle one, so c = 5. The total is 5 &times; 6 = 30. For 4 to be the mode, it must appear at least twice, so a = b = 4. That leaves d + e = 30 &minus; 4 &minus; 4 &minus; 5 = 17. d and e are at least 5. But d cannot be 5, because then 5 would appear twice and tie with 4 as the mode. So d is at least 6. Also d and e cannot be equal, because 17 is odd, so d is less than e. The sets are 4, 4, 5, 6, 11 and 4, 4, 5, 7, 10 and 4, 4, 5, 8, 9. There are exactly 3.',
     },
   },
 };
