@@ -187,6 +187,17 @@ test('the KS3 coverage flag is on: every live KS3 unit has a more.mjs and a {kno
   }
 });
 
+test('the KS2 coverage flag is on: every live KS2 mission has a more.mjs and a {know-more} marker', async () => {
+  const { loadMissions, ENFORCE_KNOW_MORE: ks2Enforced } = await import('../src/book/ks2/load.mjs');
+  assert.equal(ks2Enforced, true);
+  const liveMissions = (await loadMissions()).filter((mission) => mission.status === 'live');
+  assert.ok(liveMissions.length > 0);
+  for (const mission of liveMissions) {
+    assert.ok(mission.more, `live KS2 mission ${mission.id} has no more.mjs`);
+    assert.ok(readFileSync(mission.pageFile, 'utf8').includes('{know-more}'), `live KS2 mission ${mission.id} has no {know-more} marker`);
+  }
+});
+
 test('expandKnowMore: marker and entry must come as a pair, once', () => {
   const run = (html, entry) => expandKnowMore(html, { entry, render: () => '<details></details>', where: 'p', entryFile: 'e.mjs' });
   assert.equal(run('<p>x</p>', undefined), '<p>x</p>');
