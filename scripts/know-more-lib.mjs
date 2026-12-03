@@ -54,6 +54,9 @@ export function expandKnowMore(html, { entry, render, where, entryFile = 'its en
   return markerCount === 1 ? html.replace('{know-more}', () => render()) : html;
 }
 
+// A fraction and the punctuation straight after it never split across lines on a 320px phone (public/css/book.css).
+const FRACTION_THEN_PUNCTUATION = /\{frac:[^}]+\}[,.;:!?)]+/g;
+
 // ---------- building blocks ----------
 
 const list = (cls, items) => `<ul class="${cls}">\n        ${items.join('\n        ')}\n      </ul>`;
@@ -73,9 +76,12 @@ function otherBookItem(resolved, why) {
   return `<li>${name} &ndash; ${why}</li>`;
 }
 
+/** Text that already starts with a paragraph or list is left alone, so a <p> is never nested inside a <p>. */
+const paragraph = (html) => (/^\s*<(p|ul|ol)[\s>]/.test(html) ? html : `<p>${html}</p>`);
+
 function puzzleBody({ q, hint, a }) {
-  const hintBox = hint ? `\n      <details class="know-more-hint"><summary>Need a hint?</summary><p>${hint}</p></details>` : '';
-  return `<p>${q}</p>\n      <p class="muted">Have a go first, then check.</p>${hintBox}\n      <details class="know-more-answer"><summary>Show one way to do it</summary><p>${a}</p></details>`;
+  const hintBox = hint ? `\n      <details class="know-more-hint"><summary>Need a hint?</summary>${paragraph(hint)}</details>` : '';
+  return `${paragraph(q)}\n      <p class="muted">Have a go first, then check.</p>${hintBox}\n      <details class="know-more-answer"><summary>Show one way to do it</summary>${paragraph(a)}</details>`;
 }
 
 /** The puzzles of an entry as a list: one { q, a } or an array of { q, hint?, a }. */
@@ -198,7 +204,7 @@ const PROFILES = {
       return [
         { heading: 'Going deeper', body: ext.deeper },
         ...(leads.length || gcse.length
-          ? [{ heading: 'Where this leads', body: [leads.length ? list('know-more-leads', leads) : '', gcse.length ? `<p>Later, at GCSE:</p>\n      ${list('know-more-gcse', gcse)}` : ''].filter(Boolean).join('\n      ') }]
+          ? [{ heading: 'Coming up', body: [leads.length ? list('know-more-leads', leads) : '', gcse.length ? `<p>Later, at GCSE:</p>\n      ${list('know-more-gcse', gcse)}` : ''].filter(Boolean).join('\n      ') }]
           : []),
         { heading: 'Where else you will meet it', body: list('know-more-subjects', subjectItems(ext.subjects)) },
         ...puzzleSection(puzzlesOf(ext, fail)),
@@ -221,7 +227,7 @@ const PROFILES = {
       return [
         { heading: 'I wonder...', body: ext.wonder },
         ...puzzleSection(puzzles),
-        ...(leads.length ? [{ heading: 'Where to go next', body: list('know-more-leads', leads) }] : []),
+        ...(leads.length ? [{ heading: 'Coming up', body: list('know-more-leads', leads) }] : []),
         ...(secondary.length ? [{ heading: 'In secondary school', body: list('know-more-ks3', secondary) }] : []),
         ...(everyday.length ? [{ heading: 'In everyday life', body: list('know-more-everyday', everyday) }] : []),
       ];
@@ -247,7 +253,7 @@ export function renderKnowMore(id, ext, ctx) {
     if (!ext[field]) fail(`needs "${field}"`);
   }
   const sections = profile.build(id, ext, ctx, fail);
-  const body = sections.map((s) => `<h3>${s.heading}</h3>\n      ${s.body}`).join('\n      ');
+  const body = sections.map((s) => `<h3>${s.heading}</h3>\n      ${s.body}`).join('\n      ').replace(FRACTION_THEN_PUNCTUATION, '<span class="keep-together">$&</span>');
   const panel = `<details class="know-more" data-know-more="${id}">
       <summary>I want to know more <span class="know-more-sub">${profile.subtitle}</span></summary>
       ${body}
