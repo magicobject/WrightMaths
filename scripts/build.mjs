@@ -17,6 +17,7 @@ import { SPEC_REFS, SPEC_STATEMENTS } from '../src/book/spec-refs.mjs';
 import { ROUTES, EXTRA, nextInRoute } from '../src/book/route.mjs';
 import { TERM_FIGURES, figuresFor } from '../src/book/term-figures.mjs';
 import { EXTENSIONS } from '../src/book/extensions.mjs';
+import { namesOnly } from './know-more-lib.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import {
   buildGraph, expandInline, addQuestionIds, countQuestions,
@@ -56,6 +57,8 @@ const usage = new Map(); // term id -> Set of topic ids that use it
 
 // "I want to know more" panels: every live topic needs an entry and a {know-more} marker, and every entry a live topic.
 const alevelTitles = new Map(ALEVEL_TOPICS.map((t) => [t.id, t.title]));
+// The A-level book is still a hidden preview: GCSE panels name its topics but do not link them.
+const knowMoreContext = { course: 'gcse', graph, resolveOther: namesOnly({ alevel: alevelTitles }) };
 checkExtensionCoverage(graph, EXTENSIONS, (id) => read(`src/pages/courses/gcse/${id}.html`).includes('{know-more}'));
 
 const questionCounts = new Map(
@@ -71,7 +74,7 @@ function renderBookContent(page, raw) {
     .replaceAll('{unlocks}', () => (topic ? renderUnlocks(topic.id, graph) : ''))
     .replaceAll('{know-more}', () => {
       if (!topic || !EXTENSIONS[topic.id]) throw new Error(`${page.slug}: {know-more} with no entry in src/book/extensions.mjs`);
-      return renderKnowMore(topic.id, EXTENSIONS[topic.id], graph, alevelTitles);
+      return renderKnowMore(topic.id, EXTENSIONS[topic.id], knowMoreContext);
     })
     .replaceAll('{pyramid}', () => renderPyramid(graph))
     .replaceAll('{words}', () => (topic ? renderWords(topic.id, graph, glossaryById) : ''))

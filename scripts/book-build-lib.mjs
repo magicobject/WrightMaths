@@ -90,3 +90,16 @@ export function writeSearchIndex({ root, bookId, searchPages, glossary, strands,
   writeFileSync(join(root, `public/courses/${bookId}/search-index.json`), JSON.stringify(index));
   console.log(`built public/courses/${bookId}/search-index.json (${index.length} entries; ${liveCount} of ${totalCount} ${unitWord} live)`);
 }
+
+/**
+ * The optional "I want to know more" entry for a unit or mission: `more.mjs` in its folder, exporting MORE (see
+ * docs/extension-plan.md). Returns undefined when the folder has none, so a unit PR that adds a panel adds one file
+ * and edits nothing shared.
+ */
+export async function loadMore(folder, id) {
+  const file = join(folder, 'more.mjs');
+  if (!existsSync(file)) return undefined;
+  const { MORE: more } = await import(pathToFileURL(file).href);
+  if (!more || typeof more !== 'object' || Array.isArray(more)) throw new Error(`${id}: more.mjs must export MORE as an object`);
+  return more;
+}

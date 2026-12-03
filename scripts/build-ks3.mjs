@@ -4,13 +4,15 @@
 // own page, the rest are shown on the hub as "coming soon". Nothing here is a hand-kept list. The parts shared with the
 // KS2 build (glossary folder, prerequisite rule, Start button, page writing, search index) are in book-build-lib.mjs.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
-import { STRANDS, YEARS, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms } from '../src/book/ks3/load.mjs';
+import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms } from '../src/book/ks3/load.mjs';
 import { expandInline, addQuestionIds, renderUnlocks, renderWords, addHeadingIds, renderGlossaryPage, extractKey } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
+import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
+import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { loadShell } from './page-shell.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,6 +24,28 @@ const graph = await buildUnitGraph(units);
 const glossary = await loadGlossary();
 const glossaryById = new Map(glossary.map((g) => [g.id, g]));
 const live = units.filter((u) => u.status === 'live');
+
+// "I want to know more" panels (src/book/ks3/units/<id>/more.mjs, docs/extension-plan.md). A GCSE topic an entry names is
+// linked when its page exists (the GCSE book is public) and only named when it does not.
+const gcseTitles = new Map(GCSE_TOPICS.map((t) => [t.id, t.title]));
+const knowMoreContext = {
+  course: 'ks3',
+  graph,
+  resolveOther: (book, id) => {
+    if (book !== 'gcse' || !gcseTitles.has(id)) return undefined;
+    const isLive = existsSync(join(root, `src/pages/courses/gcse/${id}.html`));
+    return { title: gcseTitles.get(id), ...(isLive ? { href: `../gcse/${id}.html` } : {}) };
+  },
+};
+checkExtensionCoverage(
+  graph,
+  Object.fromEntries(units.filter((unit) => unit.more).map((unit) => [unit.id, unit.more])),
+  (id) => {
+    const unit = live.find((candidate) => candidate.id === id);
+    return Boolean(unit) && readFileSync(unit.pageFile, 'utf8').includes('{know-more}');
+  },
+  { courseLabel: 'KS3', enforce: ENFORCE_KNOW_MORE, file: 'its more.mjs' },
+);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // The curriculum wording as a pupil or parent reads it: powers raised (a^2 as a-squared), "including" spelled out, and real signs.
@@ -99,6 +123,7 @@ const usage = new Map();
 
 function renderUnit(u) {
   let html = readFileSync(u.pageFile, 'utf8').trimEnd();
+  html = expandKnowMore(html, { entry: u.more, render: () => renderKnowMore(u.id, u.more, knowMoreContext), where: `ks3 ${u.id}`, entryFile: 'its more.mjs' });
   html = keepTogether(html);
   html = addQuestionIds(html, u.id)
     .replaceAll('{prereqs}', () => renderLivePrereqs(graph, u.id).replace('The "Last time" questions below are a quick check of that base.', 'The Warm-up questions below check that base.'))
@@ -112,7 +137,7 @@ function renderUnit(u) {
   html = html.replace(/<\/main>\s*$/, () => `<section class="ks3-finish-wrap"><div class="wrap narrow"><aside class="ks3-finish" aria-labelledby="finish-title"><h2 id="finish-title">Finished?</h2><p data-ks3-finish-state aria-live="polite"></p><ul class="ks3-finish-links"><li><a href="index.html">Back to the KS3 hub</a></li>${next ? `<li><a href="${next.id}.html">Next unit: ${esc(next.title)}</a></li>` : ''}</ul></aside></div></section>
 </main>`);
   html = expandInline(html, { glossaryById, usage, page: u.id });
-  const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|m|md|nb)[:}]/);
+  const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md|nb)[:}]/);
   if (leftover) throw new Error(`ks3 ${u.id}: unexpanded shorthand ${leftover[0]}`);
   return html;
 }
