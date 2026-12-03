@@ -71,8 +71,8 @@ export const BOOK_PAGES: BookPage[] = [
 
 // The teacher lesson plans (pilot): noindex, out of the sitemap, so kept apart from BOOK_PAGES. The accessibility
 // specs and test/gcse-lessons.spec.ts walk them. Lesson counts: src/book/lessons.mjs.
-const PILOT_LESSON_COUNTS: Record<string, number> = { pythagoras: 5, fractions: 6, sequences: 5, 'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4 };
-const PILOT_TOPIC_NAMES: Record<string, string> = { pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences', 'algebra-basics': 'Algebra basics', 'solving-equations': 'Solving equations', 'rearranging-formulae': 'Rearranging formulae' };
+const PILOT_LESSON_COUNTS: Record<string, number> = { pythagoras: 5, fractions: 6, sequences: 5, 'algebra-basics': 5, 'solving-equations': 4, 'rearranging-formulae': 4, 'simultaneous-equations': 6 };
+const PILOT_TOPIC_NAMES: Record<string, string> = { pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences', 'algebra-basics': 'Algebra basics', 'solving-equations': 'Solving equations', 'rearranging-formulae': 'Rearranging formulae', 'simultaneous-equations': 'Simultaneous equations' };
 export const LESSON_PAGES: BookPage[] = [
   { path: '/courses/gcse/lessons/', titleContains: 'Lesson plans', heading: /^Lesson plans$/ },
   ...Object.entries(PILOT_LESSON_COUNTS).flatMap(([topic, count]) =>
