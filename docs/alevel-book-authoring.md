@@ -17,10 +17,10 @@ The book lives at `/courses/a-level/` (early preview since 26 Nov 2026, at Greg'
 
 ## Add a topic
 
-1. In `src/book/alevel/topics.mjs` change the topic's `status` from `'planned'` to `'live'`, fill in `words` (the glossary ids shown in "Words you need").
+1. In `src/book/alevel/topics.mjs` fill in the topic's `words` (its `status` is not written by hand: it becomes `'live'` when step 2's page file exists) (the glossary ids shown in "Words you need").
 2. Create `src/pages/courses/a-level/<id>.html` (copy the page shape from `docs/book-authoring.md`; same sections: hero, `{prereqs}`, `{words}`, warm-up and recap, numbered lessons with Key idea / Worked / faded example, a Check-your-knowledge set after every chunk, one Flip-it section, spot the mistake, mixed review, exam style, why it works, common traps, "I can", `{unlocks}`). The root element is `<main class="book strand-<area-id>" data-book-page="topic" data-topic="<id>">`, for example `strand-al-algebra`.
 3. Every term in its `words` list and every `{term:id}` must exist in `src/book/alevel/glossary.mjs`.
-4. Add the page to `ALEVEL_TOPICS` in `test/support/alevel-pages.ts`.
+4. Nothing to add to the tests: `ALEVEL_TOPICS` (`test/support/alevel-pages.ts`) is built from the topic data, and `test/alevel-layout.spec.ts` checks every live page's figures unless it is in `FIGURES_NOT_YET_CHECKED`.
 5. `npm run build` and `npm test`.
 
 Minimums per topic page (the tests enforce them): at least 30 questions (`.q`), at least 6 `section.ckw` sets, one `.solution` and one `ol.ladder` per question, exactly one `section.flip-section`.

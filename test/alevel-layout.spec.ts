@@ -39,12 +39,25 @@ test.describe('A-level maths markup', () => {
   }
 });
 
-// Only pages whose figures have been fixed are listed. The older topic pages still have overlapping labels
-// (for example a y-axis letter over the equation above the graph); add each page here when its figures are fixed.
-const FIGURES_CHECKED = ['/courses/a-level/circles.html', '/courses/a-level/trig-triangles.html', '/courses/a-level/exponentials-logs.html', '/courses/a-level/vectors-2d.html', '/courses/a-level/graphs-polynomials.html', '/courses/a-level/trig-graphs.html', '/courses/a-level/exp-modelling.html', '/courses/a-level/differentiation-applications.html', '/courses/a-level/definite-integrals.html', '/courses/a-level/graph-transformations.html', '/courses/a-level/trig-identities.html', '/courses/a-level/proof-contradiction.html', '/courses/a-level/radians.html', '/courses/a-level/functions.html', '/courses/a-level/algebraic-fractions.html', '/courses/a-level/trapezium-rule.html', '/courses/a-level/area-between-curves.html', '/courses/a-level/modulus.html', '/courses/a-level/trig-reciprocal-inverse.html', '/courses/a-level/sequences.html', '/courses/a-level/roots-change-of-sign.html', '/courses/a-level/vectors-3d.html', '/courses/a-level/trig-compound.html', '/courses/a-level/binomial-general.html', '/courses/a-level/series-arithmetic.html', '/courses/a-level/series-geometric.html', '/courses/a-level/differentiation-standard.html', '/courses/a-level/parametric.html', '/courses/a-level/iteration.html', '/courses/a-level/integration-standard.html', '/courses/a-level/differentiation-rules.html', '/courses/a-level/integration-parts.html', '/courses/a-level/integration-fractions.html', '/courses/a-level/integration-substitution.html', '/courses/a-level/differential-equations.html', '/courses/a-level/differentiation-implicit-param.html'];
+// Every live topic page has its figures checked, except the older pages listed here, which still have overlapping
+// labels (for example a y-axis letter over the equation above the graph). Fix a page's figures, then delete its line:
+// the list only shrinks, and a new page is checked by default, so no one edits this file to add a page.
+const FIGURES_NOT_YET_CHECKED = [
+  '/courses/a-level/indices-surds.html',
+  '/courses/a-level/integration-basics.html',
+  '/courses/a-level/differentiation-basics.html',
+  '/courses/a-level/quadratics.html',
+  '/courses/a-level/straight-lines.html',
+  '/courses/a-level/simultaneous.html',
+  '/courses/a-level/inequalities.html',
+  '/courses/a-level/binomial-positive.html',
+  '/courses/a-level/proof-methods.html',
+  '/courses/a-level/polynomials.html',
+  '/courses/a-level/curve-sketching.html',
+];
 
 test.describe('A-level figures at 320px', () => {
-  for (const bookPage of ALEVEL_TOPICS.filter((t) => FIGURES_CHECKED.includes(t.path))) {
+  for (const bookPage of ALEVEL_TOPICS.filter((t) => !FIGURES_NOT_YET_CHECKED.includes(t.path))) {
     test(`${bookPage.path}: no two labels in a figure overlap`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 800 });
       await page.goto(bookPage.path);
