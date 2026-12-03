@@ -387,7 +387,7 @@ export const EXTENSIONS = {
     ],
     subjects: [
       { subject: 'Design', note: 'A4, A5 and the other A paper sizes all have sides in the ratio &radic;2 to 1, so folding a sheet in half gives a smaller sheet with the same shape.' },
-      { subject: 'Physics', note: 'The time a pendulum takes for one swing depends on the square root of its length. A string 4 times as long takes twice as long.' },
+      { subject: 'Physics', note: 'The time a pendulum takes for one swing depends on the square root of its length (for small swings). A string 4 times as long takes twice as long.' },
       { subject: 'Computing', note: 'A computer cannot store &radic;2 exactly, only a close decimal, so tiny rounding errors can build up in long calculations.' },
     ],
     puzzle: {
@@ -416,7 +416,7 @@ export const EXTENSIONS = {
     subjects: [
       { subject: 'Geography', note: 'The Earth\'s circumference round the equator is about 40 000 km, so its radius is about 40 000 &divide; (2&pi;), roughly 6400 km.' },
       { subject: 'Engineering', note: 'A wheel with a diameter of 0.7 m moves forward by its circumference, &pi; &times; 0.7 = 2.2 m (to 1 dp), for each full turn.' },
-      { subject: 'Physics', note: 'A planet or satellite on a circular orbit travels the circumference of the circle in one orbit, so speed = 2&pi;r &divide; time for one orbit.' },
+      { subject: 'Physics', note: 'A satellite on a circular orbit travels the circumference of the circle in one orbit, so speed = 2&pi;r &divide; time for one orbit.' },
     ],
     puzzle: {
       q: 'A circle fits exactly inside a square of side 10 cm, touching all four sides. What fraction of the square does the circle fill? Give your answer as a percentage to 1 decimal place.',
@@ -426,7 +426,7 @@ export const EXTENSIONS = {
 
   inequalities: {
     deeper: `<p>Multiplying or dividing both sides by a negative number flips the sign. This is because multiplying by &minus;1 reflects the number line, and that reverses the order: 3 &lt; 5, but &minus;3 &gt; &minus;5. So &minus;2x &lt; 6 gives x &gt; &minus;3.</p>
-<p>One inequality in x and y shades one side of a line. Several inequalities together leave a region where they are all true. A business with limits on time, money and materials can describe its choices as a region like this, and the best plan is found at one of its corners. This is called linear programming.</p>
+<p>One inequality in x and y shades one side of a line. Several inequalities together leave a region where they are all true. A business with limits on time, money and materials can describe its choices as a region like this, and when the thing you want to make as big or small as possible is a straight-line expression, the best plan is found at one of its corners. This is called linear programming.</p>
 <p>Inequalities also prove things. For any positive numbers a and b, the mean (a + b) &divide; 2 is at least &radic;(ab). The reason is that (&radic;a &minus; &radic;b)&sup2; can never be negative. Expand it and you get a &minus; 2&radic;(ab) + b &ge; 0. For a = 1 and b = 9 the mean is 5 and &radic;(ab) = 3. The two are equal only when a = b.</p>`,
     next: {
       bounds: 'a rounded number lies in an interval, and the error interval is written as an inequality.',
@@ -445,7 +445,7 @@ export const EXTENSIONS = {
     ],
     puzzle: {
       q: 'If a &lt; b, is 1/a always bigger than 1/b? Try a = 2 and b = 4. Then try a = &minus;2 and b = 3. Then try a = &minus;4 and b = &minus;2.',
-      a: 'a = 2, b = 4: 1/a = 0.5 and 1/b = 0.25, so 1/a is bigger. a = &minus;2, b = 3: 1/a = &minus;0.5 and 1/b = 0.33&hellip;, so 1/a is smaller. a = &minus;4, b = &minus;2: 1/a = &minus;0.25 and 1/b = &minus;0.5, so 1/a is bigger. So the answer is no. The sign flips when a and b are both positive or both negative, but not when they are on opposite sides of zero.',
+      a: 'a = 2, b = 4: 1/a = 0.5 and 1/b = 0.25, so 1/a is bigger. a = &minus;2, b = 3: 1/a = &minus;0.5 and 1/b = 0.33&hellip;, so 1/a is smaller. a = &minus;4, b = &minus;2: 1/a = &minus;0.25 and 1/b = &minus;0.5, so 1/a is bigger. So the answer is no. 1/a is bigger than 1/b when a and b are both positive or both negative, but not when a is negative and b is positive.',
     },
   },
 
@@ -461,7 +461,7 @@ export const EXTENSIONS = {
     ],
     alevel: [
       { id: 'straight-lines', why: 'direct proportion is the straight line y = mx + c with c = 0.' },
-      { id: 'exponentials-logs', why: 'a relationship such as y = ax&sup2; becomes a straight line if you take logarithms of both sides.' },
+      { id: 'exponentials-logs', why: 'a relationship such as y = ax&sup2; becomes a straight line if you plot log y against log x.' },
     ],
     subjects: [
       { subject: 'Physics', note: 'For a fixed resistor, the current is directly proportional to the voltage: this is Ohm\'s law.' },
@@ -486,7 +486,7 @@ export const EXTENSIONS = {
       { id: 'direct-inverse-proportion', why: 'matching lengths of similar shapes are directly proportional.' },
     ],
     alevel: [
-      { id: 'trig-triangles', why: 'the sine and cosine rules and the area formula all rest on the fact that ratios of sides depend only on angles.' },
+      { id: 'trig-triangles', why: 'the sine and cosine rules and the area formula all use the fact that ratios of sides depend only on angles.' },
       { id: 'vectors-2d', why: 'multiplying a vector by a number scales its length and keeps its direction, like an enlargement from the origin.' },
     ],
     subjects: [
@@ -551,8 +551,8 @@ export const EXTENSIONS = {
   },
 
   'constructions-loci': {
-    deeper: `<p>The ancient Greeks made constructions with an unmarked ruler and a pair of compasses, and nothing else. Some things cannot be done this way. Cutting an angle into three equal parts is impossible for an arbitrary angle, such as 60&deg;. So are doubling a cube and making a square with the same area as a circle. These were proved impossible in the 1800s.</p>
-<p>Why does the perpendicular bisector construction work? Arcs with the same radius from both ends meet at two points, and the two ends and these two points make a rhombus. The diagonals of a rhombus cross at right angles and cut each other in half. The points on the line are the same distance from both ends, which is exactly what the {term:locus|locus} of points equidistant from A and B means.</p>
+    deeper: `<p>The ancient Greeks made constructions with an unmarked ruler and a pair of compasses, and nothing else. Some things cannot be done this way. Cutting any angle into three equal parts is impossible in general. For example, a 60&deg; angle cannot be split into three 20&deg; angles this way. So are doubling a cube and making a square with the same area as a circle. These were proved impossible in the 1800s.</p>
+<p>Why does the perpendicular bisector construction work? Arcs with the same radius from both ends meet at two points, and the two ends and these two points make a rhombus. The diagonals of a rhombus cross at right angles and cut each other in half. The points on the line are the same distance from both ends, which is exactly what the {term:locus|locus} of points the same distance from A and B means.</p>
 <p>Other loci give famous curves. Fix two pins in a board, loop a string round them and pull it tight with a pencil: the pencil draws an ellipse, the locus of points where the two distances add up to the same total.</p>`,
     next: {},
     also: [
@@ -599,7 +599,7 @@ export const EXTENSIONS = {
   },
 
   bearings: {
-    deeper: `<p>Bearings are measured clockwise from north, and written with three figures, so that 045&deg; cannot be confused with anything else. Pilots use the same idea. Runways are numbered by their compass direction, rounded to the nearest 10&deg; with the last zero left off. A runway marked 27 points along a bearing of about 270&deg;, which is west.</p>
+    deeper: `<p>Bearings are measured clockwise from north, and written with three figures, so that 045&deg; cannot be confused with anything else. Pilots use the same idea. Runways are numbered by their magnetic compass direction, rounded to the nearest 10&deg; with the last zero left off. A runway marked 27 points along a bearing of about 270&deg;, which is west.</p>
 <p>The back bearing is the original bearing plus or minus 180&deg;. It works because the north lines at the two places are parallel, and so the angles between them add to 180&deg;.</p>
 <p>A real compass needle points to magnetic north, which is in a different place from the geographic North Pole. The difference, called magnetic variation, depends on where you are and slowly changes over the years, so navigators correct for it.</p>
 <p>On a flat map, a straight line looks like the shortest route. On the curved Earth, the shortest route between two faraway places, called a great circle, often looks curved on a flat map. This is why many flights from London to New York pass well north of a straight line on the map. For short distances, the flat-map methods in this book work very well.</p>`,
