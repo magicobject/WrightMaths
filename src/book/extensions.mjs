@@ -99,6 +99,293 @@ export const EXTENSIONS = {
       a: 'The differences are 4, 6, 8, 10, so the next difference is 12 and the next term is 42. The nth term is n(n + 1): 1 &times; 2, 2 &times; 3, 3 &times; 4, and so on, so the 6th term is 6 &times; 7 = 42.',
     },
   },
+
+  'place-value': {
+    deeper: `<p>Our number system has ten {term:digit|digits}, 0 to 9, and each place is worth ten times the place to its right. That is called base 10. The zero is what makes it work: it holds a place open, so that 305 and 35 are different numbers.</p>
+<p>Nothing special happens at ten. Computers count in base 2 (binary), where the places are worth 1, 2, 4, 8, 16 and so on, and the only digits are 0 and 1. The number 13 is 8 + 4 + 1, so in binary it is 1101.</p>
+<p>The ancient Babylonians counted in base 60, and many people think that is why we still have 60 seconds in a minute and 60 minutes in an hour.</p>`,
+    next: {
+      'four-operations': 'column addition, subtraction and multiplication work place by place, carrying and exchanging between places.',
+      bounds: 'a number rounded to a given place could have started anywhere in a range, and the place tells you how wide the range is.',
+    },
+    also: [
+      { id: 'fractions', why: 'tenths, hundredths and thousandths are the places after the decimal point, and each one is a fraction.' },
+      { id: 'indices', why: 'the places are worth 1, 10, 100, 1000 and so on, which are powers of 10.' },
+    ],
+    alevel: [
+      { id: 'exponentials-logs', why: 'the number of digits in a whole number n is the whole-number part of log<sub>10</sub> n, plus 1.' },
+      { id: 'indices-surds', why: 'the laws of powers you meet there are the rules behind multiplying by 10, 100 and 1000.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'Everything stored on a computer is a long string of binary digits.' },
+      { subject: 'Science', note: 'The metric prefixes are places: kilo means 1000 times as much, and milli means one thousandth.' },
+      { subject: 'Time', note: 'Hours, minutes and seconds count in 60s, not 10s, so adding times needs a different carry.' },
+    ],
+    puzzle: {
+      q: 'Write 25 in binary, using only the digits 0 and 1 and places worth 1, 2, 4, 8, 16.',
+      a: 'Take the biggest place that fits: 16 (25 &minus; 16 = 9). Then 8 (9 &minus; 8 = 1). Then 1. So 25 = 16 + 8 + 1, which is one 16, one 8, no 4, no 2 and one 1: 11001.',
+    },
+  },
+
+  'four-operations': {
+    deeper: `<p>The four operations come in pairs that undo each other: adding and subtracting, multiplying and dividing. Multiplying is repeated adding (4 &times; 3 is 3 + 3 + 3 + 3), and dividing can be seen as repeated subtracting.</p>
+<p>Adding and multiplying do not care about order: 3 + 5 = 5 + 3 and 3 &times; 5 = 5 &times; 3. Subtracting and dividing do: 5 &minus; 3 is not 3 &minus; 5. Multiplying also spreads over adding, which is why 7 &times; 13 = 7 &times; 10 + 7 &times; 3 = 70 + 21 = 91. This one idea is behind column multiplication and expanding brackets.</p>
+<p>You cannot divide by zero. 6 &divide; 0 would need a number that gives 6 when multiplied by 0, and anything multiplied by 0 gives 0.</p>`,
+    next: {
+      'negative-numbers': 'subtracting a bigger number from a smaller one takes you below zero.',
+      'order-of-operations': 'a calculation that mixes several operations needs an agreed order.',
+      'factors-multiples': 'factors come from multiplying and dividing, and multiples from the times tables.',
+      'shapes-angles': 'angles on a straight line add to 180 degrees, and you subtract to find the missing one.',
+      fractions: 'a fraction is a division, and working with fractions uses all four operations.',
+      'area-perimeter': 'perimeter adds up lengths, and area multiplies them.',
+      averages: 'the mean adds up the values and then divides.',
+      bounds: 'the bounds of a sum, difference, product or quotient each need a different pairing of upper and lower bounds.',
+    },
+    also: [
+      { id: 'indices', why: 'a power is repeated multiplying, written in a shorter way.' },
+    ],
+    alevel: [
+      { id: 'polynomials', why: 'long division of whole numbers becomes long division of polynomials, with the same steps.' },
+    ],
+    subjects: [
+      { subject: 'Money', note: 'Change from a 20 pound note for something costing 13.45 pounds is a subtraction: 20 &minus; 13.45 = 6.55.' },
+      { subject: 'Science', note: 'Speed is distance divided by time, so 150 kilometres in 3 hours is 150 &divide; 3 = 50 kilometres per hour.' },
+      { subject: 'Computing', note: 'Most programming languages write the four operations as +, -, * and /.' },
+    ],
+    puzzle: {
+      q: 'Work out 99 &times; 17 in your head.',
+      a: '99 is 100 &minus; 1, so 99 &times; 17 is 100 &times; 17 &minus; 1 &times; 17 = 1700 &minus; 17 = 1683. Multiplying spreads over subtracting in the same way as over adding.',
+    },
+  },
+
+  'negative-numbers': {
+    deeper: `<p>Why is a negative times a negative a positive? Look at a pattern. 3 &times; (&minus;2) = &minus;6, 2 &times; (&minus;2) = &minus;4, 1 &times; (&minus;2) = &minus;2, 0 &times; (&minus;2) = 0. Each answer goes up by 2 as the first number goes down by 1. Keep the pattern going and (&minus;1) &times; (&minus;2) has to be 2.</p>
+<p>The size of a negative number, ignoring the sign, is its distance from zero on the {term:number-line|number line}. That is why &minus;5 and 5 are both 5 steps from zero.</p>
+<p>No number on the number line squares to give a negative, because a positive times a positive and a negative times a negative are both positive. Mathematicians made up a new number, called i, with i&sup2; = &minus;1. It sounds like a game, but engineers use these numbers to work with electrical signals.</p>`,
+    next: {
+      'algebra-basics': 'letters can stand for negative numbers as well as positive ones.',
+      'solving-equations': 'many answers are negative, and you add and subtract negatives while solving.',
+      sequences: 'a sequence can count down through zero into the negatives.',
+      'coordinates-graphs': 'the axes carry on below zero, which gives four quadrants.',
+    },
+    also: [
+      { id: 'vectors', why: 'a vector with a negative part points left or down instead of right or up.' },
+      { id: 'inequalities', why: 'multiplying or dividing both sides by a negative number turns the inequality sign round.' },
+    ],
+    alevel: [
+      { id: 'modulus', why: 'the modulus function gives the size of a number ignoring its sign, which is its distance from zero.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'Height is measured from sea level, so land below sea level, as in parts of the Netherlands, has a negative height.' },
+      { subject: 'Science', note: 'Water freezes at 0 degrees Celsius, and temperatures below that are negative.' },
+      { subject: 'Physics', note: 'A velocity of &minus;3 metres per second means moving at 3 metres per second in the opposite direction to the one chosen as positive.' },
+    ],
+    puzzle: {
+      q: 'Use the pattern to work out (&minus;2) &times; (&minus;3). Start with 2 &times; (&minus;3), then 1 &times; (&minus;3), then 0 &times; (&minus;3), and keep going.',
+      a: '2 &times; (&minus;3) = &minus;6, 1 &times; (&minus;3) = &minus;3, 0 &times; (&minus;3) = 0. The answers go up by 3 each time, so (&minus;1) &times; (&minus;3) = 3 and (&minus;2) &times; (&minus;3) = 6.',
+    },
+  },
+
+  'order-of-operations': {
+    deeper: `<p>The order in {term:bidmas|BIDMAS} is not a law of nature. It is an agreement, so that everyone reads 2 + 3 &times; 4 the same way. It suits algebra: 2 + 3x means 2 plus three lots of x, and we want it to mean the same when x is 4.</p>
+<p>Multiplying and dividing share a level, and so do adding and subtracting. Work along from left to right: 12 &divide; 3 &times; 2 is 4 &times; 2 = 8, not 12 &divide; 6 = 2.</p>
+<p>There is a way to write calculations that needs no brackets and no order rules. In reverse Polish notation the operation comes after the numbers, so 2 3 4 &times; + means 2 + 3 &times; 4. Read it with a stack: put 2, 3 and 4 down, multiply the last two to get 12, then add 2 to get 14. Some calculators were built to work this way.</p>`,
+    next: {
+      'algebra-basics': 'the same rules hold when letters stand for numbers, so 3x + 2 means multiply first, then add.',
+      indices: 'powers are done straight after brackets, so 2 &times; 3&sup2; is 2 &times; 9 = 18, not 6&sup2;.',
+    },
+    also: [
+      { id: 'rearranging-formulae', why: 'to undo a formula you reverse the order in which its operations were done.' },
+    ],
+    alevel: [
+      { id: 'functions', why: 'a composite function does one function after another, and the order matters.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'Spreadsheets and programming languages follow the same order. Typing =2+3*4 into a spreadsheet gives 14.' },
+      { subject: 'Physics', note: 'The formula for kinetic energy is &frac12; &times; m &times; v&sup2;. The speed v is squared first, and only then multiplied by the rest.' },
+      { subject: 'Calculators', note: 'A basic calculator that works out each operation as you press the key gives 20 for 2 + 3 &times; 4. A scientific calculator follows the order and gives 14.' },
+    ],
+    puzzle: {
+      q: 'Put two pairs of brackets into 2 + 3 &times; 4 + 5 so that it equals 45.',
+      a: 'Try (2 + 3) &times; (4 + 5). Brackets first: 5 &times; 9 = 45. Without the brackets the answer is only 2 + 12 + 5 = 19.',
+    },
+  },
+
+  'factors-multiples': {
+    deeper: `<p>Every whole number above 1 is either a {term:prime-number|prime} or a product of primes, and the primes are the same however you split it up (apart from their order). For example 360 = 2&sup3; &times; 3&sup2; &times; 5 whichever {term:factor-tree|factor tree} you draw. This is why 1 is not counted as a prime: if it were, then 6 = 2 &times; 3 = 1 &times; 2 &times; 3 = 1 &times; 1 &times; 2 &times; 3 and the factorisation would no longer be unique.</p>
+<p>There are infinitely many primes. Euclid, in ancient Greece, showed why. Suppose you had a complete list of primes. Multiply them all together and add 1. Dividing that number by any prime on the list leaves a remainder of 1, so none of them is a factor. The new number is either a new prime or has a prime factor that was not on the list. Either way the list was not complete.</p>
+<p>For two numbers, HCF &times; LCM = the two numbers multiplied together. Check with 12 and 18: HCF = 6 and LCM = 36, and 6 &times; 36 = 216 = 12 &times; 18.</p>`,
+    next: {
+      'squares-roots': 'a square number is one where every prime in its factorisation comes in pairs.',
+      fractions: 'simplifying means cancelling a common factor, and adding fractions needs a common multiple.',
+      surds: 'simplifying a surd means pulling out a square factor, as in &radic;12 = 2&radic;3.',
+    },
+    also: [
+      { id: 'indices', why: 'prime factorisations are written with powers, like 360 = 2&sup3; &times; 3&sup2; &times; 5.' },
+      { id: 'ratio', why: 'simplifying a ratio means dividing by a common factor.' },
+      { id: 'algebraic-fractions', why: 'you cancel common factors in the same way, with letters as well as numbers.' },
+    ],
+    alevel: [
+      { id: 'polynomials', why: 'the factor theorem finds the factors of a polynomial, much as you find the factors of a number.' },
+      { id: 'proof-methods', why: 'proofs about primes, such as Euclid&rsquo;s, are classic examples of proof.' },
+    ],
+    subjects: [
+      { subject: 'Engineering', note: 'Two meshing gears with 12 and 18 teeth line up the same two teeth again after 36 teeth have passed, which is the LCM. The small gear has turned 3 times and the large one 2 times.' },
+      { subject: 'Computing', note: 'Some of the codes that protect online payments rely on the fact that multiplying two huge primes is easy, but finding the primes again from the answer is extremely hard.' },
+      { subject: 'Biology', note: 'Some North American cicadas (the periodical ones) stay underground for 13 or 17 years, both primes. One idea is that this makes it harder for predators on shorter cycles to match up with them.' },
+    ],
+    puzzle: {
+      q: 'Which numbers below 100 have exactly three factors?',
+      a: 'Factors usually come in pairs, so an odd number of factors means a square number. A square has three factors only if its square root is prime: 2&sup2; = 4 (1, 2, 4), 3&sup2; = 9 (1, 3, 9), 5&sup2; = 25 and 7&sup2; = 49. The next prime, 11, gives 121, which is over 100. So the answers are 4, 9, 25 and 49.',
+    },
+  },
+
+  'squares-roots': {
+    deeper: `<p>Square numbers are what you get by adding odd numbers from 1: 1 = 1, 1 + 3 = 4, 1 + 3 + 5 = 9, 1 + 3 + 5 + 7 = 16. Each new odd number is an L-shaped border that turns one square of dots into the next, bigger one.</p>
+<p>Most square roots are not whole numbers, and some, such as &radic;2, cannot be written as a fraction at all. Ancient Greek mathematicians proved this. The decimal for &radic;2 goes on for ever without repeating, so we say it is an {term:irrational|irrational} number.</p>
+<p>You can home in on a square root without a calculator. To improve a guess g for &radic;n, work out the mean of g and n &divide; g. Start with g = 1.5 for &radic;2: the mean of 1.5 and 2 &divide; 1.5 (about 1.3333) is about 1.4167. Do it again and you get about 1.4142, which is correct to 4 decimal places.</p>`,
+    next: {
+      pythagoras: 'the theorem adds two squares, then takes a square root to get the length.',
+      'quadratic-equations': 'x&sup2; = 9 has two answers, 3 and &minus;3, and square roots undo the squaring.',
+      indices: 'squares and cubes are the first powers, and roots are how you undo powers.',
+      surds: 'a root that is not a whole number is left with a root sign, so the answer stays exact.',
+      circles: 'the area of a circle is &pi;r&sup2;, so finding a radius from an area needs a square root.',
+    },
+    also: [
+      { id: 'similarity', why: 'if lengths are scaled by k, areas are scaled by k&sup2;.' },
+      { id: 'rearranging-formulae', why: 'making r the subject of A = &pi;r&sup2; takes a square root.' },
+    ],
+    alevel: [
+      { id: 'indices-surds', why: 'roots become powers with fractions, so &radic;x = x to the power one half.' },
+      { id: 'quadratics', why: 'the quadratic formula and completing the square both use a square root.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'Many things get weaker with the square of the distance. Look at a small lamp from twice as far away and it looks a quarter as bright.' },
+      { subject: 'Design', note: 'The sides of A4 paper are in the ratio 1 to &radic;2. Fold it in half and you get A5, which is exactly the same shape.' },
+      { subject: 'Building', note: 'If a square garden has an area of 50 square metres, each side is &radic;50 metres, about 7.07 metres.' },
+    ],
+    puzzle: {
+      q: 'Add the first ten odd numbers, 1 + 3 + 5 + &hellip; + 19, without adding them one by one.',
+      a: 'The first n odd numbers add up to n&sup2;. For ten of them that is 10&sup2; = 100. As a check, 1 + 19 = 20, 3 + 17 = 20, and so on: five pairs of 20 make 100.',
+    },
+  },
+
+  'shapes-angles': {
+    deeper: `<p>The angles of a triangle add up to 180 degrees on a flat surface. On a curved one they do not. Start at the North Pole, go straight down to the equator, turn 90 degrees, go a quarter of the way round the equator, then turn 90 degrees and go straight back up to the pole. That triangle has three right angles, so its angles add up to 270 degrees.</p>
+<p>For a polygon with n sides, draw lines from one corner to all the other corners. This cuts it into n &minus; 2 triangles, so the {term:interior-angle|interior angles} add up to (n &minus; 2) &times; 180 degrees. The {term:exterior-angle|exterior angles} of any polygon without dents always add up to 360 degrees, whatever the number of sides.</p>
+<p>Degrees are not the only way to measure angles. Mathematicians often use radians, where a half turn, 180 degrees, is &pi; radians.</p>`,
+    next: {
+      pythagoras: 'Pythagoras links the three sides of a right-angled triangle.',
+      'area-perimeter': 'to use an area formula you must know what shape you have and which sides meet at right angles.',
+      similarity: 'similar shapes have equal angles and sides in the same ratio.',
+      'constructions-loci': 'drawing exact angles and shapes with a ruler and compasses.',
+      bearings: 'a bearing is an angle measured clockwise from north.',
+      'circle-theorems': 'the angle facts from this topic are used to prove the circle theorems.',
+    },
+    also: [
+      { id: 'trigonometry', why: 'in a right-angled triangle, the sides and an angle are linked by sine, cosine and tangent.' },
+      { id: 'transformations', why: 'a rotation turns a shape through an angle about a point.' },
+    ],
+    alevel: [
+      { id: 'radians', why: 'angles measured in radians make the formulae for arcs and sectors much simpler.' },
+      { id: 'trig-triangles', why: 'the sine rule and the cosine rule work with the angles of any triangle.' },
+    ],
+    subjects: [
+      { subject: 'Biology', note: 'The cells of a honeycomb are hexagons. Each corner of a regular hexagon is 120 degrees, so three of them fit round a point with no gaps (3 &times; 120 = 360).' },
+      { subject: 'Physics', note: 'When light bounces off a flat mirror, the angle it comes in at equals the angle it leaves at.' },
+      { subject: 'Geography', note: 'Flight paths look curved on a flat map because the Earth is a sphere, where the rules for triangles are different.' },
+    ],
+    puzzle: {
+      q: 'Only three regular polygons can cover a flat surface on their own with no gaps. Which three?',
+      a: 'The corners that meet at a point must add up to exactly 360 degrees, so the interior angle must divide into 360. Triangle: 60, and 6 fit. Square: 90, and 4 fit. Pentagon: 108, and 360 &divide; 108 is not a whole number. Hexagon: 120, and 3 fit. A polygon with more than 6 sides has an angle between 120 and 180 degrees (not including those), and 360 divided by that is between 2 and 3, so it never fits exactly. The three are the equilateral triangle, the square and the regular hexagon.',
+    },
+  },
+
+  'algebra-basics': {
+    deeper: `<p>A letter in algebra can do different jobs. In 2x + 1 = 7 it is an {term:unknown}: one value you want to find. In y = 2x + 1 it is a variable, because it can take many values and y changes with it. In a formula such as A = l &times; w it stands for a quantity. The rules for working with letters are the same in every case, because a letter stands for a number that has not been chosen yet.</p>
+<p>Algebra lets you show that something is true for every number at once. Take any two odd numbers. Write them as 2a + 1 and 2b + 1. Their sum is 2a + 2b + 2 = 2(a + b + 1), which is a multiple of 2. So the sum of two odd numbers is always even, and no amount of trying examples could prove that.</p>
+<p>The word &ldquo;algebra&rdquo; comes from al-jabr, a word in the title of a book written in Baghdad around the year 820 by the mathematician al-Khwarizmi. The word &ldquo;algorithm&rdquo; also comes from his name (in its Latin form).</p>`,
+    next: {
+      'solving-equations': 'an equation says that two expressions are equal, and you use algebra to find the unknown.',
+      sequences: 'the nth term of a sequence is an algebraic expression.',
+      'coordinates-graphs': 'an equation such as y = 2x + 1 describes a whole line of points.',
+    },
+    also: [
+      { id: 'indices', why: 'x&sup2; means x &times; x, and the same laws of powers work with letters.' },
+      { id: 'algebraic-fractions', why: 'the rules for fractions work when the numbers are replaced by letters.' },
+      { id: 'functions-graphs', why: 'a function is a rule written with a letter, and its graph shows all its values at once.' },
+    ],
+    alevel: [
+      { id: 'proof-methods', why: 'algebra is the language used to prove that something is true for every number.' },
+      { id: 'polynomials', why: 'expressions with powers of x added together, such as x&sup3; + 2x &minus; 5, are studied in their own right.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'Formulae such as F = ma (force is mass times acceleration) are algebra: the letters stand for quantities that can be measured.' },
+      { subject: 'Computing', note: 'A variable in a program is a named place holding a value, and programs use algebra-style expressions to work with it.' },
+      { subject: 'Spreadsheets', note: 'A formula such as =B2*C2 uses cell names as the letters, and works for any numbers you type in.' },
+    ],
+    puzzle: {
+      q: 'Think of a number. Add 3, multiply by 2, subtract 6, then halve it. Whatever number you started with, what do you end up with? Use algebra to show why.',
+      a: 'Call the starting number x. Add 3: x + 3. Multiply by 2: 2x + 6. Subtract 6: 2x. Halve it: x. You always get back the number you started with.',
+    },
+  },
+
+  'solving-equations': {
+    deeper: `<p>Think of an equation as a pair of scales in balance. Whatever you do to one side, you must do to the other. A linear equation, with x but no x&sup2;, usually has exactly one solution. But not always. x + 1 = x has no solution, since no number is equal to itself plus 1. And 2x = x + x is true for every value of x.</p>
+<p>The more powers of x there are, the more solutions there can be. A quadratic can have up to two, and there is a formula that solves any of them. Equations with x&sup3; also have a formula, found in Italy in the 1500s, but it is long and hard to use. In the 1800s it was proved that the general equation with an x<sup>5</sup> term has no formula that uses only adding, subtracting, multiplying, dividing and roots. Some particular ones, such as x<sup>5</sup> = 32, are easy.</p>
+<p>That does not mean they cannot be solved. When you cannot find an answer exactly you can home in on it: guess, improve the guess and repeat. Computers do this to solve equations that no formula can.</p>`,
+    next: {
+      'rearranging-formulae': 'changing the subject of a formula is solving an equation with letters instead of numbers.',
+      'simultaneous-equations': 'with two unknowns you need two equations, and you remove one unknown to get an equation you can solve.',
+      'quadratic-equations': 'equations with an x&sup2; term, usually with two solutions.',
+      inequalities: 'solved the same way as equations, except that you turn the sign round when you multiply or divide by a negative number.',
+      iteration: 'when no method gives the exact answer, repeating a calculation takes you closer and closer to it.',
+    },
+    also: [
+      { id: 'functions-graphs', why: 'the solutions of an equation are where graphs cross each other or cross the x-axis.' },
+    ],
+    alevel: [
+      { id: 'quadratics', why: 'solving quadratics in full, and finding when they have no real solutions.' },
+      { id: 'roots-change-of-sign', why: 'if a graph goes from below the x-axis to above it, there must be a solution in between.' },
+      { id: 'differential-equations', why: 'the unknown is a whole function instead of a number.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'In v = u + at (final speed from start speed, acceleration and time), finding the time needed to reach a given speed is solving a linear equation.' },
+      { subject: 'Economics', note: 'A business breaks even when cost equals income. If it costs 100 pounds plus 5 pounds per item, and each item sells for 15 pounds, then 100 + 5n = 15n gives n = 10 items.' },
+      { subject: 'Science', note: 'To convert from Fahrenheit to Celsius or back you use a linear formula, and rearranging it is solving an equation.' },
+    ],
+    puzzle: {
+      q: 'The formula F = 9C &divide; 5 + 32 changes a temperature in Celsius (C) to Fahrenheit (F). At what temperature do the two scales show the same number?',
+      a: 'The two numbers are equal, so replace F with C: C = 9C &divide; 5 + 32. Take 9C &divide; 5 from both sides: C &minus; 9C &divide; 5 = 32, which is &minus;4C &divide; 5 = 32. Multiply by 5: &minus;4C = 160, so C = &minus;40. Check: 9 &times; (&minus;40) &divide; 5 + 32 = &minus;72 + 32 = &minus;40. Both scales read &minus;40.',
+    },
+  },
+
+  percentages: {
+    deeper: `<p>&ldquo;Per cent&rdquo; comes from the Latin per centum, which means &ldquo;by the hundred&rdquo;. So 35% is 35 out of every 100, and it can go past 100%: 200% is double.</p>
+<p>Take care with percentage points. If a savings rate goes from 2% to 3%, it has gone up by 1 percentage point, but it has risen by 50% of its old value, since 1 is half of 2. It is easy to mix these two up.</p>
+<p>Percentages do not undo each other the way you might expect. Raise 100 by 50% and you get 150. Take 50% off 150 and you get 75, not 100, because the 50% is now of a bigger number. This is the reason for the {term:multiplier|multiplier}: increasing by 50% multiplies by 1.5, and undoing it means dividing by 1.5.</p>`,
+    next: {
+      'percentage-change': 'increases and decreases use a multiplier, such as 1.2 for a rise of 20%.',
+    },
+    also: [
+      { id: 'probability-basics', why: 'a chance can be given as a fraction, a decimal or a percentage, for example a 25% chance is 1 in 4.' },
+      { id: 'ratio', why: 'a ratio can be turned into percentages by working out each part as a fraction of the whole.' },
+      { id: 'indices', why: 'a repeated percentage change, such as compound interest, multiplies by the same number again and again, which gives a power.' },
+    ],
+    alevel: [
+      { id: 'exp-modelling', why: 'growth of the same percentage in every period, such as a savings account, is exponential growth.' },
+      { id: 'exponentials-logs', why: 'logarithms tell you how many periods it takes to reach a given amount.' },
+    ],
+    subjects: [
+      { subject: 'Money', note: 'Sale prices, interest rates and tips are all percentages.' },
+      { subject: 'Economics', note: 'Inflation is the percentage change in prices over a period, usually a year.' },
+      { subject: 'Geography', note: 'About 71% of the Earth&rsquo;s surface is covered by water.' },
+    ],
+    puzzle: {
+      q: 'A shop raises a price by 20%, then has a sale with 20% off the new price. Is the final price the same as the original?',
+      a: 'No. Take an original price of 100 pounds. After the rise it is 100 &times; 1.2 = 120 pounds. After 20% off it is 120 &times; 0.8 = 96 pounds. The final price is 4% lower. It works for any starting price, because 1.2 &times; 0.8 = 0.96.',
+    },
+  },
   ratio: {
     deeper: `<p>A ratio compares two quantities of the same kind, so the units cancel. A ratio of 3 : 5 says the parts are 3/8 and 5/8 of the whole. Two ratios are the same when you can scale one into the other, which is why 3 : 5 and 6 : 10 describe the same recipe.</p>
 <p>Some ratios are special. A sheet of A4 paper is 297 mm by 210 mm, and the longer side to the shorter side is about 1.414 : 1. That number is &radic;2 (an {term:irrational} number). It makes the sheet's shape survive a fold: cut an A4 sheet in half and the two halves, A5 sheets, have the same shape as the original.</p>
@@ -579,6 +866,259 @@ export const EXTENSIONS = {
     puzzle: {
       q: 'Five whole numbers have a mean of 6, a median of 5 and a mode of 4. Find a set of five that works, then find how many different sets there are.',
       a: 'Put them in order: a, b, c, d, e. The median is the middle one, so c = 5. The total is 5 &times; 6 = 30. For 4 to be the mode, it must appear at least twice, so a = b = 4. That leaves d + e = 30 &minus; 4 &minus; 4 &minus; 5 = 17. d and e are at least 5. But d cannot be 5, because then 5 would appear twice and tie with 4 as the mode. So d is at least 6. Also d and e cannot be equal, because 17 is odd, so d is less than e. The sets are 4, 4, 5, 6, 11 and 4, 4, 5, 7, 10 and 4, 4, 5, 8, 9. There are exactly 3.',
+    },
+  },
+  surds: {
+    deeper: `<p>A calculator shows &radic;2 as 1.41421356&hellip;, but that is only an approximation. &radic;2 itself is the exact number that gives 2 when you square it. This is why answers are often left as surds: no rounding has crept in.</p>
+<p>Why is &radic;2 {term:irrational}? Suppose &radic;2 = a/b, a fraction in its simplest form. Squaring gives a&sup2; = 2b&sup2;, so a&sup2; is even, so a is even. Write a = 2c. Then 4c&sup2; = 2b&sup2;, so b&sup2; = 2c&sup2;, and b is even as well. But a and b were both even, so the fraction was not in its simplest form. That is a contradiction, so &radic;2 cannot be a fraction. This is called a proof by contradiction. Many people think the discovery goes back to followers of Pythagoras in ancient Greece, though the stories are hard to check.</p>
+<p>Take care with the rules. &radic;a &times; &radic;b = &radic;(ab) always works, but &radic;a + &radic;b is not &radic;(a + b). For example, &radic;9 + &radic;16 = 3 + 4 = 7, but &radic;25 = 5.</p>`,
+    next: {},
+    also: [
+      { id: 'pythagoras', why: 'the long side of a right-angled triangle is often a surd, such as the diagonal of a unit square, &radic;2.' },
+      { id: 'quadratic-equations', why: 'the quadratic formula gives answers such as (3 + &radic;5) &divide; 2, which are exact.' },
+      { id: 'trigonometry', why: 'exact values such as sin 60&deg; = &radic;3 &divide; 2 are surds.' },
+    ],
+    alevel: [
+      { id: 'indices-surds', why: 'surds are written as fractional powers, and rationalising is used with more complicated denominators.' },
+      { id: 'proof-contradiction', why: 'the proof that &radic;2 is irrational is the classic example of proof by contradiction.' },
+    ],
+    subjects: [
+      { subject: 'Design', note: 'A4, A5 and the other A paper sizes all have sides in the ratio &radic;2 to 1, so folding a sheet in half gives a smaller sheet with the same shape.' },
+      { subject: 'Physics', note: 'The time a pendulum takes for one swing depends on the square root of its length (for small swings). A string 4 times as long takes twice as long.' },
+      { subject: 'Computing', note: 'A computer cannot store &radic;2 exactly, only a close decimal, so tiny rounding errors can build up in long calculations.' },
+    ],
+    puzzle: {
+      q: 'The number (1 + &radic;5) &divide; 2 is about 1.618. Work out its square, and compare it with (1 + &radic;5) &divide; 2 + 1.',
+      a: 'The square is (1 + &radic;5)&sup2; &divide; 4 = (1 + 2&radic;5 + 5) &divide; 4 = (6 + 2&radic;5) &divide; 4 = (3 + &radic;5) &divide; 2. Adding 1 to (1 + &radic;5) &divide; 2 gives (1 + &radic;5 + 2) &divide; 2 = (3 + &radic;5) &divide; 2. They are equal. This number is often called the golden ratio. Check with decimals: 1.618&sup2; = 2.618, and 1.618 + 1 = 2.618.',
+    },
+  },
+
+  circles: {
+    deeper: `<p>The number {term:pi|&pi;} is defined as the circumference divided by the diameter, and it is the same for every circle, large or small. It is {term:irrational}, so its decimal never ends and never repeats. The fraction 22/7 = 3.142857&hellip; and the decimal 3.14 are only approximations to &pi; = 3.14159&hellip;</p>
+<p>Why is the area &pi;r&sup2;? Cut a circle into many thin sectors and lay them side by side, point up then point down. The shape is close to a rectangle. Its height is r, and its width is half of the circumference, which is &pi;r. The area is &pi;r &times; r. The thinner the slices, the closer the fit.</p>
+<p>More than 2000 years ago, Archimedes trapped &pi; between 223/71 and 22/7 by fitting polygons with 96 sides inside and outside a circle. That is 3.1408&hellip; &lt; &pi; &lt; 3.1428&hellip;</p>`,
+    next: {
+      'constructions-loci': 'a circle is the locus of points at a fixed distance from a centre, and a pair of compasses draws it.',
+      solids: 'cylinders, cones and spheres are built from circles, so their volumes and surface areas use &pi;.',
+      'circle-theorems': 'rules about angles in a circle, built on the radius, the chord and the tangent.',
+    },
+    also: [
+      { id: 'similarity', why: 'all circles are similar, which is why circumference &divide; diameter is the same for every circle.' },
+      { id: 'sine-cosine-rules', why: 'in the sine rule, a &divide; sin A is the diameter of the circle through the three corners of the triangle.' },
+    ],
+    alevel: [
+      { id: 'circles', why: 'the equation of a circle with any centre, (x &minus; a)&sup2; + (y &minus; b)&sup2; = r&sup2;.' },
+      { id: 'radians', why: 'angles measured in radians make the arc length r&theta; and the sector area (1/2)r&sup2;&theta;.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'The Earth\'s circumference round the equator is about 40 000 km, so its radius is about 40 000 &divide; (2&pi;), roughly 6400 km.' },
+      { subject: 'Engineering', note: 'A wheel with a diameter of 0.7 m moves forward by its circumference, &pi; &times; 0.7 = 2.2 m (to 1 dp), for each full turn.' },
+      { subject: 'Physics', note: 'A satellite on a circular orbit travels the circumference of the circle in one orbit, so speed = 2&pi;r &divide; time for one orbit.' },
+    ],
+    puzzle: {
+      q: 'A circle fits exactly inside a square of side 10 cm, touching all four sides. What fraction of the square does the circle fill? Give your answer as a percentage to 1 decimal place.',
+      a: 'The radius is 5 cm, so the circle has area &pi; &times; 5&sup2; = 25&pi; cm&sup2;. The square has area 100 cm&sup2;. The fraction is 25&pi; &divide; 100 = &pi; &divide; 4 = 0.7853&hellip;, which is 78.5% (1 dp). The side length of the square does not matter: the answer is always &pi; &divide; 4.',
+    },
+  },
+
+  inequalities: {
+    deeper: `<p>Multiplying or dividing both sides by a negative number flips the sign. This is because multiplying by &minus;1 reflects the number line, and that reverses the order: 3 &lt; 5, but &minus;3 &gt; &minus;5. So &minus;2x &lt; 6 gives x &gt; &minus;3.</p>
+<p>One inequality in x and y shades one side of a line. Several inequalities together leave a region where they are all true. A business with limits on time, money and materials can describe its choices as a region like this, and when the thing you want to make as big or small as possible is a straight-line expression, the best plan is found at one of its corners. This is called linear programming.</p>
+<p>Inequalities also prove things. For any positive numbers a and b, the mean (a + b) &divide; 2 is at least &radic;(ab). The reason is that (&radic;a &minus; &radic;b)&sup2; can never be negative. Expand it and you get a &minus; 2&radic;(ab) + b &ge; 0. For a = 1 and b = 9 the mean is 5 and &radic;(ab) = 3. The two are equal only when a = b.</p>`,
+    next: {
+      bounds: 'a rounded number lies in an interval, and the error interval is written as an inequality.',
+    },
+    also: [
+      { id: 'iteration', why: 'to show a solution lies between two values, you show an expression is below 0 at one end and above 0 at the other.' },
+    ],
+    alevel: [
+      { id: 'inequalities', why: 'inequalities with quadratics, with graphs and with more than one unknown.' },
+      { id: 'modulus', why: '|x| &lt; 3 means &minus;3 &lt; x &lt; 3, a double inequality.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'Programs decide what to do by comparing values, such as "if score &ge; 50 then pass".' },
+      { subject: 'Everyday life', note: 'A fairground sign saying "you must be at least 1.2 m tall" is the inequality h &ge; 1.2.' },
+      { subject: 'Economics', note: 'A budget is an inequality: total spending &le; income. The choices that fit make a region.' },
+    ],
+    puzzle: {
+      q: 'If a &lt; b, is 1/a always bigger than 1/b? Try a = 2 and b = 4. Then try a = &minus;2 and b = 3. Then try a = &minus;4 and b = &minus;2.',
+      a: 'a = 2, b = 4: 1/a = 0.5 and 1/b = 0.25, so 1/a is bigger. a = &minus;2, b = 3: 1/a = &minus;0.5 and 1/b = 0.33&hellip;, so 1/a is smaller. a = &minus;4, b = &minus;2: 1/a = &minus;0.25 and 1/b = &minus;0.5, so 1/a is bigger. So the answer is no. 1/a is bigger than 1/b when a and b are both positive or both negative, but not when a is negative and b is positive.',
+    },
+  },
+
+  'direct-inverse-proportion': {
+    deeper: `<p>Direct proportion, y = kx, has a straight-line graph through the origin: double x and y doubles. Inverse proportion, y = k &divide; x, has a curved graph that never touches either axis: double x and y halves. A quick test on a table of values is that y &divide; x stays the same for direct proportion, and x &times; y stays the same for inverse proportion.</p>
+<p>Proportion is not always to x itself. If y is proportional to x&sup2;, doubling x makes y four times bigger, as with the area of a square and its side. If y is proportional to 1 &divide; x&sup2;, doubling x makes y four times smaller. This is called an inverse square law. The brightness of a small lamp in open space follows one: twice as far away, a quarter as bright. So does the pull of gravity between two objects.</p>
+<p>Check before you assume. Real things are often only roughly proportional. The mass of an animal grows faster than its height, so a person twice as tall is a good deal more than twice as heavy.</p>`,
+    next: {},
+    also: [
+      { id: 'compound-measures', why: 'at a steady speed, distance is directly proportional to time, and the time for a journey is inversely proportional to the speed.' },
+      { id: 'similarity', why: 'for similar shapes, lengths are directly proportional to each other, and areas are proportional to the square of a length.' },
+      { id: 'functions-graphs', why: 'the graph of y = k &divide; x is the reciprocal graph.' },
+    ],
+    alevel: [
+      { id: 'straight-lines', why: 'direct proportion is the straight line y = mx + c with c = 0.' },
+      { id: 'exponentials-logs', why: 'a relationship such as y = ax&sup2; becomes a straight line if you plot log y against log x.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'For a fixed resistor, the current is directly proportional to the voltage: this is Ohm\'s law.' },
+      { subject: 'Chemistry', note: 'For a fixed amount of gas at a steady temperature, the pressure is inversely proportional to the volume: this is Boyle\'s law.' },
+      { subject: 'Everyday life', note: 'If 6 workers take 10 days to do a job, 12 workers take about 5 days, if they all work at the same rate and do not get in each other\'s way.' },
+    ],
+    puzzle: {
+      q: 'The brightness of a lamp is inversely proportional to the square of the distance from it. At 2 m the brightness is 90 units. What is it at 6 m?',
+      a: '6 m is 3 times as far as 2 m, so the brightness is divided by 3&sup2; = 9. 90 &divide; 9 = 10 units. With the rule B = k &divide; d&sup2;: 90 = k &divide; 4, so k = 360. At 6 m, B = 360 &divide; 36 = 10.',
+    },
+  },
+
+  similarity: {
+    deeper: `<p>When every length is multiplied by k, areas are multiplied by k&sup2; and volumes by k&sup3;. Make a giant ant 10 times bigger in every direction and its mass grows by about 1000 times, but the strength of its legs, which depends on their cross-section area, grows by only about 100 times. Animals that are much bigger need thicker legs, not simply larger copies.</p>
+<p>Two triangles are similar if two pairs of angles match, because the third pair must then match too. This is the idea behind trigonometry: every right-angled triangle with a 30&deg; angle is similar to every other one, so opposite &divide; hypotenuse is always 1/2. That is why sin 30&deg; is a single number.</p>
+<p>Take care with other shapes. Two triangles with the same angles are similar, but two rectangles with the same angles are not: a 1 by 2 rectangle and a 1 by 3 rectangle are both full of right angles, but they have different shapes. A story told about the Greek thinker Thales is that he found the height of a pyramid by measuring its shadow when his own shadow was as long as he was tall.</p>`,
+    next: {
+      solids: 'similar solids have volumes in the ratio k&sup3;, and a frustum is a cone with a similar smaller cone cut off.',
+    },
+    also: [
+      { id: 'trigonometry', why: 'right-angled triangles with the same angles are similar, so sin, cos and tan depend only on the angle.' },
+      { id: 'direct-inverse-proportion', why: 'matching lengths of similar shapes are directly proportional.' },
+    ],
+    alevel: [
+      { id: 'trig-triangles', why: 'the sine and cosine rules and the area formula all use the fact that ratios of sides depend only on angles.' },
+      { id: 'vectors-2d', why: 'multiplying a vector by a number scales its length and keeps its direction, like an enlargement from the origin.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'On a 1:50 000 map, 1 cm is 500 m. Areas scale by the square: 1 cm&sup2; on the map is 250 000 m&sup2;, which is 0.25 km&sup2;.' },
+      { subject: 'Design', note: 'Model makers and architects build scale models. A model at 1:20 holds 8000 times less than the real thing, because 20&sup3; = 8000.' },
+      { subject: 'Biology', note: 'A large animal has less surface compared with its volume than a small one, which affects how quickly it gains and loses heat.' },
+    ],
+    puzzle: {
+      q: 'A model car is built at a scale of 1:20. Its windscreen has an area of 30 cm&sup2; and its fuel tank holds 5 cm&sup3;. Find the real windscreen area in m&sup2; and the real tank in litres.',
+      a: 'The scale factor for lengths is 20. Areas scale by 20&sup2; = 400: 30 &times; 400 = 12 000 cm&sup2;, and 12 000 &divide; 10 000 = 1.2 m&sup2;. Volumes scale by 20&sup3; = 8000: 5 &times; 8000 = 40 000 cm&sup3;, and 40 000 &divide; 1000 = 40 litres.',
+    },
+  },
+
+  transformations: {
+    deeper: `<p>Reflections, rotations and translations keep the size and shape of a figure. Every one of them can be made from reflections alone. Reflecting in two parallel mirror lines gives a translation, twice the distance between the lines. Reflecting in two lines that cross gives a rotation about the crossing point, through twice the angle between the lines. In fact, any one of these moves can be made with at most three reflections.</p>
+<p>The order can matter. Take the point (1, 0). Reflect it in the x-axis, then rotate it 90&deg; anticlockwise about the origin: it ends at (0, 1). Do it the other way round, rotate first and then reflect, and it ends at (0, &minus;1).</p>
+<p>The symmetries of a shape are the transformations that move it exactly onto itself. A square has eight: four rotations (counting a turn of 0&deg;) and four reflections. Mathematicians study collections of symmetries like this, and the subject is called group theory.</p>`,
+    next: {
+      vectors: 'a translation is described by a column vector, and vectors give a way to add journeys.',
+      'functions-graphs': 'translating, reflecting and stretching a graph changes its equation in a pattern, such as y = f(x) + 2.',
+    },
+    also: [
+      { id: 'similarity', why: 'an enlargement makes a shape that is similar to the original.' },
+    ],
+    alevel: [
+      { id: 'graph-transformations', why: 'translations, reflections and stretches of any graph, written with function notation.' },
+      { id: 'vectors-2d', why: 'a translation is a vector added to every point.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'In a game, each frame moves, turns and scales the pictures on screen, and the computer does this with transformations.' },
+      { subject: 'Art', note: 'Patterns on wallpaper and tiles repeat by translating, reflecting and rotating. The artist M. C. Escher built many of his famous tessellations this way.' },
+      { subject: 'Chemistry', note: 'Some molecules come in two forms that are mirror images of each other, like a left hand and a right hand, and they cannot be turned to match.' },
+    ],
+    puzzle: {
+      q: 'The point P is (2, 1). (a) Reflect it in the x-axis, then rotate the image 90&deg; anticlockwise about the origin. (b) Start again, but rotate first and then reflect. Do you reach the same point?',
+      a: '(a) The reflection in the x-axis takes (2, 1) to (2, &minus;1). Rotating 90&deg; anticlockwise takes (x, y) to (&minus;y, x), so (2, &minus;1) goes to (1, 2). (b) Rotating (2, 1) first gives (&minus;1, 2). The reflection then gives (&minus;1, &minus;2). The two answers, (1, 2) and (&minus;1, &minus;2), are different, so the order matters.',
+    },
+  },
+
+  vectors: {
+    deeper: `<p>A vector has both a size and a direction. You add two vectors by following one journey and then the other, and you scale one by multiplying it by a number. Two vectors are parallel if one is a multiple of the other: (2, 3) and (6, 9) are parallel. If AB and BC are parallel and share the point B, then A, B and C lie on one straight line. That is how vectors are used to prove it.</p>
+<p>Vectors work in three dimensions too, by adding a third number. The vector (1, 2, 2) has length &radic;(1 + 4 + 4) = 3.</p>
+<p>In science, speed has only a size but velocity is a vector. A car going round a track at a steady 30 miles per hour has a constant speed, but its velocity keeps changing because its direction does.</p>`,
+    next: {},
+    also: [
+      { id: 'trigonometry', why: 'the angle a vector makes with the x-axis is found with tan<sup>&minus;1</sup>.' },
+      { id: 'bearings', why: 'a distance on a bearing is a vector, with an east part d sin &theta; and a north part d cos &theta;.' },
+    ],
+    alevel: [
+      { id: 'vectors-2d', why: 'position vectors, magnitude and direction, and using vectors to prove geometry results.' },
+      { id: 'vectors-3d', why: 'vectors with three components, for points and lines in space.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'A boat that steers across a river at 3 m/s, in a current of 4 m/s, moves relative to the bank at 5 m/s.' },
+      { subject: 'Aviation', note: 'A pilot adds the wind to the plane\'s own velocity through the air. The sum is the velocity over the ground.' },
+      { subject: 'Computing', note: 'In a game, a character\'s position is updated each frame by adding its velocity vector. A list of numbers in a program is also often called a vector.' },
+    ],
+    puzzle: {
+      q: 'A boat steers due north at 3 m/s across a river that flows due east at 4 m/s. Write its velocity as a column vector (east, north). How fast does it move, and where is it after 10 seconds?',
+      a: 'The velocity is (4, 3), the current plus the boat\'s own steering. Its speed is &radic;(4&sup2; + 3&sup2;) = &radic;25 = 5 m/s. After 10 seconds it has moved 10 &times; (4, 3) = (40, 30): 40 m east and 30 m north. That is 50 m from where it started, which is 10 &times; 5.',
+    },
+  },
+
+  'constructions-loci': {
+    deeper: `<p>The ancient Greeks made constructions with an unmarked ruler and a pair of compasses, and nothing else. Some things cannot be done this way. Cutting any angle into three equal parts is impossible in general. For example, a 60&deg; angle cannot be split into three 20&deg; angles this way. So are doubling a cube and making a square with the same area as a circle. These were proved impossible in the 1800s.</p>
+<p>Why does the perpendicular bisector construction work? Arcs with the same radius from both ends meet at two points, and the two ends and these two points make a rhombus. The diagonals of a rhombus cross at right angles and cut each other in half. The points on the line are the same distance from both ends, which is exactly what the {term:locus|locus} of points the same distance from A and B means.</p>
+<p>Other loci give famous curves. Fix two pins in a board, loop a string round them and pull it tight with a pencil: the pencil draws an ellipse, the locus of points where the two distances add up to the same total.</p>`,
+    next: {},
+    also: [
+      { id: 'circle-theorems', why: 'the centre of the circle through three points is where the perpendicular bisectors of two of the chords meet.' },
+      { id: 'bearings', why: 'a scale drawing with bearings uses constructions to find where paths cross.' },
+    ],
+    alevel: [
+      { id: 'circles', why: 'a circle is the locus of points at a fixed distance from a point, and its equation says so.' },
+      { id: 'straight-lines', why: 'the perpendicular bisector of two points has an equation that you can work out.' },
+    ],
+    subjects: [
+      { subject: 'Astronomy', note: 'The planets travel in ellipses, with the Sun at one of the two special points, called foci, of each ellipse.' },
+      { subject: 'Navigation', note: 'A GPS receiver finds where it is from its distances to several satellites. Each distance puts it on a sphere around that satellite.' },
+      { subject: 'Planning', note: 'The area a mobile phone mast covers is a locus: all the points within a certain distance of it.' },
+    ],
+    puzzle: {
+      q: 'Two points A and B are 10 cm apart. Is there a point that is 5 cm from both? Is there one that is 4 cm from both? How many points are 6 cm from both, and how far from the line AB are they?',
+      a: 'A point 5 cm from both must be the midpoint of AB: exactly one. 4 cm from both is impossible, because 4 + 4 = 8 is less than 10, so the two circles never meet. 6 cm from both: the circles cross at two points, on the perpendicular bisector, one each side of AB. Each is &radic;(6&sup2; &minus; 5&sup2;) = &radic;11 = 3.3 cm (1 dp) from the line AB.',
+    },
+  },
+
+  'compound-measures': {
+    deeper: `<p>A compound measure is a rate made from two units: speed is distance per time, density is mass per volume, pressure is force per area. Checking the units is a good way to catch a mistake, because a formula that gives metres when you wanted seconds must be wrong. To change units, 1 m/s = 3.6 km/h, because 3600 seconds make an hour and 1000 metres make a kilometre.</p>
+<p>Speed shows up in graphs. The gradient of a distance&ndash;time graph is the speed, and the area under a speed&ndash;time graph is the distance travelled. The speed shown on a car's speedometer is the average speed over a very short time, and shrinking that time towards zero is the idea behind calculus.</p>
+<p>Density tells you whether something floats. Fresh water has a density of about 1 g/cm&sup3;, so a material with a lower density floats on it. Pressure explains why a high heel can dent a floor that a flat shoe cannot: the same force is spread over a much smaller area.</p>`,
+    next: {},
+    also: [
+      { id: 'direct-inverse-proportion', why: 'at a steady speed, distance is directly proportional to time, and time is inversely proportional to speed.' },
+    ],
+    alevel: [
+      { id: 'differentiation-basics', why: 'the speed at one instant is the gradient of the distance&ndash;time graph at that point.' },
+      { id: 'definite-integrals', why: 'the distance travelled is the area under the speed&ndash;time graph.' },
+      { id: 'differentiation-applications', why: 'rates of change, such as speed or the rate a tank fills, are found from gradients.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'Speed, density and pressure all appear in physics, along with others such as acceleration, which is a change in speed per unit of time.' },
+      { subject: 'Geography', note: 'Population density is the number of people per square kilometre, and it is used to compare crowded and empty places.' },
+      { subject: 'Everyday life', note: 'Fuel use is often given in litres per 100 km. A smaller number means a car uses less fuel for the same journey.' },
+    ],
+    puzzle: {
+      q: 'A car is travelling at 30 m/s. The limit is 70 miles per hour. Is the car over the limit? Use 1 mile = 1.609 km.',
+      a: '30 m/s = 30 &times; 3.6 = 108 km/h. In miles per hour that is 108 &divide; 1.609 = 67.1 mph (1 dp). The car is under the limit, but not by much.',
+    },
+  },
+
+  bearings: {
+    deeper: `<p>Bearings are measured clockwise from north, and written with three figures, so that 045&deg; cannot be confused with anything else. Pilots use the same idea. Runways are numbered by their magnetic compass direction, rounded to the nearest 10&deg; with the last zero left off. A runway marked 27 points along a bearing of about 270&deg;, which is west.</p>
+<p>The back bearing is the original bearing plus or minus 180&deg;. It works because the north lines at the two places are parallel, and so the angles between them add to 180&deg;.</p>
+<p>A real compass needle points to magnetic north, which is in a different place from the geographic North Pole. The difference, called magnetic variation, depends on where you are and slowly changes over the years, so navigators correct for it.</p>
+<p>On a flat map, a straight line looks like the shortest route. On the curved Earth, the shortest route between two faraway places, called a great circle, often looks curved on a flat map. This is why many flights from London to New York pass well north of a straight line on the map. For short distances, the flat-map methods in this book work very well.</p>`,
+    next: {
+      'sine-cosine-rules': 'a bearing problem often gives a triangle that has no right angle, and the sine and cosine rules solve it.',
+    },
+    also: [
+      { id: 'vectors', why: 'a distance on a bearing is a vector, with an east part d sin &theta; and a north part d cos &theta;.' },
+      { id: 'compound-measures', why: 'speed &times; time gives the distance to travel along a bearing.' },
+    ],
+    alevel: [
+      { id: 'trig-triangles', why: 'bearing problems are solved with the sine rule, the cosine rule and the area formula.' },
+      { id: 'vectors-2d', why: 'a journey on a bearing is a vector, and a journey in several legs is a sum of vectors.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'In orienteering you set a compass to a bearing and follow it from one point to the next.' },
+      { subject: 'Aviation', note: 'Pilots fly on headings given as three-figure bearings, and air traffic controllers call them out the same way.' },
+      { subject: 'Computing', note: 'A phone\'s compass and map app give your direction as an angle clockwise from north.' },
+    ],
+    puzzle: {
+      q: 'A ship sails 10 km on a bearing of 090&deg;, then 10 km on a bearing of 180&deg;. On what bearing, and for what distance, must it sail to go straight back to the start?',
+      a: 'Bearing 090&deg; is east and 180&deg; is south. So the ship ends 10 km east and 10 km south of the start. To return it must go 10 km west and 10 km north: north-west, a bearing of 315&deg;. The distance is &radic;(10&sup2; + 10&sup2;) = &radic;200 = 14.1 km (1 dp).',
     },
   },
 };
