@@ -95,12 +95,16 @@ ${missions.some((m) => m.status !== 'live') ? '    <p class="ks2-note">We are wr
 
 // A mission's tables keep every word whole, so some (the six-column place value chart) are wider than a phone. Each one
 // sits in the same scroll box as the answer-key tables: it scrolls sideways inside the box, a keyboard can reach it,
-// and a screen reader names it after the table's caption.
+// and a screen reader names it after the table's caption. The caption is shown above the box, not inside it, so it never
+// scrolls away or gets cut off; the table keeps its own caption for screen readers (visually hidden), and the visible
+// copy is hidden from them so it is not read twice.
 function putTablesInScrollBoxes(html, missionId) {
   return html.replace(/<table class="ks2-pv-table">[\s\S]*?<\/table>/g, (table) => {
-    const caption = table.match(/<caption>([\s\S]*?)<\/caption>/)?.[1].replace(/<[^>]*>/g, '').trim();
+    const captionHtml = table.match(/<caption>([\s\S]*?)<\/caption>/)?.[1].trim();
+    const caption = captionHtml?.replace(/<[^>]*>/g, '').trim();
     if (!caption) throw new Error(`ks2 ${missionId}: a table has no caption to name its scroll box`);
-    return `<div class="qtable-wide" tabindex="0" role="region" aria-label="${caption.replaceAll('"', '&quot;')} (scroll sideways if it does not fit)">${table}</div>`;
+    const hiddenCaptionTable = table.replace('<caption>', '<caption class="sr-only">');
+    return `<div class="qtable-figure"><p class="qtable-title" aria-hidden="true">${captionHtml}</p><div class="qtable-wide" tabindex="0" role="region" aria-label="${caption.replaceAll('"', '&quot;')} (scroll sideways if it does not fit)">${hiddenCaptionTable}</div></div>`;
   });
 }
 

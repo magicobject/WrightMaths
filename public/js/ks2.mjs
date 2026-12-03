@@ -5,6 +5,7 @@
 // markup's own text (a sentence inside the div) is shown instead. Nothing is stored or sent anywhere.
 
 import './ks2-rewards.mjs?m=4'; // stickers, the hub's filled-in map and "Start again" (backlog 15)
+import './ks2-scroll-hints.mjs?m=1'; // "Swipe sideways to see more" before a chart or number line that scrolls
 import { initOrder } from './ks2-order.mjs?m=2'; // the drag-or-buttons "put in order" answer (backlog 7a)
 
 const make = (tag, attrs = {}, ...kids) => {
