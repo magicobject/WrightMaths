@@ -17,7 +17,13 @@ const PRONOUNCE = [
   // Function notation: f(x) is "f of x", f(4) is "f of 4", f(x + 1) keeps its brackets: "f of (x plus 1)".
   // fg(x) is "f of g of x" (f applied to g(x)), f with a -1 power is "f inverse", and P(red) is "the probability of red".
   [/(?<![A-Za-z0-9])([fgh])⁻¹(?=\()/g, '$1 inverse'],
-  [/(?<![A-Za-z0-9])P\(([^()]*)\)/g, (match, arg) => `the probability of ${arg.trim()}`],
+  // P(B | A) is "the probability of B given A": the bar means "given" only inside P( ).
+  [/(?<![A-Za-z0-9])P\(([^()]*)\)/g, (match, arg) => `the probability of ${arg.trim().replace(/\s*\|\s*/g, ' given ')}`],
+  // Sets: n(A ∪ B) and n((A ∪ B)′) are "the number in ..." (not "n times"); algebra such as n(n + 1) keeps "times".
+  [/(?<![A-Za-z0-9])n\(((?:[^()]|\([^()]*\))*)\)/g, (match, arg) => (/[A-Zξ]/.test(arg) ? `the number in ${arg.replace(/[()]/g, ' ').trim()}` : match)],
+  // {x: x > 3} is "the set of x such that x > 3"; a plain set {2, 4, 6} is "the set 2, 4, 6". Braces go in pairs.
+  [/\{\s*([a-z])\s*:\s*([^{}]*)\}/g, 'the set of $1 such that $2'],
+  [/\{([^{}]*)\}/g, 'the set $1'],
   [/(?<![A-Za-z0-9])([fgh])([fgh])\(([^()]*)\)/g, (match, outer, inner, arg) => `${outer} of ${inner} of ${bracketed(arg)}`],
   [/(?<![A-Za-z0-9])([fgh])( inverse)?\(([^()]*)\)/g, (match, name, inverse = '', arg) => `${name}${inverse} of ${bracketed(arg)}`],
 ];
@@ -42,6 +48,17 @@ const SYMBOLS = [
   [/\^3/g, ' cubed'],
   [/∛/g, ' cube root of '],
   [/√/g, ' square root of '],
+  [/\bm\/s\b/g, ' metres per second'],
+  [/\bkm\/h\b/g, ' kilometres per hour'],
+  [/\bm\/min\b/g, ' metres per minute'],
+  // A typed power, "5p^4" or "7^-3" (typed standard form "x10^5" has its own rule below)
+  [/(?<!x10)\^(-?)(\d+|[a-z]\b)/g, (match, neg, power) => ` to the power of ${neg ? 'minus ' : ''}${power}`],
+  [/(?<=\b(?:g|kg|N|m|km|cm|mm))\/(?=(?:cm|m|s|h|mm)\b)/g, ' per '], // g/cm³, kg/m³, N/m²
+  [/(\d)\s*\|\s*(\d)/g, '$1 stem, $2 leaf'], // a stem-and-leaf key, "6 | 4"
+  [/∪/g, ' union '],
+  [/∩/g, ' intersection '],
+  [/′/g, ' prime '],
+  [/ξ/g, ' xi '],
   [/x10\^(-?)/g, (m, neg) => ` times ten to the power of ${neg ? 'minus ' : ''}`], // typed standard form, "3.2x10^5"
   [/°C/g, ' degrees Celsius'],
   [/°/g, ' degrees'],
@@ -146,7 +163,7 @@ export function ratiosToWords(text) {
 
 // Piper reads a bare "A" as the article "uh" and "ay" as "eye". "eigh" is the letter name, as in "hay" without the h.
 const LETTER_A = 'eigh';
-const OPERATOR_WORDS = new Set(['equals', 'plus', 'minus', 'times', 'over', 'squared', 'cubed', 'comma', 'divided']);
+const OPERATOR_WORDS = new Set(['equals', 'plus', 'minus', 'times', 'over', 'squared', 'cubed', 'comma', 'divided', 'union', 'intersection', 'prime']);
 const AFTER_OPERATOR_OK = new Set([...'abcdefghijklmnopqrstuvwxyz']);
 const NUMBER_WORDS = new Set([...SMALL, ...TENS.filter(Boolean)]);
 const A_AFTER_SIGN = new Set(['is', 'and', 'means', 'comes', 'gives', 'to', 'has', 'when', 'where']);
@@ -204,7 +221,7 @@ export function toSpoken(text) {
     .replace(/(?<![\w)?])\?(?=\s*[+\-−×÷=])/g, 'what')
     .replace(/(?<=\d)\/\?(?![\w])/g, ' over what') // "4/8 = 1/?"
     // Money: "85p + 45p" is pence; algebra "3p + 4" is not (an operator follows that is not followed by more money).
-    .replace(/(?<=\d)p\b(?!\s*[+\-−×÷=^²³(](?!\s*£?\d+(?:\.\d+)?p\b))/g, (match, offset, all) => (/(?<![\d.])1$/.test(all.slice(0, offset)) ? ' penny' : ' pence')) // 45p, 1p
+    .replace(/(?<=\d)p\b(?!\s*(?:cubed|squared|to the power))(?!\s*[+\-−×÷=^²³(](?!\s*£?\d+(?:\.\d+)?p\b))/g, (match, offset, all) => (/(?<![\d.])1$/.test(all.slice(0, offset)) ? ' penny' : ' pence')) // 45p, 1p
     .replace(/(?<=[+\-−×÷=]\s*)\?(?=\s*(?:[+\-−×÷=.,]|$))/g, 'what');
   // Clock times: 9:00 is "nine o'clock", 2:20 is "two twenty", 9:05 is "nine oh five"; a 24-hour time with a leading
   // zero or an hour over 12 keeps its digits in pairs, "fifteen hundred", "zero zero thirty". A ratio has spaces round its colon.
