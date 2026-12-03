@@ -72,7 +72,7 @@ export const EXTENSIONS = {
       { id: 'trigonometry', why: 'the first sine, cosine and tangent graphs are drawn there from the same ratios.' },
     ],
     puzzle: {
-      q: `How many solutions has {m:sin(x deg) = frac(x, 100)} for {m:x >= 0}? Do not solve it: use a sketch, and think about the gradients near {m:x = 0} and the values at {m:x = 90} and {m:x = 100}.`,
+      q: `How many solutions has {m:sin(x deg) = frac(x, 100)} for {m:x >= 0}? Do not solve it exactly: use a sketch, and think about the gradients near {m:x = 0} and the values at {m:x = 90} and {m:x = 100}.`,
       hint: `Sketch the wave and the straight line {m:y = frac(x, 100)} on one pair of axes. The line reaches {m:y = 1} at {m:x = 100}.`,
       a: `There are two solutions. One is {m:x = 0}. Near the origin the wave climbs faster than the line: it rises by about 0.01745 for each degree and the line by 0.01, so the wave is above the line for small positive {m:x}. At {m:x = 90} the wave is 1 and the line is 0.9, so the wave is still above. At {m:x = 100} the wave is about 0.985 and the line is 1, so the line has overtaken it. The graphs cross once between 90 and 100, at about {m:x = 98.8}. After that the line is above 1, which the wave never reaches, so there are no more crossings.`,
     },
@@ -118,7 +118,7 @@ export const EXTENSIONS = {
     ],
     university: [
       { name: 'Analysis', why: 'e to the x is defined by the infinite sum 1 + x + x squared over 2 factorial + x cubed over 3 factorial + and so on.' },
-      { name: 'Information theory', why: 'the number of bits needed to label N equally likely options is the logarithm to base 2 of N.' },
+      { name: 'Information theory', why: 'the number of bits needed to label N equally likely options is about the logarithm to base 2 of N (rounded up to a whole number).' },
     ],
     subjects: [
       { subject: 'Chemistry', note: 'pH is minus the logarithm to base 10 of the hydrogen-ion concentration, so each step of 1 in pH is a factor of 10.' },
@@ -129,9 +129,9 @@ export const EXTENSIONS = {
       { id: 'indices', why: 'the laws of indices are where the laws of logarithms come from.' },
     ],
     puzzle: {
-      q: `How many digits does {m:2^100} have, and what are its first four digits? Use {m:log_10 2 = 0.30103} (to 5 decimal places), and do not expand the power.`,
+      q: `How many digits does {m:2^100} have, and what are its first four digits? Use {m:log_10 2 = 0.30102999566} (to 11 decimal places) and a calculator, and do not expand the power.`,
       hint: `The number of digits of {m:N} is the whole-number part of {m:log_10 N}, plus 1. The leading digits come from the fractional part.`,
-      a: `{m:log_10(2^100) = 100*log_10 2 = 30.103}. The whole-number part is 30, so the number has 31 digits. The fractional part, 0.103, gives the leading digits: {m:10^0.103} is about 1.27, so the number starts 12... Using more decimal places of {m:log_10 2}, namely 0.30102999566, the fractional part is 0.1029 and {m:10^0.1029} is about 1.2676, so the first four digits are 1267. A computer confirms that 2 to the power 100 begins 1267650600 and has 31 digits.`,
+      a: `{m:log_10(2^100) = 100*log_10 2 = 30.102999566}. The whole-number part is 30, so the number has 31 digits. The fractional part, 0.102999566, gives the leading digits: {m:10^0.102999566} is about 1.2677, so the first four digits are 1267. (With only 5 decimal places of {m:log_10 2} you could be sure of the first two digits, 12, but not four.) A computer confirms that 2 to the power 100 begins 1267650600 and has 31 digits.`,
     },
   },
 
@@ -183,7 +183,7 @@ export const EXTENSIONS = {
     ],
     puzzle: {
       q: `Use first principles to find the gradient of {m:f(x) = frac(1, x)} at the point where {m:x = 2}.`,
-      hint: `Write the gradient of the chord as {m:frac(f(2 + h) - f(2), h)}, combine the fractions on the numerator, then let {m:h} get closer to 0.`,
+      hint: `Write the gradient of the chord as {m:frac(f(2 + h) - f(2), h)}, combine the fractions in the numerator, then let {m:h} get closer to 0.`,
       a: `The chord gradient is {m:frac(frac(1, 2 + h) - frac(1, 2), h)}. Over a common denominator, {m:frac(1, 2 + h) - frac(1, 2) = frac(2 - (2 + h), 2(2 + h)) = frac(-h, 2(2 + h))}.</p><p>Dividing by {m:h} gives {m:frac(-1, 2(2 + h))}. As {m:h} gets closer to 0 this gets closer to {m:frac(-1, 4)}. The gradient at {m:x = 2} is {m:-frac(1, 4)}. It is negative because the curve is falling there.`,
     },
   },
@@ -272,7 +272,7 @@ export const EXTENSIONS = {
   'vectors-2d': {
     deeper: `<p>A vector does not need coordinates or arrows. Mathematicians call anything a vector if you can add two of them and scale one by a number, and the usual rules hold. Arrows in a plane, forces, velocities and even polynomials all fit.</p>
 <p>A position vector depends on where you place the origin, but the vector between two points does not. That is why {m:vec(AB) = b - a} works wherever the origin is.</p>
-<p>The scalar (dot) product, met in Further Maths, multiplies two vectors to give a number: the size of one vector, times the size of the other, times the cosine of the angle {m:theta} between them. It is 0 when the vectors are at right angles. For example, multiplying the matching components of the vectors with components 3, 4 and -4, 3 and adding gives {m:3*(-4) + 4*3 = 0}.</p>`,
+<p>The scalar (dot) product, met in Further Maths, multiplies two vectors to give a number: the size of one vector, times the size of the other, times the cosine of the angle {m:theta} between them. It is 0 when the vectors are at right angles. For example, for the vectors with components 3, 4 and -4, 3, multiply the matching components and add: {m:3*(-4) + 4*3 = 0}, so they are at right angles.</p>`,
     next: {
       'vectors-3d': 'the same ideas with one more component, so a vector can describe a position in space.',
     },
