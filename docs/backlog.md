@@ -76,9 +76,9 @@ Work, from `docs/further-pure-plan.md` (14 batches, 62 topics):
 
 Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md). Proposed order:
 
-1. **Stop the shared-list conflicts**: derive `FIGURES_CHECKED`, `ALEVEL_TOPICS` and the live flag from the topic data instead of hand-edited lists (one PR; removes about 90 % of the merge conflicts).
+1. **Stop the shared-list conflicts** (done 3 Dec 2026): `ALEVEL_TOPICS` and a topic's live status are now derived (`status` comes from the page file existing; `test/support/alevel-pages.ts` reads `src/book/alevel/topics.mjs`), and `FIGURES_CHECKED` became `FIGURES_NOT_YET_CHECKED` in `test/alevel-layout.spec.ts` (a list that only shrinks). A new A-level topic PR no longer edits any shared list.
 2. **Stop running the full suite in the Stop hook for every dirty worktree** and in every agent, or make it run once per branch tip.
-3. **Make `npm test` build once, not twice.**
+3. **Make `npm test` build once, not twice** (already done in #190: `playwright.config.ts` skips its own build when run from `npm test` or `test:changed`; a bare `npx playwright test` still builds first).
 4. **Fix the two heaviest tests** (`alevel-modulus` brute-force tests) and the glossary axe checks.
 5. **Cap Playwright workers** and add a "quick" and a "full" script.
 6. Flaky under load, to be hardened: `alevel-calculator.spec.ts:210` (phone sheet), `book.spec.ts` internal-link crawl (timeout 3 min), axe timeouts, the `config.webServer` 90 s start-up.
