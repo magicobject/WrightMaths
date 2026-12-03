@@ -6,7 +6,7 @@ export const MORE = {
     { id: 'rearranging-formulae', why: 'making any letter the subject, including formulae where the subject appears more than once.' },
   ],
   subjects: [
-    { subject: 'Physics', note: 'The energy of a moving object is {nb:E = {frac:1/2}mv&sup2;}. Rearranged, its speed is {nb:v = &radic;(2E/m)}.' },
+    { subject: 'Physics', note: 'The kinetic energy of a moving object, the energy it has because it is moving, is {nb:E = {frac:1/2}mv&sup2;}. Rearranged, its speed is {nb:v = &radic;(2E/m)}.' },
     { subject: 'Design and technology', note: 'A round table of area A has radius {nb:r = &radic;(A/&pi;)}, found by rearranging {nb:A = &pi;r&sup2;}.' },
     { subject: 'Computing', note: 'Ignoring air resistance, an object falls a distance {nb:d = {frac:1/2}gt&sup2;} in time t. A game can run this backwards, as {nb:t = &radic;(2d/g)}, to find how long a fall takes.' },
   ],
