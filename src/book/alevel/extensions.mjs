@@ -310,7 +310,7 @@ export const EXTENSIONS = {
     ],
     university: [
       { name: 'Multivariable calculus', why: 'changing variables in a double or triple integral, for example to polar coordinates, scales the area or volume by a factor found from the derivatives of the change.' },
-      { name: 'Probability', why: 'the area under the curve of e to the power of minus x squared, over the whole number line, is found by a change to polar coordinates, and it gives the constant in the normal distribution.' },
+      { name: 'Probability', why: 'the area under the curve of e to the power of minus x squared, over the whole number line, is found by squaring it and changing to polar coordinates, and it gives the constant in the normal distribution.' },
     ],
     subjects: [
       { subject: 'Physics', note: 'when acceleration is given in terms of position, the chain rule gives {m:a = v frac(dv, dx)}, which swaps time for distance as the variable.' },
@@ -326,7 +326,7 @@ export const EXTENSIONS = {
   'integration-parts': {
     deeper: `<p>Integration by parts is the product rule run backwards. Integrating {m:frac(d, dx)(uv) = u frac(dv, dx) + v frac(du, dx)} gives {m:uv = int() u frac(dv, dx) dx + int() v frac(du, dx) dx}, which rearranges to the formula. Each use of the formula trades one integral for another, so it only helps when the new integral is easier.</p>
 <p>Some integrals come back to themselves. After two rounds of parts, {m:int() e^x sin x dx} appears again on the right-hand side, and the equation is solved for it like an unknown, as in the puzzle below.</p>
-<p>Repeated use of parts gives a pattern. For {m:I_n = int(0, infinity) x^n e^(-x) dx}, one use of parts gives {m:I_n = n I_(n-1)} for {m:n >= 1}, and {m:I_0 = 1}. So for every whole number {m:n} from 0 upwards, {m:I_n = n!}. The same integral with a number that is not whole defines a factorial for it, in the Gamma function.</p>`,
+<p>Repeated use of parts gives a pattern. For {m:I_n = int(0, infinity) x^n e^(-x) dx}, one use of parts gives {m:I_n = n I_(n-1)} for {m:n >= 1}, and {m:I_0 = 1}. So for every whole number {m:n} from 0 upwards, {m:I_n = n!}. Putting a number that is not whole in place of {m:n} gives a way to define a factorial for it, called the Gamma function.</p>`,
     further: [
       { name: 'Reduction formulae', why: 'a rule that steps an integral with a power n down to the same integral with power n - 1, found by parts.' },
     ],
@@ -346,7 +346,7 @@ export const EXTENSIONS = {
   },
 
   'integration-fractions': {
-    deeper: `<p>Every term of a partial-fraction split with a straight-line bracket integrates to a logarithm. For example {m:frac(1, x^2 - 1) = frac(1, 2)(frac(1, x - 1) - frac(1, x + 1))}, so {m:int() frac(1, x^2 - 1) dx = frac(1, 2) ln abs(frac(x - 1, x + 1)) + c}. The modulus matters: the curve has a vertical asymptote at each bracket, and the answer must be valid on either side of it.</p>
+    deeper: `<p>Each term of a partial-fraction split that has a single straight-line bracket in its denominator integrates to a logarithm (a repeated bracket such as {m:(x - 1)^2} gives a power instead). For example {m:frac(1, x^2 - 1) = frac(1, 2)(frac(1, x - 1) - frac(1, x + 1))}, so {m:int() frac(1, x^2 - 1) dx = frac(1, 2) ln abs(frac(x - 1, x + 1)) + c}. The modulus matters: the curve has a vertical asymptote at each bracket, and the answer must be valid on either side of it.</p>
 <p>Every polynomial with real coefficients can be written as a product of straight-line and quadratic factors. Because of this, every fraction of two polynomials can be split into pieces of a few standard kinds. The integral of such a fraction is always built from simpler fractions, logarithms and inverse tangents.</p>
 <p>Splitting a fraction is also a way to add up a list. A sum in which each term is a difference of two pieces that also appear in neighbouring terms, as in the puzzle below, cancels almost everything.</p>`,
     further: [
@@ -399,7 +399,7 @@ export const EXTENSIONS = {
 <p>The halving method is slow but sure. Each step halves the interval, so ten steps shrink it to about a thousandth of its original width, because {m:2^10 = 1024}. Computers use the same idea in binary search, which finds an item in a sorted list by halving the list each time.</p>
 <p>The test can mislead. A change of sign does not always mean a root, as the graph of {m:frac(1, x)} between -1 and 1 shows, and a root does not always give a change of sign, as the graph of {m:x^2} at 0 shows. Both are met in the lessons.</p>`,
     further: [
-      { name: 'Linear interpolation', why: 'on some specifications, the new estimate is placed by the sizes of the two values, not at the midpoint of the interval.' },
+      { name: 'Linear interpolation', why: 'on some specifications, the new estimate is placed according to the sizes of the two function values, closer to the one nearer zero, not at the midpoint.' },
     ],
     university: [
       { name: 'Real analysis', why: 'the intermediate value theorem is proved from the definition of the real numbers, and the proof is where the idea of no gaps becomes exact.' },
@@ -420,15 +420,15 @@ export const EXTENSIONS = {
   },
 
   iteration: {
-    deeper: `<p>Newton&ndash;Raphson, applied to {m:f(x) = x^2 - k}, gives the rule {m:x_(n+1) = frac(1, 2)(x_n + frac(k, x_n))}: the new estimate is the average of {m:x_n} and {m:frac(k, x_n)}. If {m:x_n} is too small, {m:frac(k, x_n)} is too big, and the average sits between them. For {m:k = 2} and a start of 1, the first estimates are 1.5, then about 1.4167, then 1.41422, then 1.4142136 (each rounded). Near a root where the method works well, the number of correct digits roughly doubles with each step.</p>
-<p>A rule can fail to settle at all. The rule {m:x_(n+1) = r x_n(1 - x_n)} is a simple model of a population. For {m:r = 2} it settles to one value. For {m:r = 3.2} it ends up swinging between two values, about 0.513 and 0.799. For some larger values of {m:r} it never repeats. This is the beginning of the study of chaos.</p>
-<p>Calculators and computers need a way to find answers such as square roots, and a method of this kind is a natural choice. The rule above is often called the Babylonian method, a name that reflects how long ago similar methods are thought to have been used.</p>`,
+    deeper: `<p>Newton&ndash;Raphson, applied to {m:f(x) = x^2 - k}, gives the rule {m:x_(n+1) = frac(1, 2)(x_n + frac(k, x_n))}: the new estimate is the average of {m:x_n} and {m:frac(k, x_n)}. If {m:x_n} is too small, {m:frac(k, x_n)} is too big, and the average sits between them. For {m:k = 2} and a start of 1, the first estimates are 1.5, then about 1.4167, then 1.41422, then 1.4142136 (each rounded). Near a root where the method works well, the number of correct digits roughly doubles with each step once the estimate is close.</p>
+<p>A rule can fail to settle at all. The rule {m:x_(n+1) = r x_n(1 - x_n)}, started between 0 and 1, is a simple model of a population. For {m:r = 2} it settles to one value (from most starting values). For {m:r = 3.2} it ends up swinging between two values, about 0.513 and 0.799 (from most starting values). For some larger values of {m:r} it never repeats. This is the beginning of the study of chaos.</p>
+<p>Calculators and computers need a way to find answers such as square roots, and a method of this kind is a natural choice. The rule above is often called the Babylonian method, and also Heron&rsquo;s method, after the Greek writer who described it. Clay tablets show that Babylonian scribes found square roots very accurately more than 3,500 years ago, though how they did it is debated.</p>`,
     further: [
       { name: 'Taylor series', why: 'the tangent line that Newton-Raphson uses is the first step of an approximation by a series of powers.' },
       { name: 'Numerical methods', why: 'further methods include numerical solution of differential equations and other rules for integrals and roots.' },
     ],
     university: [
-      { name: 'Numerical analysis', why: 'the speed of a method is measured by how fast the error shrinks, and a condition on the gradient of the rule says when a fixed-point iteration is certain to settle.' },
+      { name: 'Numerical analysis', why: 'the speed of a method is measured by how fast the error shrinks, and a condition on the gradient of the rule says when a fixed-point iteration settles if it starts close enough.' },
       { name: 'Dynamical systems', why: 'repeating a rule many times, and what happens in the long run, including chaos, is a whole subject.' },
     ],
     subjects: [
@@ -447,7 +447,7 @@ export const EXTENSIONS = {
 
   'trapezium-rule': {
     deeper: `<p>The trapezium rule gives the exact area when the curve is a straight line, and an error that depends on the curvature otherwise. When the curve bends upwards the straight tops lie above it and the rule is too big; when it bends downwards the rule is too small. For a smooth curve, halving the width of each strip makes the error about four times smaller.</p>
-<p>Surprisingly, for a smooth curve that repeats, integrated over a whole period, the rule can be far better than this. Take {m:int(0, 2 pi) cos^2 x dx}, whose exact value is {m:pi}. The rule with 3 strips, or with 4, gives exactly {m:pi}. The reason is that the errors cancel when the strips are spread evenly round a full cycle.</p>
+<p>Surprisingly, for a smooth curve that repeats, integrated over a whole period, the rule can be far more accurate than this. Take {m:int(0, 2 pi) cos^2 x dx}, whose exact value is {m:pi}. The rule with 3 strips, or with 4, gives exactly {m:pi}. The reason is that the errors cancel when the strips are spread evenly round a full cycle.</p>
 <p>The rule fits a straight line to each strip. Simpson&rsquo;s rule fits a parabola, which follows the curve more closely, and it needs the number of strips to be even.</p>`,
     further: [
       { name: 'Simpson&rsquo;s rule', why: 'fits small parabolas, and is exact for a cubic curve.' },
