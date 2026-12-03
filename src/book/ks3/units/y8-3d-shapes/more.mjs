@@ -2,7 +2,7 @@
 export const MORE = {
   deeper: `<p>Some solids have every {term:face|face} the same regular shape, and the same number of faces meeting at every {term:vertex|corner}. There are exactly five of them. Here is why there are so few.</p>
 <p>At a corner, the angles of the faces that meet there must add up to less than 360&deg;. If they made exactly 360&deg;, the faces would lie flat. Three squares meeting give 3 &times; 90&deg; = 270&deg;, so a cube works. Four squares give 360&deg;, so they lie flat and make no corner.</p>
-<p>Now check the other regular shapes. Equilateral triangles can meet 3, 4 or 5 at a corner. That gives three solids. Squares give one solid, the cube. Regular pentagons, with 108&deg; angles, can meet 3 at a corner (3 &times; 108&deg; = 324&deg;). That gives one more. Three regular hexagons make exactly 360&deg;, so they lie flat. That is 3 + 1 + 1 = 5 solids.</p>`,
+<p>Now check the other regular shapes. Equilateral triangles can meet 3, 4 or 5 at a corner. That gives three solids. Six triangles make exactly 360&deg;, so they lie flat. Squares give one solid, the cube. Regular pentagons, with 108&deg; angles, can meet 3 at a corner (3 &times; 108&deg; = 324&deg;). That gives one more. Four pentagons would make 432&deg;, which is too much. Three regular hexagons make exactly 360&deg;, so they lie flat. That is 3 + 1 + 1 = 5 solids.</p>`,
   next: {
     'y8-volume-prisms': 'once you can see all the faces of a solid, you can work out how much it holds and how much wrapping it needs.',
   },

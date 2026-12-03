@@ -15,7 +15,7 @@ export const MORE = {
   ],
   puzzle: {
     q: 'A box has a square base, and its sides are whole numbers of centimetres. Its volume is 64 cm&sup3;. Find every box that fits. Which one needs the least card to make, which means the smallest surface area?',
-    hint: 'Try base sides of 1, 2, 4 and 8 cm. The height must make the volume 64.',
+    hint: 'The base area (the base side times itself) must divide 64 exactly, and the height is 64 divided by that area. Try base sides 1, 2, 3, 4 and so on, and see which ones work.',
     a: 'The base area is the base side times itself, and it must divide 64 exactly. That gives base sides of 1, 2, 4 and 8, so the boxes are 1 by 1 by 64, 2 by 2 by 16, 4 by 4 by 4 and 8 by 8 by 1. Their surface areas are 258, 136, 96 and 160 cm&sup2;. The 4 by 4 by 4 cube needs the least card: 96 cm&sup2;. The long thin box and the flat box need much more.',
   },
 };

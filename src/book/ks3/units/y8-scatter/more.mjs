@@ -1,6 +1,6 @@
 // "I want to know more" panel for Scatter graphs (docs/extension-plan.md). Optional; nothing here is needed to pass the unit.
 export const MORE = {
-  deeper: `<p>Two people can draw slightly different {term:line-of-best-fit|lines of best fit} by eye, and both can be sensible. A computer does not need to guess. A calculation picks one particular line that keeps the gaps between the points and the line as small as possible overall. Spreadsheets can draw that line for you.</p>
+  deeper: `<p>Two people can draw slightly different {term:line-of-best-fit|lines of best fit} by eye, and both can be sensible. A computer does not need to guess. A calculation picks one particular line that makes the squares of the gaps between the points and the line as small as possible when added up. Spreadsheets can draw that line for you.</p>
 <p>Statisticians also give {term:correlation|correlation} a number, between &minus;1 and 1. A value close to 1 means the points sit very close to a straight line sloping upward. A value close to &minus;1 means they sit close to a straight line sloping downward. A value close to 0 means there is no straight-line pattern. The closer the points are to a line, the stronger the correlation.</p>`,
   next: {},
   gcse: [
