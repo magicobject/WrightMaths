@@ -297,4 +297,243 @@ export const EXTENSIONS = {
       a: `The midpoints have position vectors {m:p = frac(1, 2)(a + b)}, {m:q = frac(1, 2)(b + c)}, {m:r = frac(1, 2)(c + d)} and {m:s = frac(1, 2)(d + a)}.</p><p>Then {m:vec(PQ) = q - p = frac(1, 2)(c - a)} and {m:vec(SR) = r - s = frac(1, 2)(c - a)}. These are equal, so {m:PQ} and {m:SR} are parallel and the same length. A four-sided shape with one pair of opposite sides equal and parallel is a parallelogram. The proof never used the shape of {m:ABCD}, so it holds for any four-sided shape, even one with an angle bigger than 180 degrees.`,
     },
   },
+
+  'proof-contradiction': {
+    deeper: `<p>A proof by contradiction does not build the answer. It shows that the opposite cannot be true, so it can prove that something exists or is impossible without saying how to find it.</p>
+<p>The proof that there are infinitely many primes is more than two thousand years old and is credited to Euclid. Multiply any list of primes together and add 1. The result leaves remainder 1 when divided by each prime in the list, so it has a prime factor that is not on the list. Be careful about what this shows. The new number is not always prime itself: {m:2*3*5*7*11*13 + 1 = 30031 = 59*509}. What is guaranteed is a new prime factor.</p>
+<p>The same method as for {m:sqrt(2)} shows that {m:sqrt(n)} is irrational whenever the whole number {m:n} is not a perfect square. A contradiction proof only works if the assumption you start from is exactly the opposite of the claim, so take care when you write the opposite.</p>`,
+    further: [
+      { name: 'Proof by induction', why: 'a different method for statements about every whole number, and a good partner for contradiction in number theory.' },
+    ],
+    university: [
+      { name: 'Number theory', why: 'many results about primes and whole numbers are first proved by contradiction.' },
+      { name: 'Logic and set theory', why: 'the rules for negating a statement, which this method depends on, are studied carefully.' },
+    ],
+    subjects: [
+      { subject: 'Computer science', note: 'Alan Turing used an argument of this kind to show that no single program can decide, for every program, whether it will ever stop.' },
+      { subject: 'Philosophy', note: 'arguments that assume a claim and show it leads to an absurd conclusion go back to ancient Greek thinkers.' },
+    ],
+    puzzle: {
+      q: `Prove that {m:log_2 3} is irrational. (Here {m:log_2 3} is the number {m:x} for which {m:2^x = 3}.)`,
+      hint: `Assume {m:log_2 3 = frac(p, q)} for positive whole numbers {m:p} and {m:q}. Write that as a power, then raise both sides to the power {m:q}. Look at whether each side is odd or even.`,
+      a: `Assume {m:log_2 3 = frac(p, q)}, where {m:p} and {m:q} are positive whole numbers. This means {m:2^(p/q) = 3}.</p><p>Raise both sides to the power {m:q}: {m:2^p = 3^q}.</p><p>The left side is even, because {m:p >= 1}. The right side is a product of 3s, so it is odd. A number cannot be both even and odd, so the assumption is false. Therefore {m:log_2 3} is irrational.`,
+    },
+  },
+
+  functions: {
+    deeper: `<p>A function is three things together: a rule, a set of allowed inputs (the domain) and a set the outputs belong to. Change the domain and you can change the function, even when the rule is the same. That is why {m:f(x) = x^2} has no inverse on all the real numbers, but does have one on {m:x >= 0}.</p>
+<p>Composing functions is not commutative: {m:fg} and {m:gf} are usually different. It is associative, so {m:f(gh)} and {m:(fg)h} are the same function. For that reason a long chain of functions needs no brackets to say which pair is done first.</p>
+<p>A function has an inverse exactly when it is one-to-one and every member of the set of outputs is actually reached. The graph of the inverse is the reflection in {m:y = x}. Where the graph of {m:y = f(x)} meets the line {m:y = x}, the input is unchanged by {m:f}. Such a point is a fixed point, and the same idea returns when you meet iteration.</p>`,
+    next: {
+      modulus: 'the modulus function is a function with a corner, and its domain and range need the care you learn here.',
+      parametric: 'a parametric curve is a pair of functions of one input, the parameter.',
+      sequences: 'a sequence is a function whose domain is the positive whole numbers.',
+      'trig-reciprocal-inverse': 'the inverse trigonometric functions exist only after the domain is restricted.',
+      'roots-change-of-sign': 'the change-of-sign test needs a function that is continuous, with no jump or break.',
+    },
+    further: [
+      { name: 'Hyperbolic functions', why: 'new functions built from the exponential function, with their own inverses and identities.' },
+    ],
+    university: [
+      { name: 'Analysis', why: 'what it means for a function to be continuous, or to have a limit, is defined precisely.' },
+      { name: 'Abstract algebra', why: 'invertible functions under composition give one of the first examples of a group.' },
+    ],
+    subjects: [
+      { subject: 'Computer science', note: 'a function in a program takes an input and returns an output, and chains of them are composed in the same way.' },
+      { subject: 'Economics', note: 'a demand function gives the quantity bought at each price, and its inverse gives the price that produces a given demand.' },
+    ],
+    gcse: [
+      { id: 'functions-graphs', why: 'function notation, composite functions and inverse functions begin there.' },
+    ],
+    puzzle: {
+      q: `A function is self-inverse if {m:f(f(x)) = x} for every {m:x}. Find all the linear functions {m:f(x) = ax + b} that are self-inverse.`,
+      hint: `Work out {m:f(f(x))}, collect the terms in {m:x} and the constant terms, and compare them with {m:x}.`,
+      a: `{m:f(f(x)) = a(ax + b) + b = a^2 x + ab + b}. For this to equal {m:x} for every {m:x}, you need {m:a^2 = 1} and {m:ab + b = 0}.</p><p>If {m:a = 1}, the second condition gives {m:b = 0}, so {m:f(x) = x}. If {m:a = -1}, the second condition holds for every {m:b}, so {m:f(x) = b - x} is self-inverse for any {m:b}. The graph of each is a line of gradient {m:-1}, which is symmetric about the line {m:y = x}.`,
+    },
+  },
+
+  modulus: {
+    deeper: `<p>The modulus is best thought of as distance. {m:abs(x - a)} is the distance between {m:x} and {m:a} on the number line, so {m:abs(x - 3) < 2} says &ldquo;within 2 of 3&rdquo;. Many modulus problems become easy to see once you draw the number line.</p>
+<p>Two rules are worth knowing. First, {m:abs(a*b) = abs(a)*abs(b)}. Second, the triangle inequality: {m:abs(a + b) <= abs(a) + abs(b)}. The two sides are equal when {m:a} and {m:b} have the same sign (or one of them is 0), and the left side is smaller otherwise. For example, {m:abs(3 + (-5)) = 2}, which is less than {m:3 + 5 = 8}.</p>
+<p>Take care with square roots: {m:sqrt(x^2) = abs(x)}, not {m:x}. For {m:x = -4}, the square root of 16 is 4. At university, the exact definition of a limit uses a statement of the form &ldquo;the distance between two numbers is less than a small positive number&rdquo;, which is a modulus inequality.</p>`,
+    further: [
+      { name: 'Complex numbers', why: 'the modulus of a complex number is its distance from zero in a plane, so the same word and idea carry over.' },
+    ],
+    university: [
+      { name: 'Analysis', why: 'limits and continuity are defined with inequalities of the form distance less than a small number.' },
+      { name: 'Metric spaces', why: 'distance is defined on any set that follows the same rules as the modulus, including the triangle inequality.' },
+    ],
+    subjects: [
+      { subject: 'Engineering', note: 'a part is acceptable if its length is within a tolerance of the target, which is a modulus inequality.' },
+      { subject: 'Science practicals', note: 'the size of an error is the distance between a measured value and the true one, whichever side it falls on.' },
+    ],
+    gcse: [
+      { id: 'bounds', why: 'a measurement given as 5 plus or minus 0.5 is a statement about distance from 5.' },
+    ],
+    puzzle: {
+      q: `Solve {m:abs(x - 1) + abs(x - 4) = 3}. Then solve {m:abs(x - 1) + abs(x - 4) = 5}. Think of {m:x} as a point on the number line.`,
+      hint: `{m:abs(x - 1)} is the distance from {m:x} to 1, and {m:abs(x - 4)} is the distance from {m:x} to 4. The points 1 and 4 are 3 apart.`,
+      a: `The two distances add up to the distance from 1 to 4 (which is 3) exactly when {m:x} is between 1 and 4, including the ends. So the first equation is true for every {m:x} with {m:1 <= x <= 4}. It has infinitely many solutions.</p><p>For the sum to be 5, the point must be outside that gap. To the right of 4: {m:(x - 1) + (x - 4) = 5} gives {m:x = 5}. To the left of 1: {m:(1 - x) + (4 - x) = 5} gives {m:x = 0}. Check: {m:abs(5 - 1) + abs(5 - 4) = 4 + 1 = 5}. So {m:x = 0} or {m:x = 5}.`,
+    },
+  },
+
+  'algebraic-fractions': {
+    deeper: `<p>Polynomials behave like whole numbers. You can divide one by another and get a quotient and a remainder, and you can ask for their highest common factor. Partial fractions are the algebraic counterpart of writing {m:frac(7, 12)} as {m:frac(1, 3) + frac(1, 4)}: a fraction split into simpler pieces with simpler denominators.</p>
+<p>The splitting has a use beyond integration. For example {m:frac(1, n(n + 1)) = frac(1, n) - frac(1, n + 1)}. When you add these up for {m:n = 1, 2, 3} and so on, nearly every term cancels with its neighbour. This is a telescoping sum, and it turns a long calculation into a short one.</p>
+<p>Be careful with cancelling. {m:frac(x^2 - 1, x - 1)} simplifies to {m:x + 1}, but only for {m:x != 1}: the original expression is not defined at {m:x = 1}, and the simplified one is. A graph shows this as a single missing point.</p>`,
+    next: {
+      'binomial-general': 'a fraction with two different brackets in its denominator is split into partial fractions so that each piece can be expanded as a series.',
+      'integration-fractions': 'each partial fraction can be integrated separately, often giving logarithms.',
+    },
+    further: [
+      { name: 'Method of differences', why: 'telescoping sums, as in the puzzle below, are used to add up long series in closed form.' },
+    ],
+    university: [
+      { name: 'Abstract algebra', why: 'the division of polynomials with a remainder is studied as a property of a whole class of algebraic structures.' },
+      { name: 'Differential equations', why: 'partial fractions are often used to invert Laplace transforms.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'two resistors in parallel combine as {m:frac(1, R) = frac(1, R_1) + frac(1, R_2)}, an algebraic fraction sum.' },
+      { subject: 'Optics', note: 'the thin lens equation adds the reciprocals of two distances in the same way.' },
+    ],
+    gcse: [
+      { id: 'algebraic-fractions', why: 'adding, simplifying and solving with algebraic fractions begins there.' },
+    ],
+    puzzle: {
+      q: `Show that {m:frac(1, n(n + 1)) = frac(1, n) - frac(1, n + 1)}. Then find {m:frac(1, 1*2) + frac(1, 2*3) + frac(1, 3*4) + "..." + frac(1, N(N + 1))} in terms of {m:N}.`,
+      hint: `Put the right side over the common denominator {m:n(n + 1)}. Then write out the first few terms of the sum using the split form and see what cancels.`,
+      a: `{m:frac(1, n) - frac(1, n + 1) = frac((n + 1) - n, n(n + 1)) = frac(1, n(n + 1))}, as required.</p><p>So the sum is {m:(frac(1, 1) - frac(1, 2)) + (frac(1, 2) - frac(1, 3)) + "..." + (frac(1, N) - frac(1, N + 1))}. Each {m:-frac(1, k)} cancels the {m:+frac(1, k)} that follows it, leaving {m:1 - frac(1, N + 1) = frac(N, N + 1)}.</p><p>Check with {m:N = 3}: {m:frac(1, 2) + frac(1, 6) + frac(1, 12) = frac(9, 12) = frac(3, 4)}, and {m:frac(3, 4)} is {m:frac(N, N + 1)} for {m:N = 3}. As {m:N} grows, the total gets closer to 1.`,
+    },
+  },
+
+  parametric: {
+    deeper: `<p>Some curves are not the graph of a function, because they loop back on themselves or go up and down at the same {m:x}. A circle is one. A parameter lets you describe such a curve as a path: a point moving as {m:t} changes, with an {m:x} and a {m:y} each given by a function of {m:t}.</p>
+<p>The same curve can have many sets of parametric equations. They differ in how fast the point moves along the curve and in which way it goes. So the equations tell you more than the shape: they describe a particular journey along it.</p>
+<p>A famous example is the cycloid, the path of a point on the rim of a wheel of radius 1 rolling along a straight line. It is given by {m:x = t - sin t}, {m:y = 1 - cos t}, where {m:t} is the angle the wheel has turned through, in radians. It has no simple equation of the form {m:y = f(x)}, yet the parametric form is short.</p>
+<p>Drawing programs often use Bezier curves, which are given by polynomial parametric equations. A curve with four control points has cubic equations. Animations in games move objects along curves in a similar way.</p>`,
+    next: {
+      'differentiation-implicit-param': 'the gradient of a parametric curve is found by dividing the rate of change of {m:y} by the rate of change of {m:x}, without eliminating the parameter.',
+    },
+    further: [
+      { name: 'Polar coordinates', why: 'another way to describe a curve by a distance and an angle, with its own equations and areas.' },
+    ],
+    university: [
+      { name: 'Vector calculus', why: 'a curve in space is a vector that depends on a parameter, and its derivative is the velocity.' },
+      { name: 'Differential geometry', why: 'the length and curvature of a path are defined from its parametric equations.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'when air resistance is ignored, a projectile has {m:x} proportional to time and {m:y} a quadratic in time, so its path is a parabola.' },
+      { subject: 'Computer graphics', note: 'curves in fonts, logos and animation paths are stored as parametric equations with a few control points.' },
+    ],
+    puzzle: {
+      q: `A point on the rim of a wheel of radius 1 has position {m:x = t - sin t}, {m:y = 1 - cos t} for {m:t >= 0}. Find the values of {m:t} between 0 and {m:4*pi} (including the ends) at which the point touches the {m:x}-axis, and find the {m:x}-coordinate each time. What does the answer tell you about the wheel?`,
+      hint: `The point is on the {m:x}-axis when {m:y = 0}. Solve {m:cos t = 1}.`,
+      a: `{m:y = 0} means {m:cos t = 1}, so {m:t = 0}, {m:2*pi} or {m:4*pi}. At those values {m:sin t = 0}, so {m:x = t}, which gives {m:x = 0}, {m:2*pi} and {m:4*pi}.</p><p>The touching points are {m:2*pi} apart. That is the circumference of a wheel of radius 1: each time the wheel turns once, it moves forward by one circumference, and the rim point touches the ground again. The highest point is at {m:t = pi}, where {m:y = 2}, the diameter of the wheel.`,
+    },
+  },
+
+  sequences: {
+    deeper: `<p>A sequence is a function with the positive whole numbers as its domain. A recurrence relation gives each term from the one before, so the whole sequence depends on the rule and the starting value.</p>
+<p>If a sequence settles towards a limit {m:L}, then {m:L} must be a fixed point of the rule: for {m:u_(n+1) = f(u_n)}, it satisfies {m:L = f(L)}. This turns &ldquo;where does it end up?&rdquo; into an equation, and you can solve it without calculating many terms. It does not tell you whether the sequence really does settle, so you also need to check.</p>
+<p>Simple rules can behave in surprising ways. The rule {m:u_(n+1) = r*u_n*(1 - u_n)} is used as a model of a population. For some values of {m:r} the terms settle to one value, for others they swing between two or more values, and for some they never settle into a pattern. The Collatz rule (halve an even number, triple an odd number and add 1) is a recurrence that, as far as is known, nobody has proved always reaches 1.</p>`,
+    next: {
+      'series-arithmetic': 'a sequence with a constant difference between terms, and the sum of its terms.',
+      'series-geometric': 'a sequence with a constant ratio, whose sum may settle to a limit.',
+      iteration: 'a recurrence used on purpose to home in on the solution of an equation.',
+    },
+    further: [
+      { name: 'Proof by induction', why: 'a standard way to prove a formula for the nth term of a sequence defined by a recurrence.' },
+      { name: 'Second-order recurrence relations', why: 'each term depends on the two before it, as in the Fibonacci sequence.' },
+    ],
+    university: [
+      { name: 'Analysis', why: 'what it means for a sequence to converge is defined exactly, and results are proved from that definition.' },
+      { name: 'Dynamical systems', why: 'repeating a rule many times, and what happens in the long run, is the central question.' },
+    ],
+    subjects: [
+      { subject: 'Biology', note: 'population models give next year&rsquo;s number from this year&rsquo;s, as a recurrence relation. Real populations are more complicated than the model.' },
+      { subject: 'Computer science', note: 'a recursive function that calls itself is a recurrence relation in code.' },
+    ],
+    gcse: [
+      { id: 'sequences', why: 'term-to-term and position-to-term rules begin there.' },
+    ],
+    puzzle: {
+      q: `A sequence is defined by {m:u_1 = 1} and {m:u_(n+1) = frac(u_n, 2) + frac(1, u_n)}. Find {m:u_2}, {m:u_3} and {m:u_4} as fractions. If the terms settle to a positive limit {m:L}, find {m:L}.`,
+      hint: `For the limit, replace both {m:u_(n+1)} and {m:u_n} by {m:L} and solve the equation.`,
+      a: `{m:u_2 = frac(1, 2) + 1 = frac(3, 2)}. {m:u_3 = frac(3, 4) + frac(2, 3) = frac(17, 12)}. {m:u_4 = frac(17, 24) + frac(12, 17) = frac(577, 408)}.</p><p>If the terms settle to {m:L}, then {m:L = frac(L, 2) + frac(1, L)}. Multiply by {m:2L}: {m:2L^2 = L^2 + 2}, so {m:L^2 = 2}, and the positive solution is {m:L = sqrt(2)}.</p><p>The terms agree: {m:frac(577, 408)} is about 1.41422, which is very close to {m:sqrt(2) = 1.41421"..."}. This rule is the Newton-Raphson method applied to {m:x^2 - 2 = 0}, which you meet in the iteration topic.`,
+    },
+  },
+
+  'series-arithmetic': {
+    deeper: `<p>A story often told about the young Gauss is that he added the whole numbers from 1 to 100 at speed by pairing the first with the last, the second with the second last, and so on, getting 50 pairs that each make 101. That is the idea behind the formula. In words, the sum is the number of terms times the average of the first and last terms.</p>
+<p>Arithmetic sums are linked to shapes. The sum of the first {m:n} odd numbers is {m:n^2}, so squares can be built by adding odd-shaped layers. Triangular numbers, 1, 3, 6, 10 and so on, are the sums {m:1 + 2 + 3 + "..." + n}.</p>
+<p>A surprising pattern appears when you add up cubes: {m:1^3 + 2^3 + 3^3 + "..." + n^3 = (1 + 2 + 3 + "..." + n)^2}. For {m:n = 4}, {m:1 + 8 + 27 + 64 = 100 = 10^2}. This is true for every {m:n}, and it can be proved by induction.</p>`,
+    further: [
+      { name: 'Sums of squares and cubes', why: 'formulae for adding the squares and the cubes of the first n whole numbers extend the idea of adding the numbers themselves.' },
+      { name: 'Method of differences', why: 'a method for adding series where each term can be written as a difference of two similar expressions.' },
+    ],
+    university: [
+      { name: 'Number theory', why: 'questions about which numbers are sums of consecutive whole numbers depend on the factors of the number.' },
+      { name: 'Analysis', why: 'adding up infinitely many terms needs a careful definition of when the sum exists.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'an object that starts from rest and has a steady acceleration travels distances in successive equal times in the ratio 1 : 3 : 5 : 7, so the distances form an arithmetic sequence.' },
+      { subject: 'Computer science', note: 'a loop that does 1 step, then 2, then 3, up to {m:n}, does about {m:frac(n^2, 2)} steps in total, which is why such loops are slow for large {m:n}.' },
+    ],
+    gcse: [
+      { id: 'sequences', why: 'linear sequences and their nth term begin there.' },
+    ],
+    puzzle: {
+      q: `In how many ways can 45 be written as the sum of two or more consecutive positive whole numbers? For example, {m:22 + 23 = 45}. Use the sum formula to set up an equation, then list every way.`,
+      hint: `If the sum has {m:n} terms and the first is {m:a}, then {m:frac(n, 2)(2a + n - 1) = 45}. Multiply by 2 and think about the factor pairs of 90.`,
+      a: `The sum formula gives {m:n(2a + n - 1) = 90}, with {m:n >= 2} and {m:a >= 1}. The factor pairs of 90 are 1 and 90, 2 and 45, 3 and 30, 5 and 18, 6 and 15, 9 and 10. The pair with {m:n = 1} is a single term, which does not count.</p><p>{m:n = 2}: {m:2a + 1 = 45}, so {m:a = 22} (22 + 23). {m:n = 3}: {m:2a + 2 = 30}, so {m:a = 14} (14, 15, 16). {m:n = 5}: {m:2a + 4 = 18}, so {m:a = 7} (7 to 11). {m:n = 6}: {m:2a + 5 = 15}, so {m:a = 5} (5 to 10). {m:n = 9}: {m:2a + 8 = 10}, so {m:a = 1} (1 to 9).</p><p>So there are 5 ways. This matches a known result: the number of ways, including the single term 45, is the number of odd factors of 45, which are 1, 3, 5, 9, 15 and 45.`,
+    },
+  },
+
+  'series-geometric': {
+    deeper: `<p>The idea that infinitely many positive pieces can add up to a finite total puzzled people for a very long time. A puzzle attributed to the Greek thinker Zeno asks how anyone can cross a room, since they must first cover half the distance, then half of what is left, and so on. The distances form the geometric series {m:frac(1, 2) + frac(1, 4) + frac(1, 8) + "..."}, which has sum 1.</p>
+<p>Geometric series only settle to a total when {m:abs(r) < 1}. For other series, the terms getting smaller is not enough. The harmonic series {m:1 + frac(1, 2) + frac(1, 3) + frac(1, 4) + "..."} has terms that shrink to 0, yet its sum grows without limit, very slowly: it takes more than 12 000 terms to pass 10.</p>
+<p>The same idea gives {m:0.999"..." = 1}. Written as a geometric series, {m:0.9 + 0.09 + 0.009 + "..."} has {m:a = 0.9} and {m:r = 0.1}, so its sum is {m:frac(0.9, 1 - 0.1) = 1}. The two ways of writing the number are different names for the same number.</p>`,
+    further: [
+      { name: 'Convergence tests', why: 'methods for deciding whether a series that is not geometric settles to a total.' },
+      { name: 'Maclaurin series', why: 'functions such as the exponential and sine functions written as infinite series of powers of x.' },
+    ],
+    university: [
+      { name: 'Analysis', why: 'the exact meaning of an infinite sum is built on limits, and series are tested for convergence.' },
+      { name: 'Probability', why: 'the chance that the first success comes on the nth try is a geometric sequence, and the total of all chances is 1.' },
+    ],
+    subjects: [
+      { subject: 'Finance', note: 'a loan or savings plan with regular payments and a fixed interest rate is a geometric series.' },
+      { subject: 'Computer science', note: 'in binary, the number with all ones after the point is {m:frac(1, 2) + frac(1, 4) + frac(1, 8) + "..."}, which also equals 1.' },
+    ],
+    gcse: [
+      { id: 'percentage-change', why: 'repeated percentage change and compound interest are geometric sequences.' },
+    ],
+    puzzle: {
+      q: `A ball is dropped from a height of 10 m. Each time it hits the ground it bounces back up to {m:frac(3, 5)} of the height it fell from. Ignoring air resistance and treating the ball as a point, find the total distance it travels before it comes to rest.`,
+      hint: `The ball falls 10 m first. After that it travels up and then down by the same distance each time. The first bounce height is 6 m.`,
+      a: `The bounce heights are 6, 3.6, 2.16 and so on. This is geometric with {m:a = 6} and {m:r = frac(3, 5)}. Its sum to infinity is {m:frac(6, 1 - frac(3, 5)) = 15}.</p><p>Each bounce height is travelled twice, up and then down, so the distance after the first fall is {m:2*15 = 30}. Add the first fall of 10 m: the total is 40 m.</p><p>The model has infinitely many bounces in a finite distance. A real ball stops after a limited number of bounces, but the total of 40 m is a good description of the idealised motion.`,
+    },
+  },
+
+  'binomial-general': {
+    deeper: `<p>The expansion of {m:(1 + x)^n} for any number {m:n} is credited to Newton. When {m:n} is a positive whole number, the series stops, and you have the finite expansion from Year 1. For any other {m:n} it goes on for ever, and it is guaranteed to give the right value when {m:abs(x) < 1}. At the ends of that range the answer depends on {m:n}.</p>
+<p>For example, taking {m:n = -1} gives {m:frac(1, 1 + x) = 1 - x + x^2 - x^3 + "..."}. This is a geometric series with first term 1 and common ratio {m:-x}, so it has a sum only when {m:abs(x) < 1}. That is where the condition comes from in this case.</p>
+<p>The expansion is a way to approximate awkward expressions by polynomials when {m:x} is small. In the theory of relativity, the factor {m:(1 - frac(v^2, c^2))^(-1/2)} is close to {m:1 + frac(v^2, 2c^2)} at speeds {m:v} much smaller than the speed of light {m:c}. Multiplying by {m:mc^2} gives {m:mc^2 + frac(1, 2)mv^2}, which contains the familiar formula for kinetic energy.</p>`,
+    further: [
+      { name: 'Maclaurin series', why: 'a general method for writing functions as infinite series of powers, of which the binomial series is one case.' },
+    ],
+    university: [
+      { name: 'Analysis', why: 'the range of x for which a power series gives the right value, its radius of convergence, is studied carefully.' },
+      { name: 'Combinatorics', why: 'sequences of numbers can be packed into the coefficients of a series, called a generating function.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'the approximation above shows that the relativistic formula for energy agrees with {m:frac(1, 2)mv^2} at everyday speeds.' },
+      { subject: 'Engineering', note: 'formulae with a root or a reciprocal are approximated by the first few terms when a quantity is small, which makes them easier to work with.' },
+    ],
+    puzzle: {
+      q: `The expansion of {m:(1 + x)^(1/2)} is {m:1 + frac(1, 2)x - frac(1, 8)x^2 + "..."} for {m:abs(x) < 1}. Write {m:sqrt(2)} as {m:frac(3, 2)(1 - frac(1, 9))^(1/2)} and use the first three terms of the expansion to estimate it. Why is this better than putting {m:x = 1} in the expansion of {m:sqrt(1 + x)}?`,
+      hint: `Use {m:x = -frac(1, 9)}. The value {m:x = 1} is on the edge of the allowed range, {m:abs(x) < 1}.`,
+      a: `With {m:x = -frac(1, 9)}: {m:1 - frac(1, 18) - frac(1, 8)*frac(1, 81) = 1 - frac(1, 18) - frac(1, 648) = frac(611, 648)}. Multiplying by {m:frac(3, 2)}: {m:sqrt(2)} is about {m:frac(611, 432) = 1.4144} to 4 decimal places. The true value is 1.4142 to 4 decimal places.</p><p>Using {m:x = 1} is not covered by the condition {m:abs(x) < 1}, and the terms do not shrink quickly there. A small {m:x} such as {m:-frac(1, 9)} makes each term much smaller than the last, so only a few terms are needed.`,
+    },
+  },
 };
