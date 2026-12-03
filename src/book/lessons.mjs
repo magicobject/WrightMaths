@@ -199,4 +199,39 @@ export const LESSONS = {
       notes: `Every term in the first bracket multiplies every term in the second, so two brackets of two terms give four products. The box method shows the four pieces; the two middle pieces are like terms and collect. The slip to expect is (x + 3) squared = x squared + 9, leaving out the middle terms. The box shows x squared + 3x + 3x + 9 = x squared + 6x + 9. Check with a number: when x = 5, 8 squared = 64 and 25 + 30 + 9 = 64.`,
     },
   ],
+
+  'solving-equations': [
+    {
+      title: 'One-step and two-step equations',
+      sections: ['s-1-an-equation-is-a-balance', 's-check-your-knowledge-one-step-equations', 's-2-two-steps', 's-check-your-knowledge-two-step-equations'],
+      questions: '3-16',
+      can: [1, 4],
+      hook: `A gym charges a 26 pound joining fee, then 7 pounds for each visit. Sam has paid 89 pounds altogether, fee included. How many visits has Sam made? Let students find it any way they like, then compare methods. (9 visits: 89 minus 26 = 63, and 63 divided by 7 = 9.) Ask them to write it as an equation, 7v + 26 = 89, and to notice that they undid the steps in the opposite order.`,
+      notes: `An equation is a balance: do the same thing to both sides, and use the inverse operation to undo what was done to x. In a two-step equation such as 5x + 8 = 43, x was multiplied by 5 and then 8 was added, so undo the adding first (5x = 35), then the multiplying (x = 7). Slips to expect: undoing the steps in the wrong order, and using the same operation instead of its inverse (x minus 9 = 33 gives x = 42, not 24; x divided by 4 = 19 gives x = 76). A solution does not have to be a positive whole number: 4x + 47 = 39 gives 4x = minus 8, so x = minus 2. Ask for a check every time by putting the answer back in: 5 times 7 + 8 = 43.`,
+    },
+    {
+      title: 'Brackets, x on both sides, and fractions',
+      sections: ['s-3-brackets-and-letters-on-both-sides', 's-check-your-knowledge-brackets-and-both-s', 's-4-equations-with-fractions', 's-check-your-knowledge-equations-with-frac'],
+      questions: '17-24',
+      can: [2, 3],
+      hook: `Two phone plans: Plan A costs 9 pounds a month plus 2 pounds for each gigabyte of data; Plan B costs 4 pounds a month plus 3 pounds for each gigabyte. For how many gigabytes do they cost the same? Ask students to write the equation 2g + 9 = 3g + 4 and to say what is different about it: the letter is on both sides. (5 gigabytes, when both plans cost 19 pounds.)`,
+      notes: `Brackets: expand first, multiplying every term inside. 6(x + 4) = 66 becomes 6x + 24 = 66, so 6x = 42 and x = 7; the slip is writing 6x + 4. Letters on both sides: take away the smaller x term from both sides so that the x term left is positive. 9x + 4 = 2x + 53 becomes 7x + 4 = 53, so 7x = 49 and x = 7. Fractions: multiply every term on both sides by the denominator. For x divided by 4, plus 6 = 19, multiplying by 4 gives x + 24 = 76, so x = 52; the slip is forgetting to multiply the 6. When the numerator has two terms, put it in brackets: (x + 4) divided by 7 = 9 gives x + 4 = 63, so x = 59.`,
+    },
+    {
+      title: 'Building an equation, and spotting the mistake',
+      sections: ['s-flip-it-build-the-equation', 's-check-your-knowledge-flip-it', 's-spot-the-mistake'],
+      questions: '25-31',
+      can: [5, 6],
+      hook: `"I think of a number, add 26, then multiply by 3. The answer is 177. What was my number?" Ask students to write the equation, and why it needs a bracket. (3(x + 26) = 177. Undo in reverse order: 177 divided by 3 = 59, then 59 minus 26 = 33.)`,
+      notes: `A number puzzle is an equation told in words. Say what the letter stands for first, then write each step in order, with a bracket when a step acts on everything so far: "add 5, then multiply by 4" is 4(x + 5), not 4x + 5. Solve by undoing the steps in reverse. Spot the mistake is mostly about signs and brackets. Taking 2x from both sides of 5x + 9 = 2x + 33 gives 3x + 9 = 33, so 3x = 24 and x = 8; a common slip is to take the 9 from one side only. A minus in front of a bracket multiplies every term inside: minus 3(x minus 8) is minus 3x + 24, not minus 3x minus 24.`,
+    },
+    {
+      title: 'Mixed practice, exam questions and real problems',
+      sections: ['s-check-your-knowledge-mixed-review', 's-exam-style', 's-going-further', 's-check-your-knowledge-on-the-job'],
+      questions: '32-54',
+      can: [1, 2, 3, 4, 5, 6],
+      hook: `Tom has 4 times as many stickers as Ella. Together they have 95. How many has each of them? Before anyone solves it, ask: what should the letter stand for? (Let e be the number Ella has. Then e + 4e = 95, so 5e = 95, e = 19, and Tom has 76.)`,
+      notes: `In mixed practice students choose the first move: expand the brackets, clear the fractions, or collect the x terms. Ask them to say the first move aloud before writing. In "show that" questions the answer is given, so every step must be written and the last line must match it. In "form and solve" questions there are marks for the equation as well as for the answer, so write the equation down before solving it. Check a solution in the equation as first written, not in a later line where a slip may already have crept in. The on-the-job questions have units: put them in the answer.`,
+    },
+  ],
 };
