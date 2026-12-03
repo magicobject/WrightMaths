@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms } from '../src/book/ks3/load.mjs';
 import { expandInline, addQuestionIds, renderUnlocks, renderWords, addHeadingIds, renderGlossaryPage, extractKey } from './book-lib.mjs';
-import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
+import { renderLivePrereqs, addStartButton, keepTogether, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { loadShell } from './page-shell.mjs';
@@ -99,21 +99,6 @@ function renderHub() {
   </section>
 </main>`;
 }
-
-// {nb:n + 3} keeps a short expression on one line: its spaces become non-breaking spaces (not inside {frac:...} and the like).
-// A long one (more than LONG_FORMULA characters of text, like 2 × 12 + 2 × 5 = 24 + 10 = 34) may also break before
-// " = ", and before " + ", " − ", " × " or " ÷ ", as the A-level book's formulas do, so it never runs past a 320px phone.
-const LONG_FORMULA = 16;
-const BREAKABLE_BEFORE = /&nbsp;(=|\+|−|×|÷)&nbsp;/g;
-const keepTogether = (html) => html.replace(/\{nb:((?:[^{}]|\{[^}]*\})*)\}/g, (_, body) => {
-  const isLong = body.replace(/\{[^}]*\}/g, 'x').length > LONG_FORMULA;
-  const inner = body.split(/(\{[^}]*\})/).map((part) => {
-    if (part.startsWith('{')) return part;
-    const unbroken = part.replaceAll(' ', '&nbsp;');
-    return isLong ? unbroken.replace(BREAKABLE_BEFORE, ' $1&nbsp;') : unbroken;
-  }).join('');
-  return `<span class="m${isLong ? ' m-long' : ''}">${inner}</span>`;
-});
 
 // Live units in teaching order, for the "Next unit" link.
 const teachingOrder = syllabusOrder();

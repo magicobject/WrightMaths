@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { buildGraph, countQuestions, addQuestionIds } from '../scripts/book-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore, namesOnly } from '../scripts/know-more-lib.mjs';
-import { loadMore } from '../scripts/book-build-lib.mjs';
+import { loadMore, keepTogether } from '../scripts/book-build-lib.mjs';
 import { speechUnits } from '../public/js/book-audio.mjs';
 import { TOPICS, STRANDS } from '../src/book/topics.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
@@ -176,6 +176,17 @@ test('the A-level coverage flag is on: every live A-level topic has a panel, and
   for (const id of liveIds) assert.ok(ALEVEL_EXTENSIONS[id], `live A-level topic ${id} has no panel`);
 });
 
+test('the KS3 coverage flag is on: every live KS3 unit has a more.mjs and a {know-more} marker', async () => {
+  const { loadUnits, ENFORCE_KNOW_MORE: ks3Enforced } = await import('../src/book/ks3/load.mjs');
+  assert.equal(ks3Enforced, true);
+  const liveUnits = (await loadUnits()).filter((unit) => unit.status === 'live');
+  assert.ok(liveUnits.length > 0);
+  for (const unit of liveUnits) {
+    assert.ok(unit.more, `live KS3 unit ${unit.id} has no more.mjs`);
+    assert.ok(readFileSync(unit.pageFile, 'utf8').includes('{know-more}'), `live KS3 unit ${unit.id} has no {know-more} marker`);
+  }
+});
+
 test('expandKnowMore: marker and entry must come as a pair, once', () => {
   const run = (html, entry) => expandKnowMore(html, { entry, render: () => '<details></details>', where: 'p', entryFile: 'e.mjs' });
   assert.equal(run('<p>x</p>', undefined), '<p>x</p>');
@@ -257,4 +268,18 @@ test('an enforced KS3 coverage check ignores the KS2 stub nodes and passes when 
   const liveIds = new Set(live.map((u) => u.id));
   assert.doesNotThrow(() => checkExtensionCoverage(graph, entries, (id) => liveIds.has(id), { courseLabel: 'KS3', enforce: true, file: 'more.mjs' }));
   assert.throws(() => checkExtensionCoverage(graph, { ...entries, [stubs[0].id]: {} }, (id) => liveIds.has(id), { courseLabel: 'KS3', enforce: true }), /is not a live KS3 topic/);
+});
+
+// ---------- {nb:...} ----------
+
+test('keepTogether turns the spaces of a short expression into non-breaking spaces, and leaves {frac:...} alone', () => {
+  assert.equal(keepTogether('<p>{nb:n + 3}</p>'), '<p><span class="m">n&nbsp;+&nbsp;3</span></p>');
+  assert.equal(keepTogether('{nb:x = {frac:1/2}}'), '<span class="m">x&nbsp;=&nbsp;{frac:1/2}</span>');
+});
+
+test('keepTogether never touches a space inside a tag (a fraction wrapped with its punctuation inside {nb:...})', () => {
+  const wrapped = '<span class="keep-together">{frac:1/2}.</span>';
+  const html = keepTogether(`{nb:x = ${wrapped}}`);
+  assert.ok(html.includes(wrapped), html);
+  assert.doesNotMatch(html, /<span&nbsp;/);
 });

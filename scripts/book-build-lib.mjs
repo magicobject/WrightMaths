@@ -103,3 +103,18 @@ export async function loadMore(folder, id) {
   if (!more || typeof more !== 'object' || Array.isArray(more)) throw new Error(`${id}: more.mjs must export MORE as an object`);
   return more;
 }
+
+// {nb:n + 3} keeps a short expression on one line: its spaces become non-breaking spaces (not inside {frac:...} and the like, and never inside an HTML tag).
+// A long one (more than LONG_FORMULA characters of text, like 2 × 12 + 2 × 5 = 24 + 10 = 34) may also break before
+// " = ", and before " + ", " − ", " × " or " ÷ ", as the A-level book's formulas do, so it never runs past a 320px phone.
+const LONG_FORMULA = 16;
+const BREAKABLE_BEFORE = /&nbsp;(=|\+|−|×|÷)&nbsp;/g;
+export const keepTogether = (html) => html.replace(/\{nb:((?:[^{}]|\{[^}]*\})*)\}/g, (_, body) => {
+  const isLong = body.replace(/\{[^}]*\}/g, 'x').length > LONG_FORMULA;
+  const inner = body.split(/(\{[^}]*\}|<[^>]*>)/).map((part) => {
+    if (part.startsWith('{') || part.startsWith('<')) return part;
+    const unbroken = part.replaceAll(' ', '&nbsp;');
+    return isLong ? unbroken.replace(BREAKABLE_BEFORE, ' $1&nbsp;') : unbroken;
+  }).join('');
+  return `<span class="m${isLong ? ' m-long' : ''}">${inner}</span>`;
+});
