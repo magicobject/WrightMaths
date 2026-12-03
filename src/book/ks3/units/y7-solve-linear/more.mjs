@@ -1,8 +1,8 @@
 // "I want to know more" panel for this unit (plan: docs/extension-plan.md).
 export const MORE = {
   deeper: `<p>An {term:equation|equation} is like a balance. Whatever you do to one side, you do to the other, and it stays balanced. That is why {term:inverse-operation|inverse operations} work.</p>
-<p>An equation can have one solution, no solution or many. The equation {nb:x + 1 = x + 2} has no solution, because no number is both 1 less and 2 less than the same number. The equation {nb:x + x = 2x} is true for every number.</p>
-<p>The word "algebra" comes from the Arabic word al-jabr, in the title of a book written in the ninth century by the scholar al-Khwarizmi. Many historians think the word was used for moving a term from one side of an equation to the other.</p>`,
+<p>An equation can have one solution, no solution or many. The equation {nb:x + 1 = x + 2} has no solution, because adding 1 to a number can never give the same answer as adding 2 to it. The equation {nb:x + x = 2x} is true for every number.</p>
+<p>The word "algebra" comes from the Arabic word al-jabr, in the title of a book written in the ninth century by the scholar al-Khwarizmi. Many historians think al-jabr meant "restoring", the step of moving a taken-away term to the other side of an equation.</p>`,
   next: {
     'y8-equations-both-sides': 'it solves equations with letters on both sides.',
     'y8-sequences-nth': 'solving an equation tells you which term of a sequence has a given value.',

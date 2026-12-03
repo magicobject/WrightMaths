@@ -18,6 +18,6 @@ export const MORE = {
   puzzle: {
     q: `<p>A photo is 10 cm by 15 cm. It is enlarged so that every length is 3 times as long. How many times as big is its area? Work out both areas to check. Would a circle be the same?</p>`,
     hint: 'Find the new length and width first, then both areas.',
-    a: `The new photo is 30 cm by 45 cm. The old area is {nb:10 &times; 15 = 150} square centimetres and the new area is {nb:30 &times; 45 = 1350} square centimetres. {nb:1350 &divide; 150 = 9}, so the area is 9 times as big, which is {nb:3 &times; 3}. A circle works the same way. The area is pi times the radius times the radius. When the radius is 3 times as big, the area becomes 9 times as big.`,
+    a: `The new photo is 30 cm by 45 cm. The old area is {nb:10 &times; 15 = 150} square centimetres and the new area is {nb:30 &times; 45 = 1350} square centimetres. {nb:1350 &divide; 150 = 9}, so the area is 9 times as big, which is {nb:3 &times; 3}. A circle works the same way. Its area depends on the radius times the radius (multiplied by a fixed number called pi), so a radius 3 times as big gives an area 9 times as big.`,
   },
 };

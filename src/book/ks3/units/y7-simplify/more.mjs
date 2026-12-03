@@ -1,8 +1,8 @@
 // "I want to know more" panel for this unit (plan: docs/extension-plan.md).
 export const MORE = {
-  deeper: `<p>A bracket has a picture. A rectangle that is 3 wide and {nb:x + 4} long can be cut into two rectangles: one that is 3 by x, and one that is 3 by 4. The areas are 3x and 12, so {nb:3(x + 4) = 3x + 12}. That is what {term:expand|expanding} means.</p>
+  deeper: `<p>A bracket has a picture. A rectangle that is 5 wide and {nb:x + 2} long can be cut into two rectangles: one that is 5 by x, and one that is 5 by 2. The areas are 5x and 10, so {nb:5(x + 2) = 5x + 10}. That is what {term:expand|expanding} means.</p>
 <p>The same rule works for ordinary numbers, and it helps with mental maths. To find {nb:7 &times; 98}, work out {nb:7 &times; 100 &minus; 7 &times; 2}. That is {nb:700 &minus; 14 = 686}.</p>
-<p>Simplifying changes how an expression looks, but not its value. You can check by putting in a number. If {nb:x = 2}, then {nb:2(x + 5) + 3(x &minus; 1)} is {nb:14 + 3 = 17}, and {nb:5x + 7} is {nb:10 + 7 = 17}.</p>`,
+<p>Simplifying changes how an expression looks, but not its value. You can check by putting in a number. If {nb:x = 2}, then {nb:4(x + 1) + 2(x &minus; 3)} is {nb:12 + (&minus;2) = 10}, and {nb:6x &minus; 2} is {nb:12 &minus; 2 = 10}.</p>`,
   next: {
     'y7-solve-linear': 'you tidy up each side of an equation before you solve it.',
     'y8-expand': 'it expands more brackets, and brackets with a negative number in front.',

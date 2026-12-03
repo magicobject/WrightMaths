@@ -32,6 +32,9 @@ for (const id of year7TermTwoIds) {
     assert.match(html, /<h3>Where else you will meet it<\/h3>/);
     assert.match(html, /<h3>Something to try<\/h3>|<h3>Some puzzles to try<\/h3>/);
     assert.doesNotMatch(html, /qtext|data-q=|class="qtag/);
+    assert.doesNotMatch(html, /<p>\s*<p[\s>]/, 'no paragraph nested inside a paragraph');
+    assert.doesNotMatch(html, /(?<!keep-together">)\{frac:[^}]+\}[,.;:!?)]/, 'a fraction is wrapped together with the punctuation after it');
+    assert.match(html, /<h3>Coming up<\/h3>/);
 
     const text = JSON.stringify(unit.more);
     assert.doesNotMatch(text, /https?:|www\./i, 'panels stay inside this site');

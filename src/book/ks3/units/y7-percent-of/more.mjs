@@ -1,6 +1,6 @@
 // "I want to know more" panel for this unit (plan: docs/extension-plan.md).
 export const MORE = {
-  deeper: `<p>Percentages of amounts work in either order. 20% of 50 is 10, and 50% of 20 is also 10. For any two numbers, a% of b equals b% of a, because both mean the two numbers multiplied together and then divided by 100.</p>
+  deeper: `<p>Percentages of amounts work in either order. 20% of 50 is 10, and 50% of 20 is also 10.</p>
 <p>Take 10% off a price and then another 10% off, and you do not get 20% off. A price of 100 pounds drops to 90 pounds. Then 10% of 90 pounds is 9 pounds, so it drops to 81 pounds. The total cut is 19%, because the second 10% is taken from a smaller amount.</p>
 <p>A percentage is a fraction with a denominator of 100. That is why 50% is {frac:1/2}, 25% is {frac:1/4} and 10% is {frac:1/10}.</p>`,
   next: {
