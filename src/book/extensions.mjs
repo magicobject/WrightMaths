@@ -103,7 +103,7 @@ export const EXTENSIONS = {
   'place-value': {
     deeper: `<p>Our number system has ten {term:digit|digits}, 0 to 9, and each place is worth ten times the place to its right. That is called base 10. The zero is what makes it work: it holds a place open, so that 305 and 35 are different numbers.</p>
 <p>Nothing special happens at ten. Computers count in base 2 (binary), where the places are worth 1, 2, 4, 8, 16 and so on, and the only digits are 0 and 1. The number 13 is 8 + 4 + 1, so in binary it is 1101.</p>
-<p>The ancient Babylonians counted in base 60, and a trace of that survives in 60 seconds to a minute and 60 minutes to an hour.</p>`,
+<p>The ancient Babylonians counted in base 60, and many people think that is why we still have 60 seconds in a minute and 60 minutes in an hour.</p>`,
     next: {
       'four-operations': 'column addition, subtraction and multiplication work place by place, carrying and exchanging between places.',
       bounds: 'a number rounded to a given place could have started anywhere in a range, and the place tells you how wide the range is.',
@@ -161,7 +161,7 @@ export const EXTENSIONS = {
   'negative-numbers': {
     deeper: `<p>Why is a negative times a negative a positive? Look at a pattern. 3 &times; (&minus;2) = &minus;6, 2 &times; (&minus;2) = &minus;4, 1 &times; (&minus;2) = &minus;2, 0 &times; (&minus;2) = 0. Each answer goes up by 2 as the first number goes down by 1. Keep the pattern going and (&minus;1) &times; (&minus;2) has to be 2.</p>
 <p>The size of a negative number, ignoring the sign, is its distance from zero on the {term:number-line|number line}. That is why &minus;5 and 5 are both 5 steps from zero.</p>
-<p>No ordinary number squares to give a negative, because a positive times a positive and a negative times a negative are both positive. Mathematicians made up a new number, called i, with i&sup2; = &minus;1. It sounds like a game, but engineers use these numbers to work with electrical signals.</p>`,
+<p>No number on the number line squares to give a negative, because a positive times a positive and a negative times a negative are both positive. Mathematicians made up a new number, called i, with i&sup2; = &minus;1. It sounds like a game, but engineers use these numbers to work with electrical signals.</p>`,
     next: {
       'algebra-basics': 'letters can stand for negative numbers as well as positive ones.',
       'solving-equations': 'many answers are negative, and you add and subtract negatives while solving.',
@@ -232,7 +232,7 @@ export const EXTENSIONS = {
     subjects: [
       { subject: 'Engineering', note: 'Two meshing gears with 12 and 18 teeth line up the same two teeth again after 36 teeth have passed, which is the LCM. The small gear has turned 3 times and the large one 2 times.' },
       { subject: 'Computing', note: 'Some of the codes that protect online payments rely on the fact that multiplying two huge primes is easy, but finding the primes again from the answer is extremely hard.' },
-      { subject: 'Biology', note: 'Some North American cicadas stay underground for 13 or 17 years, both primes. One idea is that this makes it harder for predators on shorter cycles to match up with them.' },
+      { subject: 'Biology', note: 'Some North American cicadas (the periodical ones) stay underground for 13 or 17 years, both primes. One idea is that this makes it harder for predators on shorter cycles to match up with them.' },
     ],
     puzzle: {
       q: 'Which numbers below 100 have exactly three factors?',
@@ -275,7 +275,7 @@ export const EXTENSIONS = {
 <p>For a polygon with n sides, draw lines from one corner to all the other corners. This cuts it into n &minus; 2 triangles, so the {term:interior-angle|interior angles} add up to (n &minus; 2) &times; 180 degrees. The {term:exterior-angle|exterior angles} of any polygon without dents always add up to 360 degrees, whatever the number of sides.</p>
 <p>Degrees are not the only way to measure angles. Mathematicians often use radians, where a half turn, 180 degrees, is &pi; radians.</p>`,
     next: {
-      pythagoras: 'it is about right-angled triangles.',
+      pythagoras: 'Pythagoras links the three sides of a right-angled triangle.',
       'area-perimeter': 'to use an area formula you must know what shape you have and which sides meet at right angles.',
       similarity: 'similar shapes have equal angles and sides in the same ratio.',
       'constructions-loci': 'drawing exact angles and shapes with a ruler and compasses.',
@@ -304,7 +304,7 @@ export const EXTENSIONS = {
   'algebra-basics': {
     deeper: `<p>A letter in algebra can do different jobs. In 2x + 1 = 7 it is an {term:unknown}: one value you want to find. In y = 2x + 1 it is a variable, because it can take many values and y changes with it. In a formula such as A = l &times; w it stands for a quantity. The rules for working with letters are the same in every case, because a letter stands for a number that has not been chosen yet.</p>
 <p>Algebra lets you show that something is true for every number at once. Take any two odd numbers. Write them as 2a + 1 and 2b + 1. Their sum is 2a + 2b + 2 = 2(a + b + 1), which is a multiple of 2. So the sum of two odd numbers is always even, and no amount of trying examples could prove that.</p>
-<p>The word &ldquo;algebra&rdquo; comes from al-jabr, a word in the title of a book written in Baghdad around the year 820 by the mathematician al-Khwarizmi. The word &ldquo;algorithm&rdquo; also comes from his name.</p>`,
+<p>The word &ldquo;algebra&rdquo; comes from al-jabr, a word in the title of a book written in Baghdad around the year 820 by the mathematician al-Khwarizmi. The word &ldquo;algorithm&rdquo; also comes from his name (in its Latin form).</p>`,
     next: {
       'solving-equations': 'an equation says that two expressions are equal, and you use algebra to find the unknown.',
       sequences: 'the nth term of a sequence is an algebraic expression.',
@@ -332,7 +332,7 @@ export const EXTENSIONS = {
 
   'solving-equations': {
     deeper: `<p>Think of an equation as a pair of scales in balance. Whatever you do to one side, you must do to the other. A linear equation, with x but no x&sup2;, usually has exactly one solution. But not always. x + 1 = x has no solution, since no number is equal to itself plus 1. And 2x = x + x is true for every value of x.</p>
-<p>The more powers of x there are, the more solutions there can be. A quadratic can have up to two, and there is a formula that solves any of them. Equations with x&sup3; also have a formula, found in Italy in the 1500s, but it is long and hard to use. In the 1800s it was proved that for equations with x<sup>5</sup> no general formula exists that uses only adding, subtracting, multiplying, dividing and roots.</p>
+<p>The more powers of x there are, the more solutions there can be. A quadratic can have up to two, and there is a formula that solves any of them. Equations with x&sup3; also have a formula, found in Italy in the 1500s, but it is long and hard to use. In the 1800s it was proved that the general equation with an x<sup>5</sup> term has no formula that uses only adding, subtracting, multiplying, dividing and roots. Some particular ones, such as x<sup>5</sup> = 32, are easy.</p>
 <p>That does not mean they cannot be solved. When you cannot find an answer exactly you can home in on it: guess, improve the guess and repeat. Computers do this to solve equations that no formula can.</p>`,
     next: {
       'rearranging-formulae': 'changing the subject of a formula is solving an equation with letters instead of numbers.',
@@ -363,7 +363,7 @@ export const EXTENSIONS = {
   percentages: {
     deeper: `<p>&ldquo;Per cent&rdquo; comes from the Latin per centum, which means &ldquo;by the hundred&rdquo;. So 35% is 35 out of every 100, and it can go past 100%: 200% is double.</p>
 <p>Take care with percentage points. If a savings rate goes from 2% to 3%, it has gone up by 1 percentage point, but it has risen by 50% of its old value, since 1 is half of 2. It is easy to mix these two up.</p>
-<p>Percentages do not simply undo each other. Raise 100 by 50% and you get 150. Take 50% off 150 and you get 75, not 100, because the 50% is now of a bigger number. This is the reason for the {term:multiplier|multiplier}: increasing by 50% multiplies by 1.5, and undoing it means dividing by 1.5.</p>`,
+<p>Percentages do not undo each other the way you might expect. Raise 100 by 50% and you get 150. Take 50% off 150 and you get 75, not 100, because the 50% is now of a bigger number. This is the reason for the {term:multiplier|multiplier}: increasing by 50% multiplies by 1.5, and undoing it means dividing by 1.5.</p>`,
     next: {
       'percentage-change': 'increases and decreases use a multiplier, such as 1.2 for a rise of 20%.',
     },
