@@ -272,5 +272,30 @@ test('defanging survives lookalike dots, invisible characters, bare IPv4 and ftp
 });
 
 test('cleaning removes format, line and paragraph separators but keeps ordinary newlines (R2)', () => {
-  assert.equal(cleanText(`a${ch(0x200b)}b${ch(0x200d)}c${ch(0xfeff)}d${ch(0x2028)}e${ch(0x2029)}f\nq`), 'abcdef\nq');
+  assert.equal(cleanText(`a${ch(0x200b)}bc${ch(0xfeff)}d${ch(0x2028)}e${ch(0x2029)}f\nq`), 'abcdef\nq');
+});
+
+// ---------- Greg's follow-up: internationalised domains, more lookalike dots, tabs and emoji ----------
+
+test('defanging covers internationalised and punycode domains and more lookalike dots', () => {
+  const defang = (text) => defangLinks(cleanText(text));
+  const table = [
+    [`${ch(0x43f, 0x440, 0x438, 0x43c, 0x435, 0x440)}.${ch(0x440, 0x444)}`, `${ch(0x43f, 0x440, 0x438, 0x43c, 0x435, 0x440)}[.]${ch(0x440, 0x444)}`],
+    ['xn--e1afmkfd.xn--p1ai', 'xn--e1afmkfd[.]xn--p1ai'],
+    [`evil${ch(0x2024)}example`, 'evil[.]example'],
+    [`evil${ch(0xfe52)}example`, 'evil[.]example'],
+    [`evil.c${ch(0x43e)}m`, `evil[.]c${ch(0x43e)}m`],
+    [`evil${ch(0xff0e)}c${ch(0x43e)}m`, `evil[.]c${ch(0x43e)}m`],
+    [`ev${ch(0x200d)}il.example`, 'evil[.]example'],
+    ['see version 1.2.3 and 12.10.2026', 'see version 1.2.3 and 12.10.2026'],
+    ['hello. World and e.g. this', 'hello. World and e.g. this'],
+  ];
+  for (const [input, expected] of table) assert.equal(defang(input), expected, JSON.stringify(input));
+});
+
+test('cleaning turns a tab into a space and keeps emoji joined, in the emailed text too', () => {
+  assert.equal(cleanText('tab\there'), 'tab here');
+  const family = ch(0x1f469, 0x200d, 0x1f469, 0x200d, 0x1f467);
+  assert.equal(cleanText(`hi ${family}`), `hi ${family}`);
+  assert.equal(defangLinks(cleanText(`hi ${family}`)), `hi ${family}`, 'defanging leaves an emoji sequence whole');
 });
