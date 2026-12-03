@@ -120,3 +120,6 @@
   .pf-face { padding-left: 12px; padding-right: 12px; }
   .pf-face[aria-pressed="true"] { padding-left: 10px; padding-right: 10px; }
 }
+
+/* A feedback box means nothing on paper (and pushed lesson plans onto a third side). */
+@media print{.page-feedback{display:none !important;}}
