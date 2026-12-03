@@ -657,4 +657,258 @@ export const EXTENSIONS = {
       a: 'The answer is 23. Find the chance that all the birthdays are different: 365/365 &times; 364/365 &times; 363/365 and so on, down to 343/365 for the 23rd person. That multiplies to about 0.493. So the chance that at least two share a birthday is 1 &minus; 0.493 = 0.507, a little over a half. With 22 people it is about 0.476, so 23 is the first number that works.',
     },
   },
+
+  surds: {
+    deeper: `<p>A calculator shows &radic;2 as 1.41421356&hellip;, but that is only an approximation. &radic;2 itself is the exact number that gives 2 when you square it. This is why answers are often left as surds: no rounding has crept in.</p>
+<p>Why is &radic;2 {term:irrational}? Suppose &radic;2 = a/b, a fraction in its simplest form. Squaring gives a&sup2; = 2b&sup2;, so a&sup2; is even, so a is even. Write a = 2c. Then 4c&sup2; = 2b&sup2;, so b&sup2; = 2c&sup2;, and b is even as well. But a and b were both even, so the fraction was not in its simplest form. That is a contradiction, so &radic;2 cannot be a fraction. This is called a proof by contradiction. Many people think the discovery goes back to followers of Pythagoras in ancient Greece, though the stories are hard to check.</p>
+<p>Take care with the rules. &radic;a &times; &radic;b = &radic;(ab) always works, but &radic;a + &radic;b is not &radic;(a + b). For example, &radic;9 + &radic;16 = 3 + 4 = 7, but &radic;25 = 5.</p>`,
+    next: {},
+    also: [
+      { id: 'pythagoras', why: 'the long side of a right-angled triangle is often a surd, such as the diagonal of a unit square, &radic;2.' },
+      { id: 'quadratic-equations', why: 'the quadratic formula gives answers such as (3 + &radic;5) &divide; 2, which are exact.' },
+      { id: 'trigonometry', why: 'exact values such as sin 60&deg; = &radic;3 &divide; 2 are surds.' },
+    ],
+    alevel: [
+      { id: 'indices-surds', why: 'surds are written as fractional powers, and rationalising is used with more complicated denominators.' },
+      { id: 'proof-contradiction', why: 'the proof that &radic;2 is irrational is the classic example of proof by contradiction.' },
+    ],
+    subjects: [
+      { subject: 'Design', note: 'A4, A5 and the other A paper sizes all have sides in the ratio &radic;2 to 1, so folding a sheet in half gives a smaller sheet with the same shape.' },
+      { subject: 'Physics', note: 'The time a pendulum takes for one swing depends on the square root of its length (for small swings). A string 4 times as long takes twice as long.' },
+      { subject: 'Computing', note: 'A computer cannot store &radic;2 exactly, only a close decimal, so tiny rounding errors can build up in long calculations.' },
+    ],
+    puzzle: {
+      q: 'The number (1 + &radic;5) &divide; 2 is about 1.618. Work out its square, and compare it with (1 + &radic;5) &divide; 2 + 1.',
+      a: 'The square is (1 + &radic;5)&sup2; &divide; 4 = (1 + 2&radic;5 + 5) &divide; 4 = (6 + 2&radic;5) &divide; 4 = (3 + &radic;5) &divide; 2. Adding 1 to (1 + &radic;5) &divide; 2 gives (1 + &radic;5 + 2) &divide; 2 = (3 + &radic;5) &divide; 2. They are equal. This number is often called the golden ratio. Check with decimals: 1.618&sup2; = 2.618, and 1.618 + 1 = 2.618.',
+    },
+  },
+
+  circles: {
+    deeper: `<p>The number {term:pi|&pi;} is defined as the circumference divided by the diameter, and it is the same for every circle, large or small. It is {term:irrational}, so its decimal never ends and never repeats. The fraction 22/7 = 3.142857&hellip; and the decimal 3.14 are only approximations to &pi; = 3.14159&hellip;</p>
+<p>Why is the area &pi;r&sup2;? Cut a circle into many thin sectors and lay them side by side, point up then point down. The shape is close to a rectangle. Its height is r, and its width is half of the circumference, which is &pi;r. The area is &pi;r &times; r. The thinner the slices, the closer the fit.</p>
+<p>More than 2000 years ago, Archimedes trapped &pi; between 223/71 and 22/7 by fitting polygons with 96 sides inside and outside a circle. That is 3.1408&hellip; &lt; &pi; &lt; 3.1428&hellip;</p>`,
+    next: {
+      'constructions-loci': 'a circle is the locus of points at a fixed distance from a centre, and a pair of compasses draws it.',
+      solids: 'cylinders, cones and spheres are built from circles, so their volumes and surface areas use &pi;.',
+      'circle-theorems': 'rules about angles in a circle, built on the radius, the chord and the tangent.',
+    },
+    also: [
+      { id: 'similarity', why: 'all circles are similar, which is why circumference &divide; diameter is the same for every circle.' },
+      { id: 'sine-cosine-rules', why: 'in the sine rule, a &divide; sin A is the diameter of the circle through the three corners of the triangle.' },
+    ],
+    alevel: [
+      { id: 'circles', why: 'the equation of a circle with any centre, (x &minus; a)&sup2; + (y &minus; b)&sup2; = r&sup2;.' },
+      { id: 'radians', why: 'angles measured in radians make the arc length r&theta; and the sector area (1/2)r&sup2;&theta;.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'The Earth\'s circumference round the equator is about 40 000 km, so its radius is about 40 000 &divide; (2&pi;), roughly 6400 km.' },
+      { subject: 'Engineering', note: 'A wheel with a diameter of 0.7 m moves forward by its circumference, &pi; &times; 0.7 = 2.2 m (to 1 dp), for each full turn.' },
+      { subject: 'Physics', note: 'A satellite on a circular orbit travels the circumference of the circle in one orbit, so speed = 2&pi;r &divide; time for one orbit.' },
+    ],
+    puzzle: {
+      q: 'A circle fits exactly inside a square of side 10 cm, touching all four sides. What fraction of the square does the circle fill? Give your answer as a percentage to 1 decimal place.',
+      a: 'The radius is 5 cm, so the circle has area &pi; &times; 5&sup2; = 25&pi; cm&sup2;. The square has area 100 cm&sup2;. The fraction is 25&pi; &divide; 100 = &pi; &divide; 4 = 0.7853&hellip;, which is 78.5% (1 dp). The side length of the square does not matter: the answer is always &pi; &divide; 4.',
+    },
+  },
+
+  inequalities: {
+    deeper: `<p>Multiplying or dividing both sides by a negative number flips the sign. This is because multiplying by &minus;1 reflects the number line, and that reverses the order: 3 &lt; 5, but &minus;3 &gt; &minus;5. So &minus;2x &lt; 6 gives x &gt; &minus;3.</p>
+<p>One inequality in x and y shades one side of a line. Several inequalities together leave a region where they are all true. A business with limits on time, money and materials can describe its choices as a region like this, and when the thing you want to make as big or small as possible is a straight-line expression, the best plan is found at one of its corners. This is called linear programming.</p>
+<p>Inequalities also prove things. For any positive numbers a and b, the mean (a + b) &divide; 2 is at least &radic;(ab). The reason is that (&radic;a &minus; &radic;b)&sup2; can never be negative. Expand it and you get a &minus; 2&radic;(ab) + b &ge; 0. For a = 1 and b = 9 the mean is 5 and &radic;(ab) = 3. The two are equal only when a = b.</p>`,
+    next: {
+      bounds: 'a rounded number lies in an interval, and the error interval is written as an inequality.',
+    },
+    also: [
+      { id: 'iteration', why: 'to show a solution lies between two values, you show an expression is below 0 at one end and above 0 at the other.' },
+    ],
+    alevel: [
+      { id: 'inequalities', why: 'inequalities with quadratics, with graphs and with more than one unknown.' },
+      { id: 'modulus', why: '|x| &lt; 3 means &minus;3 &lt; x &lt; 3, a double inequality.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'Programs decide what to do by comparing values, such as "if score &ge; 50 then pass".' },
+      { subject: 'Everyday life', note: 'A fairground sign saying "you must be at least 1.2 m tall" is the inequality h &ge; 1.2.' },
+      { subject: 'Economics', note: 'A budget is an inequality: total spending &le; income. The choices that fit make a region.' },
+    ],
+    puzzle: {
+      q: 'If a &lt; b, is 1/a always bigger than 1/b? Try a = 2 and b = 4. Then try a = &minus;2 and b = 3. Then try a = &minus;4 and b = &minus;2.',
+      a: 'a = 2, b = 4: 1/a = 0.5 and 1/b = 0.25, so 1/a is bigger. a = &minus;2, b = 3: 1/a = &minus;0.5 and 1/b = 0.33&hellip;, so 1/a is smaller. a = &minus;4, b = &minus;2: 1/a = &minus;0.25 and 1/b = &minus;0.5, so 1/a is bigger. So the answer is no. 1/a is bigger than 1/b when a and b are both positive or both negative, but not when a is negative and b is positive.',
+    },
+  },
+
+  'direct-inverse-proportion': {
+    deeper: `<p>Direct proportion, y = kx, has a straight-line graph through the origin: double x and y doubles. Inverse proportion, y = k &divide; x, has a curved graph that never touches either axis: double x and y halves. A quick test on a table of values is that y &divide; x stays the same for direct proportion, and x &times; y stays the same for inverse proportion.</p>
+<p>Proportion is not always to x itself. If y is proportional to x&sup2;, doubling x makes y four times bigger, as with the area of a square and its side. If y is proportional to 1 &divide; x&sup2;, doubling x makes y four times smaller. This is called an inverse square law. The brightness of a small lamp in open space follows one: twice as far away, a quarter as bright. So does the pull of gravity between two objects.</p>
+<p>Check before you assume. Real things are often only roughly proportional. The mass of an animal grows faster than its height, so a person twice as tall is a good deal more than twice as heavy.</p>`,
+    next: {},
+    also: [
+      { id: 'compound-measures', why: 'at a steady speed, distance is directly proportional to time, and the time for a journey is inversely proportional to the speed.' },
+      { id: 'similarity', why: 'for similar shapes, lengths are directly proportional to each other, and areas are proportional to the square of a length.' },
+      { id: 'functions-graphs', why: 'the graph of y = k &divide; x is the reciprocal graph.' },
+    ],
+    alevel: [
+      { id: 'straight-lines', why: 'direct proportion is the straight line y = mx + c with c = 0.' },
+      { id: 'exponentials-logs', why: 'a relationship such as y = ax&sup2; becomes a straight line if you plot log y against log x.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'For a fixed resistor, the current is directly proportional to the voltage: this is Ohm\'s law.' },
+      { subject: 'Chemistry', note: 'For a fixed amount of gas at a steady temperature, the pressure is inversely proportional to the volume: this is Boyle\'s law.' },
+      { subject: 'Everyday life', note: 'If 6 workers take 10 days to do a job, 12 workers take about 5 days, if they all work at the same rate and do not get in each other\'s way.' },
+    ],
+    puzzle: {
+      q: 'The brightness of a lamp is inversely proportional to the square of the distance from it. At 2 m the brightness is 90 units. What is it at 6 m?',
+      a: '6 m is 3 times as far as 2 m, so the brightness is divided by 3&sup2; = 9. 90 &divide; 9 = 10 units. With the rule B = k &divide; d&sup2;: 90 = k &divide; 4, so k = 360. At 6 m, B = 360 &divide; 36 = 10.',
+    },
+  },
+
+  similarity: {
+    deeper: `<p>When every length is multiplied by k, areas are multiplied by k&sup2; and volumes by k&sup3;. Make a giant ant 10 times bigger in every direction and its mass grows by about 1000 times, but the strength of its legs, which depends on their cross-section area, grows by only about 100 times. Animals that are much bigger need thicker legs, not simply larger copies.</p>
+<p>Two triangles are similar if two pairs of angles match, because the third pair must then match too. This is the idea behind trigonometry: every right-angled triangle with a 30&deg; angle is similar to every other one, so opposite &divide; hypotenuse is always 1/2. That is why sin 30&deg; is a single number.</p>
+<p>Take care with other shapes. Two triangles with the same angles are similar, but two rectangles with the same angles are not: a 1 by 2 rectangle and a 1 by 3 rectangle are both full of right angles, but they have different shapes. A story told about the Greek thinker Thales is that he found the height of a pyramid by measuring its shadow when his own shadow was as long as he was tall.</p>`,
+    next: {
+      solids: 'similar solids have volumes in the ratio k&sup3;, and a frustum is a cone with a similar smaller cone cut off.',
+    },
+    also: [
+      { id: 'trigonometry', why: 'right-angled triangles with the same angles are similar, so sin, cos and tan depend only on the angle.' },
+      { id: 'direct-inverse-proportion', why: 'matching lengths of similar shapes are directly proportional.' },
+    ],
+    alevel: [
+      { id: 'trig-triangles', why: 'the sine and cosine rules and the area formula all use the fact that ratios of sides depend only on angles.' },
+      { id: 'vectors-2d', why: 'multiplying a vector by a number scales its length and keeps its direction, like an enlargement from the origin.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'On a 1:50 000 map, 1 cm is 500 m. Areas scale by the square: 1 cm&sup2; on the map is 250 000 m&sup2;, which is 0.25 km&sup2;.' },
+      { subject: 'Design', note: 'Model makers and architects build scale models. A model at 1:20 holds 8000 times less than the real thing, because 20&sup3; = 8000.' },
+      { subject: 'Biology', note: 'A large animal has less surface compared with its volume than a small one, which affects how quickly it gains and loses heat.' },
+    ],
+    puzzle: {
+      q: 'A model car is built at a scale of 1:20. Its windscreen has an area of 30 cm&sup2; and its fuel tank holds 5 cm&sup3;. Find the real windscreen area in m&sup2; and the real tank in litres.',
+      a: 'The scale factor for lengths is 20. Areas scale by 20&sup2; = 400: 30 &times; 400 = 12 000 cm&sup2;, and 12 000 &divide; 10 000 = 1.2 m&sup2;. Volumes scale by 20&sup3; = 8000: 5 &times; 8000 = 40 000 cm&sup3;, and 40 000 &divide; 1000 = 40 litres.',
+    },
+  },
+
+  transformations: {
+    deeper: `<p>Reflections, rotations and translations keep the size and shape of a figure. Every one of them can be made from reflections alone. Reflecting in two parallel mirror lines gives a translation, twice the distance between the lines. Reflecting in two lines that cross gives a rotation about the crossing point, through twice the angle between the lines. In fact, any one of these moves can be made with at most three reflections.</p>
+<p>The order can matter. Take the point (1, 0). Reflect it in the x-axis, then rotate it 90&deg; anticlockwise about the origin: it ends at (0, 1). Do it the other way round, rotate first and then reflect, and it ends at (0, &minus;1).</p>
+<p>The symmetries of a shape are the transformations that move it exactly onto itself. A square has eight: four rotations (counting a turn of 0&deg;) and four reflections. Mathematicians study collections of symmetries like this, and the subject is called group theory.</p>`,
+    next: {
+      vectors: 'a translation is described by a column vector, and vectors give a way to add journeys.',
+      'functions-graphs': 'translating, reflecting and stretching a graph changes its equation in a pattern, such as y = f(x) + 2.',
+    },
+    also: [
+      { id: 'similarity', why: 'an enlargement makes a shape that is similar to the original.' },
+    ],
+    alevel: [
+      { id: 'graph-transformations', why: 'translations, reflections and stretches of any graph, written with function notation.' },
+      { id: 'vectors-2d', why: 'a translation is a vector added to every point.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'In a game, each frame moves, turns and scales the pictures on screen, and the computer does this with transformations.' },
+      { subject: 'Art', note: 'Patterns on wallpaper and tiles repeat by translating, reflecting and rotating. The artist M. C. Escher built many of his famous tessellations this way.' },
+      { subject: 'Chemistry', note: 'Some molecules come in two forms that are mirror images of each other, like a left hand and a right hand, and they cannot be turned to match.' },
+    ],
+    puzzle: {
+      q: 'The point P is (2, 1). (a) Reflect it in the x-axis, then rotate the image 90&deg; anticlockwise about the origin. (b) Start again, but rotate first and then reflect. Do you reach the same point?',
+      a: '(a) The reflection in the x-axis takes (2, 1) to (2, &minus;1). Rotating 90&deg; anticlockwise takes (x, y) to (&minus;y, x), so (2, &minus;1) goes to (1, 2). (b) Rotating (2, 1) first gives (&minus;1, 2). The reflection then gives (&minus;1, &minus;2). The two answers, (1, 2) and (&minus;1, &minus;2), are different, so the order matters.',
+    },
+  },
+
+  vectors: {
+    deeper: `<p>A vector has both a size and a direction. You add two vectors by following one journey and then the other, and you scale one by multiplying it by a number. Two vectors are parallel if one is a multiple of the other: (2, 3) and (6, 9) are parallel. If AB and BC are parallel and share the point B, then A, B and C lie on one straight line. That is how vectors are used to prove it.</p>
+<p>Vectors work in three dimensions too, by adding a third number. The vector (1, 2, 2) has length &radic;(1 + 4 + 4) = 3.</p>
+<p>In science, speed has only a size but velocity is a vector. A car going round a track at a steady 30 miles per hour has a constant speed, but its velocity keeps changing because its direction does.</p>`,
+    next: {},
+    also: [
+      { id: 'trigonometry', why: 'the angle a vector makes with the x-axis is found with tan<sup>&minus;1</sup>.' },
+      { id: 'bearings', why: 'a distance on a bearing is a vector, with an east part d sin &theta; and a north part d cos &theta;.' },
+    ],
+    alevel: [
+      { id: 'vectors-2d', why: 'position vectors, magnitude and direction, and using vectors to prove geometry results.' },
+      { id: 'vectors-3d', why: 'vectors with three components, for points and lines in space.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'A boat that steers across a river at 3 m/s, in a current of 4 m/s, moves relative to the bank at 5 m/s.' },
+      { subject: 'Aviation', note: 'A pilot adds the wind to the plane\'s own velocity through the air. The sum is the velocity over the ground.' },
+      { subject: 'Computing', note: 'In a game, a character\'s position is updated each frame by adding its velocity vector. A list of numbers in a program is also often called a vector.' },
+    ],
+    puzzle: {
+      q: 'A boat steers due north at 3 m/s across a river that flows due east at 4 m/s. Write its velocity as a column vector (east, north). How fast does it move, and where is it after 10 seconds?',
+      a: 'The velocity is (4, 3), the current plus the boat\'s own steering. Its speed is &radic;(4&sup2; + 3&sup2;) = &radic;25 = 5 m/s. After 10 seconds it has moved 10 &times; (4, 3) = (40, 30): 40 m east and 30 m north. That is 50 m from where it started, which is 10 &times; 5.',
+    },
+  },
+
+  'constructions-loci': {
+    deeper: `<p>The ancient Greeks made constructions with an unmarked ruler and a pair of compasses, and nothing else. Some things cannot be done this way. Cutting any angle into three equal parts is impossible in general. For example, a 60&deg; angle cannot be split into three 20&deg; angles this way. So are doubling a cube and making a square with the same area as a circle. These were proved impossible in the 1800s.</p>
+<p>Why does the perpendicular bisector construction work? Arcs with the same radius from both ends meet at two points, and the two ends and these two points make a rhombus. The diagonals of a rhombus cross at right angles and cut each other in half. The points on the line are the same distance from both ends, which is exactly what the {term:locus|locus} of points the same distance from A and B means.</p>
+<p>Other loci give famous curves. Fix two pins in a board, loop a string round them and pull it tight with a pencil: the pencil draws an ellipse, the locus of points where the two distances add up to the same total.</p>`,
+    next: {},
+    also: [
+      { id: 'circle-theorems', why: 'the centre of the circle through three points is where the perpendicular bisectors of two of the chords meet.' },
+      { id: 'bearings', why: 'a scale drawing with bearings uses constructions to find where paths cross.' },
+    ],
+    alevel: [
+      { id: 'circles', why: 'a circle is the locus of points at a fixed distance from a point, and its equation says so.' },
+      { id: 'straight-lines', why: 'the perpendicular bisector of two points has an equation that you can work out.' },
+    ],
+    subjects: [
+      { subject: 'Astronomy', note: 'The planets travel in ellipses, with the Sun at one of the two special points, called foci, of each ellipse.' },
+      { subject: 'Navigation', note: 'A GPS receiver finds where it is from its distances to several satellites. Each distance puts it on a sphere around that satellite.' },
+      { subject: 'Planning', note: 'The area a mobile phone mast covers is a locus: all the points within a certain distance of it.' },
+    ],
+    puzzle: {
+      q: 'Two points A and B are 10 cm apart. Is there a point that is 5 cm from both? Is there one that is 4 cm from both? How many points are 6 cm from both, and how far from the line AB are they?',
+      a: 'A point 5 cm from both must be the midpoint of AB: exactly one. 4 cm from both is impossible, because 4 + 4 = 8 is less than 10, so the two circles never meet. 6 cm from both: the circles cross at two points, on the perpendicular bisector, one each side of AB. Each is &radic;(6&sup2; &minus; 5&sup2;) = &radic;11 = 3.3 cm (1 dp) from the line AB.',
+    },
+  },
+
+  'compound-measures': {
+    deeper: `<p>A compound measure is a rate made from two units: speed is distance per time, density is mass per volume, pressure is force per area. Checking the units is a good way to catch a mistake, because a formula that gives metres when you wanted seconds must be wrong. To change units, 1 m/s = 3.6 km/h, because 3600 seconds make an hour and 1000 metres make a kilometre.</p>
+<p>Speed shows up in graphs. The gradient of a distance&ndash;time graph is the speed, and the area under a speed&ndash;time graph is the distance travelled. The speed shown on a car's speedometer is the average speed over a very short time, and shrinking that time towards zero is the idea behind calculus.</p>
+<p>Density tells you whether something floats. Fresh water has a density of about 1 g/cm&sup3;, so a material with a lower density floats on it. Pressure explains why a high heel can dent a floor that a flat shoe cannot: the same force is spread over a much smaller area.</p>`,
+    next: {},
+    also: [
+      { id: 'direct-inverse-proportion', why: 'at a steady speed, distance is directly proportional to time, and time is inversely proportional to speed.' },
+    ],
+    alevel: [
+      { id: 'differentiation-basics', why: 'the speed at one instant is the gradient of the distance&ndash;time graph at that point.' },
+      { id: 'definite-integrals', why: 'the distance travelled is the area under the speed&ndash;time graph.' },
+      { id: 'differentiation-applications', why: 'rates of change, such as speed or the rate a tank fills, are found from gradients.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'Speed, density and pressure all appear in physics, along with others such as acceleration, which is a change in speed per unit of time.' },
+      { subject: 'Geography', note: 'Population density is the number of people per square kilometre, and it is used to compare crowded and empty places.' },
+      { subject: 'Everyday life', note: 'Fuel use is often given in litres per 100 km. A smaller number means a car uses less fuel for the same journey.' },
+    ],
+    puzzle: {
+      q: 'A car is travelling at 30 m/s. The limit is 70 miles per hour. Is the car over the limit? Use 1 mile = 1.609 km.',
+      a: '30 m/s = 30 &times; 3.6 = 108 km/h. In miles per hour that is 108 &divide; 1.609 = 67.1 mph (1 dp). The car is under the limit, but not by much.',
+    },
+  },
+
+  bearings: {
+    deeper: `<p>Bearings are measured clockwise from north, and written with three figures, so that 045&deg; cannot be confused with anything else. Pilots use the same idea. Runways are numbered by their magnetic compass direction, rounded to the nearest 10&deg; with the last zero left off. A runway marked 27 points along a bearing of about 270&deg;, which is west.</p>
+<p>The back bearing is the original bearing plus or minus 180&deg;. It works because the north lines at the two places are parallel, and so the angles between them add to 180&deg;.</p>
+<p>A real compass needle points to magnetic north, which is in a different place from the geographic North Pole. The difference, called magnetic variation, depends on where you are and slowly changes over the years, so navigators correct for it.</p>
+<p>On a flat map, a straight line looks like the shortest route. On the curved Earth, the shortest route between two faraway places, called a great circle, often looks curved on a flat map. This is why many flights from London to New York pass well north of a straight line on the map. For short distances, the flat-map methods in this book work very well.</p>`,
+    next: {
+      'sine-cosine-rules': 'a bearing problem often gives a triangle that has no right angle, and the sine and cosine rules solve it.',
+    },
+    also: [
+      { id: 'vectors', why: 'a distance on a bearing is a vector, with an east part d sin &theta; and a north part d cos &theta;.' },
+      { id: 'compound-measures', why: 'speed &times; time gives the distance to travel along a bearing.' },
+    ],
+    alevel: [
+      { id: 'trig-triangles', why: 'bearing problems are solved with the sine rule, the cosine rule and the area formula.' },
+      { id: 'vectors-2d', why: 'a journey on a bearing is a vector, and a journey in several legs is a sum of vectors.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'In orienteering you set a compass to a bearing and follow it from one point to the next.' },
+      { subject: 'Aviation', note: 'Pilots fly on headings given as three-figure bearings, and air traffic controllers call them out the same way.' },
+      { subject: 'Computing', note: 'A phone\'s compass and map app give your direction as an angle clockwise from north.' },
+    ],
+    puzzle: {
+      q: 'A ship sails 10 km on a bearing of 090&deg;, then 10 km on a bearing of 180&deg;. On what bearing, and for what distance, must it sail to go straight back to the start?',
+      a: 'Bearing 090&deg; is east and 180&deg; is south. So the ship ends 10 km east and 10 km south of the start. To return it must go 10 km west and 10 km north: north-west, a bearing of 315&deg;. The distance is &radic;(10&sup2; + 10&sup2;) = &radic;200 = 14.1 km (1 dp).',
+    },
+  },
 };
