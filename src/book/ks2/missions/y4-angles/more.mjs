@@ -1,6 +1,6 @@
 // "I want to know more" panel for Acute and obtuse (docs/extension-plan.md). Optional; nothing here is needed to pass the mission.
 export const MORE = {
-  wonder: `<p>I wonder what happens to an angle as a door swings open. At first the gap is acute. It grows until it is a right angle, then it becomes obtuse, and when the door lies flat against the wall it has turned through a half turn. The door passes through every kind of angle on the way.</p>`,
+  wonder: `<p>I wonder what happens to an angle as a door swings open. At first the gap is acute. It grows until it is a right angle, and then it becomes obtuse. If the door could swing all the way round until it lay flat, it would have turned through a half turn. On the way it passes through acute, right and obtuse angles.</p>`,
   next: {
     'y4-shapes': `you will use angles and sides to name triangles and four-sided shapes.`,
     'y5-angles-measure': `you will measure angles in degrees with a protractor.`,

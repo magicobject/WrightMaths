@@ -2,7 +2,7 @@
 export const MORE = {
   wonder: `<p>I wonder why we have so many units. A tiny seed is measured in millimetres and a long journey in kilometres. A unit that fits the job keeps the numbers a sensible size, and changing between units is done by multiplying or dividing.</p>`,
   next: {
-    'y5-convert-units': `you will change between metric units and meet miles, pounds and pints.`,
+    'y5-convert-units': `you will change between metric units and meet inches, pounds and pints.`,
   },
   ks3: [
     { id: 'y7-units-measures', why: `you will change between units with decimals and work out times in 12-hour and 24-hour clocks.` },
