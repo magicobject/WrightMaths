@@ -68,7 +68,8 @@ test.describe('teacher lesson plans', () => {
 
   test('each plan prints on no more than two sides of A4', async ({ page }) => {
     test.setTimeout(120_000);
-    for (const lesson of LESSON_PAGES) {
+    // The index is a list of every plan, not a plan, so it is not held to two sides.
+    for (const lesson of LESSON_PAGES.slice(1)) {
       await page.goto(lesson.path);
       await page.emulateMedia({ media: 'print' });
       const pdf = await page.pdf({ format: 'A4', printBackground: true });

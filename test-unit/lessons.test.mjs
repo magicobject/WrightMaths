@@ -129,9 +129,9 @@ const realPlans = planLessons(LESSONS, {
   outlineOf: (id) => outlineTopicPage(readFileSync(new URL(`../src/pages/courses/gcse/${id}.html`, import.meta.url), 'utf8')),
 });
 
-test('the pilot covers Pythagoras, Fractions and Sequences, with every lesson planned', () => {
-  assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], ['pythagoras', 'fractions', 'sequences']);
-  assert.equal(realPlans.length, 5 + 6 + 5);
+test('the pilot and the Number strand are covered, with every lesson planned', () => {
+  assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], ['pythagoras', 'fractions', 'sequences', 'place-value', 'four-operations', 'negative-numbers', 'order-of-operations', 'factors-multiples', 'squares-roots', 'percentages', 'indices', 'surds', 'bounds']);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5);
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);

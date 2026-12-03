@@ -115,9 +115,9 @@ No accounts, no analytics, no cookies, nothing sent anywhere. Progress is stored
 - Every `.q` has an accessible name, every answer box and Listen button a distinct name, hints keep focus on the Help button and are announced politely, the term pop-up works by keyboard (Enter moves into it, Escape closes and returns focus), a skip link is the first Tab stop, and the footer headings follow the heading order.
 
 
-## Teacher lesson plans (pilot: Pythagoras, Fractions, Sequences)
+## Teacher lesson plans (pilot: Pythagoras, Fractions, Sequences; Number strand done)
 Plan: `docs/gcse-lesson-plans-plan.md`. A plan page per lesson is generated at `courses/gcse/lessons/<topic>-<n>.html` (with an index) by `scripts/lessons-lib.mjs`, called from `scripts/build.mjs`. The pages are `noindex` and not in `sitemap.xml` or the search index, like `key/`.
-- **Hand-written:** only `src/book/lessons.mjs`: per lesson a title, the topic page's heading ids (`sections`), the question numbers (`questions`), a `hook` and `notes`, and optionally `can` (which "I can" statements), `lookBack` and `lookAhead` (narrow the starter and plenary links). Write hooks and notes in plain words so the file stays ASCII.
+- **Hand-written:** only `src/book/lessons.mjs`: per lesson a title, the topic page's heading ids (`sections`), the question numbers (`questions`), a `hook` and `notes`, and optionally `can` (which "I can" statements), `lookBack` and `lookAhead` (narrow the starter and plenary links). Write hooks and notes in plain words so the file stays ASCII. Use numbers that are not on the topic page (grep the page for each one), and check every number by computation.
 - **Generated:** objectives, prior knowledge (`needs`), key words, timings, the teaching sequence, "watch for these slips" (from the page's wrong-answer messages), the plenary's look-ahead (derived unlocks plus the extension panel's `next` and `also`), the Flip it, the exit check and the links list.
 - **The build fails** when a section id is not a heading on the page, a `questions` range is not on the page or is outside the lesson's own sections, a starter would link to a topic not in `needs`, or a plenary to one that is not an unlock or an extension link.
 - **Maths accuracy gate:** every hook and note is checked by someone other than its author before release.
