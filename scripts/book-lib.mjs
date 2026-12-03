@@ -416,6 +416,9 @@ export function keyAnswer({ type, correct = '', answers = '' }) {
   return { answer: list[0] ?? '', also: list.slice(1) };
 }
 
+/** The question's `<p>`: any attribute order, any extra attributes, and `qtext` as one class among others (not `qtext-note`). Group 2 is its content. */
+const QUESTION_TEXT = /<p\b(?=[^>]*\sclass=(["'])(?:[^"']*\s)?qtext(?:\s[^"']*)?\1)[^>]*>([\s\S]*?)<\/p>/;
+
 /** One entry per question on a topic page: number, text, answer, marks and mark scheme. */
 export function extractKey(raw) {
   const parts = raw.split(/(?=<div class="q")/).filter((p) => p.startsWith('<div class="q"'));
@@ -424,7 +427,7 @@ export function extractKey(raw) {
     const attr = (name) => new RegExp(`${name}="([^"]*)"`).exec(attrs)?.[1];
     const type = attr('data-type');
     const marks = Number(attr('data-marks') ?? 0) || 0;
-    const qtext = plainText(/<p class="qtext">([\s\S]*?)<\/p>/.exec(part)?.[1] ?? '').replace(/^\[\d+ marks?\]\s*/, '');
+    const qtext = plainText(QUESTION_TEXT.exec(part)?.[2] ?? '').replace(/^\[\d+ marks?\]\s*/, '');
     // Only a figure inside the question itself (before its solution): the text after the last question of a set belongs to the next section.
     const figure = plainText(/<figure[^>]*>[\s\S]*?<svg[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>/.exec(part.split('<div class="solution">')[0])?.[1] ?? '');
     const { answer, also } = keyAnswer({

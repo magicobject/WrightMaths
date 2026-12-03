@@ -27,7 +27,11 @@ Read-only review of `docs/further-pure-plan.md` (backlog section 4, "Engine firs
 
 ## Answer equivalence
 - **Cartesian complex:** at most one real and one imaginary term in any order (`3-2i`, `-2i+3`, `z = 3 - 2i`, `5`, `-3i`); integer, decimal, fraction or surd coefficients; `2i/3` and `2/3 i` accepted. `2/3i` and `i2` are rejected as ambiguous with a specific message; unsimplified forms get "nearly". Parts compared with the existing `close()`. Root lists in any order.
-- **Mod-arg (batch 5):** `(r, theta)`, `r(cos + i sin)`, later `re^(i theta)`; r > 0; one book-wide range -pi < theta <= pi, overridable per question only when the text states it; an equivalent angle outside the range gets "right angle, wrong range"; radians by default.
+- **Mod-arg (batch 5):** `(r, theta)`, `r(cos + i sin)`, later `re^(i theta)`; r > 0; radians by default. Angle range (Greg's rule, below): default -pi < theta <= pi; a question may state another range in its text; an equivalent angle outside the range in force gets "nearly: right angle, wrong range".
+- **Angle range (Greg's rule):**
+  - (a) By default the principal argument is -pi < theta <= pi. All four boards (AQA, Edexcel, OCR A, OCR B MEI) define it this way; OCR A also allows 0 <= theta < 2pi.
+  - (b) A question may state a different range in its own text (for example 0 <= theta < 2pi, or degrees). The stated range replaces the default for that question only. An equivalent angle outside the range in force gets the "nearly: right angle, wrong range" message, not a plain wrong.
+  - (c) General-solution questions accept theta + 2k*pi in any equivalent form (`k` an integer; `2k*pi`, `2*k*pi`, `2pik`, `k*360` in degrees).
 - **Matrices:** each entry checked with the existing `matches()`; no factored scalar in the pilot; never apply the distinct-gaps rule.
 
 ## Safety for GCSE and A-level
@@ -48,8 +52,11 @@ Book id, URL, progress key and position-based question ids; the answer-key text 
 6. **T3:** `sums-of-series`, then `induction` (proofs use `data-type="show"`).
 7. Later: mod-arg mode (batch 5), 3D (batch 6), `polar()` (batch 9).
 
+## Topic authoring notes
+- **Mod-arg topics must include questions over a non-default range** (Greg's request): at least a few whose text states 0 <= theta < 2pi, or degrees, and at least one general-solution question (answer theta + 2k*pi). Each needs a "right angle, wrong range" wrong-answer message, and the range stated in the question text itself, never only in a heading.
+
 ## Open questions for Greg
 1. **Indexing:** indexed like GCSE, or `noindex` like the A-level preview? Recommended: match A-level until decided.
 2. **URL:** `/courses/further/` or `/courses/further-pure/`? Fixed after first release.
-3. **Principal argument:** -pi < theta <= pi as the book rule? Check the four boards' specs first and record them in the syllabus doc.
+3. **Principal argument:** settled by Greg; see "Angle range" under Answer equivalence.
 4. **Inverse matrices:** per-entry fractions for the pilot, or a separate scalar-factor box?

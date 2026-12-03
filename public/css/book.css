@@ -520,7 +520,8 @@ body:has(.calc:not([hidden]):not(.calc-floating)) .to-top{display:none;}
   .q,.worked,.key{box-shadow:none;break-inside:avoid;}
   .term{background:none;}
   .term-pop{display:none !important;}
-  body{background:#fff;}
+  /* "html body", not "body": book.css loads before style.css, whose body{background:var(--paper)} would otherwise win and print cream. */
+  html,html body{background:#fff;}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 
