@@ -13,8 +13,8 @@ export const MORE = {
     { where: `Honeycomb`, note: `A honeycomb is made of six-sided cells that fit together with no gaps.` },
   ],
   puzzle: {
-    q: `<p>Shapes fit together around a point with no gaps if their angles add up to 360&deg;. A regular octagon has 8 equal angles. Can two regular octagons and one square fit around a point? And do two squares and three equilateral triangles fit?</p>`,
-    hint: `<p>An octagon can be cut into 6 triangles from one corner. Use that to find all its angles, then share them between 8 corners.</p>`,
-    a: `<p>An octagon is made of 6 triangles, so its angles add up to 6 &times; 180 = 1080&deg;. Each angle of a regular octagon is 1080 &divide; 8 = 135&deg;. Two octagons and a square make 135 + 135 + 90 = 360&deg;. They fit exactly, and you can see this pattern on some floor tiles.</p><p>Two squares and three equilateral triangles: 2 &times; 90 + 3 &times; 60 = 180 + 180 = 360&deg;. They fit exactly too.</p>`,
+    q: `<p>Shapes fit together around a point with no gaps if their angles add up to 360&deg;. Using only equilateral triangles (60&deg;), squares (90&deg;) and regular hexagons (120&deg;), how many different mixes can you find that fit exactly around a point? Can you find one that uses all three shapes?</p>`,
+    hint: `<p>Start with one kind of shape on its own, then try swapping some of them for another kind. Keep checking that the angles add up to 360&deg;.</p>`,
+    a: `<p>One kind on its own: 6 triangles, 4 squares, or 3 hexagons. Two kinds: 2 hexagons and 2 triangles (240 + 120), 1 hexagon and 4 triangles (120 + 240), or 2 squares and 3 triangles (180 + 180). All three kinds: 1 hexagon, 2 squares and 1 triangle (120 + 180 + 60 = 360&deg;). That makes 7 mixes, if you count only which shapes are used and not the order around the point.</p>`,
   },
 };
