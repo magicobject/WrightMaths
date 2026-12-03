@@ -283,7 +283,7 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
     isHigher: s.isHigher,
     href: `../${topicId}.html#${s.id}`,
     steps: s.steps,
-    keyIdea: s.keyIdea.replace(/^key idea:\s*/i, ''),
+    keyIdea: s.keyIdea.replace(/^key idea\b[^:]{0,40}:\s*/i, ''),
     questionSpec: s.lastQuestion >= s.firstQuestion ? `${s.firstQuestion}-${s.lastQuestion}` : null,
     minutes: minutesPerSection[i],
   }));
