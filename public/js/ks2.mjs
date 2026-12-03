@@ -82,21 +82,37 @@ function placeValue(box) {
 
 // Number line. data-min, data-max, data-step (labels), data-value (start), data-jump (size of one hop, default 1).
 // The marker is a slider: arrow keys hop, Home/End go to the ends, and buttons do the same for touch.
+const NUMBER_LINE_WIDTH = 600; // the picture's width in its own units, unless its labels need more
+const LABEL_FONT = 24; // label size in the picture's units
+const LABEL_CHAR_WIDTH = 0.62; // a bold digit or comma is at most this much of the font size wide (an estimate, with room to spare)
+const LABEL_GAP = 12; // space between two labels, in the picture's units
+const MIN_LABEL_PX = 16; // the smallest a label may be drawn on screen
 function numberLine(box) {
   const min = num(box.dataset.min, 0), max = num(box.dataset.max, 10);
   const step = num(box.dataset.step, 1), jump = num(box.dataset.jump, 1);
   let value = Math.min(max, Math.max(min, num(box.dataset.value, min)));
-  const W = 600, pad = 30, y = 50;
+  const ticks = [];
+  for (let v = min; v <= max + 1e-9; v += step) ticks.push(Math.round(v * 1000) / 1000);
+  // Labels never overlap and never shrink below MIN_LABEL_PX on screen. A label's width is estimated from its length.
+  // When the labels would not fit side by side, every other one drops to a second row; and the picture has a minimum
+  // width, so on a narrow phone it scrolls sideways inside the slider (ks2.css) instead of shrinking its labels.
+  const widestLabel = Math.max(...ticks.map((v) => say(v).length)) * LABEL_CHAR_WIDTH * LABEL_FONT;
+  const sideBySide = widestLabel + LABEL_GAP;
+  const twoRows = (NUMBER_LINE_WIDTH - 2 * 30) / (ticks.length - 1) < sideBySide;
+  const pad = Math.max(30, widestLabel / 2 + LABEL_GAP / 2);
+  const neededWidth = 2 * pad + (ticks.length - 1) * (twoRows ? sideBySide / 2 : sideBySide);
+  const W = Math.max(NUMBER_LINE_WIDTH, neededWidth), y = 50, labelY = y + 50, rowGap = LABEL_FONT * 1.5;
   const x = (v) => pad + ((v - min) / (max - min)) * (W - 2 * pad);
-  const pic = svg('svg', { viewBox: `0 0 ${W} 112`, class: 'nl-svg', 'aria-hidden': 'true' });
+  const pic = svg('svg', { viewBox: `0 0 ${W} ${twoRows ? 112 + rowGap : 112}`, class: 'nl-svg', 'aria-hidden': 'true' });
+  pic.style.minWidth = `${Math.ceil((W * MIN_LABEL_PX) / LABEL_FONT)}px`;
   pic.append(svg('line', { x1: pad, y1: y, x2: W - pad, y2: y, class: 'nl-axis' }));
-  for (let v = min; v <= max + 1e-9; v += step) {
-    const vv = Math.round(v * 1000) / 1000;
-    pic.append(svg('line', { x1: x(vv), y1: y - 10, x2: x(vv), y2: y + 10, class: 'nl-tick' }));
-    const t = svg('text', { x: x(vv), y: y + 50, class: 'nl-label', 'text-anchor': 'middle' });
-    t.textContent = say(vv);
+  ticks.forEach((v, i) => {
+    const lower = twoRows && i % 2 === 1;
+    pic.append(svg('line', { x1: x(v), y1: y - 10, x2: x(v), y2: y + 10, class: 'nl-tick' }));
+    const t = svg('text', { x: x(v), y: lower ? labelY + rowGap : labelY, class: 'nl-label', 'text-anchor': 'middle', 'font-size': LABEL_FONT });
+    t.textContent = say(v);
     pic.append(t);
-  }
+  });
   const marker = svg('circle', { r: 16, cy: y, class: 'nl-marker' });
   pic.append(marker);
   const out = live();
@@ -104,12 +120,19 @@ function numberLine(box) {
     class: 'nl-slider', role: 'slider', tabindex: '0', 'aria-label': box.dataset.label ?? 'Number line marker',
     'aria-valuemin': String(min), 'aria-valuemax': String(max),
   }, pic);
+  // When the line scrolls inside the slider, keep the marker in view as it hops.
+  const showMarker = () => {
+    const markerAt = (x(value) / W) * pic.getBoundingClientRect().width;
+    const margin = 32;
+    if (markerAt < slider.scrollLeft + margin || markerAt > slider.scrollLeft + slider.clientWidth - margin) slider.scrollLeft = markerAt - slider.clientWidth / 2;
+  };
   const set = (v, msg) => {
     value = Math.round(Math.min(max, Math.max(min, v)) * 1000) / 1000;
     marker.setAttribute('cx', x(value));
     slider.setAttribute('aria-valuenow', String(value));
     slider.setAttribute('aria-valuetext', say(value));
     out.textContent = msg ?? `The marker is on ${say(value)}.`;
+    showMarker();
   };
   slider.addEventListener('keydown', (e) => {
     const moves = { ArrowRight: jump, ArrowUp: jump, ArrowLeft: -jump, ArrowDown: -jump };

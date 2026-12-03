@@ -354,7 +354,16 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 /* Tiles in count mode have no buttons. */
 .ks3 .manip[data-mode="count"] .manip-total { margin-bottom: 0; }
 /* Reading options, "On this page" and the skip bar line up with the content column. */
-.ks3 > .toc, .ks3 > .fast-route, .ks3 > .read-tools { max-width: 800px; margin-left: auto; margin-right: auto; }
+/* The content sits in a .ks3 > section (72rem, 1rem sides) and, unless data-content-column is "bare", a .wrap inside it
+   (24px sides; .wrap.narrow is 800px, 62rem on big screens), so these controls take both sets of side padding. */
+.ks3 > :is(.toc, .fast-route, .read-tools) { max-width: calc(800px + 2rem); padding-left: calc(1rem + 24px); padding-right: calc(1rem + 24px); }
+@media (min-width: 1200px) { .ks3 > :is(.toc, .fast-route, .read-tools) { max-width: calc(62rem + 2rem); } }
+.ks3[data-content-column="wide"] > :is(.toc, .fast-route, .read-tools) { max-width: 72rem; }
+.ks3[data-content-column="bare"] > :is(.toc, .fast-route, .read-tools) { max-width: 72rem; padding-left: 1rem; padding-right: 1rem; }
+@media (max-width: 400px) {
+  .ks3 > :is(.toc, .fast-route, .read-tools) { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .ks3[data-content-column="bare"] > :is(.toc, .fast-route, .read-tools) { padding-left: .75rem; padding-right: .75rem; }
+}
 /* The glossary page: entries in KS3's own ink and paper, light and dark. */
 .ks3 .g-entry { background: var(--ks3-paper); color: var(--ks3-ink); border-color: var(--line); }
 .ks3 .g-entry h3, .ks3 .g-letter-h { color: var(--ks3-ink); }

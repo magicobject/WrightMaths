@@ -93,6 +93,17 @@ ${missions.some((m) => m.status !== 'live') ? '    <p class="ks2-note">We are wr
 </main>`;
 }
 
+// A mission's tables keep every word whole, so some (the six-column place value chart) are wider than a phone. Each one
+// sits in the same scroll box as the answer-key tables: it scrolls sideways inside the box, a keyboard can reach it,
+// and a screen reader names it after the table's caption.
+function putTablesInScrollBoxes(html, missionId) {
+  return html.replace(/<table class="ks2-pv-table">[\s\S]*?<\/table>/g, (table) => {
+    const caption = table.match(/<caption>([\s\S]*?)<\/caption>/)?.[1].replace(/<[^>]*>/g, '').trim();
+    if (!caption) throw new Error(`ks2 ${missionId}: a table has no caption to name its scroll box`);
+    return `<div class="qtable-wide" tabindex="0" role="region" aria-label="${caption.replaceAll('"', '&quot;')} (scroll sideways if it does not fit)">${table}</div>`;
+  });
+}
+
 function renderMission(m) {
   let html = readFileSync(m.pageFile, 'utf8').trimEnd();
   html = expandKnowMore(html, { entry: m.more, render: () => renderKnowMore(m.id, m.more, knowMoreContext), where: `ks2 ${m.id}`, entryFile: 'its more.mjs' });
@@ -103,6 +114,7 @@ function renderMission(m) {
   html = addHeadingIds(html);
   html = addStartButton(html, m.id, { book: BOOK, cls: 'ks2-start', label: 'Start the mission' });
   html = expandInline(html, { glossaryById, page: m.id });
+  html = putTablesInScrollBoxes(html, m.id);
   const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md)[:}]/);
   if (leftover) throw new Error(`ks2 ${m.id}: unexpanded shorthand ${leftover[0]}`);
   return html;

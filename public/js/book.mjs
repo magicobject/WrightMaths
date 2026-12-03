@@ -732,6 +732,7 @@ function initReadingTools() {
   details.append(row);
   const firstSection = main.querySelector('section');
   if (firstSection) firstSection.after(details); else main.prepend(details);
+  markContentColumn(main, details);
   initToc(main, details);
 
   const ruler = el('div', { class: 'read-ruler', 'aria-hidden': 'true' });
@@ -739,6 +740,16 @@ function initReadingTools() {
   const move = (y) => { ruler.style.top = `${y - ruler.offsetHeight / 2}px`; };
   window.addEventListener('mousemove', (e) => move(e.clientY), { passive: true });
   window.addEventListener('touchmove', (e) => { if (e.touches[0]) move(e.touches[0].clientY); }, { passive: true });
+}
+
+// Reading options, "On this page" and the fast-route bar line up with the content under them. The first section after
+// Reading options says which column that is, and the CSS (book.css, ks2.css, ks3.css) lines the controls up with it:
+// "narrow" (a .wrap.narrow), "wide" (a plain .wrap) or "bare" (no .wrap: the section's own box).
+function markContentColumn(main, readingOptions) {
+  let content = readingOptions.nextElementSibling;
+  while (content && !content.matches('section, nav')) content = content.nextElementSibling;
+  const wrap = content?.querySelector(':scope > .wrap');
+  main.dataset.contentColumn = !content || wrap?.classList.contains('narrow') ? 'narrow' : wrap ? 'wide' : 'bare';
 }
 
 // ---------- on this page, and back to top ----------
