@@ -139,7 +139,6 @@ const lessonPlans = planLessons(LESSONS, {
   extensions: EXTENSIONS,
   outlineOf,
   alevelTitles,
-  sessionsOf: (id) => Math.max(1, Math.ceil(questionCounts.get(id) / 12)),
 });
 const lessonIndexPage = {
   slug: 'courses/gcse/lessons/index',

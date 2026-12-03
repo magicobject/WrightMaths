@@ -21,7 +21,7 @@ const ONLY_A_NUDGE_ABOUT_FORM = /^(right value|correct)/i;
 // ---------- reading a topic page ----------
 
 /**
- * @typedef {{ n: number, wrong: string[] }} QuestionOutline
+ * @typedef {{ n: number, stem: string, wrong: string[] }} QuestionOutline
  * @typedef {{ id: string, title: string, isHigher: boolean, steps: string[], keyIdea: string, firstQuestion: number, lastQuestion: number, questions: QuestionOutline[] }} SectionOutline
  * @typedef {{ questionCount: number, sections: SectionOutline[], checklist: string[] }} PageOutline
  */
@@ -33,6 +33,19 @@ function wrongMessagesOf(questionHtml) {
   const fromTypedAnswers = [...questionHtml.matchAll(/<li data-if="[^"]*">([\s\S]*?)<\/li>/g)].map((m) => plainText(m[1]));
   const fromChoices = [...questionHtml.matchAll(/<li data-why="([^"]*)"/g)].map((m) => plainText(m[1]));
   return [...fromTypedAnswers, ...fromChoices].filter(Boolean);
+}
+
+/** What a question asks, as plain text without its "[2 marks]" prefix (as the answer key reads it), or ''. */
+const questionStemOf = (questionHtml) => plainText(/<p class="qtext"[^>]*>([\s\S]*?)<\/p>/.exec(questionHtml)?.[1] ?? '').replace(/^\[\d+ marks?\]\s*/, '');
+
+const LONGEST_STEM = 120;
+
+/** The start of a question's text, cut at a word and marked with an ellipsis when it runs past LONGEST_STEM characters. */
+export function shortStem(text) {
+  if (text.length <= LONGEST_STEM) return text;
+  const cut = text.slice(0, LONGEST_STEM);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:]+$/, '')}\u2026`;
 }
 
 /**
@@ -55,7 +68,7 @@ export function outlineTopicPage(raw) {
       keyIdea: plainText(/<div class="key">\s*<p>([\s\S]*?)<\/p>/.exec(html)?.[1] ?? ''),
       firstQuestion: questionsBefore + 1,
       lastQuestion: questionsBefore + questionHtml.length,
-      questions: questionHtml.map((part, k) => ({ n: questionsBefore + k + 1, wrong: wrongMessagesOf(part) })),
+      questions: questionHtml.map((part, k) => ({ n: questionsBefore + k + 1, stem: questionStemOf(part), wrong: wrongMessagesOf(part) })),
     };
   });
   const checklistHtml = /<ul class="checklist"[^>]*>([\s\S]*?)<\/ul>/.exec(source)?.[1] ?? '';
@@ -149,6 +162,45 @@ export function checkLessonLinks(plan, { graph, extension }) {
   }
 }
 
+// ---------- timings ----------
+
+const MINUTES_STEP = 5;
+
+/**
+ * The main lesson's minutes for each step of the teaching sequence, shared by how many questions each step sets:
+ * whole multiples of 5, at least 5 each, adding up to exactly LESSON_MINUTES.main. Steps with no questions get 5;
+ * when nothing has questions the time is shared evenly. A tie favours the earlier step.
+ * @param {number[]} questionCounts one count per step
+ * @returns {number[]}
+ */
+export function splitMainMinutes(questionCounts) {
+  const slots = LESSON_MINUTES.main / MINUTES_STEP;
+  if (questionCounts.length > slots) {
+    throw new Error(`lessons: ${questionCounts.length} steps cannot each have ${MINUTES_STEP} of ${LESSON_MINUTES.main} minutes`);
+  }
+  const totalQuestions = questionCounts.reduce((a, b) => a + b, 0);
+  const ideal = questionCounts.map((count) => (totalQuestions ? (slots * count) / totalQuestions : slots / questionCounts.length));
+  const given = ideal.map((share) => Math.max(1, Math.round(share)));
+  const indexes = given.map((_, i) => i);
+  let spare = slots - given.reduce((a, b) => a + b, 0);
+  while (spare < 0) {
+    // Take a slot from the step furthest above its fair share (the later one on a tie), never below one slot.
+    const i = indexes.filter((k) => given[k] > 1).reduce((best, k) => (given[k] - ideal[k] >= given[best] - ideal[best] ? k : best));
+    given[i] -= 1;
+    spare += 1;
+  }
+  while (spare > 0) {
+    // Give a slot to the step furthest below its fair share (the earlier one on a tie).
+    const i = indexes.reduce((best, k) => (ideal[k] - given[k] > ideal[best] - given[best] ? k : best));
+    given[i] += 1;
+    spare -= 1;
+  }
+  return given.map((count) => count * MINUTES_STEP);
+}
+
+/** "0:10" for 10 minutes, "1:00" for 60. */
+const clockTime = (minutes) => `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
+
 // ---------- building a plan ----------
 
 const lessonSlug = (topicId, number) => `${topicId}-${number}`;
@@ -168,7 +220,7 @@ export function pickMisconceptions(sections, questionNumbers) {
       const sameShape = text.replace(/[\d.]+/g, '#');
       if (seen.has(sameShape)) continue;
       seen.add(sameShape);
-      all.push({ n: question.n, text });
+      all.push({ n: question.n, stem: shortStem(question.stem), text });
     }
   }
   if (all.length <= MOST_MISCONCEPTIONS) return all;
@@ -179,9 +231,9 @@ export function pickMisconceptions(sections, questionNumbers) {
 /**
  * Plans for every lesson of every topic in `lessons`, checked against the pages and the graph.
  * @param {Record<string, object[]>} lessons
- * @param {{ graph: Map<string, any>, glossaryById: Map<string, any>, extensions: Record<string, any>, outlineOf: (topicId: string) => PageOutline, alevelTitles?: Map<string, string>, sessionsOf?: (topicId: string) => number }} context
+ * @param {{ graph: Map<string, any>, glossaryById: Map<string, any>, extensions: Record<string, any>, outlineOf: (topicId: string) => PageOutline, alevelTitles?: Map<string, string> }} context
  */
-export function planLessons(lessons, { graph, glossaryById, extensions, outlineOf, alevelTitles = new Map(), sessionsOf = () => 0 }) {
+export function planLessons(lessons, { graph, glossaryById, extensions, outlineOf, alevelTitles = new Map() }) {
   const plans = [];
   for (const [topicId, entries] of Object.entries(lessons)) {
     const topic = graph.get(topicId);
@@ -191,7 +243,7 @@ export function planLessons(lessons, { graph, glossaryById, extensions, outlineO
     const extension = extensions[topicId];
     const topicPlans = entries.map((lesson, index) => {
       checkLesson(topicId, index + 1, lesson, { graph, outline, extension });
-      return planOneLesson({ topic, topicId, lesson, number: index + 1, count: entries.length, entries, graph, glossaryById, extension, outline, alevelTitles, sessionsOf, outlineOf });
+      return planOneLesson({ topic, topicId, lesson, number: index + 1, count: entries.length, entries, graph, glossaryById, extension, outline, alevelTitles, outlineOf });
     });
     for (const plan of topicPlans) checkLessonLinks(plan, { graph, extension });
     plans.push(...topicPlans);
@@ -199,7 +251,7 @@ export function planLessons(lessons, { graph, glossaryById, extensions, outlineO
   return plans;
 }
 
-function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, glossaryById, extension, outline, alevelTitles, sessionsOf, outlineOf }) {
+function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, glossaryById, extension, outline, alevelTitles, outlineOf }) {
   const bySectionId = new Map(outline.sections.map((s) => [s.id, s]));
   const sections = outline.sections.filter((s) => lesson.sections.includes(s.id));
   const wanted = parseRanges(lesson.questions);
@@ -221,15 +273,19 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
     ? { href: questionsHref(topicId, `${warmUp.firstQuestion}-${warmUp.lastQuestion}`), label: `${warmUp.firstQuestion}-${warmUp.lastQuestion}` }
     : null;
 
-  // Main: the page's sections in page order, each with the questions inside it.
-  const mainSections = sections.map((s) => ({
+  // Main: the page's sections in page order, each with the questions inside it and its share of the minutes.
+  // The sequence is a numbered list, so a heading's own "1. " goes; the key idea sits under a "Key idea:" label, so its own goes too.
+  const questionsSetIn = (s) => wanted.filter((n) => n >= s.firstQuestion && n <= s.lastQuestion).length;
+  const minutesPerSection = splitMainMinutes(sections.map(questionsSetIn));
+  const mainSections = sections.map((s, i) => ({
     id: s.id,
-    title: s.title,
+    title: s.title.replace(/^\d+\.\s*/, ''),
     isHigher: s.isHigher,
     href: `../${topicId}.html#${s.id}`,
     steps: s.steps,
-    keyIdea: s.keyIdea,
+    keyIdea: s.keyIdea.replace(/^key idea:\s*/i, ''),
     questionSpec: s.lastQuestion >= s.firstQuestion ? `${s.firstQuestion}-${s.lastQuestion}` : null,
+    minutes: minutesPerSection[i],
   }));
   const misconceptions = pickMisconceptions(sections, wanted).map((m) => ({ ...m, href: questionsHref(topicId, String(m.n)), keyHref: `../key/${topicId}.html#q${m.n}` }));
 
@@ -277,7 +333,6 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
     strandClass: strandClass(topic.strand),
     strandName: topic.strandName,
     tierName: topic.tier === 'H' ? 'Higher' : 'Foundation and Higher',
-    sessions: sessionsOf(topicId),
     summary: {
       objectives: canIndexes.map((i) => outline.checklist[i - 1]),
       prior,
@@ -301,8 +356,10 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
 
 const list = (items, className = '') => `<ul${className ? ` class="${className}"` : ''}>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const higherTag = ' <span class="tier-tag">Higher</span>';
+// Printed on side 1 so a teacher holding the paper can find the topic page and its answer key. page-shell.mjs names the same host for canonical links.
+const SITE_ADDRESS = 'wrightmaths.uk';
 
-/** The printable lesson plan: a summary side, then the three parts and the links. */
+/** The printable lesson plan: a summary, the three parts with their clock times, then the links (screen only). */
 export function renderLessonPage(plan) {
   const { summary, starter, main, plenary } = plan;
   const minutes = LESSON_MINUTES;
@@ -327,12 +384,12 @@ export function renderLessonPage(plan) {
     const steps = s.steps.length ? `<p class="lesson-steps">Includes: ${s.steps.map(esc).join('; ')}.</p>` : '';
     const key = s.keyIdea ? `<p class="lesson-key"><b>Key idea:</b> ${esc(s.keyIdea)}</p>` : '';
     const questions = s.questionSpec ? ` <span class="lesson-qs">(<a href="${questionsHref(plan.topicId, s.questionSpec)}">questions ${s.questionSpec}</a>)</span>` : '';
-    return `<li><a href="${s.href}">${esc(s.title)}</a>${s.isHigher ? higherTag : ''}${questions}${steps}${key}</li>`;
+    return `<li><a href="${s.href}">${esc(s.title)}</a>${s.isHigher ? higherTag : ''}${questions}, <span class="lesson-minutes">about ${s.minutes} min</span>${steps}${key}</li>`;
   });
   const misconceptions = main.misconceptions.length
     ? `<h3>Watch for these slips</h3>
     <p>From the wrong-answer messages students see on the page.</p>
-    ${list(main.misconceptions.map((m) => `<b><a href="${m.href}">Question ${m.n}</a>:</b> ${esc(m.text)} <a href="${m.keyHref}">(answer)</a>`))}`
+    ${list(main.misconceptions.map((m) => `<b><a href="${m.href}">Question ${m.n}</a>:</b>${m.stem ? ` <span class="lesson-stem">${esc(m.stem)}</span>` : ''} <b>Slip:</b> ${esc(m.text)} <a href="${m.keyHref}" aria-label="Question ${m.n} answer">(answer)</a>`))}`
     : '';
   const higher = main.higherSections.length ? `<p>Higher tier only: ${main.higherSections.map(esc).join('; ')}.</p>` : '';
   const stretch = main.hasGoingFurther ? ` For stretch, use <a href="../${plan.topicId}.html#s-going-further">Going further</a>.` : '';
@@ -341,6 +398,16 @@ export function renderLessonPage(plan) {
     ? list(plenary.links.map((l) => `<a href="${l.href}">${esc(l.title)}</a>${l.why ? `: ${esc(l.why)}` : ''}`))
     : '<p>No later GCSE topic stands directly on this one.</p>';
   const alevel = plenary.alevel.length ? `<p>At A level, it leads to ${plenary.alevel.map(esc).join(', ')}.</p>` : '';
+  const pagerLinks = [
+    starter.previous ? `<a href="${starter.previous.href}"><span aria-hidden="true">&larr;</span> Previous lesson: ${esc(starter.previous.title)}</a>` : '',
+    plenary.next ? `<a href="${plenary.next.href}">Next lesson: ${esc(plenary.next.title)} <span aria-hidden="true">&rarr;</span></a>` : '',
+  ].filter(Boolean);
+  const pager = pagerLinks.length ? `<nav class="lesson-pager" aria-label="Other lessons on this topic">${pagerLinks.join(' ')}</nav>` : '';
+  const clock = {
+    starter: `${clockTime(0)} to ${clockTime(minutes.starter)}`,
+    main: `${clockTime(minutes.starter)} to ${clockTime(minutes.starter + minutes.main)}`,
+    plenary: `${clockTime(minutes.starter + minutes.main)} to ${clockTime(minutes.starter + minutes.main + minutes.plenary)}`,
+  };
   const nextLesson = plenary.next ? `<p><b>Next lesson:</b> <a href="${plenary.next.href}">${esc(plenary.next.title)}</a>.</p>` : '<p>This is the last lesson of the topic.</p>';
 
   return `<main class="book strand-${plan.strandClass} lesson-plan" data-book-page="lesson" data-book-id="gcse" data-audio="off">
@@ -350,6 +417,8 @@ export function renderLessonPage(plan) {
     <span class="eyebrow">Teacher lesson plan &middot; ${esc(plan.strandName)} &middot; ${plan.tierName}</span>
     <h1>${esc(plan.topicTitle)}: ${esc(plan.title)}</h1>
     <p class="lead">Lesson ${plan.number} of ${plan.count}. About ${minutes.starter + minutes.main + minutes.plenary} minutes: ${minutes.starter} to start, ${minutes.main} for the main lesson, ${minutes.plenary} to finish.</p>
+    <p class="lesson-address">Topic page: ${SITE_ADDRESS}/courses/gcse/${plan.topicId}.html &middot; Answer key: ${SITE_ADDRESS}/courses/gcse/key/${plan.topicId}.html</p>
+    ${pager}
     <p class="hero-actions"><a class="btn btn-navy" href="../${plan.topicId}.html">Open the topic page</a> <a class="btn btn-ghost" href="index.html">All lesson plans</a></p>
   </div>
 </section>
@@ -360,21 +429,15 @@ export function renderLessonPage(plan) {
     <div class="lesson-facts">
       <div class="lesson-fact"><h3>Objectives</h3><p>By the end, students can:</p>${list(summary.objectives.map(esc))}</div>
       <div class="lesson-fact"><h3>Prior knowledge</h3>${needs}</div>
-      <div class="lesson-fact"><h3>Key words</h3>${list(summary.words.map((w) => `<b>${esc(w.term)}</b>: ${esc(w.def)}`))}</div>
       <div class="lesson-fact"><h3>Resources</h3>${resources}</div>
-      <div class="lesson-fact"><h3>Timings</h3>${list([
-        `Starter, look back: ${minutes.starter} minutes`,
-        `Main lesson: ${minutes.main} minutes`,
-        `Plenary, look ahead: ${minutes.plenary} minutes`,
-        plan.sessions ? `The whole topic is about ${plan.sessions} twenty-minute sessions of questions` : '',
-      ].filter(Boolean))}</div>
+      <div class="lesson-fact lesson-fact-wide"><h3>Key words</h3>${list(summary.words.map((w) => `<b>${esc(w.term)}</b>: ${esc(w.def)}`))}</div>
     </div>
   </div>
 </section>
 
 <section class="lesson-part lesson-starter" aria-labelledby="lesson-starter">
   <div class="wrap">
-    <h2 id="lesson-starter">Starter: look back (about ${minutes.starter} minutes)</h2>
+    <h2 id="lesson-starter">Starter: look back (${clock.starter})</h2>
     <h3>Hook</h3>
     <p class="lesson-hook">${esc(starter.hook)}</p>
     ${lastLesson}
@@ -385,7 +448,7 @@ export function renderLessonPage(plan) {
 
 <section class="lesson-part lesson-main" aria-labelledby="lesson-main">
   <div class="wrap">
-    <h2 id="lesson-main">Main lesson (about ${minutes.main} minutes)</h2>
+    <h2 id="lesson-main">Main lesson (${clock.main})</h2>
     <h3>Teaching sequence</h3>
     <p>The sections of the topic page, in order. Work through them with the class, then set <a href="${questionsHref(plan.topicId, main.questions)}">questions ${esc(main.questions)}</a> (<a href="../key/${plan.topicId}.html">answers</a>).</p>
     <ol class="lesson-sequence">${sequence.join('')}</ol>
@@ -400,7 +463,7 @@ export function renderLessonPage(plan) {
 
 <section class="lesson-part lesson-plenary" aria-labelledby="lesson-plenary">
   <div class="wrap">
-    <h2 id="lesson-plenary">Plenary: look ahead (about ${minutes.plenary} minutes)</h2>
+    <h2 id="lesson-plenary">Plenary: look ahead (${clock.plenary})</h2>
     <h3>Exit check</h3>
     <p>Ask students to tick what they can do now, then show you one example of each.</p>
     ${list(plenary.exitCheck.map(esc), 'lesson-checks')}

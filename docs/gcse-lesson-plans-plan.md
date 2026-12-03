@@ -17,7 +17,7 @@ Most of a plan already exists in the book's sources, so the plan is built, not r
 | Main: misconceptions | The wrong-answer messages and common traps already on the page |
 | Main: differentiation | Foundation/Higher `tier`; "Help, I'm stuck!" ladders for support; Going further for stretch |
 | Plenary: looking ahead | Derived `unlocks`, plus the "Where this leads" part of the extension panel (`docs/gcse-extension-plan.md`), the topic's **Flip it** and its "I can..." checklist as exit check |
-| Timings and lesson count | The sessions estimate already in the teachers' topics table |
+| Timings | Starter 10, main 35, plenary 15 minutes; the main 35 shared across the teaching steps by how many questions each sets (fives, at least 5 each) |
 
 Only one thing needs writing by hand per topic: a small `src/book/lessons.mjs` entry that splits a topic into lessons and adds teacher-only notes:
 
@@ -35,7 +35,7 @@ The build checks every section id and question range exists on the topic page, s
 
 ## Output
 - One page per lesson at `/courses/gcse/lessons/<topic>-<n>.html`, built by `scripts/build.mjs` like the answer keys, `noindex` and out of the sitemap (same as `key/`).
-- Layout: a one-page summary (objectives, prior knowledge, key words, resources, timings) then the three parts, then a "Links into the book" list. Prints to two A4 sides.
+- Layout: a summary (objectives, prior knowledge, resources, key words) then the three parts, each heading with its clock time (0:00 to 0:10, 0:10 to 0:45, 0:45 to 1:00), then a "Links into the book" list. Prints to two A4 sides: the starter begins on side 1, which also gives the topic page's address in plain text; print is black 10pt on white.
 - Every link goes back into the book with the existing deep links: `topic.html#section`, `topic.html?q=5-12` for a question set, `#q12` for one question, `key/<topic>.html` for answers, the printable worksheet button.
 - An index on `teachers.html`: a "Lesson plans" column in the existing topics table, and a scheme-of-work view following the study routes in `route.html` (8-week resit, 12-week whole book, 6-week Higher top-up).
 - Optional later: a "Present" mode that shows the starter questions full-screen for the board.
