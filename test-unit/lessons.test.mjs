@@ -289,3 +289,66 @@ test('the copying check does catch a copied example (and ignores the entities an
   assert.ok([...numberedRuns(lesson)].some((run) => pageRuns.has(run)));
   assert.equal([...numberedRuns(wordsOf('Show that x cubed minus 9x + 7 = 0 has a root between 0 and 1.'))].some((run) => pageRuns.has(run)), false);
 });
+
+// ---------- stronger copy check: a hook or note must not rebuild a particular page question or worked example ----------
+
+/** The numbers (as strings, thousands separators and spaces removed) in a piece of text, in order. */
+function numbersIn(text) {
+  const plain = wordsOf(text).join(' ').replace(/(\d) (\d{3})(?!\d)/g, '$1$2');
+  return plain.match(/\d+(\.\d+)?/g) ?? [];
+}
+
+/** The page cut into blocks: one per question, and one per heading or worked-example step between them. */
+function pageBlocks(raw) {
+  return raw.split(/(?=<div class="q"|<h3|<h2)/).map((block) => ({
+    numbers: numbersIn(block.replace(/<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>/g, ' ')),
+    answers: [...block.matchAll(/data-answers="([^"]*)"/g)].flatMap((m) => numbersIn(m[1])),
+  })).filter((block) => block.numbers.length);
+}
+
+const isDistinctive = (n) => n.length >= 2 || n.includes('.');
+
+/** Why a lesson text copies a page block, or null: it holds a check answer together with one of that question's inputs, or 3 numbers in order from one block. */
+function copiedBlockReason(lessonText, blocks) {
+  const lessonNumbers = numbersIn(lessonText);
+  const lessonSet = new Set(lessonNumbers.filter(isDistinctive));
+  for (const block of blocks) {
+    const inputs = new Set(block.numbers.filter((n) => isDistinctive(n) && !block.answers.includes(n)));
+    const answerHit = block.answers.find((a) => (a.length >= 3 || a.includes('.')) && lessonSet.has(a));
+    if (answerHit && [...inputs].filter((n) => lessonSet.has(n)).length >= 2) return `has the answer ${answerHit} and two inputs of the same question`;
+    const wanted = lessonNumbers.filter(isDistinctive);
+    for (let i = 0; i + 3 <= wanted.length; i += 1) {
+      const [a, b, c] = wanted.slice(i, i + 3);
+      if (new Set([a, b, c]).size < 3) continue;
+      const ia = block.numbers.indexOf(a);
+      const ib = ia < 0 ? -1 : block.numbers.indexOf(b, ia + 1);
+      if (ib >= 0 && block.numbers.indexOf(c, ib + 1) >= 0) return `has the numbers ${a}, ${b}, ${c} in the same order as one page block`;
+    }
+  }
+  return null;
+}
+
+// The new check is applied to the Ratio strand plans. Run over the earlier strands it flags about ten texts, mostly standard
+// facts (the 3 4 5 and 16 25 41 sums, 100 and 1000 conversions, consecutive terms); those need a human look before it can cover them.
+const BLOCK_CHECKED_TOPICS = ['ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures'];
+
+test('no hook or note holds a check answer with its question numbers, or three numbers in order from one page block', () => {
+  const copies = [];
+  for (const [topicId, lessons] of Object.entries(LESSONS).filter(([id]) => BLOCK_CHECKED_TOPICS.includes(id))) {
+    const blocks = pageBlocks(readFileSync(new URL(`../src/pages/courses/gcse/${topicId}.html`, import.meta.url), 'utf8'));
+    lessons.forEach((lesson, index) => {
+      for (const field of ['hook', 'notes']) {
+        const reason = copiedBlockReason(lesson[field], blocks);
+        if (reason) copies.push(`${topicId} lesson ${index + 1} ${field} ${reason}`);
+      }
+    });
+  }
+  assert.deepEqual(copies, []);
+});
+
+test('the block copy check flags a copied question and lets a fresh one through', () => {
+  const blocks = pageBlocks('<div class="q" data-answers="320"><p class="qtext">Mia and Tom share 720 pounds in the ratio 40 : 50.</p></div>');
+  assert.ok(copiedBlockReason('Share 720 pounds in the ratio 40 : 50 and one gets 320.', blocks), 'the answer with two inputs');
+  assert.ok(copiedBlockReason('Take 720 then 40 then 50 and share.', blocks), 'three numbers in order');
+  assert.equal(copiedBlockReason('Share 840 pounds in the ratio 30 : 40.', blocks), null);
+});
