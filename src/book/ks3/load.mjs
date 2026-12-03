@@ -6,13 +6,16 @@
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadGlossaryFolder, graphForLivePrereqs } from '../../../scripts/book-build-lib.mjs';
+import { loadGlossaryFolder, graphForLivePrereqs, loadMore } from '../../../scripts/book-build-lib.mjs';
 import { buildGraph } from '../../../scripts/book-lib.mjs';
 import { loadMissions } from '../ks2/load.mjs';
 
 export const KS3_DIR = dirname(fileURLToPath(import.meta.url));
 
 export const YEARS = [7, 8, 9];
+
+// Switched on in the last batch of panels (docs/extension-plan.md): from then on a live unit with no more.mjs fails the build.
+export const ENFORCE_KNOW_MORE = false;
 
 // Same letters as the GCSE book. Colours are per year (public/css/ks3.css); a strand is shown by its words, never by colour.
 export const STRANDS = {
@@ -64,6 +67,7 @@ export async function loadUnits() {
     if (!Array.isArray(u.needs)) throw new Error(`ks3: ${id} needs must be a list`);
     if (typeof u.blurb !== 'string' || u.blurb.length > BLURB_MAX) throw new Error(`ks3: ${id} blurb must be a line of at most ${BLURB_MAX} characters`);
     const pageFile = join(dir, id, 'page.html');
+    const more = await loadMore(join(dir, id), id);
     units.push({
       id,
       ...u,
@@ -73,6 +77,7 @@ export async function loadUnits() {
       strandName: STRANDS[u.strand].short,
       status: existsSync(pageFile) ? 'live' : 'planned',
       pageFile,
+      more,
       flip: u.flip ?? u.covers,
     });
   }

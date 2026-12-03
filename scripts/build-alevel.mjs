@@ -24,6 +24,9 @@ import {
 } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
+import { EXTENSIONS, ENFORCE_COVERAGE } from '../src/book/alevel/extensions.mjs';
+import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
+import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
@@ -66,6 +69,25 @@ for (const id of Object.keys(TERM_FIGURES)) {
 }
 
 const liveTopics = [...graph.values()].filter((t) => t.status === 'live');
+
+// "I want to know more" panels (src/book/alevel/extensions.mjs, docs/extension-plan.md). A GCSE topic an entry names is
+// linked when its page exists (the GCSE book is public) and only named when it does not.
+const gcseTitles = new Map(GCSE_TOPICS.map((t) => [t.id, t.title]));
+const knowMoreContext = {
+  course: 'alevel',
+  graph,
+  resolveOther: (book, id) => {
+    if (book !== 'gcse' || !gcseTitles.has(id)) return undefined;
+    const isLive = existsSync(join(root, `src/pages/courses/gcse/${id}.html`));
+    return { title: gcseTitles.get(id), ...(isLive ? { href: `../gcse/${id}.html` } : {}) };
+  },
+};
+checkExtensionCoverage(
+  graph,
+  EXTENSIONS,
+  (id) => read(`${SRC}/${id}.html`).includes('{know-more}'),
+  { courseLabel: 'A-level', enforce: ENFORCE_COVERAGE, file: 'src/book/alevel/extensions.mjs' },
+);
 // Words that are everywhere in A-level questions or too general to be worth a pop-up on every use.
 const NEVER_AUTO_ALEVEL = new Set([...NEVER_AUTO, 'function', 'equation', 'solve', 'expression', 'graph', 'gradient-word']);
 const autoPatterns = buildAutoPatterns(GLOSSARY, NEVER_AUTO_ALEVEL);
@@ -79,6 +101,14 @@ function renderBookContent(page, raw) {
   let html = raw;
   if (topic) html = addQuestionIds(html, topic.id);
   else if (page.questionIdPrefix) html = addQuestionIds(html, page.questionIdPrefix);
+  if (topic) {
+    html = expandKnowMore(html, {
+      entry: EXTENSIONS[topic.id],
+      render: () => renderKnowMore(topic.id, EXTENSIONS[topic.id], knowMoreContext),
+      where: `a-level ${topic.id}`,
+      entryFile: 'src/book/alevel/extensions.mjs',
+    });
+  }
   html = html
     .replaceAll('{prereqs}', () => (topic ? renderPrereqs(topic.id, graph) : ''))
     .replaceAll('{unlocks}', () => (topic ? renderUnlocks(topic.id, graph) : ''))
@@ -100,7 +130,7 @@ function renderBookContent(page, raw) {
   const usedTerms = [...html.matchAll(/data-term="([a-z0-9-]+)"/g)].map((m) => m[1]);
   const figs = figuresFor(usedTerms, TERM_FIGURES);
   if (figs.length) html += `\n<div hidden data-term-figures>${figs.map(([id, svg]) => `<figure data-term-figure="${id}">${svg}</figure>`).join('')}</div>`;
-  const leftover = html.match(/\{(frac|term|qcount|prereqs|unlocks|pyramid|words|year1-list|year2-list|m|md|fig)[:}]/);
+  const leftover = html.match(/\{(frac|term|qcount|prereqs|unlocks|know-more|pyramid|words|year1-list|year2-list|m|md|fig)[:}]/);
   if (leftover) throw new Error(`${page.slug}: unexpanded shorthand ${leftover[0]}`);
   return html;
 }

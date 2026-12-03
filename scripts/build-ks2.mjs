@@ -7,9 +7,11 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
-import { STRANDS, YEARS, loadMissions, loadGlossary } from '../src/book/ks2/load.mjs';
+import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadMissions, loadGlossary } from '../src/book/ks2/load.mjs';
 import { buildGraph, expandInline, addQuestionIds, renderUnlocks, renderWords, addHeadingIds, extractKey } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
+import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
+import { loadUnits as loadKs3Units } from '../src/book/ks3/load.mjs';
 import { loadShell } from './page-shell.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,6 +23,28 @@ const graph = buildGraph(missions);
 const glossary = await loadGlossary();
 const glossaryById = new Map(glossary.map((g) => [g.id, g]));
 const live = missions.filter((m) => m.status === 'live');
+
+// "I want to know more" panels (src/book/ks2/missions/<id>/more.mjs, docs/extension-plan.md). A KS3 unit an entry names is
+// linked when its page exists and only named when it does not.
+const ks3Units = new Map((await loadKs3Units()).map((unit) => [unit.id, unit]));
+const knowMoreContext = {
+  course: 'ks2',
+  graph,
+  resolveOther: (book, id) => {
+    const unit = book === 'ks3' ? ks3Units.get(id) : undefined;
+    if (!unit) return undefined;
+    return { title: unit.title, ...(unit.status === 'live' ? { href: `../ks3/${id}.html` } : {}) };
+  },
+};
+checkExtensionCoverage(
+  graph,
+  Object.fromEntries(missions.filter((mission) => mission.more).map((mission) => [mission.id, mission.more])),
+  (id) => {
+    const mission = live.find((candidate) => candidate.id === id);
+    return Boolean(mission) && readFileSync(mission.pageFile, 'utf8').includes('{know-more}');
+  },
+  { courseLabel: 'KS2', enforce: ENFORCE_KNOW_MORE, file: 'its more.mjs' },
+);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const strandChip = (m) => `<span class="ks2-strand"><span aria-hidden="true">${STRANDS[m.strand].icon}</span> ${STRANDS[m.strand].short}</span>`;
@@ -71,6 +95,7 @@ ${missions.some((m) => m.status !== 'live') ? '    <p class="ks2-note">We are wr
 
 function renderMission(m) {
   let html = readFileSync(m.pageFile, 'utf8').trimEnd();
+  html = expandKnowMore(html, { entry: m.more, render: () => renderKnowMore(m.id, m.more, knowMoreContext), where: `ks2 ${m.id}`, entryFile: 'its more.mjs' });
   html = addQuestionIds(html, m.id)
     .replaceAll('{prereqs}', () => renderLivePrereqs(graph, m.id, wordingFor(m)))
     .replaceAll('{unlocks}', () => renderUnlocks(m.id, graph, wordingFor(m)))
@@ -78,7 +103,7 @@ function renderMission(m) {
   html = addHeadingIds(html);
   html = addStartButton(html, m.id, { book: BOOK, cls: 'ks2-start', label: 'Start the mission' });
   html = expandInline(html, { glossaryById, page: m.id });
-  const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|m|md)[:}]/);
+  const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md)[:}]/);
   if (leftover) throw new Error(`ks2 ${m.id}: unexpanded shorthand ${leftover[0]}`);
   return html;
 }

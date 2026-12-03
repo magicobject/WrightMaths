@@ -6,11 +6,14 @@
 import { readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadGlossaryFolder, graphForLivePrereqs } from '../../../scripts/book-build-lib.mjs';
+import { loadGlossaryFolder, graphForLivePrereqs, loadMore } from '../../../scripts/book-build-lib.mjs';
 
 export const KS2_DIR = dirname(fileURLToPath(import.meta.url));
 
 export const YEARS = [3, 4, 5, 6];
+
+// Switched on in the last batch of panels (docs/extension-plan.md): from then on a live mission with no more.mjs fails the build.
+export const ENFORCE_KNOW_MORE = false;
 
 // Colours are in public/css/ks2.css; contrast ratios are recorded in docs/ks2-design.md.
 export const STRANDS = {
@@ -46,6 +49,7 @@ export async function loadMissions() {
     if (!Array.isArray(m.needs)) throw new Error(`ks2: ${id} needs must be a list`);
     if (m.kid !== undefined && (typeof m.kid !== 'string' || m.kid.length > KID_MAX)) throw new Error(`ks2: ${id} kid must be a line of at most ${KID_MAX} characters`);
     const pageFile = join(dir, id, 'page.html');
+    const more = await loadMore(join(dir, id), id);
     missions.push({
       id,
       ...m,
@@ -53,6 +57,7 @@ export async function loadMissions() {
       strandName: STRANDS[m.strand].short,
       status: existsSync(pageFile) ? 'live' : 'planned',
       pageFile,
+      more,
       flip: m.flip ?? m.covers,
     });
   }

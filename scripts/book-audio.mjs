@@ -78,7 +78,7 @@ async function collectReview() {
       await page.goto(`${base}/courses/${book}/${name}`);
       const found = await page.evaluate(async () => {
         const { unitText, hashText } = await import('/js/book-audio.mjs');
-        return [...document.querySelectorAll('.qtext, .key')].map((node) => {
+        return [...document.querySelectorAll('.qtext, .key')].filter((node) => !node.closest('.know-more')).map((node) => {
           const shown = node.cloneNode(true);
           shown.querySelectorAll('.listen, .qnum, .term-pop').forEach((n) => n.remove());
           const spoken = unitText(node);

@@ -1,5 +1,7 @@
 # GCSE book: "I want to know more" extension work (plan, 28 Nov 2026)
 
+> The same panels for A-level, KS3 and KS2 are planned in [`docs/extension-plan.md`](extension-plan.md) (3 Dec 2026). That plan also covers the A-level "Where you met this before" reverse links (step 4 below).
+
 ## Aim
 Give every live GCSE topic (43 today) an optional, clearly-marked **"I want to know more"** panel for curious and able students. It answers three questions:
 1. **Deeper:** what is really going on, one level beyond GCSE.

@@ -203,7 +203,7 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 /* Links and summaries are easy to hit. */
 .ks3 .crumbs a, .ks3 .needs a { display: inline-block; min-height: 44px; padding: .5rem .35rem; }
 .ks3 .wrap p a, .ks3 .wrap li a { padding: .5rem .15rem; }
-.ks3 :is(.know-more, .know-more-answer, details.recap, details.check-line) > summary { min-height: 44px; padding-block: .5rem; box-sizing: border-box; }
+.ks3 :is(.know-more, .know-more-answer, .know-more-hint, details.recap, details.check-line) > summary { min-height: 44px; padding-block: .5rem; box-sizing: border-box; }
 .ks3 .blank-input { min-width: 3rem; }
 .ks3 .term { padding: .5rem .15rem; }
 

@@ -6,6 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildGraph, renderKnowMore, checkExtensionCoverage } from '../scripts/book-lib.mjs';
+import { namesOnly } from '../scripts/know-more-lib.mjs';
 import { TOPICS, STRANDS } from '../src/book/topics.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import { EXTENSIONS } from '../src/book/extensions.mjs';
@@ -17,6 +18,7 @@ const graph = buildGraph(
   { hasPage: (id) => existsSync(pagePath(id)) },
 );
 const alevelTitles = new Map(ALEVEL_TOPICS.map((t) => [t.id, t.title]));
+const ctx = { course: 'gcse', graph, resolveOther: namesOnly({ alevel: alevelTitles }) };
 const liveIds = [...graph.values()].filter((t) => t.status === 'live').map((t) => t.id);
 
 const miniTopic = (id, status = 'live') => ({ id, title: id, strand: 'n', tier: 'F', status, needs: [] });
@@ -39,7 +41,7 @@ for (const id of liveIds) {
   test(`panel for ${id} is well formed`, () => {
     const ext = EXTENSIONS[id];
     // renderKnowMore throws on an unknown or missing next/also/alevel id.
-    const html = renderKnowMore(id, ext, graph, alevelTitles);
+    const html = renderKnowMore(id, ext, ctx);
     assert.match(html, new RegExp(`<details class="know-more" data-know-more="${id}">`));
 
     for (const [, target] of html.matchAll(/href="([^"]*)"/g)) {

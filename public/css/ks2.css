@@ -277,7 +277,7 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 @media (max-width: 600px) { .ks2 .book-hero { padding: 24px 0 28px; } .ks2 .ks2-start-wrap { margin-top: .75rem; } }
 
 /* Touch targets: summaries, gap boxes and dotted-underline words. */
-.ks2 :is(.know-more, .know-more-answer, details.recap, details.check-line) > summary { min-height: 44px; padding-block: .5rem; box-sizing: border-box; }
+.ks2 :is(.know-more, .know-more-answer, .know-more-hint, details.recap, details.check-line) > summary { min-height: 44px; padding-block: .5rem; box-sizing: border-box; }
 .ks2 .blank-input { min-width: 3rem; }
 .ks2 .term { padding: .5rem .15rem; }
 

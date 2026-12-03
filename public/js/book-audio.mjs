@@ -82,10 +82,11 @@ export function unitText(node) {
   return toSpoken(said ?? clone.textContent) + (picture ? ` The picture shows: ${toSpoken(picture)}` : '');
 }
 
-/** Every Listen unit under a root: { hash, text }. Used by the page and by the tool that lists what needs recording. */
+/** Every Listen unit under a root (not the optional "I want to know more" panels): { hash, text }. Used by the page and by the tool that lists what needs recording. */
 export function speechUnits(root = document) {
   const seen = new Map();
   for (const node of root.querySelectorAll('.qtext, .key, .g-entry')) {
+    if (node.closest('.know-more')) continue; // extra reading is never narrated, so it never shows as missing audio
     const text = unitText(node);
     if (text) seen.set(hashText(text), text);
   }
