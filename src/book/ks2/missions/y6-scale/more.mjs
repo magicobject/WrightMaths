@@ -10,7 +10,7 @@ export const MORE = {
   ],
   puzzle: {
     q: `<p>On a sunny day, a stick 2 m tall makes a shadow 3 m long. At the same time, a tree makes a shadow 18 m long. How tall is the tree?</p>`,
-    hint: `<p>The stick, its shadow and the tree, with its shadow, make two shapes of the same shape. How many times longer is the tree&rsquo;s shadow than the stick&rsquo;s shadow?</p>`,
+    hint: `<p>The stick and its shadow make one triangle. The tree and its shadow make a bigger triangle with the same shape. How many times longer is the tree&rsquo;s shadow than the stick&rsquo;s shadow?</p>`,
     a: `<p>The tree&rsquo;s shadow is 18 m and the stick&rsquo;s shadow is 3 m, so the scale factor is 18 &divide; 3 = 6. Everything about the tree is 6 times bigger than the stick, so the tree is 2 &times; 6 = 12 m tall.</p>`,
   },
 };

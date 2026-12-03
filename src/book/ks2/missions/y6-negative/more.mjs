@@ -1,6 +1,6 @@
 // "I want to know more" panel for Negative number calculations (docs/extension-plan.md). Optional; nothing here is needed to pass the mission.
 export const MORE = {
-  wonder: `<p>I wonder how cold it can get. The lowest air temperature ever recorded on Earth was about -89 degrees, in Antarctica. That is far colder than the inside of a freezer.</p>`,
+  wonder: `<p>I wonder how cold it can get. The lowest air temperature ever recorded on Earth was about -89 degrees Celsius, in Antarctica. That is far colder than the inside of a freezer.</p>`,
   next: {
     'y6-coordinates': `negative numbers go along both axes of a grid.`,
   },

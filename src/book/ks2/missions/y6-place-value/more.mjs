@@ -1,6 +1,6 @@
 // "I want to know more" panel for Up to ten million (docs/extension-plan.md). Optional; nothing here is needed to pass the mission.
 export const MORE = {
-  wonder: `<p>I wonder how long a million seconds is. It is about 11 and a half days. A thousand million seconds is much longer: about 32 years. Big numbers grow faster than we expect.</p>`,
+  wonder: `<p>I wonder how long a million seconds is. It is about 11 and a half days. A thousand million seconds is much longer: about 32 years. A thousand million is a thousand times as big as a million, and that is hard to picture.</p>`,
   next: {
     'y6-npv-problems': `use big numbers to solve problems.`,
   },

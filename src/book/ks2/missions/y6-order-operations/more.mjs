@@ -8,7 +8,7 @@ export const MORE = {
     { id: 'y7-order-ops', why: `you will use the order of operations with powers and with more brackets.` },
   ],
   everyday: [
-    { where: `Spreadsheets`, note: `A spreadsheet follows the same order. Typing 2+3*4 into a cell gives 14.` },
+    { where: `Spreadsheets`, note: `A spreadsheet follows the same order. Typing =2+3*4 into a cell gives 14.` },
   ],
   puzzle: {
     q: `<p>Use exactly four 4s, and the signs +, &minus;, &times; and &divide;, to make the number 7. You may use brackets. Can you also make 5?</p>`,
