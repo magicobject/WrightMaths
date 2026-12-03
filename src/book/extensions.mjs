@@ -99,4 +99,275 @@ export const EXTENSIONS = {
       a: 'The differences are 4, 6, 8, 10, so the next difference is 12 and the next term is 42. The nth term is n(n + 1): 1 &times; 2, 2 &times; 3, 3 &times; 4, and so on, so the 6th term is 6 &times; 7 = 42.',
     },
   },
+  ratio: {
+    deeper: `<p>A ratio compares two quantities of the same kind, so the units cancel. A ratio of 3 : 5 says the parts are 3/8 and 5/8 of the whole. Two ratios are the same when you can scale one into the other, which is why 3 : 5 and 6 : 10 describe the same recipe.</p>
+<p>Some ratios are special. A sheet of A4 paper is 297 mm by 210 mm, and the longer side to the shorter side is about 1.414 : 1. That number is &radic;2 (an {term:irrational} number). It makes the sheet's shape survive a fold: cut an A4 sheet in half and the two halves, A5 sheets, have the same shape as the original.</p>
+<p>Ratios of lengths also tell you about areas and volumes. If every length is multiplied by k, every area is multiplied by k&sup2; and every volume by k&sup3;. Doubling the lengths of a box makes its surface 4 times bigger and it holds 8 times as much.</p>`,
+    next: {
+      trigonometry: 'sine, cosine and tangent are ratios of the sides of a right-angled triangle.',
+      'direct-inverse-proportion': 'in direct proportion, two quantities always stay in the same ratio.',
+      similarity: 'similar shapes have all their lengths in the same ratio.',
+      'compound-measures': 'speed and density compare one quantity with a different one, so they are ratios with units.',
+      bearings: 'scale drawings of bearings use a ratio of lengths.',
+    },
+    also: [
+      { id: 'sine-cosine-rules', why: 'the sine rule says the sides of a triangle are in the same ratio as the sines of the angles opposite them.' },
+      { id: 'transformations', why: 'the scale factor of an enlargement is a ratio of lengths.' },
+    ],
+    alevel: [
+      { id: 'series-geometric', why: 'a geometric sequence multiplies by the same number each time; that number is called the common ratio.' },
+      { id: 'straight-lines', why: 'the gradient of a line is the ratio of the change in y to the change in x.' },
+    ],
+    subjects: [
+      { subject: 'Chemistry', note: 'Water is H&#8322;O: two hydrogen atoms for every oxygen atom, a ratio of 2 : 1.' },
+      { subject: 'Geography', note: 'On a 1 : 25 000 map, 1 cm stands for 25 000 cm on the ground, which is 250 m.' },
+      { subject: 'Design', note: 'Paper sizes A3, A4 and A5 are all the same shape because the sides are in the ratio 1 : &radic;2.' },
+    ],
+    puzzle: {
+      q: 'A4 paper is 297 mm by 210 mm. Cut it in half across its longer side to make A5. What are the sides of the A5 sheet, and is its longer side to shorter side ratio the same as A4 (to 2 decimal places)?',
+      a: 'The longer side of A4 is cut in half, so A5 is 210 mm by 148.5 mm. For A4: 297 &divide; 210 = 1.414... For A5: 210 &divide; 148.5 = 1.414... Both are 1.41 to 2 decimal places. The same shape, as the ratio 1 : &radic;2 promises.',
+    },
+  },
+
+  'rearranging-formulae': {
+    deeper: `<p>A formula is a relationship, not a recipe that only works one way. V = IR can be rearranged to I = V/R or R = V/I, and all three say the same thing. Making a different letter the subject is choosing which question you want the formula to answer.</p>
+<p>Rearranging means undoing the steps in the reverse order. If x is multiplied by 3 and then 5 is added, you subtract 5 and then divide by 3. This is exactly how to find an inverse function. On a graph, the inverse is the reflection of the original in the line y = x.</p>
+<p>Be careful when you cancel. From ab = ac you may only conclude b = c if a is not zero. From x&sup2; = 9 you get x = 3 or x = &minus;3, because both square to 9.</p>`,
+    next: {
+      trigonometry: 'to find a side or an angle you rearrange a ratio such as sin &theta; = opposite &divide; hypotenuse.',
+      'compound-measures': 'speed = distance &divide; time is rearranged to find a distance or a time.',
+      iteration: 'an iterative formula starts as an equation rearranged to give x in terms of x.',
+    },
+    also: [
+      { id: 'circles', why: 'finding a radius from a circumference or an area means rearranging C = 2&pi;r or A = &pi;r&sup2;.' },
+      { id: 'simultaneous-equations', why: 'the substitution method makes one letter the subject first.' },
+    ],
+    alevel: [
+      { id: 'functions', why: 'finding the inverse of a function is rearranging y = f(x) to make x the subject.' },
+      { id: 'exponentials-logs', why: 'a logarithm lets you rearrange an equation like 2<sup>x</sup> = 10 to get x on its own.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'Ohm\'s law V = IR gives I = V/R and R = V/I: one relationship, three questions.' },
+      { subject: 'Chemistry', note: 'Density = mass &divide; volume is rearranged to find the mass or the volume of a sample.' },
+      { subject: 'Money', note: 'Simple interest is I = PRT/100. Rearrange it to find the rate R from the interest you earned.' },
+    ],
+    puzzle: {
+      q: 'The formula F = 9C/5 + 32 changes degrees Celsius (C) to degrees Fahrenheit (F). Is there a temperature that is the same number in both?',
+      a: 'Put F = C: C = 9C/5 + 32. Subtract 9C/5 from both sides: C &minus; 9C/5 = 32, so &minus;4C/5 = 32. Multiply by 5 and divide by &minus;4: C = &minus;40. Check: 9 &times; (&minus;40)/5 + 32 = &minus;72 + 32 = &minus;40. So &minus;40 degrees is the same in both scales.',
+    },
+  },
+
+  'simultaneous-equations': {
+    deeper: `<p>Each linear equation in x and y is a straight line on a graph, and solving two equations at once means finding where the lines cross. Two lines usually cross once. But they can be parallel and never meet (no solution), or be the same line written two ways (infinitely many solutions).</p>
+<p>The method still works when one equation is a curve. A line and a circle (or most lines and a parabola) can meet twice, touch once, or miss completely. Substituting usually gives a quadratic equation, where the discriminant of the quadratic decides how many points there are.</p>
+<p>Three unknowns need three equations, and ten need ten. Computers solve very large sets of equations with the same idea you use: eliminate one letter at a time.</p>`,
+    next: {},
+    also: [
+      { id: 'coordinates-graphs', why: 'the solution is the point where the two lines cross on a graph.' },
+      { id: 'functions-graphs', why: 'where a line crosses a curve means solving a linear and a quadratic equation together.' },
+    ],
+    alevel: [
+      { id: 'simultaneous', why: 'the same ideas, with a line and a curve and with more unknowns.' },
+      { id: 'straight-lines', why: 'finding where two lines meet is solving their equations together.' },
+    ],
+    subjects: [
+      { subject: 'Economics', note: 'In a simple model, the price where supply equals demand is found by solving the two equations together.' },
+      { subject: 'Business', note: 'The break-even point is where the cost line crosses the income line.' },
+      { subject: 'Chemistry', note: 'Balancing a chemical equation can be done by writing one equation for each element and solving them together.' },
+    ],
+    puzzle: {
+      q: 'Where do the lines y = 2x + 1 and 2y = 4x + 6 cross?',
+      a: 'Put y = 2x + 1 into the second equation: 2(2x + 1) = 4x + 6, so 4x + 2 = 4x + 6, which gives 2 = 6. That is never true, so there is no solution. Rearranging the second line gives y = 2x + 3. Both lines have gradient 2 but cut the y-axis at different points, so they are parallel and never cross.',
+    },
+  },
+
+  'quadratic-equations': {
+    deeper: `<p>The quadratic formula comes from completing the square on ax&sup2; + bx + c = 0. The part under the square root, b&sup2; &minus; 4ac, is the {term:discriminant}. If it is positive there are two solutions, if it is zero there is one, and if it is negative there are none among the ordinary (real) numbers.</p>
+<p>Mathematicians do not leave it there. They introduced a number i with i&sup2; = &minus;1, and then every quadratic equation has a solution. Numbers like this are called complex numbers, and they are used in electronics and engineering.</p>
+<p>The solutions are linked to the numbers in the equation. If x&sup2; + bx + c = 0 has solutions p and q, then p + q = &minus;b and p &times; q = c. Equations with x&sup3; or x&sup4; have formulas too, but they are much longer. For equations with x&#8309; in them, it has been proved that no single formula using only +, &minus;, &times;, &divide; and roots can solve every one.</p>`,
+    next: {
+      inequalities: 'a quadratic inequality is solved by first finding where the curve crosses the x-axis.',
+      'algebraic-fractions': 'factorising quadratics is what lets you cancel and simplify.',
+      'functions-graphs': 'the solutions of a quadratic equation are where its parabola crosses the x-axis.',
+    },
+    also: [
+      { id: 'simultaneous-equations', why: 'substituting a line into a curve gives a quadratic equation to solve.' },
+      { id: 'iteration', why: 'a quadratic can be rearranged into an iterative formula that homes in on a solution.' },
+    ],
+    alevel: [
+      { id: 'quadratics', why: 'the discriminant, and sketching and solving quadratics in more detail.' },
+      { id: 'polynomials', why: 'the factor theorem does for x&sup3; and beyond what factorising does for x&sup2;.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'The height of a ball thrown upwards is a quadratic in the time, so when it lands is found by solving a quadratic equation.' },
+      { subject: 'Business', note: 'If the number sold falls steadily as the price rises, then income = price &times; number sold is a quadratic in the price.' },
+      { subject: 'Engineering', note: 'Many satellite dishes have a parabolic cross-section: the same shape as the graph of a quadratic.' },
+    ],
+    puzzle: {
+      q: 'Can two real numbers add up to 10 and multiply to give 30?',
+      a: 'Call the numbers x and 10 &minus; x. Their product is x(10 &minus; x) = 30, so x&sup2; &minus; 10x + 30 = 0. The discriminant is (&minus;10)&sup2; &minus; 4 &times; 1 &times; 30 = 100 &minus; 120 = &minus;20, which is negative, so there are no real solutions. Check another way: the biggest product of two numbers adding to 10 is 5 &times; 5 = 25, so 30 is out of reach.',
+    },
+  },
+
+  trigonometry: {
+    deeper: `<p>Sine, cosine and tangent work for any angle, not only the angles in right-angled triangles. Draw a circle of radius 1 centred on the origin and turn through an angle &theta; from the positive x-axis. The point you reach has coordinates (cos &theta;, sin &theta;). Pythagoras on that triangle gives cos&sup2;&theta; + sin&sup2;&theta; = 1.</p>
+<p>The tangent is the ratio of the other two: tan &theta; = sin &theta; &divide; cos &theta;. Plot sin &theta; against &theta; and you get a smooth wave that repeats every 360 degrees.</p>
+<p>Mathematicians often measure angles in radians instead of degrees. A full turn is 2&pi; radians, so 180 degrees is &pi; radians.</p>`,
+    next: {
+      bearings: 'a bearing is an angle, and right-angled triangles turn it into distances east and north.',
+      'sine-cosine-rules': 'the same ideas, extended to triangles that have no right angle.',
+    },
+    also: [
+      { id: 'surds', why: 'exact values such as sin 60&deg; = &radic;3 &divide; 2 contain surds.' },
+    ],
+    alevel: [
+      { id: 'trig-graphs', why: 'the graphs of sin, cos and tan for any angle, and exact values.' },
+      { id: 'trig-identities', why: 'sin&sup2;&theta; + cos&sup2;&theta; = 1 and the other identities.' },
+      { id: 'radians', why: 'measuring angles in radians makes arc lengths and sector areas simple.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'Surveyors find the height of a hill or a building by measuring an angle of elevation and a distance along the ground.' },
+      { subject: 'Physics', note: 'A force F pulling at angle &theta; to the ground has a sideways part F cos &theta; and an upward part F sin &theta;.' },
+      { subject: 'Music', note: 'A pure tone, such as the sound of a tuning fork, has the shape of a sine wave.' },
+    ],
+    puzzle: {
+      q: 'Without a calculator, sin 30&deg; = 1/2. What is cos 60&deg;, and why?',
+      a: 'cos 60&deg; = 1/2 as well. Take a right-angled triangle with angles 30&deg;, 60&deg; and 90&deg;. The side opposite the 30&deg; angle is the side next to (adjacent to) the 60&deg; angle. So sin 30&deg; = opposite &divide; hypotenuse and cos 60&deg; = adjacent &divide; hypotenuse use the same two sides. In general sin x = cos(90&deg; &minus; x).',
+    },
+  },
+
+  'percentage-change': {
+    deeper: `<p>Percentage changes do not simply undo each other. Increase 100 by 20% and you get 120. Decrease 120 by 20% and you get 96, not 100. That is because the multipliers 1.2 and 0.8 are multiplied together: 1.2 &times; 0.8 = 0.96, a fall of 4%.</p>
+<p>Be careful with the words. If an interest rate rises from 2% to 3%, it has gone up by 1 percentage point, but the rate itself has gone up by 50%. News stories mix these up.</p>
+<p>When money grows by a fixed percentage each year, the time it takes to double is roughly 72 divided by the rate. At 6% a year, 72 &divide; 6 = 12 years (the true figure is about 11.9 years). It gives a good estimate for rates of roughly 4% to 10%.</p>`,
+    next: {},
+    also: [
+      { id: 'sequences', why: 'repeated percentage changes make a geometric sequence.' },
+      { id: 'functions-graphs', why: 'repeated multiplying by the same number gives an exponential graph.' },
+    ],
+    alevel: [
+      { id: 'exponentials-logs', why: 'logarithms answer "how many years until it doubles?" exactly.' },
+      { id: 'exp-modelling', why: 'growth and decay by a fixed percentage are modelled with exponentials.' },
+      { id: 'series-geometric', why: 'regular savings with compound interest add up to a geometric series.' },
+    ],
+    subjects: [
+      { subject: 'Economics', note: 'Inflation is a percentage change in prices. If prices rise 3% a year for 10 years, they rise by about 34% in total, not 30%.' },
+      { subject: 'Physics', note: 'A radioactive substance loses half of its atoms in each half-life: a percentage fall of 50% each time.' },
+      { subject: 'Money', note: 'Savings and loans use compound interest, which is repeated percentage change.' },
+    ],
+    puzzle: {
+      q: 'A price goes up by 50%. What percentage decrease takes it back to where it started?',
+      a: 'An increase of 50% is a multiplier of 1.5. To undo it you multiply by 1 &divide; 1.5 = 2/3, which is a decrease of 1/3, about 33.3%. Check with &pound;60: &pound;60 &times; 1.5 = &pound;90, and a fall of one third of &pound;90 is &pound;30, giving &pound;60 again. A 50% fall would give only &pound;45.',
+    },
+  },
+
+  'area-perimeter': {
+    deeper: `<p>The same perimeter can enclose very different areas. A rectangle with perimeter 20 cm could be 1 by 9 (area 9 cm&sup2;) or 5 by 5 (area 25 cm&sup2;). Of all rectangles with a given perimeter the square has the largest area. Of all shapes with a given perimeter, the circle has the largest area.</p>
+<p>When every length is multiplied by k, the perimeter is multiplied by k and the area by k&sup2;, but the volume by k&sup3;. So bigger objects have less surface compared with their volume. This is why a small cell has a lot of surface for its size, and a large animal has much less.</p>
+<p>You can find the area of any triangle from its three sides alone. Let s be half the perimeter. Then the area is &radic;(s(s &minus; a)(s &minus; b)(s &minus; c)). This is called Heron's formula. For the 3, 4, 5 triangle, s = 6 and the area is &radic;(6 &times; 3 &times; 2 &times; 1) = 6.</p>`,
+    next: {
+      circles: 'the circumference and area of a circle are the perimeter and area of a curved shape.',
+      'sine-cosine-rules': 'the area of any triangle is &frac12;ab sin C.',
+      solids: 'surface area is the total area of the faces, and the volume of a prism is the cross-section area times the length.',
+    },
+    also: [
+      { id: 'similarity', why: 'areas of similar shapes are in the ratio of the squares of their lengths.' },
+      { id: 'compound-measures', why: 'pressure = force &divide; area.' },
+      { id: 'quadratic-equations', why: 'a problem that gives an area with an unknown side often leads to a quadratic equation.' },
+    ],
+    alevel: [
+      { id: 'definite-integrals', why: 'integration finds the area under a curve, which the formulae for straight-sided shapes cannot do.' },
+      { id: 'trapezium-rule', why: 'it estimates an area by cutting it into trapeziums, using the trapezium area formula.' },
+      { id: 'radians', why: 'with angles in radians, the area of a sector is (1/2)r&sup2;&theta;.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'Large areas of land are measured in hectares. One hectare is 10 000 m&sup2;, a square 100 m by 100 m.' },
+      { subject: 'DIY', note: 'To buy paint or floor tiles you work out the area to cover, and then add a little for waste.' },
+      { subject: 'Biology', note: 'Cells and small animals have a large surface area compared with their volume, so they gain and lose heat and materials quickly.' },
+    ],
+    puzzle: {
+      q: 'A rectangle has a perimeter of 20 cm and whole-number sides. Which has the biggest area? Could a circle with a circumference of 20 cm beat it?',
+      a: 'The sides add to 10, so the choices are 1 by 9 (area 9), 2 by 8 (16), 3 by 7 (21), 4 by 6 (24) and 5 by 5 (25). The square wins with 25 cm&sup2;. A circle with circumference 20 cm has radius 20 &divide; (2&pi;) = 3.18... cm, and area &pi; &times; 3.18...&sup2; = 100 &divide; &pi; = 31.8 cm&sup2; (1 dp), which beats the square.',
+    },
+  },
+
+  indices: {
+    deeper: `<p>Indices do not have to be whole numbers. The rules force the meaning. Since 9<sup>1/2</sup> &times; 9<sup>1/2</sup> = 9<sup>1</sup> = 9, 9<sup>1/2</sup> must be 3, the square root. In the same way a<sup>0</sup> = 1 and a<sup>&minus;n</sup> = 1 &divide; a<sup>n</sup>, because they keep the laws working.</p>
+<p>What if the power is the unknown? To solve 2<sup>x</sup> = 10, you need the power that 2 must be raised to in order to give 10. It is a bit more than 3, because 2<sup>3</sup> = 8 and 2<sup>4</sup> = 16. The answer is about 3.32, and the tool that finds it is called a logarithm.</p>
+<p>Powers grow very fast. Each time the power goes up by 1, 2<sup>n</sup> doubles. This is called exponential growth, and it soon beats any amount of steady adding.</p>`,
+    next: {},
+    also: [
+      { id: 'surds', why: 'a square root can be written as a power: &radic;2 = 2<sup>1/2</sup>.' },
+      { id: 'percentage-change', why: 'a repeated percentage change is a multiplier to a power, such as 1.05<sup>n</sup>.' },
+      { id: 'functions-graphs', why: 'graphs of y = 2<sup>x</sup> are exponential graphs.' },
+    ],
+    alevel: [
+      { id: 'indices-surds', why: 'the laws of indices with fractional and negative powers, and surds.' },
+      { id: 'exponentials-logs', why: 'logarithms are the inverse of powers, and they solve equations such as 2<sup>x</sup> = 10.' },
+      { id: 'exp-modelling', why: 'real growth and decay are modelled with powers.' },
+    ],
+    subjects: [
+      { subject: 'Computing', note: 'Computers count in twos, so memory sizes are powers of 2: 2<sup>10</sup> = 1024.' },
+      { subject: 'Physics', note: 'Light travels at about 3 &times; 10<sup>8</sup> metres per second, written in standard form.' },
+      { subject: 'Chemistry', note: 'On the pH scale, each step of 1 means a factor of 10 in the concentration of hydrogen ions.' },
+    ],
+    puzzle: {
+      q: 'A sheet of paper is 0.1 mm thick. If you could fold it in half 42 times, about how thick would the stack be? The Moon is about 384 000 km away.',
+      a: 'After 42 folds there are 2<sup>42</sup> layers, which is 4 398 046 511 104. Multiply by 0.1 mm to get about 4.4 &times; 10<sup>11</sup> mm. That is 4.4 &times; 10<sup>8</sup> m, or about 440 000 km, which is further than the Moon. (In real life, an ordinary sheet is very hard to fold more than 7 or 8 times.)',
+    },
+  },
+
+  'coordinates-graphs': {
+    deeper: `<p>Coordinates turn geometry into algebra. A line is a rule linking x and y, and a point is a pair of numbers. Cartesian coordinates are named after the mathematician Ren&eacute; Descartes, who helped to bring this idea into mathematics in the 1600s.</p>
+<p>The idea reaches further than the flat page. Add a third number, z, for height and you can name any point in space. Or give a point by its distance from the origin and the angle to turn through. These are polar coordinates, and a bearing with a distance is very similar, except that bearings are measured clockwise from north.</p>
+<p>Coordinates let you measure with algebra. The distance between (x&#8321;, y&#8321;) and (x&#8322;, y&#8322;) is &radic;((x&#8322; &minus; x&#8321;)&sup2; + (y&#8322; &minus; y&#8321;)&sup2;), which is Pythagoras. The midpoint is the mean of the x-values and the mean of the y-values.</p>`,
+    next: {
+      inequalities: 'the solutions of an inequality in x and y are shown as a shaded region on the graph.',
+      'direct-inverse-proportion': 'direct proportion is a straight-line graph through the origin.',
+      transformations: 'a transformation moves every point, and coordinates let you say exactly where each one goes.',
+      vectors: 'a column vector is the change in the x and y coordinates from one point to another.',
+      'functions-graphs': 'curves are plotted from a table of values in the same way as lines.',
+    },
+    also: [
+      { id: 'simultaneous-equations', why: 'the answer to two equations is the point where two lines cross.' },
+      { id: 'compound-measures', why: 'in a distance-time graph the gradient is the speed.' },
+    ],
+    alevel: [
+      { id: 'straight-lines', why: 'equations of lines, parallel and perpendicular lines, and the distance between two points.' },
+      { id: 'circles', why: 'the equation of a circle is made from the distance formula.' },
+      { id: 'parametric', why: 'x and y are both given in terms of a third letter, such as t.' },
+      { id: 'vectors-2d', why: 'vectors describe movements between points using the coordinates.' },
+    ],
+    subjects: [
+      { subject: 'Geography', note: 'A map grid reference gives two numbers: along the corridor (the easting) first, then up the stairs (the northing).' },
+      { subject: 'Computing', note: 'Every pixel on a screen has coordinates. Many systems put (0, 0) in the upper left corner, with y going down.' },
+      { subject: 'Physics', note: 'In a distance-time graph, the steeper the line the faster the object is moving.' },
+    ],
+    puzzle: {
+      q: 'A line goes through (0, 3) and (6, 0). At what point does it cross the line y = x?',
+      a: 'The gradient is (0 &minus; 3) &divide; (6 &minus; 0) = &minus;1/2 and the y-intercept is 3, so the line is y = &minus;x/2 + 3. Where it meets y = x: x = &minus;x/2 + 3, so 3x/2 = 3 and x = 2. Then y = 2 as well, so the lines cross at (2, 2). Check in the first line: &minus;2/2 + 3 = 2.',
+    },
+  },
+
+  'probability-basics': {
+    deeper: `<p>Probability grew out of questions about games of chance. In 1654 Blaise Pascal and Pierre de Fermat exchanged letters about how to share the prize fairly when a game was stopped early, and their ideas helped to start the subject.</p>
+<p>The more times you repeat an experiment, the closer the relative frequency usually gets to the theoretical probability. This is called the law of large numbers. It does not mean the past evens out the future: a fair coin that has landed heads five times in a row still has a probability of 1/2 of heads next time. Believing otherwise is the gambler's fallacy.</p>
+<p>It is often easier to find the chance that something does not happen. The probabilities of all the outcomes add up to 1, so P(at least one) = 1 &minus; P(none). Every answer also depends on the model: the sample space and whether the outcomes are equally likely.</p>`,
+    next: {
+      'conditional-probability': 'how the chance of one event changes once you know another has happened.',
+    },
+    also: [],
+    alevel: [
+      { id: 'binomial-positive', why: 'the number of ways of choosing r things from n, used to count outcomes, also gives the coefficients in a binomial expansion.' },
+    ],
+    subjects: [
+      { subject: 'Biology', note: 'If both parents carry one copy of a recessive gene, each child has a 1/4 chance of inheriting two copies.' },
+      { subject: 'Insurance', note: 'Insurers use the probability of events such as accidents or floods, from past records, to set prices.' },
+      { subject: 'Games', note: 'With two dice, a total of 7 is the most likely, with 6 of the 36 outcomes, a probability of 1/6.' },
+    ],
+    puzzle: {
+      q: 'How many people must be in a room before it is more likely than not that two of them share a birthday? (Ignore 29 February and assume every day is equally likely.) Guess first!',
+      a: 'The answer is 23. Find the chance that all the birthdays are different: 365/365 &times; 364/365 &times; 363/365 and so on, down to 343/365 for the 23rd person. That multiplies to about 0.493. So the chance that at least two share a birthday is 1 &minus; 0.493 = 0.507, a little over a half. With 22 people it is about 0.476, so 23 is the first number that works.',
+    },
+  },
 };
