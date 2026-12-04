@@ -27,6 +27,7 @@ import {
   buildAutoPatterns, autoLinkQuestionTerms,
   renderAnswerKey,
   extractKey, plainText, addHeadingIds,
+  sizeWideDiagrams,
 } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
@@ -89,7 +90,7 @@ function renderBookContent(page, raw) {
       if (!questionCounts.has(id)) throw new Error(`qcount: "${id}" is not a live topic`);
       return String(questionCounts.get(id));
     });
-  html = addHeadingIds(html);
+  html = sizeWideDiagrams(addHeadingIds(html));
   if (topic) html = html.replace(/<\/main>\s*$/, () => `${renderNextUp(topic.id)}</main>`);
   if (topic || ['practice', 'commands', 'diagnostic'].includes(page.book)) html = autoLinkQuestionTerms(html, autoPatterns);
   html = expandInline(html, { glossaryById, usage: topic ? usage : undefined, page: topic?.id ?? page.slug });

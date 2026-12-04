@@ -486,3 +486,16 @@ ${body}
 
 // The "I want to know more" panel renderer and its coverage check live in know-more-lib.mjs (every course shares them).
 export { renderKnowMore, checkExtensionCoverage } from './know-more-lib.mjs';
+
+// Wide diagrams (viewBox wider than 340) were squeezed into the 320-420px figure boxes, shrinking 12px labels to 7-9px.
+// Give each one a width attribute 10% above its viewBox width; book.css lets .wide-svg grow to that, never past the column.
+export const WIDE_DIAGRAM_MIN_UNITS = 340;
+export const WIDE_DIAGRAM_SCALE = 1.1;
+export function sizeWideDiagrams(html) {
+  return html.replace(/<svg\b[^>]*>/g, (tag) => {
+    const viewBoxWidth = Number(/viewBox="[\d.-]+ [\d.-]+ ([\d.]+) /.exec(tag)?.[1]);
+    if (!(viewBoxWidth > WIDE_DIAGRAM_MIN_UNITS) || /\swidth=/.test(tag) || !/class="[^"]*\b(geo-svg|scale-svg)\b/.test(tag)) return tag;
+    const width = Math.round(viewBoxWidth * WIDE_DIAGRAM_SCALE);
+    return tag.replace(/class="/, 'class="wide-svg ').replace(/^<svg\b/, `<svg width="${width}"`);
+  });
+}
