@@ -33,8 +33,9 @@ export function buildGraph(topics, { hasPage = null, resolveExternal = null } = 
     if (byId.has(t.id)) throw new Error(`topics: duplicate id "${t.id}"`);
     const externalNeeds = t.needs.filter((need) => need.includes(':')).map((need) => {
       if (!resolveExternal) throw new Error(`topics: "${t.id}" needs "${need}" in another book, but this book has no cross-book prerequisites`);
-      const [book, id] = need.split(':');
-      const found = resolveExternal(book, id);
+      const parts = /^(al):([a-z0-9-]+)$/.exec(need);
+      if (!parts) throw new Error(`topics: "${t.id}" has a malformed cross-book need "${need}" (it must look like "al:<topic-id>")`);
+      const found = resolveExternal(parts[1], parts[2]);
       if (!found) throw new Error(`topics: "${t.id}" needs unknown topic "${need}"`);
       return { ref: need, ...found };
     });
@@ -119,20 +120,30 @@ export function expandInline(html, { glossaryById, usage, page }) {
 // with no error. checkClosedAttributes() fails the build instead. Add a value here only when the readers support it.
 export const ANSWER_MODES = Object.freeze(['value', 'exact']);
 export const QUESTION_TYPES = Object.freeze(['mc', 'show']);
+// A manipulative (an element with `data-manip`, such as the KS3 algebra tiles) owns its own `data-mode`: a closed set too.
+export const MANIP_MODES = Object.freeze(['count']);
+
+// A start tag, where a ">" inside a quoted attribute value does not end it (data-answers="x>3").
+const START_TAG = /<[a-zA-Z](?:[^>"']|"[^"]*"|'[^']*')*>/g;
+const attributeValue = (tag, name) => {
+  const found = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`).exec(tag);
+  return found ? (found[1] ?? found[2] ?? found[3]) : undefined;
+};
 
 /**
- * Throw if `html` has a `data-mode` or `data-type` outside the closed sets. A `data-mode` on a manipulative
- * (an element with `data-manip`, such as the KS3 algebra tiles' "count") belongs to that widget, not to answers.
+ * Throw if `html` has a `data-mode` or `data-type` outside the closed sets (written with double, single or no quotes).
+ * A `data-mode` on a manipulative is checked against MANIP_MODES instead of the answer modes.
  * @param {string} html page source
  * @param {string} where the page, for the message
  */
 export function checkClosedAttributes(html, where) {
-  for (const [tag] of html.matchAll(/<[a-zA-Z][^>]*>/g)) {
-    const mode = /\sdata-mode="([^"]*)"/.exec(tag)?.[1];
-    if (mode !== undefined && !/\sdata-manip=/.test(tag) && !ANSWER_MODES.includes(mode)) {
-      throw new Error(`${where}: data-mode="${mode}" is not one of ${ANSWER_MODES.join(', ')}`);
+  for (const [tag] of html.matchAll(START_TAG)) {
+    const mode = attributeValue(tag, 'data-mode');
+    if (mode !== undefined) {
+      const allowed = attributeValue(tag, 'data-manip') !== undefined ? MANIP_MODES : ANSWER_MODES;
+      if (!allowed.includes(mode)) throw new Error(`${where}: data-mode="${mode}" is not one of ${allowed.join(', ')}`);
     }
-    const type = /\sdata-type="([^"]*)"/.exec(tag)?.[1];
+    const type = attributeValue(tag, 'data-type');
     if (type !== undefined && !QUESTION_TYPES.includes(type)) {
       throw new Error(`${where}: data-type="${type}" is not one of ${QUESTION_TYPES.join(', ')}`);
     }

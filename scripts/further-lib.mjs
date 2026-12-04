@@ -34,6 +34,47 @@ export function checkEveryPageHasATopic(pageIds, topicIds, otherPageIds = []) {
 }
 
 /**
+ * A topic's optional extras file (src/book/further/topics/<id>.mjs) may export only `{ words?: string[], aka?: string }`.
+ * Anything else is rejected, so a misspelt key cannot silently do nothing and a file cannot override a topic's fields.
+ * Returns a new object holding just those keys.
+ * @param {string} id
+ * @param {unknown} value
+ * @returns {{ words?: string[], aka?: string }}
+ */
+export function parseTopicExtras(id, value) {
+  if (value === undefined) return {};
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new Error(`further topics/${id}.mjs: TOPIC_EXTRAS must be an object`);
+  for (const key of Object.keys(value)) {
+    if (key !== 'words' && key !== 'aka') throw new Error(`further topics/${id}.mjs: TOPIC_EXTRAS has unknown key "${key}" (only words and aka)`);
+  }
+  const { words, aka } = /** @type {{ words?: unknown, aka?: unknown }} */ (value);
+  if (words !== undefined && !(Array.isArray(words) && words.every((w) => typeof w === 'string'))) throw new Error(`further topics/${id}.mjs: words must be an array of strings`);
+  if (aka !== undefined && typeof aka !== 'string') throw new Error(`further topics/${id}.mjs: aka must be a string`);
+  return { ...(words !== undefined ? { words } : {}), ...(aka !== undefined ? { aka } : {}) };
+}
+
+/**
+ * An extras file for no topic is almost always a misspelt id.
+ * @param {string[]} extrasFileIds file names without `.mjs`
+ * @param {Iterable<string>} topicIds
+ */
+export function checkEveryExtrasFileHasATopic(extrasFileIds, topicIds) {
+  const known = new Set(topicIds);
+  const orphan = extrasFileIds.find((id) => !known.has(id));
+  if (orphan) throw new Error(`further topics: "${orphan}.mjs" has no topic in src/book/further/topics.mjs`);
+}
+
+/**
+ * Glossary terms are shown on a glossary page and linked from topic pages. There is no Further glossary page yet, so a
+ * term added before that page exists would be silently lost: fail the build instead.
+ * @param {unknown[]} glossary
+ * @param {boolean} hasGlossaryPage
+ */
+export function checkGlossaryHasAPage(glossary, hasGlossaryPage) {
+  if (glossary.length > 0 && !hasGlossaryPage) throw new Error('further glossary: build the glossary page before the first term (src/book/further/glossary.mjs is not empty, but no glossary page exists)');
+}
+
+/**
  * How a prerequisite in another book is looked up: `al:<id>` against the A-level topic list. The link is only given
  * when the A-level page is live, so a "needs" line never points at a page that does not exist.
  * @param {{ id: string, title: string }[]} alevelTopics

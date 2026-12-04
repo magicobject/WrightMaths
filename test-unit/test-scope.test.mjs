@@ -33,8 +33,12 @@ test('Further Pure-only changes run the Further Pure book spec and nothing else'
     ['public/css/book-further.css', 'test/further-book.spec.ts', 'test/support/further-pages.ts', 'test-unit/further.test.mjs'],
     ['src/book/further/glossary.mjs', 'docs/further-pure-plan.md'],
   ]) {
-    assert.deepEqual(testScopeFor(files), { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-book.spec.ts'] }, files.join(', '));
+    assert.deepEqual(testScopeFor(files), { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-'] }, files.join(', '));
   }
+});
+
+test('every Further Pure spec is in scope, not only the book spec', () => {
+  assert.deepEqual(testScopeFor(['test/further-structure.spec.ts']).playwrightFilters, ['test/further-']);
 });
 
 test('shared engine files, even with Further Pure files beside them, run everything', () => {

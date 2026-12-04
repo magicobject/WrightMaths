@@ -20,7 +20,10 @@ import {
   renderPrereqs, renderUnlocks, renderPyramid, renderWords,
   renderAnswerKey, plainText, addHeadingIds,
 } from './book-lib.mjs';
-import { validateFurtherTopics, checkEveryPageHasATopic, makeExternalResolver, renderPartList } from './further-lib.mjs';
+import {
+  validateFurtherTopics, checkEveryPageHasATopic, checkEveryExtrasFileHasATopic, checkGlossaryHasAPage, parseTopicExtras,
+  makeExternalResolver, renderPartList,
+} from './further-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
 
@@ -52,9 +55,13 @@ const expandFigures = (html, where) => html.replace(/\{fig:([a-z0-9-]+)\}/g, (_,
 
 // Per-topic glossary words and search words: src/book/further/topics/<id>.mjs exports TOPIC_EXTRAS = { words?, aka? }.
 const extrasFolder = join(root, 'src/book/further/topics');
+checkEveryExtrasFileHasATopic(
+  existsSync(extrasFolder) ? readdirSync(extrasFolder).filter((f) => f.endsWith('.mjs')).map((f) => f.replace(/\.mjs$/, '')) : [],
+  TOPICS.map((t) => t.id),
+);
 const extrasFor = async (id) => {
   const file = join(extrasFolder, `${id}.mjs`);
-  return existsSync(file) ? (await import(pathToFileURL(file).href)).TOPIC_EXTRAS ?? {} : {};
+  return existsSync(file) ? parseTopicExtras(id, (await import(pathToFileURL(file).href)).TOPIC_EXTRAS) : {};
 };
 
 validateFurtherTopics(TOPICS, { strands: STRANDS, parts: PARTS, boards: BOARDS });
@@ -71,6 +78,8 @@ for (const topic of TOPICS) {
 }
 const graph = buildGraph(topics, { hasPage, resolveExternal });
 
+// No Further glossary page exists yet: a term would be lost, so the build refuses one.
+checkGlossaryHasAPage(GLOSSARY, pageIds.includes('glossary'));
 const glossaryById = new Map(GLOSSARY.map((g) => [g.id, g]));
 if (glossaryById.size !== GLOSSARY.length) throw new Error('further glossary: duplicate term id');
 for (const g of GLOSSARY) {

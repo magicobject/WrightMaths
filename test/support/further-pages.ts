@@ -26,11 +26,9 @@ export const FURTHER_TOPIC_DATA: FurtherTopicData[] = JSON.parse(execFileSync(
   { encoding: 'utf8' },
 ));
 
-// If the topic list ever failed to load or shrank, every check below would quietly run on nothing.
-const EXPECTED_TOPIC_COUNT = 62;
-if (FURTHER_TOPIC_DATA.length !== EXPECTED_TOPIC_COUNT) {
-  throw new Error(`further-pages: ${FURTHER_TOPIC_DATA.length} topics found, expected ${EXPECTED_TOPIC_COUNT}`);
-}
+// If the topic list ever failed to load, every check below would quietly run on nothing. (The count itself is pinned
+// to the syllabus in test-unit/further.test.mjs.)
+if (FURTHER_TOPIC_DATA.length === 0) throw new Error('further-pages: no topics found');
 
 export const FURTHER_TOPICS: BookPage[] = FURTHER_TOPIC_DATA
   .filter((topic) => existsSync(join(__dirname, '../../src/pages/courses/further-pure', `${topic.id}.html`)))

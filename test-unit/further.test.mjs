@@ -7,8 +7,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STRANDS, PARTS, BOARDS, TOPICS } from '../src/book/further/topics.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
-import { buildGraph, renderPrereqs, renderPyramid, renderUnlocks, checkClosedAttributes, ANSWER_MODES, QUESTION_TYPES } from '../scripts/book-lib.mjs';
-import { validateFurtherTopics, checkEveryPageHasATopic, makeExternalResolver, renderPartList } from '../scripts/further-lib.mjs';
+import { buildGraph, MANIP_MODES, renderPrereqs, renderPyramid, renderUnlocks, checkClosedAttributes, ANSWER_MODES, QUESTION_TYPES } from '../scripts/book-lib.mjs';
+import {
+  validateFurtherTopics, checkEveryPageHasATopic, checkEveryExtrasFileHasATopic, checkGlossaryHasAPage, parseTopicExtras, makeExternalResolver, renderPartList,
+} from '../scripts/further-lib.mjs';
+import { feedbackCourseFor } from '../scripts/feedback-pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vocabulary = { strands: STRANDS, parts: PARTS, boards: BOARDS };
@@ -73,7 +76,10 @@ test('an "al:" prerequisite is resolved, kept apart from needs, and left out of 
 
 test('an unknown "al:" id, or an "al:" need with no resolver, throws', () => {
   assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['al:no-such-topic'] })], { resolveExternal }), /unknown topic "al:no-such-topic"/);
-  assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['xx:quadratics'] })], { resolveExternal }), /unknown topic "xx:quadratics"/);
+  assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['xx:quadratics'] })], { resolveExternal }), /malformed cross-book need "xx:quadratics"/);
+  for (const bad of ['al:', 'al:Quadratics', 'al:a:b', ':quadratics', 'al:quad ratics']) {
+    assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: [bad] })], { resolveExternal }), /malformed cross-book need/, bad);
+  }
   assert.throws(() => buildGraph([withDefaults({ id: 'a', needs: ['al:quadratics'] })]), /no cross-book prerequisites/);
 });
 
@@ -162,7 +168,50 @@ test('checkClosedAttributes fails the build on a misspelt or not-yet-supported m
   assert.throws(() => checkClosedAttributes('<span data-mode="">', 'p'), /data-mode=""/);
 });
 
-test('a data-mode on a manipulative (the KS3 algebra tiles) is that widget\'s own and is not checked', () => {
+test('a data-mode on a manipulative (the KS3 algebra tiles) is that widget\'s own, from its own closed set', () => {
   assert.doesNotThrow(() => checkClosedAttributes('<div class="manip" data-manip="algebra-tiles" data-mode="count" data-left="4x+1">', 'p'));
   assert.throws(() => checkClosedAttributes('<div class="q" data-mode="count">', 'p'), /data-mode="count"/);
+  assert.deepEqual([...MANIP_MODES], ['count']);
+  assert.throws(() => checkClosedAttributes('<div data-manip="algebra-tiles" data-mode="cuont">', 'p'), /data-mode="cuont" is not one of count/);
+  assert.throws(() => checkClosedAttributes('<div data-manip="algebra-tiles" data-mode="exact">', 'p'), /is not one of count/);
+});
+
+test('checkClosedAttributes is quote-aware: a ">" inside another attribute does not hide a bad mode', () => {
+  assert.throws(() => checkClosedAttributes('<div class="q" data-answers="x>3" data-mode="exat">', 'p'), /data-mode="exat"/);
+  assert.throws(() => checkClosedAttributes('<div data-answers=\'x>3\' data-mode=\'exat\'>', 'p'), /data-mode="exat"/);
+  assert.throws(() => checkClosedAttributes('<div class="q" data-mode=exat>', 'p'), /data-mode="exat"/);
+  assert.throws(() => checkClosedAttributes('<div class="q" data-answers="x>3" data-type=\'multiple\'>', 'p'), /data-type="multiple"/);
+  assert.throws(() => checkClosedAttributes('<div class="q" data-type=multiple>', 'p'), /data-type="multiple"/);
+  assert.doesNotThrow(() => checkClosedAttributes('<div data-answers="x>3" data-mode=\'exact\'></div><div data-mode=value>', 'p'));
+});
+
+test('parseTopicExtras accepts only words (strings) and aka (a string), and returns only those keys', () => {
+  assert.deepEqual(parseTopicExtras('t', undefined), {});
+  assert.deepEqual(parseTopicExtras('t', {}), {});
+  assert.deepEqual(parseTopicExtras('t', { words: ['a', 'b'], aka: 'x y' }), { words: ['a', 'b'], aka: 'x y' });
+  assert.throws(() => parseTopicExtras('t', { title: 'Hijack' }), /unknown key "title"/);
+  assert.throws(() => parseTopicExtras('t', { needs: [] }), /unknown key "needs"/);
+  assert.throws(() => parseTopicExtras('t', { words: 'a' }), /words must be an array of strings/);
+  assert.throws(() => parseTopicExtras('t', { words: [1] }), /words must be an array of strings/);
+  assert.throws(() => parseTopicExtras('t', { aka: ['x'] }), /aka must be a string/);
+  assert.throws(() => parseTopicExtras('t', 'words'), /must be an object/);
+  assert.throws(() => parseTopicExtras('t', null), /must be an object/);
+  assert.throws(() => parseTopicExtras('t', ['words']), /must be an object/);
+});
+
+test('checkEveryExtrasFileHasATopic fails on an extras file for no topic', () => {
+  assert.doesNotThrow(() => checkEveryExtrasFileHasATopic(['a'], ['a', 'b']));
+  assert.throws(() => checkEveryExtrasFileHasATopic(['a', 'compex-numbers'], ['a']), /"compex-numbers\.mjs" has no topic/);
+});
+
+test('a glossary term is refused until a glossary page exists', () => {
+  assert.doesNotThrow(() => checkGlossaryHasAPage([], false));
+  assert.doesNotThrow(() => checkGlossaryHasAPage([{ id: 'x' }], true));
+  assert.throws(() => checkGlossaryHasAPage([{ id: 'x' }], false), /build the glossary page before the first term/);
+});
+
+test('no Further page gets the feedback form, so none can reach the Worker\'s page list', () => {
+  assert.equal(feedbackCourseFor('courses/further-pure/index'), null);
+  assert.equal(feedbackCourseFor('courses/further-pure/complex-arithmetic'), null);
+  assert.notEqual(feedbackCourseFor('courses/a-level/quadratics'), null);
 });

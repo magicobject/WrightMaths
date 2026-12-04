@@ -27,7 +27,7 @@ export function testScopeFor(changedFiles) {
   if (code.length && code.every(isKs2)) return { course: 'ks2', unitTests: 'test-unit/ks2.test.mjs', playwrightFilters: ['ks2'] };
   if (code.length && code.every(isKs3)) return { course: 'ks3', unitTests: 'test-unit/ks3.test.mjs', playwrightFilters: ['ks3'] };
   if (code.length && code.every(isFurther)) {
-    return { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-book.spec.ts'] };
+    return { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-'] };
   }
   if (code.length && code.every((f) => alevelTopicOf(f))) {
     const topicSpecs = [...new Set(code.map(alevelTopicOf))]

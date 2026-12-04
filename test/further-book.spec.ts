@@ -62,6 +62,15 @@ test.describe('the Further Pure book sends nothing anywhere', () => {
     expect(source).toContain('`wm-${BOOK_ID}-v1`');
   });
 
+  test('no page has the feedback form or rating, and the Worker\'s page list does not know the book', async ({ page }) => {
+    for (const bookPage of FURTHER_PAGES) {
+      await page.goto(bookPage.path);
+      await expect(page.locator('[data-page-feedback]'), bookPage.path).toHaveCount(0);
+    }
+    const pageList = readFileSync(join(__dirname, '..', 'worker', 'generated', 'page-list.json'), 'utf8');
+    expect(pageList).not.toContain('/courses/further-pure/');
+  });
+
   test('there are no recorded audio clips for the book, and no page points at any', async () => {
     expect(readdirSync(join(PUBLIC, 'audio')).filter((f) => /further/i.test(f))).toEqual([]);
     for (const file of readdirSync(join(PUBLIC, 'courses', 'further-pure')).filter((f) => f.endsWith('.html'))) {
@@ -71,15 +80,15 @@ test.describe('the Further Pure book sends nothing anywhere', () => {
 });
 
 test.describe('the Further Pure hub', () => {
-  test('lists all 62 topics in three parts, with a pyramid node for each, and says honestly that none is ready yet', async ({ page }) => {
+  test('lists every topic in three parts, with a pyramid node for each, and says honestly that none is ready yet', async ({ page }) => {
     await page.goto('/courses/further-pure/');
     await expect(page.locator('.year-list').nth(0).locator('li')).toHaveCount(FURTHER_TOPIC_DATA.filter((t) => t.part === 1).length);
     await expect(page.locator('.year-list').nth(1).locator('li')).toHaveCount(FURTHER_TOPIC_DATA.filter((t) => t.part === 2).length);
     await expect(page.locator('.year-list').nth(2).locator('li')).toHaveCount(FURTHER_TOPIC_DATA.filter((t) => t.part === 3).length);
-    await expect(page.locator('.pyr-node')).toHaveCount(62);
+    await expect(page.locator('.pyr-node')).toHaveCount(FURTHER_TOPIC_DATA.length);
     // A topic is a link only when its page exists, and every other one says so.
     await expect(page.locator('.year-list li a')).toHaveCount(FURTHER_TOPICS.length);
-    await expect(page.locator('.year-list li .soon')).toHaveCount(62 - FURTHER_TOPICS.length);
+    await expect(page.locator('.year-list li .soon')).toHaveCount(FURTHER_TOPIC_DATA.length - FURTHER_TOPICS.length);
     if (FURTHER_TOPICS.length === 0) await expect(page.locator('.hero')).toContainText('no topic has been written yet');
   });
 
