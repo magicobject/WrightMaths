@@ -130,13 +130,14 @@ const realPlans = planLessons(LESSONS, {
   outlineOf: (id) => outlineTopicPage(readFileSync(new URL(`../src/pages/courses/gcse/${id}.html`, import.meta.url), 'utf8')),
 });
 
-test('the pilot, the Number, Algebra and Ratio strands and the first Geometry topics are covered, with every lesson planned', () => {
+test('the pilot, the Number, Algebra and Ratio strands and the Geometry strand are covered, with every lesson planned', () => {
   assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], ['pythagoras', 'fractions', 'sequences', 'place-value', 'four-operations', 'negative-numbers', 'order-of-operations', 'factors-multiples', 'squares-roots', 'percentages', 'indices', 'surds', 'bounds',
     'algebra-basics', 'solving-equations', 'rearranging-formulae', 'simultaneous-equations', 'quadratic-equations', 'coordinates-graphs',
     'inequalities', 'algebraic-fractions', 'iteration', 'functions-graphs',
     'ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures',
-    'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry']);
-  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13 + 9 + 9 + 8 + 8 + 11);
+    'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry',
+    'transformations', 'vectors', 'constructions-loci', 'bearings', 'sine-cosine-rules', 'solids', 'circle-theorems']);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13 + 9 + 9 + 8 + 8 + 11 + 12 + 10 + 10 + 9 + 10 + 11 + 12);
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);
@@ -331,7 +332,7 @@ function copiedBlockReason(lessonText, blocks) {
 
 // The new check is applied to the Ratio strand plans and the first Geometry topics. Run over the earlier strands it flags about ten texts, mostly standard
 // facts (the 3 4 5 and 16 25 41 sums, 100 and 1000 conversions, consecutive terms); those need a human look before it can cover them.
-const BLOCK_CHECKED_TOPICS = ['ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures', 'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry'];
+const BLOCK_CHECKED_TOPICS = ['ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures', 'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry', 'transformations', 'vectors', 'constructions-loci', 'bearings', 'sine-cosine-rules', 'solids', 'circle-theorems'];
 
 test('no hook or note holds a check answer with its question numbers, or three numbers in order from one page block', () => {
   const copies = [];

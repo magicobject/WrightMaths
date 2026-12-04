@@ -717,7 +717,7 @@ section[hidden]{display:none !important;}
 .lesson-plan{--strand:var(--navy);}
 .lesson-head{background:var(--paper);padding:22px 0 14px;border-bottom:4px solid var(--strand);}
 .lesson-head .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
-.lesson-head h1{color:var(--navy);margin:.2em 0 .25em;}
+.lesson-head h1{color:var(--navy);margin:.2em 0 .25em;overflow-wrap:anywhere;}
 .lesson-head .lead{color:var(--ink-soft);max-width:70ch;}
 .lesson-plan .eyebrow{background:var(--white);color:var(--strand);border:1.5px solid var(--strand);}
 .lesson-plan .lesson-head .btn-ghost{background:var(--white);color:var(--navy);border:2px solid var(--navy-mid);}
