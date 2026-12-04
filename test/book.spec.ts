@@ -19,7 +19,11 @@ test.describe('the GCSE book is public (Greg, 27 Nov 2026)', () => {
         continue;
       }
       // Greg's decision (24 Nov 2026): Books (now Courses, 27 Nov 2026) is in the main menu (and so the footer); the GCSE book is one click further on.
-      await expect(page.locator('a[href*="courses"]:not([href^="http"])'), `${sitePage.path} links to more than the Courses page`).toHaveCount(sitePage.path === '/404.html' ? 3 : 2);
+      // Since 4 Dec 2026 that menu item (and the 404 page's link) goes to mathscourses.uk, where the courses now live.
+      await expect(page.locator('a[href="https://mathscourses.uk/courses/"]'), `${sitePage.path} links to the course site from the menu and footer`).toHaveCount(sitePage.path === '/404.html' ? 3 : 2);
+      if (sitePage.path !== '/courses/') {
+        await expect(page.locator('a[href*="courses"]:not([href^="http"])'), `${sitePage.path} links to the old Courses pages`).toHaveCount(0);
+      }
       if (sitePage.path !== '/courses/') {
         await expect(page.locator('a[href*="gcse"]'), `${sitePage.path} links straight to the book`).toHaveCount(0);
       }
@@ -829,13 +833,14 @@ test.describe('stretch papers', () => {
 });
 
 test.describe('the Courses page', () => {
-  test('/courses leads to the GCSE book, and the 404 page leads to /courses', async ({ page }) => {
+  test('/courses leads to the GCSE book, and the 404 page leads to the course site', async ({ page }) => {
     await page.goto('/courses');
     await expect(page).toHaveURL(/\/courses\/$/);
     await expect(page).toHaveTitle(/Maths Courses/);
     await expect(page.locator('h1')).toHaveText(/Maths courses, written by a tutor/);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-    await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveText('Courses');
+    // The menu's Courses item now goes to mathscourses.uk, so this old page highlights nothing.
+    await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveCount(0);
     // A-level Years 1 and 2 are an early preview with one link to its home page. Further Pure is "Coming soon" and links to Contact.
     const alevel = page.locator('.card', { hasText: 'A-level Pure Maths, Years 1 and 2' });
     await expect(alevel).toContainText('Complete');
@@ -850,8 +855,7 @@ test.describe('the Courses page', () => {
     await expect(page).toHaveURL(/\/courses\/gcse\/$/);
     const response = await page.goto('/this-page-does-not-exist.html');
     expect(response?.status()).toBe(404);
-    await page.getByRole('link', { name: /Go to Courses/ }).click();
-    await expect(page).toHaveURL(/\/courses\/$/);
+    await expect(page.getByRole('link', { name: /Go to Courses/ })).toHaveAttribute('href', 'https://mathscourses.uk/courses/');
   });
 
   test('the Books page and every book page load their own stylesheet and script, and the nav goes to the real site', async ({ page }) => {
