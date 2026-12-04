@@ -55,6 +55,12 @@ Book id, URL, progress key and position-based question ids; the answer-key text 
 ## Topic authoring notes
 - **Mod-arg topics must include questions over a non-default range** (Greg's request): at least a few whose text states 0 <= theta < 2pi, or degrees, and at least one general-solution question (answer theta + 2k*pi). Each needs a "right angle, wrong range" wrong-answer message, and the range stated in the question text itself, never only in a heading.
 
+## Build status
+
+- **E1 built (4 Dec 2026).** `src/book/further/` (topics, pages, empty glossary), `scripts/build-further.mjs` and `scripts/further-lib.mjs`, the hub at `/courses/further-pure/` (noindex, linked from nowhere, out of the sitemap), `al:` prerequisites in `buildGraph`, `renderPrereqs` and `renderPyramid`, a `further` course in `scripts/test-scope.mjs`, derived test lists (`test/support/further-pages.ts`), and the closed `data-mode` and `data-type` check (`checkClosedAttributes` in `scripts/book-lib.mjs`, run by every book's build). The closed sets hold only what the readers support today (`value`, `exact`; `mc`, `show`): E2 adds `complex` and E3 adds `matrix`, each with its reader.
+- Strands: ten, reusing the ten verified A-level colour pairs (`public/css/book-further.css`): proof, complex numbers, matrices, algebra and graphs, calculus (with numerical methods), vectors, polar, hyperbolic, differential equations, pure options.
+- Not in E1 (later steps): the glossary page and `{term:al:<id>}`, the how-to-use page, figures, `parseAnswerMode`, complex and matrix modes.
+
 ## Open questions for Greg
 1. **Indexing:** indexed like GCSE, or `noindex` like the A-level preview? Recommended: match A-level until decided.
 2. **URL:** settled by Greg (4 Dec 2026): `/courses/further-pure/`. Fixed once released.
