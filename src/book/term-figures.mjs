@@ -30,12 +30,12 @@ const dot = (x, y, fill) => `<circle cx="${gx(x)}" cy="${gy(y)}" r="5" fill="${f
 const reflectionFigure = svg('A grid showing the point (1, 2) reflected in the line x = 3 to (5, 2), and in the line y = x to (2, 1)',
   `${[0, 1, 2, 3, 4, 5, 6, 7].map((x) => line(gx(x), gy(0), gx(x), gy(5), 'grid')).join('')}${[0, 1, 2, 3, 4, 5].map((y) => line(gx(0), gy(y), gx(7), gy(y), 'grid')).join('')}`
   + `${line(gx(0), gy(0), gx(7), gy(0))}${line(gx(0), gy(0), gx(0), gy(5))}`
-  + `${[0, 1, 2, 3, 4, 5, 6, 7].map((x) => text(gx(x), gy(0) + 13, String(x), 'middle', 10)).join('')}${[1, 2, 3, 4, 5].map((y) => text(gx(0) - 6, gy(y) + 4, String(y), 'end', 10)).join('')}`
-  + `<line x1="${gx(3)}" y1="${gy(0)}" x2="${gx(3)}" y2="${gy(5)}" stroke="#a14400" stroke-width="3" stroke-dasharray="7 4"/>${text(gx(3), gy(5) - 4, 'x = 3', 'middle', 11)}`
-  + `<line x1="${gx(0)}" y1="${gy(0)}" x2="${gx(5)}" y2="${gy(5)}" stroke="#0a6a6a" stroke-width="3" stroke-dasharray="7 4"/>${text(gx(5) + 4, gy(5) + 4, 'y = x', 'start', 11)}`
+  + `${[0, 1, 2, 3, 4, 5, 6, 7].map((x) => text(gx(x), gy(0) + 13, String(x), 'middle', 13)).join('')}${[1, 2, 3, 4, 5].map((y) => text(gx(0) - 6, gy(y) + 4, String(y), 'end', 13)).join('')}`
+  + `<line x1="${gx(3)}" y1="${gy(0)}" x2="${gx(3)}" y2="${gy(5)}" stroke="#a14400" stroke-width="3" stroke-dasharray="7 4"/>${text(gx(3), gy(5) - 4, 'x = 3', 'middle', 13)}`
+  + `<line x1="${gx(0)}" y1="${gy(0)}" x2="${gx(5)}" y2="${gy(5)}" stroke="#0a6a6a" stroke-width="3" stroke-dasharray="7 4"/>${text(gx(5) + 4, gy(5) + 4, 'y = x', 'start', 13)}`
   + `<line x1="${gx(1)}" y1="${gy(2)}" x2="${gx(5)}" y2="${gy(2)}" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="2 3"/><line x1="${gx(1)}" y1="${gy(2)}" x2="${gx(2)}" y2="${gy(1)}" stroke="#0f2440" stroke-width="1.5" stroke-dasharray="2 3"/>`
   + `${dot(1, 2, '#e5679a')}${dot(5, 2, '#4a8fdc')}${dot(2, 1, '#4a8fdc')}`
-  + `${text(gx(1) - 4, gy(2) - 9, '(1, 2)', 'middle', 11)}${text(gx(5), gy(2) - 9, '(5, 2)', 'middle', 11)}${text(gx(2) + 8, gy(1) + 17, '(2, 1)', 'middle', 11)}`,
+  + `${text(gx(1) - 4, gy(2) - 9, '(1, 2)', 'middle', 13)}${text(gx(5), gy(2) - 9, '(5, 2)', 'middle', 13)}${text(gx(2) + 8, gy(1) + 17, '(2, 1)', 'middle', 13)}`,
   200, 164);
 
 export const TERM_FIGURES = {
