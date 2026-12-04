@@ -11,6 +11,13 @@ test.describe('the GCSE book is public (Greg, 27 Nov 2026)', () => {
   test('the main site reaches it through the Courses page (menu and footer); the sitemap lists it and its answer keys stay noindex', async ({ page }) => {
     for (const sitePage of ALL_PAGES) {
       await page.goto(sitePage.path);
+      if (sitePage.path === '/teachers.html') {
+        // Greg's decision (4 Dec 2026): the Teachers page is a second way in, for teachers only. Outside the menu and
+        // footer it links to exactly the lesson plans and each course's teacher page: no topic, answer key or A-level page.
+        const teacherLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+        expect(teacherLinks).toEqual(['courses/gcse/lessons/index.html', 'courses/gcse/teachers.html', 'courses/ks3/teachers.html', 'courses/ks2/teachers.html']);
+        continue;
+      }
       // Greg's decision (24 Nov 2026): Books (now Courses, 27 Nov 2026) is in the main menu (and so the footer); the GCSE book is one click further on.
       await expect(page.locator('a[href*="courses"]:not([href^="http"])'), `${sitePage.path} links to more than the Courses page`).toHaveCount(sitePage.path === '/404.html' ? 3 : 2);
       if (sitePage.path !== '/courses/') {
