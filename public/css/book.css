@@ -786,3 +786,5 @@ section[hidden]{display:none !important;}
 }
 /* Exam-style diagrams carry more labels, so they get more room (Greg, 4 Dec 2026). */
 .exam-section .qfig svg{max-width:560px;}
+/* Wide diagrams: the build gives each a width attribute 10% above its viewBox (sizeWideDiagrams), so labels stay readable. Never wider than the column. */
+.qfig svg.wide-svg,.geo-svg.wide-svg,.scale-svg.wide-svg,.exam-section .qfig svg.wide-svg{width:auto;max-width:100%;height:auto;}
