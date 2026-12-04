@@ -13,7 +13,7 @@ Read-only review of `docs/further-pure-plan.md` (backlog section 4, "Engine firs
 8. **Induction** needs `sums-of-series` first.
 
 ## Design
-- **Identity (fixed once released):** book id `further`, progress key `wm-further-v1`, sources `src/pages/courses/further/<id>.html`, built by `scripts/build-further.mjs`, `data-audio="off"`.
+- **Identity (fixed once released):** book id `further`, progress key `wm-further-v1`, sources `src/pages/courses/further-pure/<id>.html` (URL `/courses/further-pure/`, Greg 4 Dec 2026), built by `scripts/build-further.mjs`, `data-audio="off"`.
 - **`src/book/further/topics.mjs`** is the single graph source: `{ id, title, strand, part, needs, flip, boards? }`. No `status`: a topic is live when its page exists. Per-topic `words`/`aka` live in `src/book/further/topics/<id>.mjs` so topic PRs never touch the same lines. Test page lists are derived.
 - **Cross-book prerequisites:** `buildGraph(topics, { hasPage, resolveExternal })`. `al:<id>` needs go to `externalNeeds`, are validated by the resolver (unknown id throws), and are left out of layers, unlocks and cycle checks. Without a resolver a prefixed need throws, so other books are unchanged. `renderPrereqs` shows them with an "A-level" chip.
 - **Build checks:** unknown local or `al:` id, cycle, page with no topic, part outside 1 to 3, Part 3 topic without `boards`, unknown `{term:}`/`{fig:}`/`{m:}`, and (in every book) any `data-mode` or `data-type` outside a closed set. Complex and matrix keys are parsed at build time with the runtime module.
@@ -57,6 +57,6 @@ Book id, URL, progress key and position-based question ids; the answer-key text 
 
 ## Open questions for Greg
 1. **Indexing:** indexed like GCSE, or `noindex` like the A-level preview? Recommended: match A-level until decided.
-2. **URL:** `/courses/further/` or `/courses/further-pure/`? Fixed after first release.
+2. **URL:** settled by Greg (4 Dec 2026): `/courses/further-pure/`. Fixed once released.
 3. **Principal argument:** settled by Greg; see "Angle range" under Answer equivalence.
-4. **Inverse matrices:** per-entry fractions for the pilot, or a separate scalar-factor box?
+4. **Inverse matrices:** settled by Greg (4 Dec 2026): the answer is typed into a grid of small inputs laid out as the matrix, one box per entry (fractions allowed in each box).
