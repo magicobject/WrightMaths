@@ -1488,7 +1488,7 @@ export const GLOSSARY = [
     "term": "Trapezium",
     "strand": "g",
     "level": "F",
-    "def": "A four-sided shape with one pair of parallel sides. The plural is trapezia.",
+    "def": "A four-sided shape with exactly one pair of parallel sides. A shape with two pairs is a parallelogram. The plural is trapezia.",
     "example": [
       "The parallel sides are 6 cm and 10 cm, and the perpendicular height between them is 4 cm.",
       "Area = &frac12; &times; (6 + 10) &times; 4 = 32 cm&sup2;.",
