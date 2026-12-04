@@ -9,6 +9,7 @@ export const NAV = [
   { href: 'safeguarding.html', label: 'Safeguarding' },
   { href: 'courses/', label: 'Courses' },
   { href: 'resources.html', label: 'Resources' },
+  { href: 'teachers.html', label: 'Teachers' },
   { href: 'contact.html', label: 'Contact' },
 ];
 
@@ -42,6 +43,12 @@ export const PAGES = [
     title: 'Free Maths Resources: GCSE, A Level, IB &amp; Beyond | Wright Maths Tuition',
     description: 'A curated list of the best free maths resources for GCSE, A Level, IB and university-level study, hand-picked by a Leominster-based maths tutor.',
     active: 'resources.html',
+  },
+  {
+    slug: 'teachers',
+    title: 'For Teachers: Free Maths Courses and Lesson Plans | Wright Maths Tuition',
+    description: 'Free maths courses to teach from, KS2 to GCSE, with a page for teachers on each course and ready-to-teach GCSE lesson plans.',
+    active: 'teachers.html',
   },
   {
     slug: 'contact',

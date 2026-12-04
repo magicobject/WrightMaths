@@ -49,6 +49,12 @@ export const PAGES: SitePage[] = [
     heading: /best free maths resources/i,
   },
   {
+    path: '/teachers.html',
+    navLabel: 'Teachers',
+    titleContains: 'For Teachers',
+    heading: /Free maths courses to teach from/i,
+  },
+  {
     path: '/contact.html',
     navLabel: 'Contact',
     titleContains: 'Contact',
