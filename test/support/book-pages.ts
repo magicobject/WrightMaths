@@ -81,6 +81,7 @@ const PILOT_LESSON_COUNTS: Record<string, number> = {
   ratio: 7, 'percentage-change': 5, 'direct-inverse-proportion': 7, 'compound-measures': 13,
   'shapes-angles': 9, 'area-perimeter': 9, circles: 8, similarity: 8, trigonometry: 11,
   transformations: 12, vectors: 10, 'constructions-loci': 10, bearings: 9, 'sine-cosine-rules': 10, solids: 11, 'circle-theorems': 12,
+  'probability-basics': 19, averages: 17, 'histograms-cumulative-frequency': 11, 'conditional-probability': 9,
 };
 const PILOT_TOPIC_NAMES: Record<string, string> = {
   pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences',
@@ -93,6 +94,7 @@ const PILOT_TOPIC_NAMES: Record<string, string> = {
   ratio: 'Ratio', 'percentage-change': 'Repeated percentage change', 'direct-inverse-proportion': 'Direct and inverse proportion', 'compound-measures': 'Speed, density and other compound measures',
   'shapes-angles': 'Shapes and angles', 'area-perimeter': 'Area and perimeter', circles: 'Circles', similarity: 'Similar shapes', trigonometry: 'Trigonometry',
   transformations: 'Transformations', vectors: 'Vectors', 'constructions-loci': 'Constructions and loci', bearings: 'Bearings', 'sine-cosine-rules': 'Sine and cosine rules', solids: '3D solids: pyramids, cones and spheres', 'circle-theorems': 'Circle theorems',
+  'probability-basics': 'Probability', averages: 'Averages and spread', 'histograms-cumulative-frequency': 'Histograms, cumulative frequency and box plots', 'conditional-probability': 'Conditional probability',
 };
 export const LESSON_PAGES: BookPage[] = [
   { path: '/courses/gcse/lessons/', titleContains: 'Lesson plans', heading: /^Lesson plans$/ },
