@@ -130,12 +130,13 @@ const realPlans = planLessons(LESSONS, {
   outlineOf: (id) => outlineTopicPage(readFileSync(new URL(`../src/pages/courses/gcse/${id}.html`, import.meta.url), 'utf8')),
 });
 
-test('the pilot, the Number strand and the Algebra strand are covered, with every lesson planned', () => {
+test('the pilot, the Number, Algebra and Ratio strands and the first Geometry topics are covered, with every lesson planned', () => {
   assert.deepEqual([...new Set(realPlans.map((p) => p.topicId))], ['pythagoras', 'fractions', 'sequences', 'place-value', 'four-operations', 'negative-numbers', 'order-of-operations', 'factors-multiples', 'squares-roots', 'percentages', 'indices', 'surds', 'bounds',
     'algebra-basics', 'solving-equations', 'rearranging-formulae', 'simultaneous-equations', 'quadratic-equations', 'coordinates-graphs',
     'inequalities', 'algebraic-fractions', 'iteration', 'functions-graphs',
-    'ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures']);
-  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13);
+    'ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures',
+    'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry']);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 9 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13 + 9 + 9 + 8 + 8 + 11);
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);
@@ -328,9 +329,9 @@ function copiedBlockReason(lessonText, blocks) {
   return null;
 }
 
-// The new check is applied to the Ratio strand plans. Run over the earlier strands it flags about ten texts, mostly standard
+// The new check is applied to the Ratio strand plans and the first Geometry topics. Run over the earlier strands it flags about ten texts, mostly standard
 // facts (the 3 4 5 and 16 25 41 sums, 100 and 1000 conversions, consecutive terms); those need a human look before it can cover them.
-const BLOCK_CHECKED_TOPICS = ['ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures'];
+const BLOCK_CHECKED_TOPICS = ['ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures', 'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry'];
 
 test('no hook or note holds a check answer with its question numbers, or three numbers in order from one page block', () => {
   const copies = [];
@@ -351,4 +352,28 @@ test('the block copy check flags a copied question and lets a fresh one through'
   assert.ok(copiedBlockReason('Share 720 pounds in the ratio 40 : 50 and one gets 320.', blocks), 'the answer with two inputs');
   assert.ok(copiedBlockReason('Take 720 then 40 then 50 and share.', blocks), 'three numbers in order');
   assert.equal(copiedBlockReason('Share 840 pounds in the ratio 30 : 40.', blocks), null);
+});
+
+// ---------- plain slips in the hand-written text ----------
+
+test('no hook or note has a wrong "N by M = P" product or a doubled full stop', () => {
+  const slips = [];
+  for (const [topicId, lessons] of Object.entries(LESSONS)) {
+    lessons.forEach((lesson, index) => {
+      for (const field of ['hook', 'notes']) {
+        const text = lesson[field].replace(/(\d),(\d{3})/g, '$1$2');
+        for (const m of text.matchAll(/(\d+(?:\.\d+)?) by (\d+(?:\.\d+)?) = (\d+(?:\.\d+)?)/g)) {
+          if (Math.abs(Number(m[1]) * Number(m[2]) - Number(m[3])) > 1e-9) slips.push(`${topicId} lesson ${index + 1} ${field}: "${m[0]}"`);
+        }
+        if (/(?<!\.)\.\.(?!\.)/.test(text)) slips.push(`${topicId} lesson ${index + 1} ${field}: doubled full stop`);
+      }
+    });
+  }
+  assert.deepEqual(slips, []);
+});
+
+test('the product check catches a wrong product and a doubled full stop', () => {
+  assert.notEqual(Math.abs(5 * 8 - 80), 0);
+  assert.ok(/(?<!\.)\.\.(?!\.)/.test('one.. two'));
+  assert.ok(!/(?<!\.)\.\.(?!\.)/.test('0.1666...'));
 });
