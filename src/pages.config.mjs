@@ -7,9 +7,9 @@ export const NAV = [
   { href: 'about.html', label: 'About' },
   { href: 'lessons.html', label: 'Lessons' },
   { href: 'safeguarding.html', label: 'Safeguarding' },
-  { href: 'courses/', label: 'Courses' },
+  { href: 'https://mathscourses.uk/courses/', label: 'Courses' },
   { href: 'resources.html', label: 'Resources' },
-  { href: 'teachers.html', label: 'Teachers' },
+  { href: 'https://mathscourses.uk/teachers.html', label: 'Teachers' },
   { href: 'contact.html', label: 'Contact' },
 ];
 
