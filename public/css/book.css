@@ -784,3 +784,5 @@ section[hidden]{display:none !important;}
   /* Links do nothing on paper, so the list stays on screen only; that keeps the plan to two sides. */
   .lesson-links{display:none;}
 }
+/* Exam-style diagrams carry more labels, so they get more room (Greg, 4 Dec 2026). */
+.exam-section .qfig svg{max-width:560px;}
