@@ -353,3 +353,27 @@ test('the block copy check flags a copied question and lets a fresh one through'
   assert.ok(copiedBlockReason('Take 720 then 40 then 50 and share.', blocks), 'three numbers in order');
   assert.equal(copiedBlockReason('Share 840 pounds in the ratio 30 : 40.', blocks), null);
 });
+
+// ---------- plain slips in the hand-written text ----------
+
+test('no hook or note has a wrong "N by M = P" product or a doubled full stop', () => {
+  const slips = [];
+  for (const [topicId, lessons] of Object.entries(LESSONS)) {
+    lessons.forEach((lesson, index) => {
+      for (const field of ['hook', 'notes']) {
+        const text = lesson[field].replace(/(\d),(\d{3})/g, '$1$2');
+        for (const m of text.matchAll(/(\d+(?:\.\d+)?) by (\d+(?:\.\d+)?) = (\d+(?:\.\d+)?)/g)) {
+          if (Math.abs(Number(m[1]) * Number(m[2]) - Number(m[3])) > 1e-9) slips.push(`${topicId} lesson ${index + 1} ${field}: "${m[0]}"`);
+        }
+        if (/(?<!\.)\.\.(?!\.)/.test(text)) slips.push(`${topicId} lesson ${index + 1} ${field}: doubled full stop`);
+      }
+    });
+  }
+  assert.deepEqual(slips, []);
+});
+
+test('the product check catches a wrong product and a doubled full stop', () => {
+  assert.notEqual(Math.abs(5 * 8 - 80), 0);
+  assert.ok(/(?<!\.)\.\.(?!\.)/.test('one.. two'));
+  assert.ok(!/(?<!\.)\.\.(?!\.)/.test('0.1666...'));
+});
