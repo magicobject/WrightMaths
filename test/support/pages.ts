@@ -9,6 +9,9 @@ export interface SitePage {
   titleContains: string;
   /** Text expected in the page's <h1>. */
   heading: RegExp;
+  /** Set when the nav link leaves this site (the courses moved to mathscourses.uk on 4 Dec 2026). The old page
+   * still builds here until it is removed, but production redirects it, so it is no longer a nav item here. */
+  movedTo?: string;
 }
 
 export const PAGES: SitePage[] = [
@@ -41,6 +44,7 @@ export const PAGES: SitePage[] = [
     navLabel: 'Courses',
     titleContains: 'Maths Courses',
     heading: /Maths courses, written by a tutor/i,
+    movedTo: 'https://mathscourses.uk/courses/',
   },
   {
     path: '/resources.html',
@@ -53,6 +57,7 @@ export const PAGES: SitePage[] = [
     navLabel: 'Teachers',
     titleContains: 'For Teachers',
     heading: /Free maths courses to teach from/i,
+    movedTo: 'https://mathscourses.uk/teachers.html',
   },
   {
     path: '/contact.html',

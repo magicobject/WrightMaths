@@ -13,6 +13,11 @@ for (const page of PAGES) {
     await expect(browserPage.locator('h1')).toHaveText(page.heading);
 
     const active = browserPage.locator('nav.mainnav a[aria-current="page"]');
+    if (page.movedTo) {
+      // The nav now sends visitors to the course site, so the old page highlights nothing.
+      await expect(active).toHaveCount(0);
+      return;
+    }
     await expect(active).toHaveCount(1);
     await expect(active).toHaveText(page.navLabel);
   });

@@ -22,11 +22,11 @@ test('landing on the site shows the homepage with Home highlighted in the nav', 
   for (const sitePage of PAGES) {
     await expect(
       page.locator('nav.mainnav').getByRole('link', { name: sitePage.navLabel, exact: true }),
-    ).toHaveAttribute('href', sitePage.path.slice(1));
+    ).toHaveAttribute('href', sitePage.movedTo ?? sitePage.path.slice(1));
   }
 });
 
-for (const target of PAGES) {
+for (const target of PAGES.filter((p) => !p.movedTo)) {
   test(`clicking "${target.navLabel}" in the nav opens ${target.path} and highlights only that item`, async ({
     page,
   }) => {
