@@ -262,6 +262,15 @@ test('every statement that said nothing is sent now describes the feedback box a
 
 // ---------- the test scope (AC29, AC77) ----------
 
+test('the local preview launcher config runs no browser tests, alone or with docs', () => {
+  assert.equal(testScopeFor(['.claude/launch.json']).playwrightFilters, 'none');
+  assert.equal(testScopeFor(['.claude/launch.json', 'docs/book-authoring.md']).playwrightFilters, 'none');
+  // Anything else under .claude/ (settings, hooks) still counts as code.
+  assert.notEqual(testScopeFor(['.claude/settings.json']).playwrightFilters, 'none');
+  // With a real code change it adds nothing and takes nothing away.
+  assert.deepEqual(testScopeFor(['.claude/launch.json', 'src/pages/courses/ks2/y3-addition.html']), testScopeFor(['src/pages/courses/ks2/y3-addition.html']));
+});
+
 test('a change to the form, the rating or the Worker runs the whole suite (AC29, AC77)', () => {
   for (const file of [
     'templates/feedback.html', 'scripts/feedback-pages.mjs', 'public/js/page-feedback.mjs', 'public/css/page-feedback.css',

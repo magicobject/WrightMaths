@@ -8,7 +8,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
+// `.claude/launch.json` only tells the local preview pane how to start the dev server; it is never built or deployed,
+// so on its own it needs no tests (it used to make the Stop hook run the whole suite).
+const isDoc = (f) => f.startsWith('docs/') || f === '.claude/launch.json' || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
 const isKs2 = (f) => /^(src\/book\/ks2\/|src\/pages\/courses\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|public\/js\/ks2[-.]|test\/ks2-|test-unit\/ks2)/.test(f);
 const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/build-ks3\.mjs$|public\/css\/ks3\.css$|public\/js\/ks3\.mjs$|test\/ks3-|test-unit\/ks3)/.test(f);
 const alevelTopicOf = (f) => f.match(/^(?:src\/pages\/courses\/a-level\/|test\/alevel-)([a-z0-9-]+)\.(?:html|spec\.ts)$/)?.[1];
